@@ -127,7 +127,8 @@ export const Pagination = ({
       )}
 
       <input
-        className="mx-1 size-8 cursor-pointer rounded border border-default bg-transparent p-0 text-center text-primary transition-colors duration-300 selection:bg-brand hover:border-brand focus:border-brand focus:outline-none"
+        className="mx-1 h-8 min-w-8 cursor-pointer rounded border border-default bg-transparent p-0 text-center text-primary transition-colors duration-300 selection:bg-brand hover:border-brand focus:border-brand focus:outline-none"
+        style={{ width: `calc(${String(pagesCount).length}ch + 1rem)` }}
         value={inputValue}
         inputMode="numeric"
         aria-label={t('pagination.currentPage')}
