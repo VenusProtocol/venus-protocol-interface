@@ -2319,6 +2319,46 @@
       "title": "市场",
       "unavailable": "市场数据暂不可用。"
     },
+    "rates": {
+      "apyChart": {
+        "borrows": {
+          "noData": "暂无历史快照。",
+          "title": "按资产划分的借款 APY 走势",
+          "unavailable": "借款 APY 暂不可用。"
+        },
+        "supply": {
+          "noData": "暂无历史快照。",
+          "title": "按资产划分的存款 APY 走势",
+          "unavailable": "存款 APY 暂不可用。"
+        }
+      },
+      "dominance": {
+        "borrows": {
+          "noData": "暂无历史快照。",
+          "title": "稳定币借款占比走势",
+          "unavailable": "借款占比暂不可用。"
+        },
+        "supply": {
+          "noData": "暂无历史快照。",
+          "title": "稳定币存款占比走势",
+          "unavailable": "存款占比暂不可用。"
+        }
+      },
+      "stablecoinRates": {
+        "borrowLabel": "借款 APY",
+        "noData": "暂无历史快照。",
+        "supplyLabel": "存款 APY",
+        "title": "稳定币加权平均利率走势",
+        "unavailable": "稳定币利率暂不可用。"
+      },
+      "totals": {
+        "borrowLabel": "总借款",
+        "noData": "暂无历史快照。",
+        "supplyLabel": "总存款",
+        "title": "稳定币总存款与总借款走势",
+        "unavailable": "稳定币总额暂不可用。"
+      }
+    },
     "riskParametersTable": {
       "columns": {
         "asset": "资产",
@@ -2348,6 +2388,7 @@
       "liquidations": "清算",
       "markets": "市场",
       "overview": "概览",
+      "rates": "利率",
       "wallets": "钱包"
     },
     "title": "Venus 统计",
