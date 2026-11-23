@@ -18,6 +18,7 @@ export interface GetRiskDashboardWalletAggregatesResponse {
   valueEligibleForLiquidationUsdCents: string;
   totalCollateralAtRiskUsdCents: string;
   totalBadDebtUsdCents: string;
+  walletsWithBadDebt: string;
 }
 
 export const getRiskDashboardWalletAggregates = ({
