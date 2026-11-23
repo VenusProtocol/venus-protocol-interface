@@ -2144,6 +2144,22 @@
     "viewOnChain": "Beyaz listeyi zincir üzerinde görüntüle"
   },
   "statsPage": {
+    "eModeTable": {
+      "columns": {
+        "asset": "Varlık",
+        "borrowable": "Borç alınabilir",
+        "collateral": "Teminat",
+        "collateralFactor": "Teminat faktörü",
+        "group": "E-mode grubu",
+        "liquidationIncentive": "Likidasyon teşviki",
+        "liquidationThreshold": "Likidasyon eşiği"
+      },
+      "no": "Hayır",
+      "noData": "Yapılandırılmış E-mode grubu yok.",
+      "title": "E-mode grupları",
+      "unavailable": "E-mode verileri alınamıyor.",
+      "yes": "Evet"
+    },
     "historicalDominance": {
       "borrows": {
         "noData": "Henüz geçmiş veri yok.",
@@ -2190,6 +2206,46 @@
       "unavailable": "Piyasa verileri alınamıyor.",
       "utilization": "Kullanım oranı",
       "vsLastMonth": "geçen aya göre"
+    },
+    "marketsTable": {
+      "columns": {
+        "asset": "Varlık",
+        "bnbDebt": "BNB borcu",
+        "borrowApy": "Borç APY",
+        "borrowCap": "Borç limiti",
+        "borrowCapFilled": "Borç limiti %",
+        "liquidity": "Likidite",
+        "otherDebt": "Diğer borçlar",
+        "stablecoinDebt": "Stablecoin borcu",
+        "supplyApy": "Arz APY",
+        "supplyCap": "Arz limiti",
+        "supplyCapFilled": "Arz limiti %",
+        "topBorrowerShare": "En büyük borçlu %",
+        "topSupplierShare": "En büyük sağlayan %",
+        "totalBorrows": "Toplam borç",
+        "totalDebtAgainst": "Karşılığındaki toplam borç",
+        "totalSupply": "Toplam arz",
+        "utilization": "Kullanım oranı"
+      },
+      "noData": "Henüz piyasa verisi yok.",
+      "title": "Piyasalar",
+      "unavailable": "Piyasa verileri alınamıyor."
+    },
+    "riskParametersTable": {
+      "columns": {
+        "asset": "Varlık",
+        "borrowCap": "Borç limiti",
+        "collateralFactor": "Teminat faktörü",
+        "liquidationIncentive": "Likidasyon teşviki",
+        "liquidationThreshold": "Likidasyon eşiği",
+        "price": "Fiyat",
+        "reserveFactor": "Rezerv faktörü",
+        "supplyCap": "Arz limiti",
+        "utilization": "Kullanım oranı"
+      },
+      "noData": "Henüz piyasa verisi yok.",
+      "title": "Piyasaya göre risk parametreleri",
+      "unavailable": "Risk parametreleri alınamıyor."
     },
     "subtitle": "Venus Protocol piyasaları için gerçek zamanlı risk parametreleri",
     "supplyBorrows": {
