@@ -2215,6 +2215,43 @@
       "90d": "90 ngày"
     },
     "illustrationAlt": "Hình minh họa thống kê",
+    "liquidations": {
+      "dailyChart": {
+        "noData": "Không có thanh lý trong khoảng thời gian đã chọn.",
+        "title": "Hoạt động thanh lý",
+        "tooltip": {
+          "activeLiquidators": "Người thanh lý hoạt động",
+          "collateralSeized": "Tài sản thế chấp bị tịch thu",
+          "count": "Thanh lý",
+          "debtRepaid": "Nợ đã hoàn trả"
+        },
+        "unavailable": "Không tải được dữ liệu thanh lý hằng ngày."
+      },
+      "distributionChart": {
+        "byCollateralTitle": "Thanh lý theo tài sản thế chấp",
+        "byDebtTitle": "Thanh lý theo tài sản nợ",
+        "noData": "Không có thanh lý trong khoảng thời gian đã chọn.",
+        "tooltip": {
+          "count": "Số lượng",
+          "value": "Giá trị"
+        },
+        "unavailable": "Không tải được phân bổ."
+      },
+      "kpis": {
+        "activeLiquidators": "Người thanh lý hoạt động",
+        "bonus": "Thưởng thanh lý",
+        "collateralSeized": "Tài sản thế chấp bị tịch thu",
+        "count": "Thanh lý",
+        "debtRepaid": "Nợ đã hoàn trả",
+        "unavailable": "Không tải được dữ liệu thanh lý.",
+        "walletsWithBadDebt": "Ví có nợ xấu"
+      },
+      "period": {
+        "24h": "24h",
+        "30d": "30 ngày",
+        "7d": "7 ngày"
+      }
+    },
     "marketKpis": {
       "liquidity": "Thanh khoản",
       "totalBorrows": "Tổng vay",

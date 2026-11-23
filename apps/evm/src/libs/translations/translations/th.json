@@ -2215,6 +2215,43 @@
       "90d": "90 วัน"
     },
     "illustrationAlt": "ภาพประกอบสถิติ",
+    "liquidations": {
+      "dailyChart": {
+        "noData": "ไม่มีการชำระบัญชีในช่วงเวลาที่เลือก",
+        "title": "กิจกรรมการชำระบัญชี",
+        "tooltip": {
+          "activeLiquidators": "ผู้ชำระบัญชีที่ใช้งาน",
+          "collateralSeized": "หลักประกันที่ถูกยึด",
+          "count": "การชำระบัญชี",
+          "debtRepaid": "หนี้ที่ชำระคืน"
+        },
+        "unavailable": "ไม่สามารถโหลดการชำระบัญชีรายวันได้"
+      },
+      "distributionChart": {
+        "byCollateralTitle": "การชำระบัญชีตามสินทรัพย์หลักประกัน",
+        "byDebtTitle": "การชำระบัญชีตามสินทรัพย์หนี้",
+        "noData": "ไม่มีการชำระบัญชีในช่วงเวลาที่เลือก",
+        "tooltip": {
+          "count": "จำนวน",
+          "value": "มูลค่า"
+        },
+        "unavailable": "ไม่สามารถโหลดการกระจายได้"
+      },
+      "kpis": {
+        "activeLiquidators": "ผู้ชำระบัญชีที่ใช้งาน",
+        "bonus": "โบนัสการชำระบัญชี",
+        "collateralSeized": "หลักประกันที่ถูกยึด",
+        "count": "การชำระบัญชี",
+        "debtRepaid": "หนี้ที่ชำระคืน",
+        "unavailable": "ไม่สามารถโหลดข้อมูลการชำระบัญชีได้",
+        "walletsWithBadDebt": "วอลเล็ตที่มีหนี้เสีย"
+      },
+      "period": {
+        "24h": "24 ชม.",
+        "30d": "30 วัน",
+        "7d": "7 วัน"
+      }
+    },
     "marketKpis": {
       "liquidity": "สภาพคล่อง",
       "totalBorrows": "ยอดยืมรวม",

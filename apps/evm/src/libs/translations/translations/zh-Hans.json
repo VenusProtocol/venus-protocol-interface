@@ -2215,6 +2215,43 @@
       "90d": "90天"
     },
     "illustrationAlt": "统计插图",
+    "liquidations": {
+      "dailyChart": {
+        "noData": "所选时间段内没有清算。",
+        "title": "清算活动",
+        "tooltip": {
+          "activeLiquidators": "活跃清算人",
+          "collateralSeized": "被扣押抵押品",
+          "count": "清算",
+          "debtRepaid": "已偿还债务"
+        },
+        "unavailable": "每日清算数据暂不可用。"
+      },
+      "distributionChart": {
+        "byCollateralTitle": "按抵押资产划分的清算",
+        "byDebtTitle": "按债务资产划分的清算",
+        "noData": "所选时间段内没有清算。",
+        "tooltip": {
+          "count": "次数",
+          "value": "价值"
+        },
+        "unavailable": "分布数据暂不可用。"
+      },
+      "kpis": {
+        "activeLiquidators": "活跃清算人",
+        "bonus": "清算奖励",
+        "collateralSeized": "被扣押抵押品",
+        "count": "清算",
+        "debtRepaid": "已偿还债务",
+        "unavailable": "清算数据暂不可用。",
+        "walletsWithBadDebt": "有坏账的钱包"
+      },
+      "period": {
+        "24h": "24 小时",
+        "30d": "30 天",
+        "7d": "7 天"
+      }
+    },
     "marketKpis": {
       "liquidity": "流动性",
       "totalBorrows": "总借款",
