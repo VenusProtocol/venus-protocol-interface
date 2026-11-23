@@ -2443,6 +2443,31 @@
       "unavailable": "錢包資料暫時無法取得。",
       "valueEligibleForLiquidation": "可被清算的價值",
       "walletsAtRisk": "風險錢包"
+    },
+    "walletsTable": {
+      "columns": {
+        "badDebt": "壞帳",
+        "badDebtDuration": "壞帳持續時間",
+        "borrow": "借款",
+        "collateral": "抵押品",
+        "healthFactor": "健康係數",
+        "suppliedAssets": "供應資產",
+        "supply": "供應",
+        "wallet": "錢包"
+      },
+      "filters": {
+        "borrowedAssets": "借入資產",
+        "market": "市場",
+        "riskStatus": "風險狀態",
+        "suppliedAssets": "供應資產"
+      },
+      "noData": "沒有符合所選篩選條件的錢包。",
+      "riskStatus": {
+        "all": "全部",
+        "atRisk": "有風險",
+        "badDebt": "壞帳",
+        "eligibleForLiquidation": "可被清算"
+      }
     }
   },
   "swap": {

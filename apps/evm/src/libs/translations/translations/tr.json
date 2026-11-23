@@ -2445,6 +2445,31 @@
       "unavailable": "Cüzdan verileri alınamıyor.",
       "valueEligibleForLiquidation": "Likidasyona uygun değer",
       "walletsAtRisk": "Risk altındaki cüzdanlar"
+    },
+    "walletsTable": {
+      "columns": {
+        "badDebt": "Kötü borç",
+        "badDebtDuration": "Kötü borç süresi",
+        "borrow": "Borç",
+        "collateral": "Teminat",
+        "healthFactor": "Sağlık faktörü",
+        "suppliedAssets": "Sağlanan varlıklar",
+        "supply": "Arz",
+        "wallet": "Cüzdan"
+      },
+      "filters": {
+        "borrowedAssets": "Borç alınan varlıklar",
+        "market": "Piyasa",
+        "riskStatus": "Risk durumu",
+        "suppliedAssets": "Sağlanan varlıklar"
+      },
+      "noData": "Seçilen filtrelerle eşleşen cüzdan yok.",
+      "riskStatus": {
+        "all": "Tümü",
+        "atRisk": "Risk altında",
+        "badDebt": "Kötü borç",
+        "eligibleForLiquidation": "Likidasyona uygun"
+      }
     }
   },
   "swap": {

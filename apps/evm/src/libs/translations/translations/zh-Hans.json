@@ -2443,6 +2443,31 @@
       "unavailable": "钱包数据暂不可用。",
       "valueEligibleForLiquidation": "可被清算的价值",
       "walletsAtRisk": "风险钱包"
+    },
+    "walletsTable": {
+      "columns": {
+        "badDebt": "坏账",
+        "badDebtDuration": "坏账持续时间",
+        "borrow": "借款",
+        "collateral": "抵押品",
+        "healthFactor": "健康系数",
+        "suppliedAssets": "存款资产",
+        "supply": "存款",
+        "wallet": "钱包"
+      },
+      "filters": {
+        "borrowedAssets": "借入资产",
+        "market": "市场",
+        "riskStatus": "风险状态",
+        "suppliedAssets": "存款资产"
+      },
+      "noData": "没有符合所选筛选条件的钱包。",
+      "riskStatus": {
+        "all": "全部",
+        "atRisk": "有风险",
+        "badDebt": "坏账",
+        "eligibleForLiquidation": "可被清算"
+      }
     }
   },
   "swap": {

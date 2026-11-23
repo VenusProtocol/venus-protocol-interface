@@ -2443,6 +2443,31 @@
       "unavailable": "ウォレットデータを取得できません。",
       "valueEligibleForLiquidation": "清算対象の金額",
       "walletsAtRisk": "リスクのあるウォレット"
+    },
+    "walletsTable": {
+      "columns": {
+        "badDebt": "不良債権",
+        "badDebtDuration": "不良債権の期間",
+        "borrow": "借入",
+        "collateral": "担保",
+        "healthFactor": "ヘルスファクター",
+        "suppliedAssets": "供給資産",
+        "supply": "供給",
+        "wallet": "ウォレット"
+      },
+      "filters": {
+        "borrowedAssets": "借入資産",
+        "market": "マーケット",
+        "riskStatus": "リスク状態",
+        "suppliedAssets": "供給資産"
+      },
+      "noData": "選択したフィルターに一致するウォレットはありません。",
+      "riskStatus": {
+        "all": "すべて",
+        "atRisk": "リスクあり",
+        "badDebt": "不良債権",
+        "eligibleForLiquidation": "清算対象"
+      }
     }
   },
   "swap": {

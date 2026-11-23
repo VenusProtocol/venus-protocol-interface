@@ -2443,6 +2443,31 @@
       "unavailable": "ไม่สามารถโหลดข้อมูลวอลเล็ตได้",
       "valueEligibleForLiquidation": "มูลค่าที่เข้าเกณฑ์ถูกชำระบัญชี",
       "walletsAtRisk": "วอลเล็ตที่มีความเสี่ยง"
+    },
+    "walletsTable": {
+      "columns": {
+        "badDebt": "หนี้เสีย",
+        "badDebtDuration": "ระยะเวลาหนี้เสีย",
+        "borrow": "ยืม",
+        "collateral": "หลักประกัน",
+        "healthFactor": "ค่าสุขภาพ",
+        "suppliedAssets": "สินทรัพย์ที่ฝาก",
+        "supply": "ฝาก",
+        "wallet": "วอลเล็ต"
+      },
+      "filters": {
+        "borrowedAssets": "สินทรัพย์ที่ยืม",
+        "market": "ตลาด",
+        "riskStatus": "สถานะความเสี่ยง",
+        "suppliedAssets": "สินทรัพย์ที่ฝาก"
+      },
+      "noData": "ไม่มีวอลเล็ตที่ตรงกับตัวกรองที่เลือก",
+      "riskStatus": {
+        "all": "ทั้งหมด",
+        "atRisk": "มีความเสี่ยง",
+        "badDebt": "หนี้เสีย",
+        "eligibleForLiquidation": "เข้าเกณฑ์ถูกชำระบัญชี"
+      }
     }
   },
   "swap": {
