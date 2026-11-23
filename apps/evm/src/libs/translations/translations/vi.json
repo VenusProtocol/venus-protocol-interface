@@ -2149,8 +2149,11 @@
   "statsPage": {
     "illustrationAlt": "Hình minh họa thống kê",
     "poweredBy": "Được cung cấp bởi <Link>{{provider}}</Link>",
-    "subtitle": "Thông số rủi ro thời gian thực cho thị trường Venus Protocol",
-    "title": "Thống kê Venus"
+    "subtitle": "Thông số rủi ro cho thị trường Venus Protocol",
+    "title": "Thống kê Venus",
+    "walletKpis": {
+      "totalCollateralAtRiskTooltip": "Tài sản thế chấp của các vị thế có chỉ số sức khỏe từ 1,0 đến 1,2. Một vị thế là một ví trong một nhóm. Không bao gồm các vị thế đủ điều kiện thanh lý."
+    }
   },
   "swap": {
     "errors": {

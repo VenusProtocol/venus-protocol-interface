@@ -109,7 +109,7 @@ export const featureFlags = {
   transactionHistory: [ChainId.BSC_MAINNET, ChainId.BSC_TESTNET],
   leveragedPositions: [ChainId.BSC_MAINNET, ChainId.BSC_TESTNET],
   repayWithCollateral: [ChainId.BSC_MAINNET, ChainId.BSC_TESTNET],
-  statsRoute: [ChainId.BSC_MAINNET, ChainId.BSC_TESTNET],
+  statsRoute: [ChainId.BSC_MAINNET],
   trade: [ChainId.BSC_MAINNET, ChainId.BSC_TESTNET],
   primeLeaderboard: [ChainId.BSC_MAINNET, ChainId.BSC_TESTNET],
   liquidityHub: [ChainId.BSC_MAINNET, ChainId.BSC_TESTNET],

@@ -2149,8 +2149,11 @@
   "statsPage": {
     "illustrationAlt": "統計插圖",
     "poweredBy": "由 <Link>{{provider}}</Link> 提供支持",
-    "subtitle": "Venus Protocol 市場的即時風險參數",
-    "title": "Venus 統計"
+    "subtitle": "Venus Protocol 市場的風險參數",
+    "title": "Venus 統計",
+    "walletKpis": {
+      "totalCollateralAtRiskTooltip": "健康係數在 1.0 到 1.2 之間的倉位的抵押品。一個倉位是一個錢包在一個資金池中的部分。不包括可被清算的倉位。"
+    }
   },
   "swap": {
     "errors": {

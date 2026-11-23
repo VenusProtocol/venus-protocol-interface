@@ -2149,8 +2149,11 @@
   "statsPage": {
     "illustrationAlt": "ภาพประกอบสถิติ",
     "poweredBy": "ขับเคลื่อนโดย <Link>{{provider}}</Link>",
-    "subtitle": "พารามิเตอร์ความเสี่ยงแบบเรียลไทม์สำหรับตลาด Venus Protocol",
-    "title": "สถิติ Venus"
+    "subtitle": "พารามิเตอร์ความเสี่ยงสำหรับตลาด Venus Protocol",
+    "title": "สถิติ Venus",
+    "walletKpis": {
+      "totalCollateralAtRiskTooltip": "หลักประกันของสถานะที่มีค่าสุขภาพตั้งแต่ 1.0 ถึง 1.2 หนึ่งสถานะคือหนึ่งวอลเล็ตในหนึ่งพูล ไม่รวมสถานะที่เข้าเกณฑ์ถูกชำระบัญชี"
+    }
   },
   "swap": {
     "errors": {

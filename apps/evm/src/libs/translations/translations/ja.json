@@ -2149,8 +2149,11 @@
   "statsPage": {
     "illustrationAlt": "統計イラスト",
     "poweredBy": "<Link>{{provider}}</Link> 提供",
-    "subtitle": "Venus Protocol マーケットのリアルタイムリスクパラメータ",
-    "title": "Venus 統計"
+    "subtitle": "Venus Protocol マーケットのリスクパラメータ",
+    "title": "Venus 統計",
+    "walletKpis": {
+      "totalCollateralAtRiskTooltip": "ヘルスファクターが1.0から1.2のポジションの担保。ポジションは1つのプールにある1つのウォレットです。清算対象のポジションは含みません。"
+    }
   },
   "swap": {
     "errors": {

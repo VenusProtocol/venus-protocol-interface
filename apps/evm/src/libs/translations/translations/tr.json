@@ -2151,8 +2151,11 @@
   "statsPage": {
     "illustrationAlt": "İstatistik illüstrasyonu",
     "poweredBy": "<Link>{{provider}}</Link> tarafından desteklenmektedir",
-    "subtitle": "Venus Protocol piyasaları için gerçek zamanlı risk parametreleri",
-    "title": "Venus İstatistikleri"
+    "subtitle": "Venus Protocol piyasaları için risk parametreleri",
+    "title": "Venus İstatistikleri",
+    "walletKpis": {
+      "totalCollateralAtRiskTooltip": "Sağlık faktörü 1,0 ile 1,2 arasında olan pozisyonların teminatı. Bir pozisyon, bir havuzdaki bir cüzdandır. Likidasyona uygun pozisyonlar dahil değildir."
+    }
   },
   "swap": {
     "errors": {
