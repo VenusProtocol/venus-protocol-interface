@@ -2217,6 +2217,43 @@
       "90d": "90G"
     },
     "illustrationAlt": "İstatistik illüstrasyonu",
+    "liquidations": {
+      "dailyChart": {
+        "noData": "Seçilen dönemde likidasyon yok.",
+        "title": "Likidasyon etkinliği",
+        "tooltip": {
+          "activeLiquidators": "Aktif likidatörler",
+          "collateralSeized": "El konulan teminat",
+          "count": "Likidasyonlar",
+          "debtRepaid": "Geri ödenen borç"
+        },
+        "unavailable": "Günlük likidasyonlar alınamıyor."
+      },
+      "distributionChart": {
+        "byCollateralTitle": "Teminat varlığına göre likidasyonlar",
+        "byDebtTitle": "Borç varlığına göre likidasyonlar",
+        "noData": "Seçilen dönemde likidasyon yok.",
+        "tooltip": {
+          "count": "Adet",
+          "value": "Değer"
+        },
+        "unavailable": "Dağılım alınamıyor."
+      },
+      "kpis": {
+        "activeLiquidators": "Aktif likidatörler",
+        "bonus": "Likidasyon bonusu",
+        "collateralSeized": "El konulan teminat",
+        "count": "Likidasyonlar",
+        "debtRepaid": "Geri ödenen borç",
+        "unavailable": "Likidasyon verileri alınamıyor.",
+        "walletsWithBadDebt": "Kötü borçlu cüzdanlar"
+      },
+      "period": {
+        "24h": "24s",
+        "30d": "30g",
+        "7d": "7g"
+      }
+    },
     "marketKpis": {
       "liquidity": "Likidite",
       "totalBorrows": "Toplam borç",

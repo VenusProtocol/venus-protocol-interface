@@ -2215,6 +2215,43 @@
       "90d": "90日"
     },
     "illustrationAlt": "統計イラスト",
+    "liquidations": {
+      "dailyChart": {
+        "noData": "選択した期間に清算はありません。",
+        "title": "清算アクティビティ",
+        "tooltip": {
+          "activeLiquidators": "アクティブな清算人",
+          "collateralSeized": "差し押さえ担保",
+          "count": "清算",
+          "debtRepaid": "返済された負債"
+        },
+        "unavailable": "日次の清算データを取得できません。"
+      },
+      "distributionChart": {
+        "byCollateralTitle": "担保資産別の清算",
+        "byDebtTitle": "負債資産別の清算",
+        "noData": "選択した期間に清算はありません。",
+        "tooltip": {
+          "count": "件数",
+          "value": "金額"
+        },
+        "unavailable": "分布を取得できません。"
+      },
+      "kpis": {
+        "activeLiquidators": "アクティブな清算人",
+        "bonus": "清算ボーナス",
+        "collateralSeized": "差し押さえ担保",
+        "count": "清算",
+        "debtRepaid": "返済された負債",
+        "unavailable": "清算データを取得できません。",
+        "walletsWithBadDebt": "不良債権のあるウォレット"
+      },
+      "period": {
+        "24h": "24時間",
+        "30d": "30日",
+        "7d": "7日"
+      }
+    },
     "marketKpis": {
       "liquidity": "流動性",
       "totalBorrows": "総借入",
