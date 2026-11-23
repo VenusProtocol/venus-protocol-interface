@@ -2144,10 +2144,91 @@
     "viewOnChain": "Beyaz listeyi zincir üzerinde görüntüle"
   },
   "statsPage": {
+    "historicalDominance": {
+      "borrows": {
+        "noData": "Henüz geçmiş veri yok.",
+        "ratioLabel": "Borçlar / Likidite",
+        "title": "Zaman içinde borç hakimiyeti",
+        "unavailable": "Borç hakimiyeti alınamıyor."
+      },
+      "supply": {
+        "noData": "Henüz geçmiş veri yok.",
+        "ratioLabel": "Arz / Likidite",
+        "title": "Zaman içinde arz hakimiyeti",
+        "unavailable": "Arz hakimiyeti alınamıyor."
+      }
+    },
+    "historicalLiquidity": {
+      "noData": "Henüz geçmiş veri yok.",
+      "title": "Zaman içinde likidite",
+      "tooltipLabel": "Likidite",
+      "unavailable": "Geçmiş likidite alınamıyor."
+    },
+    "historicalMarketChart": {
+      "borrows": {
+        "noData": "Henüz geçmiş veri yok.",
+        "title": "Zaman içinde varlıklara göre borçlar",
+        "unavailable": "Geçmiş borçlar alınamıyor."
+      },
+      "others": "Diğerleri",
+      "supply": {
+        "noData": "Henüz geçmiş veri yok.",
+        "title": "Zaman içinde varlıklara göre mevduatlar",
+        "unavailable": "Geçmiş arz alınamıyor."
+      }
+    },
     "illustrationAlt": "İstatistik illüstrasyonu",
-    "poweredBy": "<Link>{{provider}}</Link> tarafından desteklenmektedir",
+    "marketKpis": {
+      "liquidity": "Likidite",
+      "totalBorrows": "Toplam borç",
+      "totalSupply": "Toplam arz",
+      "unavailable": "Piyasa verileri alınamıyor.",
+      "utilization": "Kullanım oranı"
+    },
     "subtitle": "Venus Protocol piyasaları için gerçek zamanlı risk parametreleri",
-    "title": "Venus İstatistikleri"
+    "tabs": {
+      "liquidations": "Likidasyonlar",
+      "markets": "Piyasalar",
+      "overview": "Genel bakış",
+      "wallets": "Cüzdanlar"
+    },
+    "title": "Venus İstatistikleri",
+    "topWallets": {
+      "noData": "Henüz veri yok.",
+      "tooltip": {
+        "borrow": "Borç",
+        "supply": "Arz"
+      },
+      "topBorrowers": "En büyük borçlular",
+      "topSuppliers": "En büyük sağlayanlar",
+      "unavailableBorrowers": "En büyük borçlular alınamıyor.",
+      "unavailableSuppliers": "En büyük sağlayanlar alınamıyor."
+    },
+    "transactionsVolume": {
+      "legend": {
+        "borrow": "Borç",
+        "liquidate": "Likidasyon",
+        "mint": "Basım",
+        "redeem": "İtfa",
+        "repay": "Geri ödeme"
+      },
+      "subtitle": "Son {{days}} gün · {{total}}",
+      "title": "İşlem hacmi",
+      "tooltipTotal": "Toplam",
+      "unavailable": "İşlem hacmi alınamıyor."
+    },
+    "walletKpis": {
+      "borrowersWithPositionAboveMinUsdValue": "Borçlular > $10",
+      "eligibleForLiquidation": "Likidasyona uygun cüzdanlar",
+      "suppliersWithPositionAboveMinUsdValue": "Sağlayanlar > $10",
+      "totalBadDebt": "Toplam kötü borç",
+      "totalBorrowers": "Toplam borçlu",
+      "totalCollateralAtRisk": "Risk altındaki toplam teminat",
+      "totalSuppliers": "Toplam sağlayan",
+      "unavailable": "Cüzdan verileri alınamıyor.",
+      "valueEligibleForLiquidation": "Likidasyona uygun değer",
+      "walletsAtRisk": "Risk altındaki cüzdanlar"
+    }
   },
   "swap": {
     "errors": {
