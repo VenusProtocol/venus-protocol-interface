@@ -2142,6 +2142,22 @@
     "viewOnChain": "Xem danh sách trắng trên chain"
   },
   "statsPage": {
+    "eModeTable": {
+      "columns": {
+        "asset": "Tài sản",
+        "borrowable": "Có thể vay",
+        "collateral": "Tài sản thế chấp",
+        "collateralFactor": "Hệ số thế chấp",
+        "group": "Nhóm E-mode",
+        "liquidationIncentive": "Khuyến khích thanh lý",
+        "liquidationThreshold": "Ngưỡng thanh lý"
+      },
+      "no": "Không",
+      "noData": "Chưa cấu hình nhóm E-mode nào.",
+      "title": "Các nhóm E-mode",
+      "unavailable": "Không tải được dữ liệu E-mode.",
+      "yes": "Có"
+    },
     "historicalDominance": {
       "borrows": {
         "noData": "Chưa có dữ liệu lịch sử.",
@@ -2188,6 +2204,46 @@
       "unavailable": "Không tải được dữ liệu thị trường.",
       "utilization": "Tỷ lệ sử dụng",
       "vsLastMonth": "so với tháng trước"
+    },
+    "marketsTable": {
+      "columns": {
+        "asset": "Tài sản",
+        "bnbDebt": "Nợ BNB",
+        "borrowApy": "APY vay",
+        "borrowCap": "Hạn mức vay",
+        "borrowCapFilled": "Hạn mức vay %",
+        "liquidity": "Thanh khoản",
+        "otherDebt": "Nợ khác",
+        "stablecoinDebt": "Nợ stablecoin",
+        "supplyApy": "APY cung cấp",
+        "supplyCap": "Hạn mức cung cấp",
+        "supplyCapFilled": "Hạn mức cung cấp %",
+        "topBorrowerShare": "Người vay lớn nhất %",
+        "topSupplierShare": "Người cung cấp lớn nhất %",
+        "totalBorrows": "Tổng vay",
+        "totalDebtAgainst": "Tổng nợ dựa trên tài sản này",
+        "totalSupply": "Tổng cung cấp",
+        "utilization": "Tỷ lệ sử dụng"
+      },
+      "noData": "Chưa có dữ liệu thị trường.",
+      "title": "Thị trường",
+      "unavailable": "Không tải được dữ liệu thị trường."
+    },
+    "riskParametersTable": {
+      "columns": {
+        "asset": "Tài sản",
+        "borrowCap": "Hạn mức vay",
+        "collateralFactor": "Hệ số thế chấp",
+        "liquidationIncentive": "Khuyến khích thanh lý",
+        "liquidationThreshold": "Ngưỡng thanh lý",
+        "price": "Giá",
+        "reserveFactor": "Hệ số dự trữ",
+        "supplyCap": "Hạn mức cung cấp",
+        "utilization": "Tỷ lệ sử dụng"
+      },
+      "noData": "Chưa có dữ liệu thị trường.",
+      "title": "Tham số rủi ro theo thị trường",
+      "unavailable": "Không tải được tham số rủi ro."
     },
     "subtitle": "Thông số rủi ro thời gian thực cho thị trường Venus Protocol",
     "supplyBorrows": {

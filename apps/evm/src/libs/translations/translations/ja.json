@@ -2142,6 +2142,22 @@
     "viewOnChain": "オンチェーンでホワイトリストを表示"
   },
   "statsPage": {
+    "eModeTable": {
+      "columns": {
+        "asset": "資産",
+        "borrowable": "借入可能",
+        "collateral": "担保",
+        "collateralFactor": "担保係数",
+        "group": "E-modeグループ",
+        "liquidationIncentive": "清算インセンティブ",
+        "liquidationThreshold": "清算しきい値"
+      },
+      "no": "いいえ",
+      "noData": "E-modeグループが設定されていません。",
+      "title": "E-modeグループ",
+      "unavailable": "E-modeデータを取得できません。",
+      "yes": "はい"
+    },
     "historicalDominance": {
       "borrows": {
         "noData": "履歴スナップショットはまだありません。",
@@ -2188,6 +2204,46 @@
       "unavailable": "マーケットデータを取得できません。",
       "utilization": "利用率",
       "vsLastMonth": "前月比"
+    },
+    "marketsTable": {
+      "columns": {
+        "asset": "資産",
+        "bnbDebt": "BNB負債",
+        "borrowApy": "借入APY",
+        "borrowCap": "借入上限",
+        "borrowCapFilled": "借入上限 %",
+        "liquidity": "流動性",
+        "otherDebt": "その他の負債",
+        "stablecoinDebt": "ステーブルコイン負債",
+        "supplyApy": "供給APY",
+        "supplyCap": "供給上限",
+        "supplyCapFilled": "供給上限 %",
+        "topBorrowerShare": "最大借入者 %",
+        "topSupplierShare": "最大供給者 %",
+        "totalBorrows": "総借入",
+        "totalDebtAgainst": "担保とする負債の合計",
+        "totalSupply": "総供給",
+        "utilization": "利用率"
+      },
+      "noData": "マーケットのスナップショットはまだありません。",
+      "title": "マーケット",
+      "unavailable": "マーケットデータを取得できません。"
+    },
+    "riskParametersTable": {
+      "columns": {
+        "asset": "資産",
+        "borrowCap": "借入上限",
+        "collateralFactor": "担保係数",
+        "liquidationIncentive": "清算インセンティブ",
+        "liquidationThreshold": "清算しきい値",
+        "price": "価格",
+        "reserveFactor": "リザーブファクター",
+        "supplyCap": "供給上限",
+        "utilization": "利用率"
+      },
+      "noData": "マーケットのスナップショットはまだありません。",
+      "title": "マーケット別リスクパラメータ",
+      "unavailable": "リスクパラメータを取得できません。"
     },
     "subtitle": "Venus Protocol マーケットのリアルタイムリスクパラメータ",
     "supplyBorrows": {
