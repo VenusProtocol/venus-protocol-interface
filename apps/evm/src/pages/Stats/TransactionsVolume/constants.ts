@@ -1,6 +1,11 @@
 import { theme } from '@venusprotocol/ui';
 import type { TxKind } from './types';
 
+// t('statsPage.transactionsVolume.legend.mint')
+// t('statsPage.transactionsVolume.legend.redeem')
+// t('statsPage.transactionsVolume.legend.borrow')
+// t('statsPage.transactionsVolume.legend.repay')
+// t('statsPage.transactionsVolume.legend.liquidate')
 export const KIND_TRANSLATION_KEY: Record<TxKind, string> = {
   mint: 'statsPage.transactionsVolume.legend.mint',
   redeem: 'statsPage.transactionsVolume.legend.redeem',
