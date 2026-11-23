@@ -2142,10 +2142,91 @@
     "viewOnChain": "オンチェーンでホワイトリストを表示"
   },
   "statsPage": {
+    "historicalDominance": {
+      "borrows": {
+        "noData": "履歴スナップショットはまだありません。",
+        "ratioLabel": "借入 / 流動性",
+        "title": "借入占有率の推移",
+        "unavailable": "借入占有率を取得できません。"
+      },
+      "supply": {
+        "noData": "履歴スナップショットはまだありません。",
+        "ratioLabel": "供給 / 流動性",
+        "title": "供給占有率の推移",
+        "unavailable": "供給占有率を取得できません。"
+      }
+    },
+    "historicalLiquidity": {
+      "noData": "履歴スナップショットはまだありません。",
+      "title": "流動性の推移",
+      "tooltipLabel": "流動性",
+      "unavailable": "流動性の履歴を取得できません。"
+    },
+    "historicalMarketChart": {
+      "borrows": {
+        "noData": "履歴スナップショットはまだありません。",
+        "title": "資産別借入の推移",
+        "unavailable": "借入の履歴を取得できません。"
+      },
+      "others": "その他",
+      "supply": {
+        "noData": "履歴スナップショットはまだありません。",
+        "title": "資産別預入の推移",
+        "unavailable": "供給の履歴を取得できません。"
+      }
+    },
     "illustrationAlt": "統計イラスト",
-    "poweredBy": "<Link>{{provider}}</Link> 提供",
+    "marketKpis": {
+      "liquidity": "流動性",
+      "totalBorrows": "総借入",
+      "totalSupply": "総供給",
+      "unavailable": "マーケットデータを取得できません。",
+      "utilization": "利用率"
+    },
     "subtitle": "Venus Protocol マーケットのリアルタイムリスクパラメータ",
-    "title": "Venus 統計"
+    "tabs": {
+      "liquidations": "清算",
+      "markets": "マーケット",
+      "overview": "概要",
+      "wallets": "ウォレット"
+    },
+    "title": "Venus 統計",
+    "topWallets": {
+      "noData": "データはまだありません。",
+      "tooltip": {
+        "borrow": "借入",
+        "supply": "供給"
+      },
+      "topBorrowers": "上位借入者",
+      "topSuppliers": "上位供給者",
+      "unavailableBorrowers": "上位借入者を取得できません。",
+      "unavailableSuppliers": "上位供給者を取得できません。"
+    },
+    "transactionsVolume": {
+      "legend": {
+        "borrow": "借入",
+        "liquidate": "清算",
+        "mint": "ミント",
+        "redeem": "償還",
+        "repay": "返済"
+      },
+      "subtitle": "過去{{days}}日間 · {{total}}",
+      "title": "取引量",
+      "tooltipTotal": "合計",
+      "unavailable": "取引量を取得できません。"
+    },
+    "walletKpis": {
+      "borrowersWithPositionAboveMinUsdValue": "借入者 > $10",
+      "eligibleForLiquidation": "清算対象のウォレット",
+      "suppliersWithPositionAboveMinUsdValue": "供給者 > $10",
+      "totalBadDebt": "不良債権の合計",
+      "totalBorrowers": "借入者の合計",
+      "totalCollateralAtRisk": "リスクのある担保の合計",
+      "totalSuppliers": "供給者の合計",
+      "unavailable": "ウォレットデータを取得できません。",
+      "valueEligibleForLiquidation": "清算対象の金額",
+      "walletsAtRisk": "リスクのあるウォレット"
+    }
   },
   "swap": {
     "errors": {

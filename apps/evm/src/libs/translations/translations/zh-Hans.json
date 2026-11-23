@@ -2142,10 +2142,91 @@
     "viewOnChain": "在链上查看白名单"
   },
   "statsPage": {
+    "historicalDominance": {
+      "borrows": {
+        "noData": "暂无历史快照。",
+        "ratioLabel": "借款 / 流动性",
+        "title": "借款占比走势",
+        "unavailable": "借款占比暂不可用。"
+      },
+      "supply": {
+        "noData": "暂无历史快照。",
+        "ratioLabel": "存款 / 流动性",
+        "title": "存款占比走势",
+        "unavailable": "存款占比暂不可用。"
+      }
+    },
+    "historicalLiquidity": {
+      "noData": "暂无历史快照。",
+      "title": "流动性走势",
+      "tooltipLabel": "流动性",
+      "unavailable": "历史流动性暂不可用。"
+    },
+    "historicalMarketChart": {
+      "borrows": {
+        "noData": "暂无历史快照。",
+        "title": "按资产划分的借款走势",
+        "unavailable": "历史借款暂不可用。"
+      },
+      "others": "其他",
+      "supply": {
+        "noData": "暂无历史快照。",
+        "title": "按资产划分的存款走势",
+        "unavailable": "历史存款暂不可用。"
+      }
+    },
     "illustrationAlt": "统计插图",
-    "poweredBy": "由 <Link>{{provider}}</Link> 提供支持",
+    "marketKpis": {
+      "liquidity": "流动性",
+      "totalBorrows": "总借款",
+      "totalSupply": "总存款",
+      "unavailable": "市场数据暂不可用。",
+      "utilization": "利用率"
+    },
     "subtitle": "Venus Protocol 市场的实时风险参数",
-    "title": "Venus 统计"
+    "tabs": {
+      "liquidations": "清算",
+      "markets": "市场",
+      "overview": "概览",
+      "wallets": "钱包"
+    },
+    "title": "Venus 统计",
+    "topWallets": {
+      "noData": "暂无数据。",
+      "tooltip": {
+        "borrow": "借款",
+        "supply": "存款"
+      },
+      "topBorrowers": "主要借款人",
+      "topSuppliers": "主要存款人",
+      "unavailableBorrowers": "主要借款人数据暂不可用。",
+      "unavailableSuppliers": "主要存款人数据暂不可用。"
+    },
+    "transactionsVolume": {
+      "legend": {
+        "borrow": "借款",
+        "liquidate": "清算",
+        "mint": "铸造",
+        "redeem": "赎回",
+        "repay": "还款"
+      },
+      "subtitle": "最近 {{days}} 天 · {{total}}",
+      "title": "交易量",
+      "tooltipTotal": "总计",
+      "unavailable": "交易量暂不可用。"
+    },
+    "walletKpis": {
+      "borrowersWithPositionAboveMinUsdValue": "借款人 > $10",
+      "eligibleForLiquidation": "可被清算的钱包",
+      "suppliersWithPositionAboveMinUsdValue": "存款人 > $10",
+      "totalBadDebt": "坏账总额",
+      "totalBorrowers": "借款人总数",
+      "totalCollateralAtRisk": "风险抵押品总额",
+      "totalSuppliers": "存款人总数",
+      "unavailable": "钱包数据暂不可用。",
+      "valueEligibleForLiquidation": "可被清算的价值",
+      "walletsAtRisk": "风险钱包"
+    }
   },
   "swap": {
     "errors": {
