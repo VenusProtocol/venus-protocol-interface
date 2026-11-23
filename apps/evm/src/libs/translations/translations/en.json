@@ -2445,6 +2445,31 @@
       "unavailable": "Wallet data unavailable.",
       "valueEligibleForLiquidation": "Value Eligible for Liquidation",
       "walletsAtRisk": "Wallets at Risk"
+    },
+    "walletsTable": {
+      "columns": {
+        "badDebt": "Bad Debt",
+        "badDebtDuration": "Bad Debt Duration",
+        "borrow": "Borrow",
+        "collateral": "Collateral",
+        "healthFactor": "Health Factor",
+        "suppliedAssets": "Supplied Assets",
+        "supply": "Supply",
+        "wallet": "Wallet"
+      },
+      "filters": {
+        "borrowedAssets": "Borrowed assets",
+        "market": "Market",
+        "riskStatus": "Risk status",
+        "suppliedAssets": "Supplied assets"
+      },
+      "noData": "No wallets match the selected filters.",
+      "riskStatus": {
+        "all": "All",
+        "atRisk": "At risk",
+        "badDebt": "Bad debt",
+        "eligibleForLiquidation": "Eligible for liquidation"
+      }
     }
   },
   "swap": {
