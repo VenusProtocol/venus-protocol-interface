@@ -2149,7 +2149,7 @@
   "statsPage": {
     "illustrationAlt": "統計插圖",
     "poweredBy": "由 <Link>{{provider}}</Link> 提供支持",
-    "subtitle": "Venus Protocol 市場的即時風險參數",
+    "subtitle": "Venus Protocol 市場的風險參數",
     "title": "Venus 統計"
   },
   "swap": {

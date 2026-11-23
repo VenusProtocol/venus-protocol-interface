@@ -1,0 +1,2 @@
+export const HUE_DEGREES_IN_CIRCLE = 360;
+export const HUE_CANDIDATE_STEP_DEGREES = 4;

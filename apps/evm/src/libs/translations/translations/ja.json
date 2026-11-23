@@ -2149,7 +2149,7 @@
   "statsPage": {
     "illustrationAlt": "統計イラスト",
     "poweredBy": "<Link>{{provider}}</Link> 提供",
-    "subtitle": "Venus Protocol マーケットのリアルタイムリスクパラメータ",
+    "subtitle": "Venus Protocol マーケットのリスクパラメータ",
     "title": "Venus 統計"
   },
   "swap": {

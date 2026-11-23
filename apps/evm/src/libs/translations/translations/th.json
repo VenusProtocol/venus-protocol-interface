@@ -2149,7 +2149,7 @@
   "statsPage": {
     "illustrationAlt": "ภาพประกอบสถิติ",
     "poweredBy": "ขับเคลื่อนโดย <Link>{{provider}}</Link>",
-    "subtitle": "พารามิเตอร์ความเสี่ยงแบบเรียลไทม์สำหรับตลาด Venus Protocol",
+    "subtitle": "พารามิเตอร์ความเสี่ยงสำหรับตลาด Venus Protocol",
     "title": "สถิติ Venus"
   },
   "swap": {

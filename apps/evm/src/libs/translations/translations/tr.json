@@ -2151,7 +2151,7 @@
   "statsPage": {
     "illustrationAlt": "İstatistik illüstrasyonu",
     "poweredBy": "<Link>{{provider}}</Link> tarafından desteklenmektedir",
-    "subtitle": "Venus Protocol piyasaları için gerçek zamanlı risk parametreleri",
+    "subtitle": "Venus Protocol piyasaları için risk parametreleri",
     "title": "Venus İstatistikleri"
   },
   "swap": {
