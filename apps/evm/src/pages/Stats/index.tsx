@@ -4,6 +4,7 @@ import { Header } from './Header';
 import { Liquidations } from './Liquidations';
 import { Markets } from './Markets';
 import { Overview } from './Overview';
+import { Rates } from './Rates';
 
 const Stats: React.FC = () => {
   const { t } = useTranslation();
@@ -24,6 +25,7 @@ const Stats: React.FC = () => {
             title: t('statsPage.tabs.liquidations'),
             content: <Liquidations />,
           },
+          { id: 'rates', title: t('statsPage.tabs.rates'), content: <Rates /> },
         ]}
       />
     </Page>
