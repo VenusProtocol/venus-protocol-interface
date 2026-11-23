@@ -2321,6 +2321,46 @@
       "title": "Piyasalar",
       "unavailable": "Piyasa verileri alınamıyor."
     },
+    "rates": {
+      "apyChart": {
+        "borrows": {
+          "noData": "Henüz geçmiş veri yok.",
+          "title": "Zaman içinde varlığa göre borç APY",
+          "unavailable": "Borç APY alınamıyor."
+        },
+        "supply": {
+          "noData": "Henüz geçmiş veri yok.",
+          "title": "Zaman içinde varlığa göre arz APY",
+          "unavailable": "Arz APY alınamıyor."
+        }
+      },
+      "dominance": {
+        "borrows": {
+          "noData": "Henüz geçmiş veri yok.",
+          "title": "Zaman içinde stablecoin borç hakimiyeti",
+          "unavailable": "Borç hakimiyeti alınamıyor."
+        },
+        "supply": {
+          "noData": "Henüz geçmiş veri yok.",
+          "title": "Zaman içinde stablecoin arz hakimiyeti",
+          "unavailable": "Arz hakimiyeti alınamıyor."
+        }
+      },
+      "stablecoinRates": {
+        "borrowLabel": "Borç APY",
+        "noData": "Henüz geçmiş veri yok.",
+        "supplyLabel": "Arz APY",
+        "title": "Zaman içinde ağırlıklı ortalama stablecoin oranları",
+        "unavailable": "Stablecoin oranları alınamıyor."
+      },
+      "totals": {
+        "borrowLabel": "Toplam borç",
+        "noData": "Henüz geçmiş veri yok.",
+        "supplyLabel": "Toplam arz",
+        "title": "Zaman içinde toplam stablecoin arzı ve borçları",
+        "unavailable": "Stablecoin toplamları alınamıyor."
+      }
+    },
     "riskParametersTable": {
       "columns": {
         "asset": "Varlık",
@@ -2350,6 +2390,7 @@
       "liquidations": "Likidasyonlar",
       "markets": "Piyasalar",
       "overview": "Genel bakış",
+      "rates": "Oranlar",
       "wallets": "Cüzdanlar"
     },
     "title": "Venus İstatistikleri",
