@@ -1,0 +1,194 @@
+import { useMemo, useRef, useState } from 'react';
+
+import {
+  type ApiRiskDashboardWallet,
+  type RiskDashboardWalletsOrderBy,
+  type RiskDashboardWalletsRiskStatus,
+  useGetRiskDashboardWallets,
+} from 'clients/api';
+import {
+  HealthFactorPill,
+  ImgGroup,
+  type Order,
+  Pagination,
+  Table,
+  type TableColumn,
+  Username,
+} from 'components';
+import { useGetVTokens } from 'libs/tokens/hooks/useGetVTokens';
+import { useTranslation } from 'libs/translations';
+import type { Token } from 'types';
+import { getAddress } from 'viem';
+import { formatBadDebtDuration } from './formatBadDebtDuration';
+import { formatUsdCents } from './formatUsdCents';
+import { isOrderByKey } from './isOrderByKey';
+
+export const WALLETS_PAGE_PARAM_KEY = 'walletsPage';
+const ITEMS_PER_PAGE = 50;
+
+export interface WalletsTableProps {
+  riskStatus?: RiskDashboardWalletsRiskStatus;
+  marketAddresses: string[];
+  suppliedMarketAddresses: string[];
+  borrowedMarketAddresses: string[];
+  currentPage: number;
+  onPageChange: (page: number) => void;
+}
+
+export const WalletsTable: React.FC<WalletsTableProps> = ({
+  riskStatus,
+  marketAddresses,
+  suppliedMarketAddresses,
+  borrowedMarketAddresses,
+  currentPage,
+  onPageChange,
+}) => {
+  const { t } = useTranslation();
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  const [orderBy, setOrderBy] = useState<RiskDashboardWalletsOrderBy>('supply');
+  const [order, setOrder] = useState<'asc' | 'desc'>('desc');
+
+  const { data, isLoading } = useGetRiskDashboardWallets({
+    page: currentPage + 1,
+    limit: ITEMS_PER_PAGE,
+    orderBy,
+    order,
+    riskStatus,
+    marketAddresses,
+    suppliedMarketAddresses,
+    borrowedMarketAddresses,
+  });
+  const wallets = data?.wallets ?? [];
+
+  const vTokens = useGetVTokens();
+  const marketUnderlyingTokenByAddress = useMemo(() => {
+    const map: Record<string, Token | undefined> = {};
+    for (const vToken of vTokens) {
+      map[getAddress(vToken.address)] = vToken.underlyingToken;
+    }
+    return map;
+  }, [vTokens]);
+
+  const columns: TableColumn<ApiRiskDashboardWallet>[] = [
+    {
+      key: 'wallet',
+      label: t('statsPage.walletsTable.columns.wallet'),
+      selectOptionLabel: t('statsPage.walletsTable.columns.wallet'),
+      renderCell: wallet => (
+        <Username address={getAddress(wallet.address)} className="text-b1r text-primary" />
+      ),
+    },
+    {
+      key: 'supply',
+      label: t('statsPage.walletsTable.columns.supply'),
+      selectOptionLabel: t('statsPage.walletsTable.columns.supply'),
+      align: 'right',
+      sortable: true,
+      renderCell: wallet => formatUsdCents(wallet.totalSupplyUsdCents),
+    },
+    {
+      key: 'collateral',
+      label: t('statsPage.walletsTable.columns.collateral'),
+      selectOptionLabel: t('statsPage.walletsTable.columns.collateral'),
+      align: 'right',
+      sortable: true,
+      renderCell: wallet => formatUsdCents(wallet.totalCollateralUsdCents),
+    },
+    {
+      key: 'borrow',
+      label: t('statsPage.walletsTable.columns.borrow'),
+      selectOptionLabel: t('statsPage.walletsTable.columns.borrow'),
+      align: 'right',
+      sortable: true,
+      renderCell: wallet => formatUsdCents(wallet.totalBorrowUsdCents),
+    },
+    {
+      key: 'healthFactor',
+      label: t('statsPage.walletsTable.columns.healthFactor'),
+      selectOptionLabel: t('statsPage.walletsTable.columns.healthFactor'),
+      align: 'right',
+      sortable: true,
+      renderCell: wallet =>
+        Number(wallet.totalBorrowUsdCents) > 0 ? (
+          <HealthFactorPill factor={Number(wallet.healthFactorMantissa) / 1e18} showLabel />
+        ) : (
+          '-'
+        ),
+    },
+    {
+      key: 'badDebt',
+      label: t('statsPage.walletsTable.columns.badDebt'),
+      selectOptionLabel: t('statsPage.walletsTable.columns.badDebt'),
+      align: 'right',
+      sortable: true,
+      renderCell: wallet => formatUsdCents(wallet.badDebtUsdCents),
+    },
+    {
+      key: 'badDebtDuration',
+      label: t('statsPage.walletsTable.columns.badDebtDuration'),
+      selectOptionLabel: t('statsPage.walletsTable.columns.badDebtDuration'),
+      align: 'right',
+      sortable: true,
+      renderCell: wallet =>
+        formatBadDebtDuration(wallet.badDebtStartedAt, wallet.badDebtStartedAtIsFloor),
+    },
+    {
+      key: 'suppliedAssets',
+      label: t('statsPage.walletsTable.columns.suppliedAssets'),
+      selectOptionLabel: t('statsPage.walletsTable.columns.suppliedAssets'),
+      renderCell: wallet => {
+        const tokenImgs = wallet.positions
+          .filter(position => Number(position.supplyUsdCents) > 0)
+          .map(position => marketUnderlyingTokenByAddress[getAddress(position.marketAddress)])
+          .filter((token): token is Token => !!token)
+          .map(token => ({ src: token.iconSrc, alt: token.symbol }));
+        return tokenImgs.length > 0 ? (
+          <ImgGroup imgs={tokenImgs} removeDuplicates limit={8} />
+        ) : (
+          '-'
+        );
+      },
+    },
+  ];
+
+  const orderByColumn = columns.find(column => column.key === orderBy);
+  const tableOrder = orderByColumn && { orderBy: orderByColumn, orderDirection: order };
+
+  const handleOrderChange = ({
+    orderBy: column,
+    orderDirection,
+  }: Order<ApiRiskDashboardWallet>) => {
+    if (!isOrderByKey(column.key)) {
+      return;
+    }
+    setOrderBy(column.key);
+    setOrder(orderDirection);
+    onPageChange(0);
+  };
+
+  return (
+    <div ref={containerRef} className="flex flex-1 flex-col justify-between">
+      <Table
+        variant="primary"
+        columns={columns}
+        data={wallets}
+        isFetching={isLoading}
+        rowKeyExtractor={wallet => `wallets-table-row-${wallet.address}`}
+        order={tableOrder}
+        onOrderChange={handleOrderChange}
+        placeholder={
+          !isLoading && wallets.length === 0 ? t('statsPage.walletsTable.noData') : undefined
+        }
+      />
+
+      <Pagination
+        itemsCount={data?.total ?? 0}
+        itemsPerPageCount={ITEMS_PER_PAGE}
+        paramKey={WALLETS_PAGE_PARAM_KEY}
+        onChange={onPageChange}
+        scrollToRef={containerRef}
+      />
+    </div>
+  );
+};
