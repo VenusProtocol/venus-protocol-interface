@@ -1,13 +1,14 @@
 import { Spinner } from '@venusprotocol/ui';
+import { useRef } from 'react';
 
 import { useGetSmartDcaPlan } from 'clients/api';
-import { Modal } from 'components';
+import { ErrorState, Modal } from 'components';
 import { BuyBricks } from 'containers/SmartDca/BuyBricks';
 import { DialogTitle } from 'containers/SmartDca/DialogTitle';
 import { PeriodChip } from 'containers/SmartDca/PeriodChip';
 import { useTranslation } from 'libs/translations';
 import { useAccountAddress } from 'libs/wallet';
-import type { SmartDcaConfig } from 'types';
+import type { SmartDcaConfig, SmartDcaPlan } from 'types';
 import { formatSmartDcaDate, formatSmartDcaTokens } from 'utilities';
 
 import { HistoryTable } from './HistoryTable';
@@ -30,13 +31,19 @@ export const ManageDcaPlanModal: React.FC<ManageDcaPlanModalProps> = ({
 }) => {
   const { t } = useTranslation();
   const { accountAddress } = useAccountAddress();
-  const { data } = useGetSmartDcaPlan({ accountAddress, planId });
-  const plan = data?.plan;
+  const { data, error, refetch } = useGetSmartDcaPlan({ accountAddress, planId });
+  const lastPlanRef = useRef<SmartDcaPlan>(undefined);
+  lastPlanRef.current = data?.plan ?? lastPlanRef.current;
+  const plan = lastPlanRef.current;
 
   if (!plan) {
     return (
       <Modal isOpen={isOpen} handleClose={handleClose} className="max-w-180">
-        <Spinner />
+        {error ? (
+          <ErrorState button={{ label: t('errorState.buttonLabel'), onClick: () => refetch() }} />
+        ) : (
+          <Spinner />
+        )}
       </Modal>
     );
   }

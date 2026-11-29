@@ -3,6 +3,7 @@ import BigNumber from 'bignumber.js';
 import { useState } from 'react';
 
 import { useTopUpSmartDcaPlan } from 'clients/api';
+import { PLACEHOLDER_KEY } from 'constants/placeholders';
 import { AmountField } from 'containers/SmartDca/AmountField';
 import { useSmartDcaTransactionCta } from 'containers/SmartDca/useSmartDcaTransactionCta';
 import { useWalletBalance } from 'containers/SmartDca/useWalletBalance';
@@ -22,7 +23,7 @@ export const TopUpPanel: React.FC<TopUpPanelProps> = ({ plan, isPaused, onBack, 
   const [amount, setAmount] = useState('');
   const { pair } = plan;
   const balanceTokens = useWalletBalance({ token: pair.stableToken });
-  const { mutateAsync: topUp, isPending } = useTopUpSmartDcaPlan();
+  const { mutate: topUp, isPending } = useTopUpSmartDcaPlan();
   const amountTokens = new BigNumber(amount || 0);
   const minAmountTokens = pair.minAmountPerBuyTokens.multipliedBy(plan.buysLeft);
   const errorType = getSmartDcaAmountError({ amountTokens, minAmountTokens, balanceTokens });
@@ -51,10 +52,7 @@ export const TopUpPanel: React.FC<TopUpPanelProps> = ({ plan, isPaused, onBack, 
     isPaused,
     submitLabelKey: 'topUp',
     isSubmitting: isPending,
-    onSubmit: async () => {
-      await topUp({ planId: plan.planId, amountTokens });
-      onDone();
-    },
+    onSubmit: () => topUp({ planId: plan.planId, amountTokens }, { onSuccess: onDone }),
   });
 
   const arrow = (from: BigNumber, to: BigNumber) =>
@@ -64,7 +62,9 @@ export const TopUpPanel: React.FC<TopUpPanelProps> = ({ plan, isPaused, onBack, 
     { label: t('smartDca.columns.waiting'), value: arrow(plan.waitingTokens, nextWaitingTokens) },
     {
       label: t('smartDca.topUp.nextBuy', {
-        date: plan.nextBuyDate ? formatSmartDcaDate(plan.nextBuyDate, 'shortDate') : '—',
+        date: plan.nextBuyDate
+          ? formatSmartDcaDate(plan.nextBuyDate, 'shortDate')
+          : PLACEHOLDER_KEY,
       }),
       value: t('smartDca.approximately', {
         value: arrow(

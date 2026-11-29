@@ -1,5 +1,6 @@
 import { cn } from '@venusprotocol/ui';
 
+import { PLACEHOLDER_KEY } from 'constants/placeholders';
 import { ApyPill } from 'containers/SmartDca/ApyPill';
 import { EarnedValue } from 'containers/SmartDca/EarnedValue';
 import { PlanStat } from 'containers/SmartDca/PlanStat';
@@ -76,7 +77,7 @@ export const PlanStats: React.FC<PlanStatsProps> = ({ plan }) => {
                 token: pair.stableToken,
                 isStable: true,
               })
-            : '—'
+            : PLACEHOLDER_KEY
         }
       />
 
@@ -104,7 +105,10 @@ export const PlanStats: React.FC<PlanStatsProps> = ({ plan }) => {
 
       <PlanStat
         label={t('smartDca.manage.pnl')}
-        valueClassName={cn(plan.pnlCents?.isLessThan(0) ? 'text-danger' : 'text-success')}
+        valueClassName={cn(
+          plan.pnlCents?.isLessThan(0) && 'text-danger',
+          plan.pnlCents?.isGreaterThanOrEqualTo(0) && 'text-success',
+        )}
         value={formatSmartDcaCents({ value: plan.pnlCents, sign: true })}
       />
     </div>
