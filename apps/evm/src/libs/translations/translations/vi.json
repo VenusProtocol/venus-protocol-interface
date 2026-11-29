@@ -111,6 +111,7 @@
     "tabs": {
       "hubs": "Trung tâm thanh khoản",
       "settings": "Cài đặt",
+      "smartDca": "TRANSLATION NEEDED",
       "transactions": "Giao dịch",
       "vaults": "Kho"
     },
@@ -2032,6 +2033,15 @@
       "topUp": "TRANSLATION NEEDED",
       "unavailable": "TRANSLATION NEEDED",
       "viewMyPlans": "TRANSLATION NEEDED"
+    },
+    "dashboard": {
+      "dailyEarnings": "TRANSLATION NEEDED",
+      "dailyEarningsTooltip": "TRANSLATION NEEDED",
+      "inProgress": "TRANSLATION NEEDED",
+      "lastBuy": "TRANSLATION NEEDED",
+      "nextBuy": "TRANSLATION NEEDED",
+      "placeholder": "TRANSLATION NEEDED",
+      "totalSuppliedValue": "TRANSLATION NEEDED"
     },
     "dialog": {
       "price": "TRANSLATION NEEDED"

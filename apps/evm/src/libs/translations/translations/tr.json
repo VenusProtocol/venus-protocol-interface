@@ -111,6 +111,7 @@
     "tabs": {
       "hubs": "Likidite Merkezi",
       "settings": "Ayarlar",
+      "smartDca": "TRANSLATION NEEDED",
       "transactions": "İşlemler",
       "vaults": "Kasalar"
     },
@@ -2034,6 +2035,15 @@
       "topUp": "TRANSLATION NEEDED",
       "unavailable": "TRANSLATION NEEDED",
       "viewMyPlans": "TRANSLATION NEEDED"
+    },
+    "dashboard": {
+      "dailyEarnings": "TRANSLATION NEEDED",
+      "dailyEarningsTooltip": "TRANSLATION NEEDED",
+      "inProgress": "TRANSLATION NEEDED",
+      "lastBuy": "TRANSLATION NEEDED",
+      "nextBuy": "TRANSLATION NEEDED",
+      "placeholder": "TRANSLATION NEEDED",
+      "totalSuppliedValue": "TRANSLATION NEEDED"
     },
     "dialog": {
       "price": "TRANSLATION NEEDED"
