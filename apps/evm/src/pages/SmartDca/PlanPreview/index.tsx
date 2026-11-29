@@ -2,6 +2,7 @@ import { Button, cn } from '@venusprotocol/ui';
 import { useState } from 'react';
 
 import { Card, InfoIcon, Select, type SelectOption, TokenIcon } from 'components';
+import { SMART_DCA_DEFAULT_DEPOSIT_TOKENS, SMART_DCA_DEFAULT_MONTHS } from 'constants/smartDca';
 import { AmountField } from 'containers/SmartDca/AmountField';
 import { MonthsField } from 'containers/SmartDca/MonthsField';
 import { PausedNotice } from 'containers/SmartDca/PausedNotice';
@@ -29,16 +30,13 @@ export interface PlanPreviewProps {
   onStart: (values: PlanPreviewValues) => void;
 }
 
-const DEFAULT_AMOUNT = '10000';
-const DEFAULT_MONTHS = '12';
-
 export const PlanPreview: React.FC<PlanPreviewProps> = ({ pairs, config, onStart }) => {
   const { t } = useTranslation();
   const { accountAddress } = useAccountAddress();
   const { openAuthModal } = useAuthModal();
   const [pairId, setPairId] = useState(pairs[0]?.pairId);
-  const [amount, setAmount] = useState(DEFAULT_AMOUNT);
-  const [months, setMonths] = useState(DEFAULT_MONTHS);
+  const [amount, setAmount] = useState(String(SMART_DCA_DEFAULT_DEPOSIT_TOKENS));
+  const [months, setMonths] = useState(String(SMART_DCA_DEFAULT_MONTHS));
 
   const pair = pairs.find(item => item.pairId === pairId) ?? pairs[0];
   const assetGroups = groupSmartDcaPairsByAsset(pairs);

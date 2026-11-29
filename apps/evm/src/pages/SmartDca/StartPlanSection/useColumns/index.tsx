@@ -1,6 +1,7 @@
 import { TertiaryButton, cn } from '@venusprotocol/ui';
 
 import { Icon, type TableColumn, TokenIconWithSymbol } from 'components';
+import { PLACEHOLDER_KEY } from 'constants/placeholders';
 import { useTranslation } from 'libs/translations';
 import {
   type SmartDcaPairGroup,
@@ -79,7 +80,7 @@ export const useColumns = ({
         const count = getActivePlanCount(group);
 
         if (count === 0) {
-          return <span className="text-secondary">—</span>;
+          return <span className="text-secondary">{PLACEHOLDER_KEY}</span>;
         }
 
         return (

@@ -12,4 +12,8 @@ describe('formatSmartDcaCents', () => {
     expect(formatSmartDcaCents({ value: new BigNumber(12081), sign: true })).toBe('+$120.81');
     expect(formatSmartDcaCents({ value: new BigNumber(-500), sign: true })).toBe('−$5.00');
   });
+
+  it('does not show a sign for values that round to zero', () => {
+    expect(formatSmartDcaCents({ value: new BigNumber(-0.4) })).toBe('$0.00');
+  });
 });

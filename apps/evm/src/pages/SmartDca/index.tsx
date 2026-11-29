@@ -64,6 +64,8 @@ const SmartDca: React.FC = () => {
 
   const hasPlansData = !!plansQuery.data;
 
+  useEffect(() => () => clearTimeout(highlightTimeoutRef.current), []);
+
   useEffect(() => {
     if (firstAssetKey) {
       setOpenAssetKeys(keys => keys ?? [firstAssetKey]);
@@ -89,11 +91,13 @@ const SmartDca: React.FC = () => {
   }
 
   const handleToggle = (assetKey: string) =>
-    setOpenAssetKeys(
-      currentOpenAssetKeys.includes(assetKey)
-        ? currentOpenAssetKeys.filter(key => key !== assetKey)
-        : [...currentOpenAssetKeys, assetKey],
-    );
+    setOpenAssetKeys(keys => {
+      const currentKeys = keys ?? [];
+
+      return currentKeys.includes(assetKey)
+        ? currentKeys.filter(key => key !== assetKey)
+        : [...currentKeys, assetKey];
+    });
 
   const handleShowPlans = (group: SmartDcaPairGroup) =>
     showAsset(group.assetToken.address.toLowerCase());

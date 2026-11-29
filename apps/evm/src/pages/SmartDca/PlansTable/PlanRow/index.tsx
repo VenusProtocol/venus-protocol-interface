@@ -1,6 +1,7 @@
 import { TertiaryButton, cn } from '@venusprotocol/ui';
 
 import { Icon } from 'components';
+import { PLACEHOLDER_KEY } from 'constants/placeholders';
 import { ApyPill } from 'containers/SmartDca/ApyPill';
 import { BuyBricks } from 'containers/SmartDca/BuyBricks';
 import { EarnedValue } from 'containers/SmartDca/EarnedValue';
@@ -135,7 +136,7 @@ export const PlanRow: React.FC<PlanRowProps> = ({ plan, isPaused, onManage }) =>
               token: pair.stableToken,
               isStable: true,
             })
-          : '—'}
+          : PLACEHOLDER_KEY}
       </span>
       <span className="text-xs text-secondary">
         {plan.avgCostCents

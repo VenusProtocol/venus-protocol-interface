@@ -1,6 +1,7 @@
 import { TertiaryButton, cn } from '@venusprotocol/ui';
 
 import { Icon, type TableColumn, TokenIconWithSymbol } from 'components';
+import { PLACEHOLDER_KEY } from 'constants/placeholders';
 import { ApyPill } from 'containers/SmartDca/ApyPill';
 import { EarnedValue } from 'containers/SmartDca/EarnedValue';
 import { useTranslation } from 'libs/translations';
@@ -72,7 +73,9 @@ export const useColumns = ({ isPaused, openAssetKeys, onToggle, onAddPlan }: Use
       renderCell: group => (
         <div className="flex flex-col gap-0.5 max-xl:items-end">
           <span className="text-sm font-semibold">
-            {group.avgCostCents ? formatSmartDcaCents({ value: group.avgCostCents }) : '—'}
+            {group.avgCostCents
+              ? formatSmartDcaCents({ value: group.avgCostCents })
+              : PLACEHOLDER_KEY}
           </span>
           <span className="flex items-center gap-1.5 text-xs text-secondary">
             <StableIcons tokens={group.stableTokens} />

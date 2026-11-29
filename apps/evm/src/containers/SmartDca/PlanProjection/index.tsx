@@ -2,6 +2,7 @@ import { cn } from '@venusprotocol/ui';
 import type BigNumber from 'bignumber.js';
 
 import { Icon, TokenIcon } from 'components';
+import { PLACEHOLDER_KEY } from 'constants/placeholders';
 import { useTranslation } from 'libs/translations';
 import type { Token } from 'types';
 import type { SmartDcaProjection } from 'utilities';
@@ -56,7 +57,7 @@ export const PlanProjection: React.FC<PlanProjectionProps> = ({
                   token: stableToken,
                   isStable: true,
                 })
-              : '—'}
+              : PLACEHOLDER_KEY}
           </span>
 
           <span className="inline-flex items-center gap-2 whitespace-nowrap">
@@ -134,7 +135,7 @@ export const PlanProjection: React.FC<PlanProjectionProps> = ({
                   token: stableToken,
                   isStable: true,
                 })
-              : '—'
+              : PLACEHOLDER_KEY
           }
         />
 
@@ -159,7 +160,7 @@ export const PlanProjection: React.FC<PlanProjectionProps> = ({
                 ]}
               />
             ) : (
-              '—'
+              PLACEHOLDER_KEY
             )
           }
         />
@@ -174,7 +175,7 @@ export const PlanProjection: React.FC<PlanProjectionProps> = ({
                   value: projection.extraAssetTokens,
                   token: assetToken,
                 })}`
-              : '—'
+              : PLACEHOLDER_KEY
           }
         />
       </div>

@@ -1,13 +1,13 @@
 import { cn } from '@venusprotocol/ui';
 
 import { Tooltip } from 'components';
+import { SMART_DCA_DEFAULT_MONTHS } from 'constants/smartDca';
 import { useTranslation } from 'libs/translations';
 import type { Token } from 'types';
 import type { SmartDcaProjectionStep } from 'utilities';
-import { formatSmartDcaDate, formatSmartDcaTokens } from 'utilities';
+import { formatSmartDcaDate, formatSmartDcaTokens, getSmartDcaBuyDates } from 'utilities';
 
 const MAX_BRICK_ROWS = 36;
-const DEFAULT_MONTHS = 12;
 
 export interface PlanChartProps {
   months: number;
@@ -33,24 +33,13 @@ export const PlanChart: React.FC<PlanChartProps> = ({
   barsClassName = 'h-45',
 }) => {
   const { t } = useTranslation();
-  const columnCount = months >= 2 ? months : DEFAULT_MONTHS;
+  const columnCount = months >= 2 ? months : SMART_DCA_DEFAULT_MONTHS;
   const rowCount = Math.min(columnCount, MAX_BRICK_ROWS);
   const isSolid = columnCount > MAX_BRICK_ROWS;
   const dates =
     buyDates.length === columnCount
       ? buyDates
-      : Array.from(
-          { length: columnCount },
-          (_, index) =>
-            new Date(
-              Date.UTC(
-                firstBuyDate.getUTCFullYear(),
-                firstBuyDate.getUTCMonth() + index,
-                firstBuyDate.getUTCDate(),
-                firstBuyDate.getUTCHours(),
-              ),
-            ),
-        );
+      : getSmartDcaBuyDates({ firstBuyDate, count: columnCount });
 
   const midDate = dates[Math.floor((columnCount - 1) / 2)];
   const lastDate = dates[columnCount - 1];

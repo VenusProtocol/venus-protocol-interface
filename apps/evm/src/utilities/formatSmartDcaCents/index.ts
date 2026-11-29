@@ -12,8 +12,9 @@ export const formatSmartDcaCents = ({ value, sign = false }: FormatSmartDcaCents
     return PLACEHOLDER_KEY;
   }
 
-  const dollars = value.absoluteValue().dividedBy(100).toFormat(2, BigNumber.ROUND_HALF_UP);
-  const isNegative = value.isLessThan(0);
+  const roundedDollars = value.dividedBy(100).decimalPlaces(2, BigNumber.ROUND_HALF_UP);
+  const dollars = roundedDollars.absoluteValue().toFormat(2);
+  const isNegative = roundedDollars.isLessThan(0);
 
   if (sign) {
     return `${isNegative ? '−' : '+'}$${dollars}`;

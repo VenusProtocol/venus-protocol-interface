@@ -1,6 +1,7 @@
 import BigNumber from 'bignumber.js';
 
 import type { SmartDcaPlan, Token } from 'types';
+import { areAddressesEqual } from 'utilities/areAddressesEqual';
 
 export interface SmartDcaAssetGroup {
   assetToken: Token;
@@ -53,7 +54,7 @@ export const groupSmartDcaPlansByAsset = (plans: SmartDcaPlan[]): SmartDcaAssetG
       .map(plan => plan.pair.stableToken)
       .filter(
         (token, index, tokens) =>
-          tokens.findIndex(other => other.address === token.address) === index,
+          tokens.findIndex(other => areAddressesEqual(other.address, token.address)) === index,
       );
 
     return {
@@ -72,8 +73,8 @@ export const groupSmartDcaPlansByAsset = (plans: SmartDcaPlan[]): SmartDcaAssetG
       earnedAssetTokens: sum(plan => plan.earnedAssetTokens),
       earnedAssetCents: sum(plan => plan.earnedAssetCents),
       stableEarnings: stableTokens.map(token => {
-        const stablePlans = groupPlans.filter(
-          plan => plan.pair.stableToken.address === token.address,
+        const stablePlans = groupPlans.filter(plan =>
+          areAddressesEqual(plan.pair.stableToken.address, token.address),
         );
 
         return {

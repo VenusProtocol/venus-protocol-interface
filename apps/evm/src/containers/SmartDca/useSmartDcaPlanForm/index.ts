@@ -57,7 +57,7 @@ export const useSmartDcaPlanForm = ({
   };
 
   const amountError = amountErrorType && errorMessages[amountErrorType];
-  const hasMonthsError = months.trim() !== '' && !isMonthsValid;
+  const hasMonthsError = !isMonthsValid;
   const isAmountEmpty = amountTokens.isNaN() || amountTokens.isLessThanOrEqualTo(0);
   const isValid = !isAmountEmpty && !amountErrorType && isMonthsValid;
 
@@ -69,7 +69,7 @@ export const useSmartDcaPlanForm = ({
   const isProjectable = !isAmountEmpty && amountTokens.isGreaterThanOrEqualTo(minAmountTokens);
 
   const projection =
-    pair && isProjectable && isMonthsValid
+    pair?.stablePriceCents && pair.assetPriceCents && isProjectable && isMonthsValid
       ? getSmartDcaProjection({
           depositTokens: amountTokens,
           months: monthsNumber,
@@ -78,8 +78,8 @@ export const useSmartDcaPlanForm = ({
           stableApyPercentage: pair.stableApyPercentage ?? new BigNumber(0),
           assetApyPercentage: pair.assetApyPercentage ?? new BigNumber(0),
           feeRatePercentage: config?.feeRatePercentage ?? new BigNumber(0),
-          stablePriceCents: pair.stablePriceCents ?? new BigNumber(100),
-          assetPriceCents: pair.assetPriceCents ?? new BigNumber(1),
+          stablePriceCents: pair.stablePriceCents,
+          assetPriceCents: pair.assetPriceCents,
         })
       : undefined;
 
