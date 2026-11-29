@@ -48,10 +48,12 @@ export const useSmartDcaTransactionCta = ({
       return t('smartDca.cta.approving', { tokenSymbol: pair?.stableToken.symbol });
     }
 
+    if (isSubmitting && submitLabelKey === 'deposit') {
+      return t('smartDca.cta.depositing');
+    }
+
     if (isSubmitting) {
-      return submitLabelKey === 'deposit'
-        ? t('smartDca.cta.depositing')
-        : t('smartDca.cta.toppingUp');
+      return t('smartDca.cta.toppingUp');
     }
 
     if (!isValid) {
