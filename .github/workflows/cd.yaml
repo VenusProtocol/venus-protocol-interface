@@ -1,12 +1,6 @@
+# Publishes chains from main and tags each release.
 name: Release
 
-# Auto-tagged release of @venusprotocol/chains. No changesets, no version PR, no manual version edits.
-#   - Base version = latest chains-v* tag.
-#   - Nothing happens unless packages/chains changed since that tag.
-#   - Bump is patch by default; PR label chains:minor or chains:major changes it. Both labels fail.
-#   - Version already on npm  -> skip publish, only create the missing tag.
-#   - Otherwise build, publish, then create chains-v<version> at the release commit.
-# Publishing only ever happens for refs/heads/main.
 on:
   push:
     branches:
@@ -42,6 +36,7 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
+      # Version comes from the latest chains-v* tag.
       - id: check
         name: Decide release
         env:
@@ -55,7 +50,6 @@ jobs:
           out fix_sha ""
 
           NAME=$(node -p 'require("./packages/chains/package.json").name')
-          # Tags reachable from this commit only, so a re-run of an older commit uses its own history.
           LAST=$(git tag --merged "$GITHUB_SHA" --list 'chains-v*' --sort=-v:refname | sed -n '1p')
           if [ -z "$LAST" ]; then
             echo "::error::No chains-v* tag reachable from this commit. Create the baseline tag first."
@@ -71,23 +65,20 @@ jobs:
           is_published() {
             npm view "$NAME@$1" version >/dev/null 2>&1
           }
-          # Commit that produced version $1 on npm (gitHead is recorded by npm publish).
           published_head() {
             local sha
             npm view "$NAME@$1" gitHead 2>/dev/null || true
           }
-          # Highest bump requested by PRs merged after commit $1, up to this commit.
+          # Largest label across unreleased PRs wins.
           bump_level() {
             local sha pr prs labels minor major minor_any=0 major_any=0 commits
             commits=$(git rev-list --first-parent "$1..$GITHUB_SHA") || { echo "::error::Could not list commits" >&2; return 1; }
             for sha in $commits; do
-              # A failed lookup must stop the release. It must never drop a label.
               prs=$(gh api "repos/$GH_REPO/commits/$sha/pulls" --jq '.[] | select(.merged_at != null) | .number') || { echo "::error::Could not list PRs for $sha" >&2; return 1; }
               for pr in $prs; do
                 labels=$(gh pr view "$pr" -R "$GH_REPO" --json labels --jq '.labels[].name') || { echo "::error::Could not read labels of PR #$pr" >&2; return 1; }
                 minor=$(echo "$labels" | grep -cx 'chains:minor' || true)
                 major=$(echo "$labels" | grep -cx 'chains:major' || true)
-                # Both labels on one PR is invalid. Labels on different unreleased PRs are combined: the largest wins.
                 if [ "$minor" -gt 0 ] && [ "$major" -gt 0 ]; then
                   echo "::error::PR #$pr has both chains:minor and chains:major. Keep one." >&2
                   return 1
@@ -109,10 +100,9 @@ jobs:
 
           BASE=${LAST#chains-v}
           BASE_SHA=$(git rev-list -n 1 "$LAST")
+          # Tag the commit npm records as source first.
           FIX_TAG=""
           FIX_SHA=""
-          # Unreleased changes start after the last version that is tagged or on npm.
-          # A version on npm without its tag was published from a known commit: tag that commit first.
           while :; do
             LEVEL=$(bump_level "$BASE_SHA") || exit 1
             NEXT=$(bump "$BASE" "$LEVEL")
@@ -145,8 +135,6 @@ jobs:
           echo "Base chains-v$BASE at $BASE_SHA, labels give $LEVEL, next version $NEXT."
           echo "Base chains-v$BASE at $BASE_SHA, labels give $LEVEL, next version $NEXT." >> "$GITHUB_STEP_SUMMARY"
 
-  # Installs dependencies, runs tests and builds the package with the computed version.
-  # The version is set only inside this job; nothing is committed back to main.
   build:
     needs: check
     if: needs.check.outputs.release == 'true' && github.ref == 'refs/heads/main'
@@ -197,8 +185,7 @@ jobs:
             packages/chains/README.md
             packages/chains/build/
 
-  # Publishes the files produced by the build job.
-  # No dependency install and no repository scripts run here; only the id-token is available.
+  # Publish job needs only the id-token.
   publish:
     needs: [check, build]
     if: needs.check.outputs.release == 'true' && github.ref == 'refs/heads/main'
@@ -231,8 +218,6 @@ jobs:
         working-directory: packages/chains
         run: npm publish
 
-  # Creates the tags. A missing tag for an already published version is created at the commit it was
-  # published from. The new version's tag is created only after a successful publish.
   tag:
     needs: [check, publish]
     if: ${{ always() && github.ref == 'refs/heads/main' && (needs.check.outputs.fix_sha != '' || needs.publish.result == 'success') }}
