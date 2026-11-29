@@ -32,8 +32,9 @@ jobs:
       pull-requests: read
     outputs:
       release: ${{ steps.check.outputs.release }}
-      tag_only: ${{ steps.check.outputs.tag_only }}
       version: ${{ steps.check.outputs.version }}
+      fix_tag: ${{ steps.check.outputs.fix_tag }}
+      fix_sha: ${{ steps.check.outputs.fix_sha }}
     steps:
       - name: Checkout
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
@@ -50,65 +51,94 @@ jobs:
           set -euo pipefail
           out() { echo "$1=$2" >> "$GITHUB_OUTPUT"; }
           out release false
-          out tag_only false
+          out fix_tag ""
+          out fix_sha ""
 
           NAME=$(node -p 'require("./packages/chains/package.json").name')
-          # Only tags reachable from this commit count, so a re-run of an older commit
-          # does not pick up a later release.
-          LAST=$(git tag --merged "$GITHUB_SHA" --list 'chains-v*' --sort=-v:refname | head -n 1)
+          # Tags reachable from this commit only, so a re-run of an older commit uses its own history.
+          LAST=$(git tag --merged "$GITHUB_SHA" --list 'chains-v*' --sort=-v:refname | sed -n '1p')
           if [ -z "$LAST" ]; then
-            echo "::error::No chains-v* tag found. Create the baseline tag first."
+            echo "::error::No chains-v* tag reachable from this commit. Create the baseline tag first."
             exit 1
           fi
-          # A later release already contains this commit (e.g. a failed release whose
-          # changes were shipped by the next successful one). Nothing to do.
-          COVER=$(git tag --contains "$GITHUB_SHA" --list 'chains-v*' --sort=-v:refname | head -n 1)
+          COVER=$(git tag --contains "$GITHUB_SHA" --list 'chains-v*' --sort=-v:refname | sed -n '1p')
           if [ -n "$COVER" ]; then
             echo "$GITHUB_SHA is already contained in $COVER. No release."
             echo "$GITHUB_SHA is already contained in $COVER. No release." >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
-          if git diff --quiet "$LAST" "$GITHUB_SHA" -- packages/chains; then
-            echo "packages/chains has not changed since $LAST. No release."
-            echo "packages/chains has not changed since $LAST. No release." >> "$GITHUB_STEP_SUMMARY"
+
+          is_published() {
+            npm view "$NAME@$1" version >/dev/null 2>&1
+          }
+          # Commit that produced version $1 on npm (gitHead is recorded by npm publish).
+          published_head() {
+            local sha
+            npm view "$NAME@$1" gitHead 2>/dev/null || true
+          }
+          # Highest bump requested by PRs merged after commit $1, up to this commit.
+          bump_level() {
+            local labels="" sha pr
+            for sha in $(git rev-list --first-parent "$1..$GITHUB_SHA"); do
+              for pr in $(gh api "repos/$GH_REPO/commits/$sha/pulls" --jq '.[] | select(.merged_at != null) | .number'); do
+                labels="$labels"$'\n'"$(gh pr view "$pr" -R "$GH_REPO" --json labels --jq '.labels[].name')"
+              done
+            done
+            local minor major
+            minor=$(echo "$labels" | grep -cx 'chains:minor' || true)
+            major=$(echo "$labels" | grep -cx 'chains:major' || true)
+            if [ "$minor" -gt 0 ] && [ "$major" -gt 0 ]; then
+              echo "::error::Unreleased PRs carry both chains:minor and chains:major. Keep one." >&2
+              return 1
+            fi
+            if [ "$major" -gt 0 ]; then echo major; elif [ "$minor" -gt 0 ]; then echo minor; else echo patch; fi
+          }
+          bump() {
+            IFS=. read -r ma mi pa <<< "$1"
+            case "$2" in
+              major) echo "$((ma + 1)).0.0" ;;
+              minor) echo "$ma.$((mi + 1)).0" ;;
+              *) echo "$ma.$mi.$((pa + 1))" ;;
+            esac
+          }
+
+          BASE=${LAST#chains-v}
+          BASE_SHA=$(git rev-list -n 1 "$LAST")
+          FIX_TAG=""
+          FIX_SHA=""
+          # Unreleased changes start after the last version that is tagged or on npm.
+          # A version on npm without its tag was published from a known commit: tag that commit first.
+          while :; do
+            LEVEL=$(bump_level "$BASE_SHA") || exit 1
+            NEXT=$(bump "$BASE" "$LEVEL")
+            if ! is_published "$NEXT"; then break; fi
+            if git rev-parse -q --verify "refs/tags/chains-v$NEXT" >/dev/null; then
+              echo "::error::chains-v$NEXT exists but is not reachable from this commit."
+              exit 1
+            fi
+            HEAD_SHA=$(published_head "$NEXT")
+            if [ -z "$HEAD_SHA" ] || ! git merge-base --is-ancestor "$HEAD_SHA" "$GITHUB_SHA"; then
+              echo "::error::$NAME@$NEXT is on npm without a tag, and its source commit is unknown. Tag it by hand."
+              exit 1
+            fi
+            echo "$NAME@$NEXT is on npm without a tag. It will be tagged at $HEAD_SHA."
+            FIX_TAG=$NEXT
+            FIX_SHA=$HEAD_SHA
+            BASE=$NEXT
+            BASE_SHA=$HEAD_SHA
+          done
+          out fix_tag "$FIX_TAG"
+          out fix_sha "$FIX_SHA"
+
+          if git diff --quiet "$BASE_SHA" "$GITHUB_SHA" -- packages/chains; then
+            echo "packages/chains has not changed since $BASE_SHA. No release."
+            echo "packages/chains has not changed since $BASE_SHA. No release." >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
-
-          # Bump level comes from the labels of the PR that produced this commit.
-          PR=$(gh api "repos/$GH_REPO/commits/$GITHUB_SHA/pulls" --jq '[.[] | select(.merged_at != null)] | .[0].number // empty')
-          LABELS=""
-          if [ -n "$PR" ]; then
-            LABELS=$(gh pr view "$PR" -R "$GH_REPO" --json labels --jq '.labels[].name')
-          fi
-          MINOR=$(echo "$LABELS" | grep -cx 'chains:minor' || true)
-          MAJOR=$(echo "$LABELS" | grep -cx 'chains:major' || true)
-          if [ "$MINOR" -gt 0 ] && [ "$MAJOR" -gt 0 ]; then
-            echo "::error::PR #$PR has both chains:minor and chains:major. Keep one."
-            exit 1
-          fi
-
-          IFS=. read -r MA MI PA <<< "${LAST#chains-v}"
-          if [ "$MAJOR" -gt 0 ]; then
-            VERSION="$((MA + 1)).0.0"
-          elif [ "$MINOR" -gt 0 ]; then
-            VERSION="$MA.$((MI + 1)).0"
-          else
-            VERSION="$MA.$MI.$((PA + 1))"
-          fi
-          out version "$VERSION"
-          echo "Last tag $LAST, PR ${PR:-none}, labels: ${LABELS:-none}, next version $VERSION"
-          echo "Last tag $LAST, PR ${PR:-none}, labels: ${LABELS:-none}, next version $VERSION" >> "$GITHUB_STEP_SUMMARY"
-
-          if npm view "$NAME@$VERSION" version >/dev/null 2>&1; then
-            if git rev-parse -q --verify "refs/tags/chains-v$VERSION" >/dev/null; then
-              echo "$NAME@$VERSION is on npm and tagged. Nothing to do."
-            else
-              echo "$NAME@$VERSION is on npm but not tagged. Only tagging."
-              out tag_only true
-            fi
-          else
-            out release true
-          fi
+          out version "$NEXT"
+          out release true
+          echo "Base chains-v$BASE at $BASE_SHA, labels give $LEVEL, next version $NEXT."
+          echo "Base chains-v$BASE at $BASE_SHA, labels give $LEVEL, next version $NEXT." >> "$GITHUB_STEP_SUMMARY"
 
   # Installs dependencies, runs tests and builds the package with the computed version.
   # The version is set only inside this job; nothing is committed back to main.
@@ -196,23 +226,35 @@ jobs:
         working-directory: packages/chains
         run: npm publish
 
-  # Creates chains-v<version> at the commit that was released.
-  # Runs after a successful publish, or alone when only the tag is missing.
+  # Creates the tags. A missing tag for an already published version is created at the commit it was
+  # published from. The new version's tag is created only after a successful publish.
   tag:
     needs: [check, publish]
-    if: ${{ always() && github.ref == 'refs/heads/main' && (needs.check.outputs.tag_only == 'true' || needs.publish.result == 'success') }}
+    if: ${{ always() && github.ref == 'refs/heads/main' && (needs.check.outputs.fix_sha != '' || needs.publish.result == 'success') }}
     runs-on: ubuntu-22.04
     permissions:
       contents: write
     steps:
       - name: Checkout
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0
 
-      - name: Create and push tag
+      - name: Create and push tags
         env:
+          FIX_TAG: ${{ needs.check.outputs.fix_tag }}
+          FIX_SHA: ${{ needs.check.outputs.fix_sha }}
           VERSION: ${{ needs.check.outputs.version }}
+          PUBLISH_RESULT: ${{ needs.publish.result }}
         run: |
-          TAG="chains-v$VERSION"
-          git tag "$TAG" "$GITHUB_SHA"
-          git push origin "refs/tags/$TAG"
-          echo "Tagged $TAG at $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
+          set -euo pipefail
+          if [ -n "$FIX_SHA" ]; then
+            git tag "chains-v$FIX_TAG" "$FIX_SHA"
+            git push origin "refs/tags/chains-v$FIX_TAG"
+            echo "Tagged chains-v$FIX_TAG at $FIX_SHA (published earlier)" >> "$GITHUB_STEP_SUMMARY"
+          fi
+          if [ "$PUBLISH_RESULT" = "success" ]; then
+            git tag "chains-v$VERSION" "$GITHUB_SHA"
+            git push origin "refs/tags/chains-v$VERSION"
+            echo "Tagged chains-v$VERSION at $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
+          fi
