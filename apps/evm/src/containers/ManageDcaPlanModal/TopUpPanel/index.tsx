@@ -9,7 +9,12 @@ import { useSmartDcaTransactionCta } from 'containers/SmartDca/useSmartDcaTransa
 import { useWalletBalance } from 'containers/SmartDca/useWalletBalance';
 import { useTranslation } from 'libs/translations';
 import type { SmartDcaPlan } from 'types';
-import { formatSmartDcaDate, formatSmartDcaTokens, getSmartDcaAmountError } from 'utilities';
+import {
+  formatSmartDcaDate,
+  formatSmartDcaTokenChange,
+  formatSmartDcaTokens,
+  getSmartDcaAmountError,
+} from 'utilities';
 
 export interface TopUpPanelProps {
   plan: SmartDcaPlan;
@@ -30,16 +35,15 @@ export const TopUpPanel: React.FC<TopUpPanelProps> = ({ plan, isPaused, onBack, 
   const isValid = amountTokens.isGreaterThan(0) && !errorType;
   const nextWaitingTokens = plan.waitingTokens.plus(isValid ? amountTokens : 0);
 
-  const formatStable = (value: BigNumber) =>
-    formatSmartDcaTokens({
-      value,
-      token: pair.stableToken,
-      isStable: true,
-      decimalPlaces: value.isInteger() ? 0 : 2,
-    });
-
   const errors = {
-    belowMinimum: t('smartDca.error.belowMinimum', { minAmount: formatStable(minAmountTokens) }),
+    belowMinimum: t('smartDca.error.belowMinimum', {
+      minAmount: formatSmartDcaTokens({
+        value: minAmountTokens,
+        token: pair.stableToken,
+        isStable: true,
+        decimalPlaces: minAmountTokens.isInteger() ? 0 : 2,
+      }),
+    }),
     insufficientBalance: t('smartDca.error.insufficientBalance', {
       tokenSymbol: pair.stableToken.symbol,
     }),
@@ -55,11 +59,16 @@ export const TopUpPanel: React.FC<TopUpPanelProps> = ({ plan, isPaused, onBack, 
     onSubmit: () => topUp({ planId: plan.planId, amountTokens }, { onSuccess: onDone }),
   });
 
-  const arrow = (from: BigNumber, to: BigNumber) =>
-    isValid ? `${formatStable(from)} → ${formatStable(to)}` : formatStable(from);
-
   const rows = [
-    { label: t('smartDca.columns.waiting'), value: arrow(plan.waitingTokens, nextWaitingTokens) },
+    {
+      label: t('smartDca.columns.waiting'),
+      value: formatSmartDcaTokenChange({
+        fromTokens: plan.waitingTokens,
+        toTokens: nextWaitingTokens,
+        token: pair.stableToken,
+        isChanged: isValid,
+      }),
+    },
     {
       label: t('smartDca.topUp.nextBuy', {
         date: plan.nextBuyDate
@@ -67,10 +76,12 @@ export const TopUpPanel: React.FC<TopUpPanelProps> = ({ plan, isPaused, onBack, 
           : PLACEHOLDER_KEY,
       }),
       value: t('smartDca.approximately', {
-        value: arrow(
-          plan.waitingTokens.dividedBy(plan.buysLeft || 1),
-          nextWaitingTokens.dividedBy(plan.buysLeft || 1),
-        ),
+        value: formatSmartDcaTokenChange({
+          fromTokens: plan.waitingTokens.dividedBy(plan.buysLeft || 1),
+          toTokens: nextWaitingTokens.dividedBy(plan.buysLeft || 1),
+          token: pair.stableToken,
+          isChanged: isValid,
+        }),
       }),
     },
     {
@@ -88,8 +99,18 @@ export const TopUpPanel: React.FC<TopUpPanelProps> = ({ plan, isPaused, onBack, 
         onChange={setAmount}
         pair={pair}
         hint={t('smartDca.topUp.minimumHint', {
-          perBuy: formatStable(pair.minAmountPerBuyTokens),
-          total: formatStable(minAmountTokens),
+          perBuy: formatSmartDcaTokens({
+            value: pair.minAmountPerBuyTokens,
+            token: pair.stableToken,
+            isStable: true,
+            decimalPlaces: pair.minAmountPerBuyTokens.isInteger() ? 0 : 2,
+          }),
+          total: formatSmartDcaTokens({
+            value: minAmountTokens,
+            token: pair.stableToken,
+            isStable: true,
+            decimalPlaces: minAmountTokens.isInteger() ? 0 : 2,
+          }),
         })}
         error={errorType && errors[errorType]}
         balanceTokens={balanceTokens}
