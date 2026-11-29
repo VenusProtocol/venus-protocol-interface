@@ -1533,3 +1533,23 @@ export const useCreateSmartDcaPlan = vi.fn(() => ({
   mutateAsync: vi.fn(),
   isPending: false,
 }));
+export const useTopUpSmartDcaPlan = vi.fn(() => ({
+  mutate: vi.fn(),
+  mutateAsync: vi.fn(),
+  isPending: false,
+}));
+export const useWithdrawSmartDcaPlan = vi.fn(() => ({
+  mutate: vi.fn(),
+  mutateAsync: vi.fn(),
+  isPending: false,
+}));
+export const useCancelSmartDcaPlan = vi.fn(() => ({
+  mutate: vi.fn(),
+  mutateAsync: vi.fn(),
+  isPending: false,
+}));
+export const useClaimSmartDcaPlan = vi.fn(() => ({
+  mutate: vi.fn(),
+  mutateAsync: vi.fn(),
+  isPending: false,
+}));

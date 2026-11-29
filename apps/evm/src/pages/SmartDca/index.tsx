@@ -5,6 +5,7 @@ import { useSearchParams } from 'react-router';
 
 import { useGetSmartDcaPairs, useGetSmartDcaPlans } from 'clients/api';
 import { ErrorState } from 'components';
+import { ManageDcaPlanModal } from 'containers/ManageDcaPlanModal';
 import { NewDcaPlanModal, type NewDcaPlanModalValues } from 'containers/NewDcaPlanModal';
 import { useTranslation } from 'libs/translations';
 import { useAccountAddress, useAuthModal } from 'libs/wallet';
@@ -32,6 +33,7 @@ const SmartDca: React.FC = () => {
   const pairsQuery = useGetSmartDcaPairs();
   const plansQuery = useGetSmartDcaPlans({ accountAddress });
   const [newPlanValues, setNewPlanValues] = useState<NewDcaPlanModalValues>();
+  const [managePlanId, setManagePlanId] = useState<string>();
   const [openAssetKeys, setOpenAssetKeys] = useState<string[]>();
   const [highlightedAssetKey, setHighlightedAssetKey] = useState<string>();
   const highlightTimeoutRef = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -153,7 +155,7 @@ const SmartDca: React.FC = () => {
           highlightedAssetKey={highlightedAssetKey}
           onToggle={handleToggle}
           onAddPlan={(group: SmartDcaAssetGroup) => handleStartPlan(group.assetToken.address)}
-          onManage={() => undefined}
+          onManage={setManagePlanId}
         />
       ) : (
         <>
@@ -180,6 +182,15 @@ const SmartDca: React.FC = () => {
           config={config}
           initialValues={newPlanValues}
           handleClose={() => setNewPlanValues(undefined)}
+        />
+      )}
+
+      {!!managePlanId && (
+        <ManageDcaPlanModal
+          isOpen
+          planId={managePlanId}
+          config={config}
+          handleClose={() => setManagePlanId(undefined)}
         />
       )}
     </div>

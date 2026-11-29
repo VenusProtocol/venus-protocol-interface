@@ -351,3 +351,7 @@ export * from './queries/getSmartDcaPlan/useGetSmartDcaPlan';
 
 export * from './mutations/useApproveSmartDcaToken';
 export * from './mutations/useCreateSmartDcaPlan';
+export * from './mutations/useTopUpSmartDcaPlan';
+export * from './mutations/useWithdrawSmartDcaPlan';
+export * from './mutations/useCancelSmartDcaPlan';
+export * from './mutations/useClaimSmartDcaPlan';

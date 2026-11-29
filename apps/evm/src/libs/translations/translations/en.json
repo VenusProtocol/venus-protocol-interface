@@ -2064,6 +2064,15 @@
       "youBuy": "You buy",
       "youDeposit": "You deposit"
     },
+    "history": {
+      "bought": "Bought",
+      "date": "Date",
+      "empty": "No buys yet · first buy {{date}}",
+      "fee": "Fee",
+      "price": "Price",
+      "spent": "Spent",
+      "title": "History"
+    },
     "howItWorks": {
       "buyDescription": "Every month at {{time}}, part of your balance buys the asset.",
       "buyMonthlyDescription": "Every month, part of your balance buys the asset.",
@@ -2074,6 +2083,36 @@
       "earnDescription": "Stablecoins earn up to {{apy}} APY until invested. Bought assets keep earning.",
       "earnTitle": "Earn while waiting",
       "title": "How it works"
+    },
+    "manage": {
+      "active": "Active",
+      "allBuysDone": "All buys done",
+      "back": "Back",
+      "backToPlans": "Back to my plans",
+      "cancelConfirm": "Cancel and get back",
+      "cancelled": "Plan cancelled · funds sent to your wallet.",
+      "cancelling": "Cancelling…",
+      "cancelPlan": "Cancel plan",
+      "claimable": "Claimable",
+      "claimedToCore": "Claimed · {{amount}} supplied to the Core pool.",
+      "claimedToWallet": "Claimed · {{amount}} sent to your wallet.",
+      "claimToCore": "Claim to Core pool",
+      "claimToWallet": "Claim to wallet",
+      "keepPlan": "Keep plan",
+      "lockedTooltip": "Locked while the {{date}} buy runs.",
+      "matured": "Matured",
+      "notInBuy": "Not in the {{date}} buy",
+      "pnl": "PnL",
+      "spent": "{{value}} spent",
+      "supplying": "Supplying…",
+      "title": "{{tokenSymbol}} plan · {{amount}}",
+      "toCore": "To Core pool",
+      "topUp": "Top up",
+      "totalBought": "Total bought",
+      "toWallet": "To wallet",
+      "withdraw": "Withdraw",
+      "withdrawable": "Withdrawable",
+      "withdrawing": "Withdrawing…"
     },
     "newPlan": {
       "title": "New {{tokenSymbol}} plan"
@@ -2154,6 +2193,12 @@
       "executionFee": "Execution fee",
       "maxSlippage": "Max slippage",
       "topUpAndCancel": "Top up & Cancel"
+    },
+    "topUp": {
+      "label": "Top up",
+      "minimumHint": "Minimum {{perBuy}} per remaining buy, {{total}} in total",
+      "nextBuy": "Next buy · {{date}}",
+      "remaining": "Remaining"
     },
     "upTo": "Up to {{apy}}"
   },
