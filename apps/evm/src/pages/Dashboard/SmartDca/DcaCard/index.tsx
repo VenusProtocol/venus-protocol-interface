@@ -1,4 +1,5 @@
 import { Card, Cell, TokenIcon } from 'components';
+import { PLACEHOLDER_KEY } from 'constants/placeholders';
 import { routes } from 'constants/routing';
 import { HidableUserBalance } from 'containers/HidableUserBalance';
 import { Link } from 'containers/Link';
@@ -28,7 +29,9 @@ export const DcaCard: React.FC<DcaCardProps> = ({ group, isPaused }) => {
   const nextBuyCell = {
     scheduled: {
       label: t('smartDca.dashboard.nextBuy'),
-      value: group.nextBuyDate ? formatSmartDcaDate(group.nextBuyDate, 'shortDate') : '—',
+      value: group.nextBuyDate
+        ? formatSmartDcaDate(group.nextBuyDate, 'shortDate')
+        : PLACEHOLDER_KEY,
       sub: t('smartDca.approximately', {
         value: formatSmartDcaCents({ value: group.nextBuyCents }),
       }),
@@ -42,7 +45,9 @@ export const DcaCard: React.FC<DcaCardProps> = ({ group, isPaused }) => {
     },
     completed: {
       label: t('smartDca.dashboard.lastBuy'),
-      value: group.lastBuyDate ? formatSmartDcaDate(group.lastBuyDate, 'fullDate') : '—',
+      value: group.lastBuyDate
+        ? formatSmartDcaDate(group.lastBuyDate, 'fullDate')
+        : PLACEHOLDER_KEY,
       sub: undefined,
     },
     paused: {
@@ -103,7 +108,11 @@ export const DcaCard: React.FC<DcaCardProps> = ({ group, isPaused }) => {
           />
           <Cell
             label={t('smartDca.columns.avgCost')}
-            value={group.avgCostCents ? formatSmartDcaCents({ value: group.avgCostCents }) : '—'}
+            value={
+              group.avgCostCents
+                ? formatSmartDcaCents({ value: group.avgCostCents })
+                : PLACEHOLDER_KEY
+            }
           />
           <Cell
             className="items-end text-right"
