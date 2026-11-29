@@ -5,6 +5,15 @@ import { renderComponent } from 'testUtils/render';
 
 import { SmartDca } from '..';
 
+vi.mock('hooks/responsive', async () => {
+  const actual = await vi.importActual<typeof import('hooks/responsive')>('hooks/responsive');
+
+  return {
+    ...actual,
+    useBreakpointUp: vi.fn(() => true),
+  };
+});
+
 describe('Dashboard SmartDca', () => {
   it('shows the summary and one card per asset', async () => {
     const { plansData } = await getSmartDcaMockData();
