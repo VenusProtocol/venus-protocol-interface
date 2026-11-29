@@ -49,7 +49,7 @@ export const PlansTable: React.FC<PlansTableProps> = ({
         }
         cardClassName="scroll-mt-6"
         renderRowFooter={group => (
-          <div id={`smart-dca-${getAssetKey(group)}`} className="scroll-mt-6">
+          <div data-smart-dca-asset={getAssetKey(group)} className="scroll-mt-6">
             <PlanGroupFooter
               group={group}
               isOpen={openAssetKeys.includes(getAssetKey(group))}

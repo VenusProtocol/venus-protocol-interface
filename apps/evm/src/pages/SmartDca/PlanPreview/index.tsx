@@ -45,7 +45,7 @@ export const PlanPreview: React.FC<PlanPreviewProps> = ({ pairs, config, onStart
   const form = useSmartDcaPlanForm({ pair, config, amount, months });
 
   if (!pair) {
-    return null;
+    return undefined;
   }
 
   const runningBuyDate = pair.isLocked ? pair.nextBuyDate : undefined;

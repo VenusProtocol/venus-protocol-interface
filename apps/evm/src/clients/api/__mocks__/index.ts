@@ -1523,5 +1523,13 @@ export const useGetSmartDcaPlan = vi.fn(() => ({
   data: undefined,
 }));
 
-export const useApproveSmartDcaToken = vi.fn(() => ({ mutateAsync: vi.fn(), isPending: false }));
-export const useCreateSmartDcaPlan = vi.fn(() => ({ mutateAsync: vi.fn(), isPending: false }));
+export const useApproveSmartDcaToken = vi.fn(() => ({
+  mutate: vi.fn(),
+  mutateAsync: vi.fn(),
+  isPending: false,
+}));
+export const useCreateSmartDcaPlan = vi.fn(() => ({
+  mutate: vi.fn(),
+  mutateAsync: vi.fn(),
+  isPending: false,
+}));

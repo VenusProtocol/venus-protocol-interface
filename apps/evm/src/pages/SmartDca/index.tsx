@@ -55,7 +55,9 @@ const SmartDca: React.FC = () => {
     );
 
     requestAnimationFrame(() => {
-      const footer = document.getElementById(`smart-dca-${assetKey}`);
+      const footer = [
+        ...document.querySelectorAll<HTMLElement>(`[data-smart-dca-asset="${assetKey}"]`),
+      ].find(element => element.offsetParent !== null);
       const target = footer?.closest('tr')?.previousElementSibling ?? footer?.parentElement;
 
       target?.scrollIntoView({ behavior: 'smooth', block: 'start' });

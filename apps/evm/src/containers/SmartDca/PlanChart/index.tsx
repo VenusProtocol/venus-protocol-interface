@@ -71,13 +71,20 @@ export const PlanChart: React.FC<PlanChartProps> = ({
               />
             </div>
           ) : (
-            <div className={cn('flex h-full flex-col', rowCount > 24 ? 'gap-px' : 'gap-0.5')}>
+            <div
+              className={cn(
+                'flex h-full flex-col',
+                rowCount > 24 && 'gap-px',
+                rowCount <= 24 && 'gap-0.5',
+              )}
+            >
               {Array.from({ length: rowCount }, (_, rowIndex) => (
                 <div
                   key={rowIndex}
                   className={cn(
                     'flex-1 rounded-[2px]',
-                    rowIndex < rowCount - boughtRows ? 'bg-neutral' : 'bg-brand',
+                    rowIndex < rowCount - boughtRows && 'bg-neutral',
+                    rowIndex >= rowCount - boughtRows && 'bg-brand',
                   )}
                 />
               ))}
