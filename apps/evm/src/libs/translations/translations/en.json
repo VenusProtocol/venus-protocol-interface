@@ -111,6 +111,7 @@
     "tabs": {
       "hubs": "Liquidity Hub",
       "settings": "Settings",
+      "smartDca": "Smart DCA",
       "transactions": "Transactions",
       "vaults": "Vaults"
     },
@@ -2034,6 +2035,15 @@
       "topUp": "Top up {{amount}}",
       "unavailable": "Temporarily unavailable",
       "viewMyPlans": "View my plans"
+    },
+    "dashboard": {
+      "dailyEarnings": "Daily earnings",
+      "dailyEarningsTooltip": "Your estimated daily earnings across all DCA plans, based on the Liquidity Hub APY for waiting stablecoins and the Core pool APY for bought assets. Actual earnings may vary.",
+      "inProgress": "In progress",
+      "lastBuy": "Last buy",
+      "nextBuy": "Next buy",
+      "placeholder": "You have no Smart DCA plans",
+      "totalSuppliedValue": "Total supplied value"
     },
     "dialog": {
       "price": "Price"
