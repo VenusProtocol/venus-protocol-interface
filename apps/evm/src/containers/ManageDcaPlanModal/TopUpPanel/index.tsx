@@ -1,6 +1,6 @@
 import { Button, TertiaryButton } from '@venusprotocol/ui';
 import BigNumber from 'bignumber.js';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import { useTopUpSmartDcaPlan } from 'clients/api';
 import { PLACEHOLDER_KEY } from 'constants/placeholders';
@@ -14,6 +14,7 @@ import {
   formatSmartDcaTokenChange,
   formatSmartDcaTokens,
   getSmartDcaAmountError,
+  getSmartDcaPlanActions,
 } from 'utilities';
 
 export interface TopUpPanelProps {
@@ -32,7 +33,8 @@ export const TopUpPanel: React.FC<TopUpPanelProps> = ({ plan, isPaused, onBack, 
   const amountTokens = new BigNumber(amount || 0);
   const minAmountTokens = pair.minAmountPerBuyTokens.multipliedBy(plan.buysLeft);
   const errorType = getSmartDcaAmountError({ amountTokens, minAmountTokens, balanceTokens });
-  const isValid = amountTokens.isGreaterThan(0) && !errorType;
+  const { canTopUp } = getSmartDcaPlanActions({ plan, isPaused });
+  const isValid = canTopUp && amountTokens.isGreaterThan(0) && !errorType;
   const nextWaitingTokens = plan.waitingTokens.plus(isValid ? amountTokens : 0);
 
   const errors = {
@@ -48,6 +50,12 @@ export const TopUpPanel: React.FC<TopUpPanelProps> = ({ plan, isPaused, onBack, 
       tokenSymbol: pair.stableToken.symbol,
     }),
   };
+
+  useEffect(() => {
+    if (!canTopUp && !isPending) {
+      onBack();
+    }
+  }, [canTopUp, isPending, onBack]);
 
   const cta = useSmartDcaTransactionCta({
     pair,

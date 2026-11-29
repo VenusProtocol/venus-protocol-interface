@@ -34,6 +34,7 @@ const SmartDca: React.FC = () => {
   const plansQuery = useGetSmartDcaPlans({ accountAddress });
   const [newPlanValues, setNewPlanValues] = useState<NewDcaPlanModalValues>();
   const [managePlanId, setManagePlanId] = useState<string>();
+  const managedAccountRef = useRef(accountAddress);
   const [openAssetKeys, setOpenAssetKeys] = useState<string[]>();
   const [highlightedAssetKey, setHighlightedAssetKey] = useState<string>();
   const highlightTimeoutRef = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -79,6 +80,13 @@ const SmartDca: React.FC = () => {
     },
     [],
   );
+
+  useEffect(() => {
+    if (managedAccountRef.current !== accountAddress) {
+      managedAccountRef.current = accountAddress;
+      setManagePlanId(undefined);
+    }
+  }, [accountAddress]);
 
   useEffect(() => {
     if (firstAssetKey) {
