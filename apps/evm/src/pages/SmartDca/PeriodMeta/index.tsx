@@ -40,7 +40,7 @@ export const PeriodMeta: React.FC<PeriodMetaProps> = ({
   }
 
   if (!nextBuyDate) {
-    return null;
+    return undefined;
   }
 
   return (

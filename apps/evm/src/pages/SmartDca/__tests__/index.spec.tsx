@@ -1,30 +1,25 @@
 import { fireEvent, screen, waitFor } from '@testing-library/react';
-import { tokens } from '@venusprotocol/chains';
 import type { Mock } from 'vitest';
 
 import fakeAccountAddress from '__mocks__/models/address';
 import { useGetSmartDcaPairs, useGetSmartDcaPlans } from 'clients/api';
-import { getSmartDcaPairs } from 'clients/api/queries/getSmartDcaPairs';
-import { getSmartDcaPlans } from 'clients/api/queries/getSmartDcaPlans';
+import { getSmartDcaMockData } from 'testUtils/getSmartDcaMockData';
 import { renderComponent } from 'testUtils/render';
-import { ChainId } from 'types';
 
 import SmartDca from '..';
 
-const mockData = async ({ withPlans }: { withPlans: boolean }) => {
-  const pairsData = await getSmartDcaPairs({ tokens: tokens[ChainId.BSC_TESTNET] });
-  const plansData = await getSmartDcaPlans({ pairs: pairsData.pairs });
-
-  (useGetSmartDcaPairs as Mock).mockImplementation(() => ({ data: pairsData, isLoading: false }));
-  (useGetSmartDcaPlans as Mock).mockImplementation(() => ({
-    data: withPlans ? plansData : { ...plansData, plans: [] },
-    isLoading: false,
-  }));
-};
-
 describe('SmartDca page', () => {
-  it('shows the landing preview when the account has no plans', async () => {
-    await mockData({ withPlans: false });
+  beforeEach(async () => {
+    const { pairsData, plansData } = await getSmartDcaMockData();
+
+    (useGetSmartDcaPairs as Mock).mockImplementation(() => ({ data: pairsData, isLoading: false }));
+    (useGetSmartDcaPlans as Mock).mockImplementation(() => ({
+      data: { ...plansData, plans: [] },
+      isLoading: false,
+    }));
+  });
+
+  it('shows the landing preview when the account has no plans', () => {
     renderComponent(<SmartDca />);
 
     expect(screen.getByText('Grow Your Crypto Month by Month')).toBeInTheDocument();
@@ -34,7 +29,6 @@ describe('SmartDca page', () => {
   });
 
   it('flags a deposit below the minimum', async () => {
-    await mockData({ withPlans: false });
     const { container } = renderComponent(<SmartDca />);
     const input = container.querySelector('#smart-dca-preview-amount') as HTMLInputElement;
 
@@ -46,7 +40,10 @@ describe('SmartDca page', () => {
   });
 
   it('shows the plans when the account has plans', async () => {
-    await mockData({ withPlans: true });
+    const { plansData } = await getSmartDcaMockData();
+
+    (useGetSmartDcaPlans as Mock).mockImplementation(() => ({ data: plansData, isLoading: false }));
+
     renderComponent(<SmartDca />, { accountAddress: fakeAccountAddress });
 
     expect(screen.getByRole('heading', { name: 'Your plans' })).toBeInTheDocument();
