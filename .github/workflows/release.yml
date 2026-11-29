@@ -1,9 +1,11 @@
 name: Release
 
-# One workflow for main pushes (and manual runs).
-#   - pending changesets   -> prepare chore/version-packages (never pushes to main, never opens a PR)
-#   - no pending changesets and version not on npm -> build, then publish
-# Both paths are decided by one check job, so one merge produces one run.
+# Auto-tagged release of @venusprotocol/chains. No changesets, no version PR, no manual version edits.
+#   - Base version = latest chains-v* tag.
+#   - Nothing happens unless packages/chains changed since that tag.
+#   - Bump is patch by default; PR label chains:minor or chains:major changes it. Both labels fail.
+#   - Version already on npm  -> skip publish, only create the missing tag.
+#   - Otherwise build, publish, then create chains-v<version> at the release commit.
 # Publishing only ever happens for refs/heads/main.
 on:
   push:
@@ -25,39 +27,13 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-22.04
-    outputs:
-      has_changesets: ${{ steps.check.outputs.has_changesets }}
-      version: ${{ steps.check.outputs.version }}
-      published: ${{ steps.check.outputs.published }}
-    steps:
-      - name: Checkout
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-        with:
-          persist-credentials: false
-
-      - id: check
-        run: |
-          if ls .changeset/*.md >/dev/null 2>&1; then
-            echo "has_changesets=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "has_changesets=false" >> "$GITHUB_OUTPUT"
-          fi
-          VERSION=$(node -p 'require("./packages/chains/package.json").version')
-          NAME=$(node -p 'require("./packages/chains/package.json").name')
-          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
-          if npm view "$NAME@$VERSION" version >/dev/null 2>&1; then
-            echo "published=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "published=false" >> "$GITHUB_OUTPUT"
-          fi
-
-  prepare:
-    needs: check
-    if: needs.check.outputs.has_changesets == 'true' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-22.04
     permissions:
-      contents: write
-      pull-requests: write
+      contents: read
+      pull-requests: read
+    outputs:
+      release: ${{ steps.check.outputs.release }}
+      tag_only: ${{ steps.check.outputs.tag_only }}
+      version: ${{ steps.check.outputs.version }}
     steps:
       - name: Checkout
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
@@ -65,50 +41,80 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
-      - name: Enable Corepack
-        run: corepack enable
-
-      - name: Setup Node.js
-        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
-        with:
-          node-version-file: ".nvmrc"
-          cache: "yarn"
-
-      - name: Version and push branch
+      - id: check
+        name: Decide release
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          BRANCH="chore/version-packages"
-          # Do not rewrite the branch while its version PR is open: pushes made by
-          # GITHUB_TOKEN do not start CI, so the PR would be left without checks.
-          PR=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')
-          if [ -n "$PR" ]; then
-            MSG="Version PR #$PR is open, so $BRANCH was not updated. Close it, then re-run prepare to include new changesets."
-            echo "::error::$MSG"
-            echo "$MSG" >> "$GITHUB_STEP_SUMMARY"
-            gh pr comment "$PR" --body "$MSG"
+          set -euo pipefail
+          out() { echo "$1=$2" >> "$GITHUB_OUTPUT"; }
+          out release false
+          out tag_only false
+
+          NAME=$(node -p 'require("./packages/chains/package.json").name')
+          # Only tags reachable from this commit count, so a re-run of an older commit
+          # does not pick up a later release.
+          LAST=$(git tag --merged "$GITHUB_SHA" --list 'chains-v*' --sort=-v:refname | head -n 1)
+          if [ -z "$LAST" ]; then
+            echo "::error::No chains-v* tag found. Create the baseline tag first."
             exit 1
           fi
-          git config user.name github-actions[bot]
-          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
-          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
-          git checkout -B "$BRANCH" "$GITHUB_SHA"
-          npx --yes @changesets/cli@2.31.1 version
-          if git diff --quiet; then
-            echo "No version change."
+          # A later release already contains this commit (e.g. a failed release whose
+          # changes were shipped by the next successful one). Nothing to do.
+          COVER=$(git tag --contains "$GITHUB_SHA" --list 'chains-v*' --sort=-v:refname | head -n 1)
+          if [ -n "$COVER" ]; then
+            echo "$GITHUB_SHA is already contained in $COVER. No release."
+            echo "$GITHUB_SHA is already contained in $COVER. No release." >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
-          git add -A
-          git commit -m "chore: bump package versions"
-          git push --force-with-lease origin "$BRANCH"
-          echo "Branch $BRANCH is ready. Open a PR to main by hand."
+          if git diff --quiet "$LAST" "$GITHUB_SHA" -- packages/chains; then
+            echo "packages/chains has not changed since $LAST. No release."
+            echo "packages/chains has not changed since $LAST. No release." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
 
-  # Installs dependencies, runs tests and builds the package.
-  # Has no id-token and no publish rights; it only uploads the files to publish.
+          # Bump level comes from the labels of the PR that produced this commit.
+          PR=$(gh api "repos/$GH_REPO/commits/$GITHUB_SHA/pulls" --jq '[.[] | select(.merged_at != null)] | .[0].number // empty')
+          LABELS=""
+          if [ -n "$PR" ]; then
+            LABELS=$(gh pr view "$PR" -R "$GH_REPO" --json labels --jq '.labels[].name')
+          fi
+          MINOR=$(echo "$LABELS" | grep -cx 'chains:minor' || true)
+          MAJOR=$(echo "$LABELS" | grep -cx 'chains:major' || true)
+          if [ "$MINOR" -gt 0 ] && [ "$MAJOR" -gt 0 ]; then
+            echo "::error::PR #$PR has both chains:minor and chains:major. Keep one."
+            exit 1
+          fi
+
+          IFS=. read -r MA MI PA <<< "${LAST#chains-v}"
+          if [ "$MAJOR" -gt 0 ]; then
+            VERSION="$((MA + 1)).0.0"
+          elif [ "$MINOR" -gt 0 ]; then
+            VERSION="$MA.$((MI + 1)).0"
+          else
+            VERSION="$MA.$MI.$((PA + 1))"
+          fi
+          out version "$VERSION"
+          echo "Last tag $LAST, PR ${PR:-none}, labels: ${LABELS:-none}, next version $VERSION"
+          echo "Last tag $LAST, PR ${PR:-none}, labels: ${LABELS:-none}, next version $VERSION" >> "$GITHUB_STEP_SUMMARY"
+
+          if npm view "$NAME@$VERSION" version >/dev/null 2>&1; then
+            if git rev-parse -q --verify "refs/tags/chains-v$VERSION" >/dev/null; then
+              echo "$NAME@$VERSION is on npm and tagged. Nothing to do."
+            else
+              echo "$NAME@$VERSION is on npm but not tagged. Only tagging."
+              out tag_only true
+            fi
+          else
+            out release true
+          fi
+
+  # Installs dependencies, runs tests and builds the package with the computed version.
+  # The version is set only inside this job; nothing is committed back to main.
   build:
     needs: check
-    if: needs.check.outputs.has_changesets == 'false' && needs.check.outputs.published == 'false' && github.ref == 'refs/heads/main'
+    if: needs.check.outputs.release == 'true' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-22.04
     permissions:
       contents: read
@@ -136,6 +142,12 @@ jobs:
       - name: Run tests
         run: yarn test --coverage
 
+      - name: Set package version from tag
+        working-directory: packages/chains
+        env:
+          VERSION: ${{ needs.check.outputs.version }}
+        run: npm pkg set version="$VERSION"
+
       - name: Build chains package
         run: yarn workspace @venusprotocol/chains build
 
@@ -148,15 +160,13 @@ jobs:
           path: |
             packages/chains/package.json
             packages/chains/README.md
-            packages/chains/CHANGELOG.md
             packages/chains/build/
 
   # Publishes the files produced by the build job.
-  # No dependency install and no repository scripts run here; only the
-  # id-token is available in this job.
+  # No dependency install and no repository scripts run here; only the id-token is available.
   publish:
     needs: [check, build]
-    if: needs.check.outputs.has_changesets == 'false' && needs.check.outputs.published == 'false' && github.ref == 'refs/heads/main'
+    if: needs.check.outputs.release == 'true' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-22.04
     environment: release
     permissions:
@@ -185,3 +195,24 @@ jobs:
       - name: Publish
         working-directory: packages/chains
         run: npm publish
+
+  # Creates chains-v<version> at the commit that was released.
+  # Runs after a successful publish, or alone when only the tag is missing.
+  tag:
+    needs: [check, publish]
+    if: ${{ always() && github.ref == 'refs/heads/main' && (needs.check.outputs.tag_only == 'true' || needs.publish.result == 'success') }}
+    runs-on: ubuntu-22.04
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: Create and push tag
+        env:
+          VERSION: ${{ needs.check.outputs.version }}
+        run: |
+          TAG="chains-v$VERSION"
+          git tag "$TAG" "$GITHUB_SHA"
+          git push origin "refs/tags/$TAG"
+          echo "Tagged $TAG at $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
