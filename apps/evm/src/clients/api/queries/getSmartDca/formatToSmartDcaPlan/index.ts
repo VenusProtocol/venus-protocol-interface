@@ -1,8 +1,6 @@
-import BigNumber from 'bignumber.js';
-
 import type { SmartDcaPair, SmartDcaPlan } from 'types';
-import { convertMantissaToTokens } from 'utilities';
 
+import { convertMantissaStringToTokens } from '../convertMantissaStringToTokens';
 import { convertOptionalUsdMantissaToCents } from '../convertOptionalUsdMantissaToCents';
 import { formatToSmartDcaBuy } from '../formatToSmartDcaBuy';
 import type { ApiSmartDcaBuy, ApiSmartDcaPlan } from '../types';
@@ -24,13 +22,14 @@ export const formatToSmartDcaPlan = ({
     return undefined;
   }
 
-  const toStableTokens = (mantissa: string) =>
-    convertMantissaToTokens({ value: new BigNumber(mantissa), token: pair.stableToken });
-  const toAssetTokens = (mantissa: string) =>
-    convertMantissaToTokens({ value: new BigNumber(mantissa), token: pair.assetToken });
-
-  const totalSpentTokens = toStableTokens(apiPlan.totalSpentMantissa);
-  const totalBoughtTokens = toAssetTokens(apiPlan.totalBoughtAtBuyMantissa);
+  const totalSpentTokens = convertMantissaStringToTokens(
+    apiPlan.totalSpentMantissa,
+    pair.stableToken,
+  );
+  const totalBoughtTokens = convertMantissaStringToTokens(
+    apiPlan.totalBoughtAtBuyMantissa,
+    pair.assetToken,
+  );
 
   return {
     planId: apiPlan.planId,
@@ -41,27 +40,30 @@ export const formatToSmartDcaPlan = ({
     totalBuys: apiPlan.totalBuys,
     completedBuys: apiPlan.completedBuys,
     buysLeft: apiPlan.buysLeft,
-    depositedTokens: toStableTokens(apiPlan.depositedMantissa),
+    depositedTokens: convertMantissaStringToTokens(apiPlan.depositedMantissa, pair.stableToken),
     depositedCents: convertOptionalUsdMantissaToCents(apiPlan.depositedUsdMantissa),
-    waitingTokens: toStableTokens(apiPlan.waitingMantissa),
+    waitingTokens: convertMantissaStringToTokens(apiPlan.waitingMantissa, pair.stableToken),
     waitingCents: convertOptionalUsdMantissaToCents(apiPlan.waitingUsdMantissa),
     nextBuyDate: apiPlan.nextBuyTimestamp ? new Date(apiPlan.nextBuyTimestamp * 1000) : undefined,
-    nextBuyTokens: toStableTokens(apiPlan.nextBuyMantissa),
+    nextBuyTokens: convertMantissaStringToTokens(apiPlan.nextBuyMantissa, pair.stableToken),
     nextBuyCents: convertOptionalUsdMantissaToCents(apiPlan.nextBuyUsdMantissa),
-    holdingTokens: toAssetTokens(apiPlan.boughtMantissa),
+    holdingTokens: convertMantissaStringToTokens(apiPlan.boughtMantissa, pair.assetToken),
     holdingCents: convertOptionalUsdMantissaToCents(apiPlan.boughtUsdMantissa),
     withdrawnTokens: apiPlan.withdrawnMantissa
-      ? toAssetTokens(apiPlan.withdrawnMantissa)
+      ? convertMantissaStringToTokens(apiPlan.withdrawnMantissa, pair.assetToken)
       : undefined,
     avgCostTokens: totalBoughtTokens.isZero()
       ? undefined
       : totalSpentTokens.dividedBy(totalBoughtTokens),
     avgCostCents: convertOptionalUsdMantissaToCents(apiPlan.avgCostUsdMantissa),
     earnedAssetTokens: apiPlan.earned.assetMantissa
-      ? toAssetTokens(apiPlan.earned.assetMantissa)
+      ? convertMantissaStringToTokens(apiPlan.earned.assetMantissa, pair.assetToken)
       : undefined,
     earnedAssetCents: convertOptionalUsdMantissaToCents(apiPlan.earned.assetUsdMantissa),
-    earnedStableTokens: toStableTokens(apiPlan.earned.stableMantissa),
+    earnedStableTokens: convertMantissaStringToTokens(
+      apiPlan.earned.stableMantissa,
+      pair.stableToken,
+    ),
     earnedStableCents: convertOptionalUsdMantissaToCents(apiPlan.earned.stableUsdMantissa),
     earnedCents: convertOptionalUsdMantissaToCents(apiPlan.earned.totalUsdMantissa),
     pnlCents: convertOptionalUsdMantissaToCents(apiPlan.pnlUsdMantissa),
