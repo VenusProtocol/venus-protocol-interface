@@ -78,20 +78,25 @@ jobs:
           }
           # Highest bump requested by PRs merged after commit $1, up to this commit.
           bump_level() {
-            local labels="" sha pr
-            for sha in $(git rev-list --first-parent "$1..$GITHUB_SHA"); do
-              for pr in $(gh api "repos/$GH_REPO/commits/$sha/pulls" --jq '.[] | select(.merged_at != null) | .number'); do
-                labels="$labels"$'\n'"$(gh pr view "$pr" -R "$GH_REPO" --json labels --jq '.labels[].name')"
+            local sha pr prs labels minor major minor_any=0 major_any=0 commits
+            commits=$(git rev-list --first-parent "$1..$GITHUB_SHA") || { echo "::error::Could not list commits" >&2; return 1; }
+            for sha in $commits; do
+              # A failed lookup must stop the release. It must never drop a label.
+              prs=$(gh api "repos/$GH_REPO/commits/$sha/pulls" --jq '.[] | select(.merged_at != null) | .number') || { echo "::error::Could not list PRs for $sha" >&2; return 1; }
+              for pr in $prs; do
+                labels=$(gh pr view "$pr" -R "$GH_REPO" --json labels --jq '.labels[].name') || { echo "::error::Could not read labels of PR #$pr" >&2; return 1; }
+                minor=$(echo "$labels" | grep -cx 'chains:minor' || true)
+                major=$(echo "$labels" | grep -cx 'chains:major' || true)
+                # Both labels on one PR is invalid. Labels on different unreleased PRs are combined: the largest wins.
+                if [ "$minor" -gt 0 ] && [ "$major" -gt 0 ]; then
+                  echo "::error::PR #$pr has both chains:minor and chains:major. Keep one." >&2
+                  return 1
+                fi
+                if [ "$minor" -gt 0 ]; then minor_any=1; fi
+                if [ "$major" -gt 0 ]; then major_any=1; fi
               done
             done
-            local minor major
-            minor=$(echo "$labels" | grep -cx 'chains:minor' || true)
-            major=$(echo "$labels" | grep -cx 'chains:major' || true)
-            if [ "$minor" -gt 0 ] && [ "$major" -gt 0 ]; then
-              echo "::error::Unreleased PRs carry both chains:minor and chains:major. Keep one." >&2
-              return 1
-            fi
-            if [ "$major" -gt 0 ]; then echo major; elif [ "$minor" -gt 0 ]; then echo minor; else echo patch; fi
+            if [ "$major_any" = 1 ]; then echo major; elif [ "$minor_any" = 1 ]; then echo minor; else echo patch; fi
           }
           bump() {
             IFS=. read -r ma mi pa <<< "$1"
