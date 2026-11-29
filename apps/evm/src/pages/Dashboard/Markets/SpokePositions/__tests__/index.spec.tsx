@@ -149,7 +149,7 @@ describe('SpokePositions', () => {
     expect(screen.queryByText('USDC')).not.toBeInTheDocument();
   });
 
-  it('colours the borrow APY like the Core net APY', () => {
+  it('shows the summary borrow APY in green', () => {
     renderComponent(<SpokePositions spokePool={spokePool} />, {
       accountAddress: fakeAccountAddress,
     });
@@ -186,6 +186,7 @@ describe('SpokePositions', () => {
       .closest('.text-success, .text-danger');
 
     expect(borrowApyCell).toHaveTextContent(formatPercentageToReadableValue(new BigNumber(-2)));
+    expect(borrowApyCell).toHaveClass('text-success');
   });
 
   it('hides the supplied and borrowed balances in hide mode', () => {

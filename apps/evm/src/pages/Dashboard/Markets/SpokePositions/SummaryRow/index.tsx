@@ -77,10 +77,7 @@ export const SummaryRow: React.FC<SummaryRowProps> = ({ spokePool, className }) 
           {formatPercentageToReadableValue(weightedBorrowApyPercentage)}
         </HidableUserBalance>
       ),
-      className: cn(
-        weightedBorrowApyPercentage.isLessThan(0) ? 'text-danger' : 'text-success',
-        cellClassName,
-      ),
+      className: cn('text-success', cellClassName),
     },
     {
       label: t('account.spoke.summary.dailyBorrowInterest'),
