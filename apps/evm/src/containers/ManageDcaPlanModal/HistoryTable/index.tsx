@@ -1,6 +1,7 @@
 import { useState } from 'react';
 
 import { Pagination, Table, type TableColumn } from 'components';
+import { PLACEHOLDER_KEY } from 'constants/placeholders';
 import { useTranslation } from 'libs/translations';
 import { useChainId } from 'libs/wallet';
 import type { SmartDcaBuy, SmartDcaPlan } from 'types';
@@ -28,9 +29,19 @@ export const HistoryTable: React.FC<HistoryTableProps> = ({ plan }) => {
       key: 'date',
       label: t('smartDca.history.date'),
       selectOptionLabel: t('smartDca.history.date'),
-      renderCell: buy => (
-        <span className="whitespace-nowrap">{formatSmartDcaDate(buy.date, 'fullDate')}</span>
-      ),
+      renderCell: buy =>
+        buy.txHash ? (
+          <a
+            href={generateExplorerUrl({ hash: buy.txHash, urlType: 'tx', chainId })}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="whitespace-nowrap text-primary hover:text-brand"
+          >
+            {formatSmartDcaDate(buy.date, 'fullDate')}
+          </a>
+        ) : (
+          <span className="whitespace-nowrap">{formatSmartDcaDate(buy.date, 'fullDate')}</span>
+        ),
     },
     {
       key: 'spent',
@@ -90,7 +101,9 @@ export const HistoryTable: React.FC<HistoryTableProps> = ({ plan }) => {
       {doneBuys.length === 0 ? (
         <p className="py-3 text-sm text-secondary">
           {t('smartDca.history.empty', {
-            date: plan.nextBuyDate ? formatSmartDcaDate(plan.nextBuyDate, 'shortDate') : '—',
+            date: plan.nextBuyDate
+              ? formatSmartDcaDate(plan.nextBuyDate, 'shortDate')
+              : PLACEHOLDER_KEY,
           })}
         </p>
       ) : (
