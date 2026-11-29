@@ -1,14 +1,14 @@
 import { fireEvent, screen } from '@testing-library/react';
-import { tokens } from '@venusprotocol/chains';
 import BigNumber from 'bignumber.js';
 import type { Mock } from 'vitest';
 
 import fakeAccountAddress from '__mocks__/models/address';
+import { smartDcaPlans } from '__mocks__/models/smartDca';
 import { useGetSmartDcaPlan } from 'clients/api';
-import { getSmartDcaPairs } from 'clients/api/queries/getSmartDcaPairs';
 import { getSmartDcaPlan } from 'clients/api/queries/getSmartDcaPlan';
+import { getSmartDcaMockData } from 'testUtils/getSmartDcaMockData';
 import { renderComponent } from 'testUtils/render';
-import { ChainId, type SmartDcaPlan } from 'types';
+import type { SmartDcaPlan } from 'types';
 
 import { ManageDcaPlanModal } from '..';
 
@@ -20,34 +20,25 @@ const config = {
   maxBuys: 60,
 };
 
-const getPlan = async () => {
-  const { pairs } = await getSmartDcaPairs({ tokens: tokens[ChainId.BSC_TESTNET] });
-  const { result } = await import('__mocks__/models/smartDca').then(module => ({
-    result: module.smartDcaPlans,
-  }));
-  const { plan } = await getSmartDcaPlan({ planId: result[result.length - 1].planId, pairs });
-
-  return plan as SmartDcaPlan;
-};
-
-const renderModal = (plan: SmartDcaPlan, isPaused = false) => {
-  (useGetSmartDcaPlan as Mock).mockImplementation(() => ({ data: { plan } }));
-
-  return renderComponent(
-    <ManageDcaPlanModal
-      isOpen
-      planId={plan.planId}
-      config={{ ...config, isPaused }}
-      handleClose={vi.fn()}
-    />,
-    { accountAddress: fakeAccountAddress },
-  );
-};
+let plan: SmartDcaPlan;
 
 describe('ManageDcaPlanModal', () => {
-  it('shows the plan stats and asks before cancelling', async () => {
-    const plan = await getPlan();
-    renderModal(plan);
+  beforeEach(async () => {
+    const { pairsData } = await getSmartDcaMockData();
+    const { plan: mockPlan } = await getSmartDcaPlan({
+      planId: smartDcaPlans[smartDcaPlans.length - 1].planId,
+      pairs: pairsData.pairs,
+    });
+
+    plan = mockPlan as SmartDcaPlan;
+    (useGetSmartDcaPlan as Mock).mockImplementation(() => ({ data: { plan } }));
+  });
+
+  it('shows the plan stats and asks before cancelling', () => {
+    renderComponent(
+      <ManageDcaPlanModal isOpen planId={plan.planId} config={config} handleClose={vi.fn()} />,
+      { accountAddress: fakeAccountAddress },
+    );
 
     expect(screen.getByText('Total bought')).toBeInTheDocument();
     expect(screen.getByText('PnL')).toBeInTheDocument();
@@ -58,18 +49,31 @@ describe('ManageDcaPlanModal', () => {
     expect(screen.getByRole('button', { name: 'Keep plan' })).toBeInTheDocument();
   });
 
-  it('locks top up and cancel for a plan in the running buy', async () => {
-    const plan = await getPlan();
-    renderModal({ ...plan, isInCurrentRound: true, pair: { ...plan.pair, isLocked: true } });
+  it('locks top up and cancel for a plan in the running buy', () => {
+    (useGetSmartDcaPlan as Mock).mockImplementation(() => ({
+      data: { plan: { ...plan, isInCurrentRound: true, pair: { ...plan.pair, isLocked: true } } },
+    }));
+
+    renderComponent(
+      <ManageDcaPlanModal isOpen planId={plan.planId} config={config} handleClose={vi.fn()} />,
+      { accountAddress: fakeAccountAddress },
+    );
 
     expect(screen.getByRole('button', { name: /Cancel plan/ })).toBeDisabled();
     expect(screen.getByRole('button', { name: /Top up/ })).toBeDisabled();
     expect(screen.getByRole('button', { name: /^Withdraw$/ })).toBeEnabled();
   });
 
-  it('disables every action while paused', async () => {
-    const plan = await getPlan();
-    renderModal(plan, true);
+  it('disables every action while paused', () => {
+    renderComponent(
+      <ManageDcaPlanModal
+        isOpen
+        planId={plan.planId}
+        config={{ ...config, isPaused: true }}
+        handleClose={vi.fn()}
+      />,
+      { accountAddress: fakeAccountAddress },
+    );
 
     expect(screen.getByText('All actions paused')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /^Withdraw$/ })).toBeDisabled();

@@ -105,3 +105,4 @@ export * from './groupSmartDcaPairsByAsset';
 export * from './formatSmartDcaTokens';
 export * from './formatSmartDcaCents';
 export * from './sanitizeSmartDcaAmount';
+export * from './formatSmartDcaTokenChange';

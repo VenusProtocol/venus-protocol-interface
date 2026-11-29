@@ -1,7 +1,6 @@
-import { useState } from 'react';
-
 import { Pagination, Table, type TableColumn } from 'components';
 import { PLACEHOLDER_KEY } from 'constants/placeholders';
+import { useUrlPagination } from 'hooks/useUrlPagination';
 import { useTranslation } from 'libs/translations';
 import { useChainId } from 'libs/wallet';
 import type { SmartDcaBuy, SmartDcaPlan } from 'types';
@@ -12,11 +11,14 @@ export interface HistoryTableProps {
 }
 
 const ITEMS_PER_PAGE = 4;
+const HISTORY_PAGE_PARAM_KEY = 'dcaHistoryPage';
 
 export const HistoryTable: React.FC<HistoryTableProps> = ({ plan }) => {
   const { t } = useTranslation();
   const { chainId } = useChainId();
-  const [pageIndex, setPageIndex] = useState(0);
+  const { currentPage: pageIndex, setCurrentPage } = useUrlPagination({
+    paramKey: HISTORY_PAGE_PARAM_KEY,
+  });
   const { stableToken, assetToken } = plan.pair;
 
   const doneBuys = plan.buys
@@ -128,7 +130,8 @@ export const HistoryTable: React.FC<HistoryTableProps> = ({ plan }) => {
           <Pagination
             itemsCount={doneBuys.length}
             itemsPerPageCount={ITEMS_PER_PAGE}
-            onChange={setPageIndex}
+            paramKey={HISTORY_PAGE_PARAM_KEY}
+            onChange={setCurrentPage}
           />
         </>
       )}
