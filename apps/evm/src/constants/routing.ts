@@ -30,6 +30,7 @@ export enum Subdirectory {
   SPOKE_POOLS = 'spoke',
   SPOKE_POOL = ':spokePoolComptrollerAddress',
   SPOKE_MARKET = ':spokeVTokenAddress',
+  SMART_DCA = 'smart-dca',
 }
 
 const routeSubdirectories = {
@@ -63,6 +64,7 @@ const routeSubdirectories = {
   liquidityHub: [Subdirectory.LIQUIDITY_HUBS, Subdirectory.LIQUIDITY_HUB],
   spokePools: [Subdirectory.SPOKE_POOLS],
   spokeMarket: [Subdirectory.SPOKE_POOLS, Subdirectory.SPOKE_POOL, Subdirectory.SPOKE_MARKET],
+  smartDca: [Subdirectory.SMART_DCA],
 };
 
 export type RouteName = keyof typeof routeSubdirectories;

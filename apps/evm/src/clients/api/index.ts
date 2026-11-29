@@ -348,3 +348,6 @@ export * from './queries/getSmartDcaPlans';
 export * from './queries/getSmartDcaPlans/useGetSmartDcaPlans';
 export * from './queries/getSmartDcaPlan';
 export * from './queries/getSmartDcaPlan/useGetSmartDcaPlan';
+
+export * from './mutations/useApproveSmartDcaToken';
+export * from './mutations/useCreateSmartDcaPlan';

@@ -888,6 +888,9 @@
           "system": "システム"
         }
       },
+      "smartDca": {
+        "label": "TRANSLATION NEEDED"
+      },
       "vaults": {
         "label": "ボールト"
       },
@@ -1987,6 +1990,165 @@
       },
       "title": "Venus-agent.md"
     }
+  },
+  "smartDca": {
+    "approximately": "TRANSLATION NEEDED",
+    "apy": "TRANSLATION NEEDED",
+    "bricks": {
+      "bought": "TRANSLATION NEEDED",
+      "buyTitle": "TRANSLATION NEEDED",
+      "price": "TRANSLATION NEEDED",
+      "running": "TRANSLATION NEEDED",
+      "scheduled": "TRANSLATION NEEDED",
+      "spent": "TRANSLATION NEEDED"
+    },
+    "chart": {
+      "bought": "TRANSLATION NEEDED",
+      "month": "TRANSLATION NEEDED",
+      "waiting": "TRANSLATION NEEDED"
+    },
+    "columns": {
+      "actions": "TRANSLATION NEEDED",
+      "asset": "TRANSLATION NEEDED",
+      "assetApy": "TRANSLATION NEEDED",
+      "avgCost": "TRANSLATION NEEDED",
+      "blended": "TRANSLATION NEEDED",
+      "earned": "TRANSLATION NEEDED",
+      "holding": "TRANSLATION NEEDED",
+      "nextBuy": "TRANSLATION NEEDED",
+      "payWith": "TRANSLATION NEEDED",
+      "price": "TRANSLATION NEEDED",
+      "waiting": "TRANSLATION NEEDED",
+      "waitingApy": "TRANSLATION NEEDED",
+      "yourPlans": "TRANSLATION NEEDED"
+    },
+    "cta": {
+      "approve": "TRANSLATION NEEDED",
+      "approving": "TRANSLATION NEEDED",
+      "deposit": "TRANSLATION NEEDED",
+      "depositing": "TRANSLATION NEEDED",
+      "enterValidAmount": "TRANSLATION NEEDED",
+      "toppingUp": "TRANSLATION NEEDED",
+      "topUp": "TRANSLATION NEEDED",
+      "unavailable": "TRANSLATION NEEDED",
+      "viewMyPlans": "TRANSLATION NEEDED"
+    },
+    "dialog": {
+      "price": "TRANSLATION NEEDED"
+    },
+    "earned": {
+      "total": "TRANSLATION NEEDED"
+    },
+    "error": {
+      "belowMinimum": "TRANSLATION NEEDED",
+      "insufficientBalance": "TRANSLATION NEEDED",
+      "monthsOutOfRange": "TRANSLATION NEEDED"
+    },
+    "form": {
+      "assumption": "TRANSLATION NEEDED",
+      "balance": "TRANSLATION NEEDED",
+      "buy": "TRANSLATION NEEDED",
+      "every": "TRANSLATION NEEDED",
+      "firstBuy": "TRANSLATION NEEDED",
+      "max": "TRANSLATION NEEDED",
+      "minimumHint": "TRANSLATION NEEDED",
+      "months_other": "TRANSLATION NEEDED",
+      "oneMonthLess": "TRANSLATION NEEDED",
+      "oneMonthMore": "TRANSLATION NEEDED",
+      "payWith": "TRANSLATION NEEDED",
+      "spreadOver": "TRANSLATION NEEDED",
+      "whileWaiting": "TRANSLATION NEEDED",
+      "youBuy": "TRANSLATION NEEDED",
+      "youDeposit": "TRANSLATION NEEDED"
+    },
+    "howItWorks": {
+      "buyDescription": "TRANSLATION NEEDED",
+      "buyTitle": "TRANSLATION NEEDED",
+      "depositDescription": "TRANSLATION NEEDED",
+      "depositTitle": "TRANSLATION NEEDED",
+      "earnDescription": "TRANSLATION NEEDED",
+      "earnTitle": "TRANSLATION NEEDED",
+      "title": "TRANSLATION NEEDED"
+    },
+    "newPlan": {
+      "title": "TRANSLATION NEEDED"
+    },
+    "nextBuy": {
+      "buying": "TRANSLATION NEEDED",
+      "completed": "TRANSLATION NEEDED",
+      "lastBuy": "TRANSLATION NEEDED",
+      "noBuysWhilePaused": "TRANSLATION NEEDED"
+    },
+    "page": {
+      "subtitle": "TRANSLATION NEEDED",
+      "title": "TRANSLATION NEEDED"
+    },
+    "pairs": {
+      "activePlans_other": "TRANSLATION NEEDED",
+      "bStock": "TRANSLATION NEEDED",
+      "categoryLabel": "TRANSLATION NEEDED",
+      "crypto": "TRANSLATION NEEDED",
+      "empty": "TRANSLATION NEEDED",
+      "rwa": "TRANSLATION NEEDED",
+      "startPlan": "TRANSLATION NEEDED",
+      "subtitle": "TRANSLATION NEEDED",
+      "title": "TRANSLATION NEEDED"
+    },
+    "period": {
+      "allActionsPaused": "TRANSLATION NEEDED",
+      "buyInProgress": "TRANSLATION NEEDED",
+      "lockedHint": "TRANSLATION NEEDED",
+      "nextBuy": "TRANSLATION NEEDED",
+      "paused": "TRANSLATION NEEDED"
+    },
+    "plan": {
+      "addPlan": "TRANSLATION NEEDED",
+      "buys_other": "TRANSLATION NEEDED",
+      "claim": "TRANSLATION NEEDED",
+      "hidePlans": "TRANSLATION NEEDED",
+      "manage": "TRANSLATION NEEDED",
+      "noBuysYet": "TRANSLATION NEEDED",
+      "notInThisBuy": "TRANSLATION NEEDED",
+      "rule": "TRANSLATION NEEDED",
+      "showPlans": "TRANSLATION NEEDED"
+    },
+    "plans": {
+      "title": "TRANSLATION NEEDED"
+    },
+    "preview": {
+      "connectToStart": "TRANSLATION NEEDED",
+      "startThisPlan": "TRANSLATION NEEDED",
+      "title": "TRANSLATION NEEDED",
+      "tooltip": "TRANSLATION NEEDED"
+    },
+    "projection": {
+      "bought": "TRANSLATION NEEDED",
+      "enterAmount": "TRANSLATION NEEDED",
+      "extra": "TRANSLATION NEEDED",
+      "fixField": "TRANSLATION NEEDED",
+      "monthlyBuys": "TRANSLATION NEEDED",
+      "projectedEarnings": "TRANSLATION NEEDED",
+      "totalBought": "TRANSLATION NEEDED",
+      "waiting": "TRANSLATION NEEDED"
+    },
+    "summary": {
+      "deposited": "TRANSLATION NEEDED",
+      "earned": "TRANSLATION NEEDED",
+      "earnedTab": "TRANSLATION NEEDED",
+      "earnedTooltip": "TRANSLATION NEEDED",
+      "holdings": "TRANSLATION NEEDED",
+      "pnlTab": "TRANSLATION NEEDED",
+      "pnlTooltip": "TRANSLATION NEEDED",
+      "total": "TRANSLATION NEEDED",
+      "waiting": "TRANSLATION NEEDED"
+    },
+    "terms": {
+      "betweenBuys": "TRANSLATION NEEDED",
+      "executionFee": "TRANSLATION NEEDED",
+      "maxSlippage": "TRANSLATION NEEDED",
+      "topUpAndCancel": "TRANSLATION NEEDED"
+    },
+    "upTo": "TRANSLATION NEEDED"
   },
   "spendingLimit": {
     "label": "支出上限",

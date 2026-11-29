@@ -889,6 +889,9 @@
           "system": "System"
         }
       },
+      "smartDca": {
+        "label": "Smart DCA"
+      },
       "vaults": {
         "label": "Vaults"
       },
@@ -1989,6 +1992,168 @@
       },
       "title": "Venus-agent.md"
     }
+  },
+  "smartDca": {
+    "approximately": "≈ {{value}}",
+    "apy": "{{apy}} APY",
+    "bricks": {
+      "bought": "Bought",
+      "buyTitle": "Buy {{index}}",
+      "price": "Price",
+      "running": "Buy in progress",
+      "scheduled": "Scheduled",
+      "spent": "Spent"
+    },
+    "chart": {
+      "bought": "Bought",
+      "month": "Month {{index}} of {{total}}",
+      "waiting": "Waiting"
+    },
+    "columns": {
+      "actions": "Actions",
+      "asset": "Asset",
+      "assetApy": "Asset APY",
+      "avgCost": "Avg. cost",
+      "blended": "Blended",
+      "earned": "Earned",
+      "holding": "Holding",
+      "nextBuy": "Next buy",
+      "payWith": "Pay with",
+      "price": "Price",
+      "waiting": "Waiting",
+      "waitingApy": "Waiting APY",
+      "yourPlans": "Your plans"
+    },
+    "cta": {
+      "approve": "Approve {{amount}}",
+      "approving": "Approving {{tokenSymbol}}…",
+      "deposit": "Deposit {{amount}}",
+      "depositing": "Depositing…",
+      "enterValidAmount": "Enter valid amount",
+      "toppingUp": "Topping up…",
+      "topUp": "Top up {{amount}}",
+      "unavailable": "Temporarily unavailable",
+      "viewMyPlans": "View my plans"
+    },
+    "dialog": {
+      "price": "Price"
+    },
+    "earned": {
+      "total": "Total"
+    },
+    "error": {
+      "belowMinimum": "Amount is below the minimum of {{minAmount}}",
+      "insufficientBalance": "Insufficient {{tokenSymbol}} balance",
+      "monthsOutOfRange": "Choose between {{min}} and {{max}} months"
+    },
+    "form": {
+      "assumption": "Projection assumes today's {{assetSymbol}} price ({{price}}) and APYs ({{stableSymbol}} {{stableApy}}, {{assetSymbol}} {{assetApy}}) stay the same until the last buy. Actual results will vary.",
+      "balance": "Balance",
+      "buy": "Buy",
+      "every": "Every",
+      "firstBuy": "First buy",
+      "max": "Max",
+      "minimumHint": "Minimum {{perBuy}} per month, {{total}} in total",
+      "months_one": "month",
+      "months_other": "months",
+      "oneMonthLess": "One month less",
+      "oneMonthMore": "One month more",
+      "payWith": "Pay with",
+      "spreadOver": "Spread over",
+      "whileWaiting": "while waiting",
+      "youBuy": "You buy",
+      "youDeposit": "You deposit"
+    },
+    "howItWorks": {
+      "buyDescription": "Every month at {{time}}, part of your balance buys the asset.",
+      "buyTitle": "Buy on the {{day}}",
+      "depositDescription": "One deposit funds every buy. Top up or cancel between buys.",
+      "depositTitle": "Deposit once",
+      "earnDescription": "Stablecoins earn up to {{apy}} APY until invested. Bought assets keep earning.",
+      "earnTitle": "Earn while waiting",
+      "title": "How it works"
+    },
+    "newPlan": {
+      "title": "New {{tokenSymbol}} plan"
+    },
+    "nextBuy": {
+      "buying": "Buying",
+      "completed": "Completed",
+      "lastBuy": "Last buy {{date}}",
+      "noBuysWhilePaused": "No buys while paused"
+    },
+    "page": {
+      "subtitle": "Fund it once and let it run. Purchases happen automatically on your schedule, while the remaining balance earns interest in the meantime, which adds to your holdings.",
+      "title": "Grow Your Crypto Month by Month"
+    },
+    "pairs": {
+      "activePlans_one": "{{count}} active",
+      "activePlans_other": "{{count}} active",
+      "bStock": "bStock",
+      "categoryLabel": "Asset category",
+      "crypto": "Crypto",
+      "empty": "No assets in this category yet",
+      "rwa": "RWA",
+      "startPlan": "Start plan",
+      "subtitle": "Pick an asset to buy on a schedule. Your stablecoins earn while they wait.",
+      "title": "Start a new plan"
+    },
+    "period": {
+      "allActionsPaused": "All actions paused",
+      "buyInProgress": "{{date}} buy in progress",
+      "lockedHint": "Top-ups & cancellations paused for plans in this buy",
+      "nextBuy": "Next buy",
+      "paused": "Paused"
+    },
+    "plan": {
+      "addPlan": "Add plan",
+      "buys_one": "{{count}} buy",
+      "buys_other": "{{count}} buys",
+      "claim": "Claim",
+      "hidePlans": "Hide {{tokenSymbol}} plans",
+      "manage": "Manage",
+      "noBuysYet": "No buys yet",
+      "notInThisBuy": "Not in this buy",
+      "rule": "{{day}} of each month · {{time}}",
+      "showPlans": "Show {{tokenSymbol}} plans"
+    },
+    "plans": {
+      "title": "Your plans"
+    },
+    "preview": {
+      "connectToStart": "Connect to start",
+      "startThisPlan": "Start this plan",
+      "title": "Plan preview",
+      "tooltip": "Try your own numbers. Nothing is deposited until you start."
+    },
+    "projection": {
+      "bought": "Bought",
+      "enterAmount": "Enter an amount to see your plan.",
+      "extra": "Extra {{tokenSymbol}} receive",
+      "fixField": "Fix the highlighted field to see your plan.",
+      "monthlyBuys": "monthly buys",
+      "projectedEarnings": "Projected earnings",
+      "totalBought": "Est. total bought",
+      "waiting": "Waiting"
+    },
+    "summary": {
+      "deposited": "Total deposited",
+      "earned": "{{value}} earned",
+      "earnedTab": "Earned",
+      "earnedTooltip": "Interest earned on waiting stablecoins and bought assets, withdrawn ones included. Excludes price changes.",
+      "holdings": "Holdings value",
+      "pnlTab": "PnL",
+      "pnlTooltip": "Holdings + waiting + withdrawn − total deposited. Includes price changes.",
+      "total": "Total",
+      "waiting": "Waiting to invest"
+    },
+    "terms": {
+      "betweenBuys": "Between buys",
+      "executionFee": "Execution fee",
+      "maxSlippage": "Max slippage",
+      "topUpAndCancel": "Top up & Cancel"
+    },
+    "upTo": "Up to {{apy}}"
   },
   "spendingLimit": {
     "label": "Spending limit",
