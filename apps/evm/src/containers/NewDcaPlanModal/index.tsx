@@ -3,6 +3,7 @@ import { useState } from 'react';
 
 import { useCreateSmartDcaPlan } from 'clients/api';
 import { Modal } from 'components';
+import { SMART_DCA_DEFAULT_MONTHS } from 'constants/smartDca';
 import { AmountField } from 'containers/SmartDca/AmountField';
 import { DialogTitle } from 'containers/SmartDca/DialogTitle';
 import { MonthsField } from 'containers/SmartDca/MonthsField';
@@ -32,8 +33,6 @@ export interface NewDcaPlanModalProps {
   handleClose: () => void;
 }
 
-const DEFAULT_MONTHS = '12';
-
 export const NewDcaPlanModal: React.FC<NewDcaPlanModalProps> = ({
   isOpen,
   pairs,
@@ -44,9 +43,9 @@ export const NewDcaPlanModal: React.FC<NewDcaPlanModalProps> = ({
   const { t } = useTranslation();
   const [pairId, setPairId] = useState(initialValues.pairId);
   const [amount, setAmount] = useState(initialValues.amount ?? '');
-  const [months, setMonths] = useState(initialValues.months ?? DEFAULT_MONTHS);
+  const [months, setMonths] = useState(initialValues.months ?? String(SMART_DCA_DEFAULT_MONTHS));
   const [isDone, setIsDone] = useState(false);
-  const { mutateAsync: createPlan, isPending: isCreating } = useCreateSmartDcaPlan();
+  const { mutate: createPlan, isPending: isCreating } = useCreateSmartDcaPlan();
 
   const pair = pairs.find(item => item.pairId === pairId) ?? pairs[0];
   const stablePairs = pairs.filter(item => item.assetToken.address === pair.assetToken.address);
@@ -61,14 +60,15 @@ export const NewDcaPlanModal: React.FC<NewDcaPlanModalProps> = ({
     isPaused: config.isPaused,
     submitLabelKey: 'deposit',
     isSubmitting: isCreating,
-    onSubmit: async () => {
-      await createPlan({
-        pairId: pair.pairId,
-        amountTokens: form.amountTokens,
-        months: form.monthsNumber,
-      });
-      setIsDone(true);
-    },
+    onSubmit: () =>
+      createPlan(
+        {
+          pairId: pair.pairId,
+          amountTokens: form.amountTokens,
+          months: form.monthsNumber,
+        },
+        { onSuccess: () => setIsDone(true) },
+      ),
   });
 
   return (

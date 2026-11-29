@@ -2066,6 +2066,8 @@
     },
     "howItWorks": {
       "buyDescription": "Every month at {{time}}, part of your balance buys the asset.",
+      "buyMonthlyDescription": "Every month, part of your balance buys the asset.",
+      "buyMonthlyTitle": "Buy every month",
       "buyTitle": "Buy on the {{day}}",
       "depositDescription": "One deposit funds every buy. Top up or cancel between buys.",
       "depositTitle": "Deposit once",

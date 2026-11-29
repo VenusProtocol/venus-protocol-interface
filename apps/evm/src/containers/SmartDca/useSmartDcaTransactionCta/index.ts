@@ -1,4 +1,4 @@
-import type BigNumber from 'bignumber.js';
+import BigNumber from 'bignumber.js';
 import { useState } from 'react';
 
 import { useApproveSmartDcaToken } from 'clients/api';
@@ -13,7 +13,7 @@ export interface UseSmartDcaTransactionCtaInput {
   isPaused: boolean;
   submitLabelKey: 'deposit' | 'topUp';
   isSubmitting: boolean;
-  onSubmit: () => Promise<unknown>;
+  onSubmit: () => void;
 }
 
 export const useSmartDcaTransactionCta = ({
@@ -26,9 +26,11 @@ export const useSmartDcaTransactionCta = ({
   onSubmit,
 }: UseSmartDcaTransactionCtaInput) => {
   const { t } = useTranslation();
-  const [approvedPairIds, setApprovedPairIds] = useState<number[]>([]);
-  const { mutateAsync: approve, isPending: isApproving } = useApproveSmartDcaToken();
-  const isApproved = !!pair && approvedPairIds.includes(pair.pairId);
+  const [approvedTokensByPairId, setApprovedTokensByPairId] = useState<Record<number, string>>({});
+  const { mutate: approve, isPending: isApproving } = useApproveSmartDcaToken();
+  const approvedTokens = pair && approvedTokensByPairId[pair.pairId];
+  const isApproved =
+    !!approvedTokens && new BigNumber(approvedTokens).isGreaterThanOrEqualTo(amountTokens);
 
   const amountText = formatSmartDcaTokens({
     value: amountTokens,
@@ -65,18 +67,26 @@ export const useSmartDcaTransactionCta = ({
       : t('smartDca.cta.topUp', { amount: amountText });
   };
 
-  const handleClick = async () => {
+  const handleClick = () => {
     if (!pair) {
       return;
     }
 
-    if (!isApproved) {
-      await approve({ pairId: pair.pairId, amountTokens });
-      setApprovedPairIds(ids => [...ids, pair.pairId]);
+    if (isApproved) {
+      onSubmit();
       return;
     }
 
-    await onSubmit();
+    approve(
+      { pairId: pair.pairId, amountTokens },
+      {
+        onSuccess: () =>
+          setApprovedTokensByPairId(approved => ({
+            ...approved,
+            [pair.pairId]: amountTokens.toFixed(),
+          })),
+      },
+    );
   };
 
   return {

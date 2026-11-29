@@ -1,3 +1,4 @@
+import { cn } from '@venusprotocol/ui';
 import { useState } from 'react';
 
 import { ButtonGroup, InfoIcon } from 'components';
@@ -69,7 +70,10 @@ export const PlansSummary: React.FC<PlansSummaryProps> = ({ summary }) => {
             />
           </>
         }
-        valueClassName={isNegative ? 'text-danger' : 'text-success'}
+        valueClassName={cn(
+          isNegative && 'text-danger',
+          !isNegative && !!totalCents && 'text-success',
+        )}
         value={
           <span className="inline-flex items-center gap-1.5">
             {formatSmartDcaCents({ value: totalCents, sign: true })}

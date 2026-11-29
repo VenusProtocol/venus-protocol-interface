@@ -50,9 +50,12 @@ export const EarnedValue: React.FC<EarnedValueProps> = ({ totalCents, rows, clas
 
   return (
     <Tooltip className={cn('w-fit', className)} content={content}>
-      <span className="cursor-help whitespace-nowrap font-semibold text-success underline decoration-dotted underline-offset-4">
+      <button
+        type="button"
+        className="cursor-help border-0 bg-transparent p-0 whitespace-nowrap font-semibold text-success underline decoration-dotted underline-offset-4"
+      >
         {formatSmartDcaCents({ value: totalCents, sign: true })}
-      </span>
+      </button>
     </Tooltip>
   );
 };

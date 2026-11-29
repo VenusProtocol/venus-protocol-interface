@@ -4,7 +4,11 @@ import type BigNumber from 'bignumber.js';
 import { Select, type SelectOption, TextField, TokenIcon } from 'components';
 import { useTranslation } from 'libs/translations';
 import type { SmartDcaPair } from 'types';
-import { formatPercentageToReadableValue, formatSmartDcaTokens } from 'utilities';
+import {
+  formatPercentageToReadableValue,
+  formatSmartDcaTokens,
+  sanitizeSmartDcaAmount,
+} from 'utilities';
 
 export interface AmountFieldProps {
   id: string;
@@ -74,7 +78,9 @@ export const AmountField: React.FC<AmountFieldProps> = ({
       disabled={disabled}
       hasError={hasError}
       inputClassName="text-xl"
-      onChange={event => onChange(event.currentTarget.value.replace(/[^0-9.]/g, ''))}
+      onChange={event =>
+        onChange(sanitizeSmartDcaAmount(event.currentTarget.value, pair.stableToken.decimals))
+      }
       topRightAdornment={
         balanceTokens ? (
           <span className="text-xs text-secondary">
