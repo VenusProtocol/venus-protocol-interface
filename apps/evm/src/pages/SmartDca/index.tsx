@@ -7,7 +7,7 @@ import { useGetSmartDcaPairs, useGetSmartDcaPlans } from 'clients/api';
 import { ErrorState } from 'components';
 import { NewDcaPlanModal, type NewDcaPlanModalValues } from 'containers/NewDcaPlanModal';
 import { useTranslation } from 'libs/translations';
-import { useAccountAddress } from 'libs/wallet';
+import { useAccountAddress, useAuthModal } from 'libs/wallet';
 import {
   type SmartDcaAssetGroup,
   type SmartDcaPairGroup,
@@ -27,6 +27,7 @@ const HIGHLIGHT_DURATION_MS = 1600;
 const SmartDca: React.FC = () => {
   const { t } = useTranslation();
   const { accountAddress } = useAccountAddress();
+  const { openAuthModal } = useAuthModal();
   const pairsQuery = useGetSmartDcaPairs();
   const plansQuery = useGetSmartDcaPlans({ accountAddress });
   const [newPlanValues, setNewPlanValues] = useState<NewDcaPlanModalValues>();
@@ -106,6 +107,11 @@ const SmartDca: React.FC = () => {
 
   const handleStartPlan = (assetAddress: string) => {
     const pair = pairs.find(item => item.assetToken.address === assetAddress);
+
+    if (!accountAddress) {
+      openAuthModal({});
+      return;
+    }
 
     if (pair) {
       setNewPlanValues({ pairId: pair.pairId });

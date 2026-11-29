@@ -14,6 +14,7 @@ import { useSmartDcaPlanForm } from 'containers/SmartDca/useSmartDcaPlanForm';
 import { useSmartDcaTransactionCta } from 'containers/SmartDca/useSmartDcaTransactionCta';
 import { useWalletBalance } from 'containers/SmartDca/useWalletBalance';
 import { useTranslation } from 'libs/translations';
+import { useAccountAddress, useAuthModal } from 'libs/wallet';
 import type { SmartDcaConfig, SmartDcaPair } from 'types';
 import { formatPercentageToReadableValue, formatSmartDcaCents } from 'utilities';
 
@@ -41,6 +42,8 @@ export const NewDcaPlanModal: React.FC<NewDcaPlanModalProps> = ({
   handleClose,
 }) => {
   const { t } = useTranslation();
+  const { accountAddress } = useAccountAddress();
+  const { openAuthModal } = useAuthModal();
   const [pairId, setPairId] = useState(initialValues.pairId);
   const [amount, setAmount] = useState(initialValues.amount ?? '');
   const [months, setMonths] = useState(initialValues.months ?? String(SMART_DCA_DEFAULT_MONTHS));
@@ -70,6 +73,33 @@ export const NewDcaPlanModal: React.FC<NewDcaPlanModalProps> = ({
         { onSuccess: () => setIsDone(true) },
       ),
   });
+
+  let footerButton = (
+    <Button
+      className="min-w-34 px-6"
+      loading={cta.isLoading}
+      disabled={cta.isDisabled}
+      onClick={cta.onClick}
+    >
+      {cta.label}
+    </Button>
+  );
+
+  if (!accountAddress) {
+    footerButton = (
+      <Button className="min-w-34 px-6" onClick={() => openAuthModal({})}>
+        {t('connectWallet.connectButton')}
+      </Button>
+    );
+  }
+
+  if (isDone) {
+    footerButton = (
+      <Button className="min-w-34 px-6" onClick={handleClose}>
+        {t('smartDca.cta.viewMyPlans')}
+      </Button>
+    );
+  }
 
   return (
     <Modal
@@ -150,20 +180,7 @@ export const NewDcaPlanModal: React.FC<NewDcaPlanModalProps> = ({
       <div className="flex flex-col gap-3 border-t border-subtle px-4 py-4 sm:flex-row sm:items-center sm:justify-end sm:px-6">
         {config.isPaused && <PausedNotice className="sm:mr-auto" />}
 
-        {isDone ? (
-          <Button className="min-w-34 px-6" onClick={handleClose}>
-            {t('smartDca.cta.viewMyPlans')}
-          </Button>
-        ) : (
-          <Button
-            className="min-w-34 px-6"
-            loading={cta.isLoading}
-            disabled={cta.isDisabled}
-            onClick={cta.onClick}
-          >
-            {cta.label}
-          </Button>
-        )}
+        {footerButton}
       </div>
     </Modal>
   );

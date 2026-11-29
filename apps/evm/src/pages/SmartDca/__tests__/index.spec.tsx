@@ -3,6 +3,7 @@ import type { Mock } from 'vitest';
 
 import fakeAccountAddress from '__mocks__/models/address';
 import { useGetSmartDcaPairs, useGetSmartDcaPlans } from 'clients/api';
+import { useAuthModal } from 'libs/wallet';
 import { getSmartDcaMockData } from 'testUtils/getSmartDcaMockData';
 import { renderComponent } from 'testUtils/render';
 
@@ -49,5 +50,21 @@ describe('SmartDca page', () => {
     expect(screen.getByRole('heading', { name: 'Your plans' })).toBeInTheDocument();
     expect(screen.getByText('Total deposited')).toBeInTheDocument();
     expect(screen.getAllByRole('button', { name: 'Add plan' }).length).toBeGreaterThan(0);
+  });
+
+  it('asks a disconnected user to connect before starting a plan', () => {
+    const openAuthModalMock = vi.fn();
+
+    (useAuthModal as Mock).mockImplementation(() => ({
+      isAuthModalOpen: false,
+      openAuthModal: openAuthModalMock,
+      closeAuthModal: vi.fn(),
+    }));
+
+    renderComponent(<SmartDca />);
+    fireEvent.click(screen.getAllByRole('button', { name: 'Start plan' })[0]);
+
+    expect(openAuthModalMock).toHaveBeenCalledTimes(1);
+    expect(screen.queryByText(/New .* plan/)).not.toBeInTheDocument();
   });
 });
