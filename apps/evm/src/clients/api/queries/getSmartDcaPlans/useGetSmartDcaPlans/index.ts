@@ -1,4 +1,4 @@
-import { type QueryObserverOptions, useQuery } from '@tanstack/react-query';
+import { type QueryObserverOptions, keepPreviousData, useQuery } from '@tanstack/react-query';
 import type { Address } from 'viem';
 
 import FunctionKey from 'constants/functionKey';
@@ -10,7 +10,7 @@ import { useGetSmartDcaPairs } from '../../getSmartDcaPairs/useGetSmartDcaPairs'
 
 export type UseGetSmartDcaPlansQueryKey = [
   FunctionKey.GET_SMART_DCA_PLANS,
-  { chainId: ChainId; accountAddress?: Address },
+  { chainId: ChainId; accountAddress?: Address; pairsUpdatedAt: number },
 ];
 
 type Options = QueryObserverOptions<
@@ -30,12 +30,13 @@ export const useGetSmartDcaPlans = (
   options?: Partial<Options>,
 ) => {
   const { chainId } = useChainId();
-  const { data: getSmartDcaPairsData } = useGetSmartDcaPairs();
+  const { data: getSmartDcaPairsData, dataUpdatedAt: pairsUpdatedAt } = useGetSmartDcaPairs();
   const pairs = getSmartDcaPairsData?.pairs;
 
   return useQuery({
-    queryKey: [FunctionKey.GET_SMART_DCA_PLANS, { chainId, accountAddress }],
+    queryKey: [FunctionKey.GET_SMART_DCA_PLANS, { chainId, accountAddress, pairsUpdatedAt }],
     queryFn: () => getSmartDcaPlans({ pairs: pairs ?? [] }),
+    placeholderData: keepPreviousData,
     ...options,
     enabled: (options?.enabled === undefined || options?.enabled) && !!accountAddress && !!pairs,
   });
