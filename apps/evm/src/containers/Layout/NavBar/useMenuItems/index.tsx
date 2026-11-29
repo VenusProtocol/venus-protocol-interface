@@ -23,6 +23,7 @@ export const useMenuItems = () => {
   const primeLeaderboardEnabled = useIsFeatureEnabled({ name: 'primeLeaderboard' });
   const liquidityHubEnabled = useIsFeatureEnabled({ name: 'liquidityHub' });
   const spokeEnabled = useIsFeatureEnabled({ name: 'spoke' });
+  const smartDcaEnabled = useIsFeatureEnabled({ name: 'smartDca' });
   const { marketsPagePath } = useGetMarketsPagePath();
 
   const { data: getLiquidityHubsData } = useGetLiquidityHubs({ accountAddress });
@@ -103,6 +104,14 @@ export const useMenuItems = () => {
     menu.push(borrowSubMenu, {
       to: routes.vaults.path,
       label: t('layout.menu.vaults.label'),
+    });
+  }
+
+  if (smartDcaEnabled) {
+    menu.push({
+      to: routes.smartDca.path,
+      label: t('layout.menu.smartDca.label'),
+      tagLabel: t('layout.menu.new'),
     });
   }
 

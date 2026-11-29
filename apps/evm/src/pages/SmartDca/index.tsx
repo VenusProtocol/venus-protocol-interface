@@ -1,0 +1,168 @@
+import { Spinner } from '@venusprotocol/ui';
+import BigNumber from 'bignumber.js';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { useSearchParams } from 'react-router';
+
+import { useGetSmartDcaPairs, useGetSmartDcaPlans } from 'clients/api';
+import { ErrorState } from 'components';
+import { NewDcaPlanModal, type NewDcaPlanModalValues } from 'containers/NewDcaPlanModal';
+import { useTranslation } from 'libs/translations';
+import { useAccountAddress } from 'libs/wallet';
+import {
+  type SmartDcaAssetGroup,
+  type SmartDcaPairGroup,
+  groupSmartDcaPairsByAsset,
+  groupSmartDcaPlansByAsset,
+} from 'utilities';
+
+import { HowItWorks } from './HowItWorks';
+import { PageHero } from './PageHero';
+import { PlanPreview } from './PlanPreview';
+import { getAssetKey } from './PlansTable/getAssetKey';
+import { StartPlanSection } from './StartPlanSection';
+import { YourPlans } from './YourPlans';
+
+const HIGHLIGHT_DURATION_MS = 1600;
+
+const SmartDca: React.FC = () => {
+  const { t } = useTranslation();
+  const { accountAddress } = useAccountAddress();
+  const pairsQuery = useGetSmartDcaPairs();
+  const plansQuery = useGetSmartDcaPlans({ accountAddress });
+  const [newPlanValues, setNewPlanValues] = useState<NewDcaPlanModalValues>();
+  const [openAssetKeys, setOpenAssetKeys] = useState<string[]>();
+  const [highlightedAssetKey, setHighlightedAssetKey] = useState<string>();
+  const highlightTimeoutRef = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const [searchParams] = useSearchParams();
+  const linkedAssetKey = searchParams.get('asset')?.toLowerCase();
+
+  const pairs = pairsQuery.data?.pairs ?? [];
+  const config = pairsQuery.data?.config;
+  const plans = plansQuery.data?.plans ?? [];
+  const groups = groupSmartDcaPlansByAsset(plans);
+  const hasPlans = plans.length > 0;
+  const isPaused = !!config?.isPaused;
+  const firstAssetKey = groups[0] && getAssetKey(groups[0]);
+  const currentOpenAssetKeys = openAssetKeys ?? (firstAssetKey ? [firstAssetKey] : []);
+
+  const showAsset = useCallback((assetKey: string) => {
+    setOpenAssetKeys(keys => [...new Set([...(keys ?? []), assetKey])]);
+    setHighlightedAssetKey(assetKey);
+    clearTimeout(highlightTimeoutRef.current);
+    highlightTimeoutRef.current = setTimeout(
+      () => setHighlightedAssetKey(undefined),
+      HIGHLIGHT_DURATION_MS,
+    );
+
+    requestAnimationFrame(() => {
+      const footer = document.getElementById(`smart-dca-${assetKey}`);
+      const target = footer?.closest('tr')?.previousElementSibling ?? footer?.parentElement;
+
+      target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }, []);
+
+  const hasPlansData = !!plansQuery.data;
+
+  useEffect(() => {
+    if (firstAssetKey) {
+      setOpenAssetKeys(keys => keys ?? [firstAssetKey]);
+    }
+  }, [firstAssetKey]);
+
+  useEffect(() => {
+    if (linkedAssetKey && hasPlansData) {
+      showAsset(linkedAssetKey);
+    }
+  }, [linkedAssetKey, hasPlansData, showAsset]);
+
+  if (pairsQuery.isLoading) {
+    return <Spinner />;
+  }
+
+  if (pairsQuery.error || !config) {
+    return (
+      <ErrorState
+        button={{ label: t('errorState.buttonLabel'), onClick: () => pairsQuery.refetch() }}
+      />
+    );
+  }
+
+  const handleToggle = (assetKey: string) =>
+    setOpenAssetKeys(
+      currentOpenAssetKeys.includes(assetKey)
+        ? currentOpenAssetKeys.filter(key => key !== assetKey)
+        : [...currentOpenAssetKeys, assetKey],
+    );
+
+  const handleShowPlans = (group: SmartDcaPairGroup) =>
+    showAsset(group.assetToken.address.toLowerCase());
+
+  const handleStartPlan = (assetAddress: string) => {
+    const pair = pairs.find(item => item.assetToken.address === assetAddress);
+
+    if (pair) {
+      setNewPlanValues({ pairId: pair.pairId });
+    }
+  };
+
+  const getActivePlanCount = (group: SmartDcaPairGroup) =>
+    plans.filter(
+      plan =>
+        plan.status === 'active' &&
+        plan.pair.assetToken.address.toLowerCase() === group.assetToken.address.toLowerCase(),
+    ).length;
+
+  const stableApys = groupSmartDcaPairsByAsset(pairs).flatMap(
+    group => group.maxStableApyPercentage ?? [],
+  );
+  const maxStableApyPercentage = stableApys.length > 0 ? BigNumber.max(...stableApys) : undefined;
+
+  return (
+    <div className="space-y-5 sm:space-y-12">
+      <PageHero />
+
+      {hasPlans && plansQuery.data ? (
+        <YourPlans
+          summary={plansQuery.data.summary}
+          groups={groups}
+          pairs={pairs}
+          isPaused={isPaused}
+          openAssetKeys={currentOpenAssetKeys}
+          highlightedAssetKey={highlightedAssetKey}
+          onToggle={handleToggle}
+          onAddPlan={(group: SmartDcaAssetGroup) => handleStartPlan(group.assetToken.address)}
+          onManage={() => undefined}
+        />
+      ) : (
+        <>
+          <PlanPreview pairs={pairs} config={config} onStart={setNewPlanValues} />
+          <HowItWorks
+            buyDate={pairs[0]?.nextBuyDate}
+            maxStableApyPercentage={maxStableApyPercentage}
+          />
+        </>
+      )}
+
+      <StartPlanSection
+        pairs={pairs}
+        isPaused={isPaused}
+        getActivePlanCount={getActivePlanCount}
+        onShowPlans={handleShowPlans}
+        onStartPlan={group => handleStartPlan(group.assetToken.address)}
+      />
+
+      {!!newPlanValues && (
+        <NewDcaPlanModal
+          isOpen
+          pairs={pairs}
+          config={config}
+          initialValues={newPlanValues}
+          handleClose={() => setNewPlanValues(undefined)}
+        />
+      )}
+    </div>
+  );
+};
+
+export default SmartDca;

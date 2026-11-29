@@ -1,0 +1,116 @@
+import { TertiaryButton, cn } from '@venusprotocol/ui';
+
+import { Icon, type TableColumn, TokenIconWithSymbol } from 'components';
+import { useTranslation } from 'libs/translations';
+import {
+  type SmartDcaPairGroup,
+  formatPercentageToReadableValue,
+  formatSmartDcaCents,
+} from 'utilities';
+
+import { StableIcons } from '../../PlansTable/StableIcons';
+
+export interface UseColumnsInput {
+  isPaused: boolean;
+  getActivePlanCount: (group: SmartDcaPairGroup) => number;
+  onShowPlans: (group: SmartDcaPairGroup) => void;
+  onStartPlan: (group: SmartDcaPairGroup) => void;
+}
+
+export const useColumns = ({
+  isPaused,
+  getActivePlanCount,
+  onShowPlans,
+  onStartPlan,
+}: UseColumnsInput) => {
+  const { t } = useTranslation();
+
+  const columns: TableColumn<SmartDcaPairGroup>[] = [
+    {
+      key: 'asset',
+      label: t('smartDca.columns.asset'),
+      selectOptionLabel: t('smartDca.columns.asset'),
+      renderCell: group => <TokenIconWithSymbol token={group.assetToken} size="lg" />,
+    },
+    {
+      key: 'price',
+      label: t('smartDca.columns.price'),
+      selectOptionLabel: t('smartDca.columns.price'),
+      renderCell: group => formatSmartDcaCents({ value: group.assetPriceCents }),
+    },
+    {
+      key: 'assetApy',
+      label: t('smartDca.columns.assetApy'),
+      selectOptionLabel: t('smartDca.columns.assetApy'),
+      renderCell: group => (
+        <span className="text-success">
+          {formatPercentageToReadableValue(group.assetApyPercentage)}
+        </span>
+      ),
+    },
+    {
+      key: 'waitingApy',
+      label: t('smartDca.columns.waitingApy'),
+      selectOptionLabel: t('smartDca.columns.waitingApy'),
+      renderCell: group => (
+        <span className="text-success">
+          {t('smartDca.upTo', {
+            apy: formatPercentageToReadableValue(group.maxStableApyPercentage),
+          })}
+        </span>
+      ),
+    },
+    {
+      key: 'payWith',
+      label: t('smartDca.columns.payWith'),
+      selectOptionLabel: t('smartDca.columns.payWith'),
+      renderCell: group => (
+        <StableIcons
+          className="[&_img]:size-5"
+          tokens={group.pairs.map(pair => pair.stableToken)}
+        />
+      ),
+    },
+    {
+      key: 'yourPlans',
+      label: t('smartDca.columns.yourPlans'),
+      selectOptionLabel: t('smartDca.columns.yourPlans'),
+      renderCell: group => {
+        const count = getActivePlanCount(group);
+
+        if (count === 0) {
+          return <span className="text-secondary">—</span>;
+        }
+
+        return (
+          <button
+            type="button"
+            className="inline-flex cursor-pointer items-center gap-1 text-sm font-semibold text-brand hover:text-brand-hover"
+            onClick={() => onShowPlans(group)}
+          >
+            {t('smartDca.pairs.activePlans', { count })}
+            <Icon name="arrowUpFull" className={cn('size-3.5 text-inherit')} />
+          </button>
+        );
+      },
+    },
+    {
+      key: 'action',
+      label: <span className="sr-only">{t('smartDca.columns.actions')}</span>,
+      selectOptionLabel: t('smartDca.columns.actions'),
+      align: 'right',
+      renderCell: group => (
+        <TertiaryButton
+          size="sm"
+          className="min-w-30 max-md:w-full"
+          disabled={isPaused}
+          onClick={() => onStartPlan(group)}
+        >
+          {t('smartDca.pairs.startPlan')}
+        </TertiaryButton>
+      ),
+    },
+  ];
+
+  return columns;
+};
