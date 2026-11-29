@@ -32,9 +32,13 @@ export const ManageDcaPlanModal: React.FC<ManageDcaPlanModalProps> = ({
   const { t } = useTranslation();
   const { accountAddress } = useAccountAddress();
   const { data, error, refetch } = useGetSmartDcaPlan({ accountAddress, planId });
-  const lastPlanRef = useRef<SmartDcaPlan>(undefined);
-  lastPlanRef.current = data?.plan ?? lastPlanRef.current;
-  const plan = lastPlanRef.current;
+  const lastPlanRef = useRef<{ accountAddress?: string; plan?: SmartDcaPlan }>({});
+
+  if (data?.plan || lastPlanRef.current.accountAddress !== accountAddress) {
+    lastPlanRef.current = { accountAddress, plan: data?.plan };
+  }
+
+  const { plan } = lastPlanRef.current;
 
   if (!plan) {
     return (
