@@ -1,4 +1,3 @@
-# Publishes chains from main and tags each release.
 name: Release
 
 on:
@@ -36,7 +35,6 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
-      # Version comes from the latest chains-v* tag.
       - id: check
         name: Decide release
         env:
@@ -69,7 +67,6 @@ jobs:
             local sha
             npm view "$NAME@$1" gitHead 2>/dev/null || true
           }
-          # Largest label across unreleased PRs wins.
           bump_level() {
             local sha pr prs labels minor major minor_any=0 major_any=0 commits
             commits=$(git rev-list --first-parent "$1..$GITHUB_SHA") || { echo "::error::Could not list commits" >&2; return 1; }
@@ -100,7 +97,6 @@ jobs:
 
           BASE=${LAST#chains-v}
           BASE_SHA=$(git rev-list -n 1 "$LAST")
-          # Tag the commit npm records as source first.
           FIX_TAG=""
           FIX_SHA=""
           while :; do
@@ -185,7 +181,6 @@ jobs:
             packages/chains/README.md
             packages/chains/build/
 
-  # Publish job needs only the id-token.
   publish:
     needs: [check, build]
     if: needs.check.outputs.release == 'true' && github.ref == 'refs/heads/main'
