@@ -156,7 +156,7 @@ jobs:
           cache: "yarn"
 
       - name: Install dependencies
-        run: yarn install --immutable
+        run: yarn install --immutable --mode=skip-build
 
       - name: Run tests
         run: yarn test --coverage
@@ -209,9 +209,16 @@ jobs:
       - name: Install npm with trusted publishing support
         run: npm install -g npm@11.5.1 # https://docs.npmjs.com/trusted-publishers
 
+      - name: Check artifact version
+        working-directory: packages/chains
+        env:
+          VERSION: ${{ needs.check.outputs.version }}
+        run: |
+          node -e 'const p = require("./package.json"); if (p.version !== process.env.VERSION) { console.error("version mismatch"); process.exit(1) }'
+
       - name: Publish
         working-directory: packages/chains
-        run: npm publish
+        run: npm publish --ignore-scripts
 
   tag:
     needs: [check, publish]
