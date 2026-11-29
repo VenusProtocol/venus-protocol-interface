@@ -1,0 +1,124 @@
+import { useState } from 'react';
+
+import { Pagination, Table, type TableColumn } from 'components';
+import { useTranslation } from 'libs/translations';
+import { useChainId } from 'libs/wallet';
+import type { SmartDcaBuy, SmartDcaPlan } from 'types';
+import { formatSmartDcaDate, formatSmartDcaTokens, generateExplorerUrl } from 'utilities';
+
+export interface HistoryTableProps {
+  plan: SmartDcaPlan;
+}
+
+const ITEMS_PER_PAGE = 4;
+
+export const HistoryTable: React.FC<HistoryTableProps> = ({ plan }) => {
+  const { t } = useTranslation();
+  const { chainId } = useChainId();
+  const [pageIndex, setPageIndex] = useState(0);
+  const { stableToken, assetToken } = plan.pair;
+
+  const doneBuys = plan.buys
+    .filter(buy => buy.status === 'done')
+    .sort((a, b) => b.date.getTime() - a.date.getTime());
+  const pageBuys = doneBuys.slice(pageIndex * ITEMS_PER_PAGE, (pageIndex + 1) * ITEMS_PER_PAGE);
+
+  const columns: TableColumn<SmartDcaBuy>[] = [
+    {
+      key: 'date',
+      label: t('smartDca.history.date'),
+      selectOptionLabel: t('smartDca.history.date'),
+      renderCell: buy => (
+        <span className="whitespace-nowrap">{formatSmartDcaDate(buy.date, 'fullDate')}</span>
+      ),
+    },
+    {
+      key: 'spent',
+      label: <span className="max-sm:hidden">{t('smartDca.history.spent')}</span>,
+      selectOptionLabel: t('smartDca.history.spent'),
+      renderCell: buy => (
+        <span className="whitespace-nowrap max-sm:hidden">
+          {formatSmartDcaTokens({
+            value: buy.spentTokens,
+            token: stableToken,
+            isStable: true,
+          })}
+        </span>
+      ),
+    },
+    {
+      key: 'fee',
+      label: <span className="max-sm:hidden">{t('smartDca.history.fee')}</span>,
+      selectOptionLabel: t('smartDca.history.fee'),
+      renderCell: buy => (
+        <span className="whitespace-nowrap max-sm:hidden">
+          {formatSmartDcaTokens({
+            value: buy.feeTokens,
+            token: stableToken,
+            isStable: true,
+          })}
+        </span>
+      ),
+    },
+    {
+      key: 'bought',
+      label: t('smartDca.history.bought'),
+      selectOptionLabel: t('smartDca.history.bought'),
+      renderCell: buy => (
+        <span className="whitespace-nowrap">
+          {`+${formatSmartDcaTokens({ value: buy.boughtTokens, token: assetToken })}`}
+        </span>
+      ),
+    },
+    {
+      key: 'price',
+      label: t('smartDca.history.price'),
+      selectOptionLabel: t('smartDca.history.price'),
+      align: 'right',
+      renderCell: buy => (
+        <span className="whitespace-nowrap">
+          {formatSmartDcaTokens({ value: buy.priceTokens, token: stableToken, isStable: true })}
+        </span>
+      ),
+    },
+  ];
+
+  return (
+    <div className="flex flex-col gap-1">
+      <h3 className="text-base font-semibold">{t('smartDca.history.title')}</h3>
+
+      {doneBuys.length === 0 ? (
+        <p className="py-3 text-sm text-secondary">
+          {t('smartDca.history.empty', {
+            date: plan.nextBuyDate ? formatSmartDcaDate(plan.nextBuyDate, 'shortDate') : '—',
+          })}
+        </p>
+      ) : (
+        <>
+          <Table
+            columns={columns}
+            data={pageBuys}
+            rowKeyExtractor={buy => `${buy.buyIndex}`}
+            size="compact"
+            className="border-0 bg-transparent p-0 shadow-none before:hidden [&_td]:px-3 [&_th]:px-3"
+            tableLayout="auto"
+            rowOnClick={(_event, buy) =>
+              buy.txHash &&
+              window.open(
+                generateExplorerUrl({ hash: buy.txHash, urlType: 'tx', chainId }),
+                '_blank',
+                'noopener,noreferrer',
+              )
+            }
+          />
+
+          <Pagination
+            itemsCount={doneBuys.length}
+            itemsPerPageCount={ITEMS_PER_PAGE}
+            onChange={setPageIndex}
+          />
+        </>
+      )}
+    </div>
+  );
+};

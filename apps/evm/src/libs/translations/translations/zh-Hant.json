@@ -2061,6 +2061,15 @@
       "youBuy": "TRANSLATION NEEDED",
       "youDeposit": "TRANSLATION NEEDED"
     },
+    "history": {
+      "bought": "TRANSLATION NEEDED",
+      "date": "TRANSLATION NEEDED",
+      "empty": "TRANSLATION NEEDED",
+      "fee": "TRANSLATION NEEDED",
+      "price": "TRANSLATION NEEDED",
+      "spent": "TRANSLATION NEEDED",
+      "title": "TRANSLATION NEEDED"
+    },
     "howItWorks": {
       "buyDescription": "TRANSLATION NEEDED",
       "buyMonthlyDescription": "TRANSLATION NEEDED",
@@ -2071,6 +2080,36 @@
       "earnDescription": "TRANSLATION NEEDED",
       "earnTitle": "TRANSLATION NEEDED",
       "title": "TRANSLATION NEEDED"
+    },
+    "manage": {
+      "active": "TRANSLATION NEEDED",
+      "allBuysDone": "TRANSLATION NEEDED",
+      "back": "TRANSLATION NEEDED",
+      "backToPlans": "TRANSLATION NEEDED",
+      "cancelConfirm": "TRANSLATION NEEDED",
+      "cancelled": "TRANSLATION NEEDED",
+      "cancelling": "TRANSLATION NEEDED",
+      "cancelPlan": "TRANSLATION NEEDED",
+      "claimable": "TRANSLATION NEEDED",
+      "claimedToCore": "TRANSLATION NEEDED",
+      "claimedToWallet": "TRANSLATION NEEDED",
+      "claimToCore": "TRANSLATION NEEDED",
+      "claimToWallet": "TRANSLATION NEEDED",
+      "keepPlan": "TRANSLATION NEEDED",
+      "lockedTooltip": "TRANSLATION NEEDED",
+      "matured": "TRANSLATION NEEDED",
+      "notInBuy": "TRANSLATION NEEDED",
+      "pnl": "TRANSLATION NEEDED",
+      "spent": "TRANSLATION NEEDED",
+      "supplying": "TRANSLATION NEEDED",
+      "title": "TRANSLATION NEEDED",
+      "toCore": "TRANSLATION NEEDED",
+      "topUp": "TRANSLATION NEEDED",
+      "totalBought": "TRANSLATION NEEDED",
+      "toWallet": "TRANSLATION NEEDED",
+      "withdraw": "TRANSLATION NEEDED",
+      "withdrawable": "TRANSLATION NEEDED",
+      "withdrawing": "TRANSLATION NEEDED"
     },
     "newPlan": {
       "title": "TRANSLATION NEEDED"
@@ -2149,6 +2188,12 @@
       "executionFee": "TRANSLATION NEEDED",
       "maxSlippage": "TRANSLATION NEEDED",
       "topUpAndCancel": "TRANSLATION NEEDED"
+    },
+    "topUp": {
+      "label": "TRANSLATION NEEDED",
+      "minimumHint": "TRANSLATION NEEDED",
+      "nextBuy": "TRANSLATION NEEDED",
+      "remaining": "TRANSLATION NEEDED"
     },
     "upTo": "TRANSLATION NEEDED"
   },
