@@ -1507,3 +1507,18 @@ export const useWithdrawFromInstitutionalVault = vi.fn((options?: MutationObserv
     ...options,
   }),
 );
+
+export const useGetSmartDcaPairs = vi.fn(() => ({
+  isLoading: false,
+  data: undefined,
+}));
+
+export const useGetSmartDcaPlans = vi.fn(() => ({
+  isLoading: false,
+  data: undefined,
+}));
+
+export const useGetSmartDcaPlan = vi.fn(() => ({
+  isLoading: false,
+  data: undefined,
+}));

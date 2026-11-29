@@ -1174,3 +1174,91 @@ export type IosRisk =
       to: string;
     }
   | { status: 'unreadable' };
+
+export type SmartDcaPlanStatus = 'active' | 'matured';
+
+export type SmartDcaBuyStatus = 'done' | 'buying' | 'next' | 'scheduled';
+
+export interface SmartDcaConfig {
+  isPaused: boolean;
+  feeRatePercentage: BigNumber;
+  maxSlippagePercentage: BigNumber;
+  minBuys: number;
+  maxBuys: number;
+}
+
+export interface SmartDcaPair {
+  pairId: number;
+  stableToken: Token;
+  assetToken: Token;
+  stablePriceCents?: BigNumber;
+  assetPriceCents?: BigNumber;
+  stableApyPercentage?: BigNumber;
+  assetApyPercentage?: BigNumber;
+  minAmountPerBuyTokens: BigNumber;
+  isLocked: boolean;
+  nextBuyDate?: Date;
+  newPlanFirstBuyDate?: Date;
+  userActivePlanCount: number;
+}
+
+export interface SmartDcaBuy {
+  buyIndex: number;
+  date: Date;
+  status: SmartDcaBuyStatus;
+  spentTokens?: BigNumber;
+  feeTokens?: BigNumber;
+  boughtTokens?: BigNumber;
+  priceTokens?: BigNumber;
+  txHash?: string;
+}
+
+export interface SmartDcaPlan {
+  planId: string;
+  pair: SmartDcaPair;
+  status: SmartDcaPlanStatus;
+  isInCurrentRound: boolean;
+  isBuying: boolean;
+  totalBuys: number;
+  completedBuys: number;
+  buysLeft: number;
+  depositedTokens: BigNumber;
+  depositedCents?: BigNumber;
+  waitingTokens: BigNumber;
+  waitingCents?: BigNumber;
+  nextBuyDate?: Date;
+  nextBuyTokens: BigNumber;
+  nextBuyCents?: BigNumber;
+  holdingTokens: BigNumber;
+  holdingCents?: BigNumber;
+  withdrawnTokens?: BigNumber;
+  avgCostTokens?: BigNumber;
+  avgCostCents?: BigNumber;
+  earnedAssetTokens?: BigNumber;
+  earnedAssetCents?: BigNumber;
+  earnedStableTokens: BigNumber;
+  earnedStableCents?: BigNumber;
+  earnedCents?: BigNumber;
+  pnlCents?: BigNumber;
+  totalSpentTokens: BigNumber;
+  totalBoughtTokens: BigNumber;
+  lastBuyDate?: Date;
+  buys: SmartDcaBuy[];
+}
+
+export interface SmartDcaPlansSummary {
+  depositedCents?: BigNumber;
+  holdingsCents?: BigNumber;
+  holdingsApyPercentage?: BigNumber;
+  holdingsEarnedCents?: BigNumber;
+  waitingCents?: BigNumber;
+  waitingApyPercentage?: BigNumber;
+  waitingEarnedCents?: BigNumber;
+  earnedCents?: BigNumber;
+  pnlCents?: BigNumber;
+  pnlPercentage?: BigNumber;
+  nextBuyDate?: Date;
+  nextBuyTotalCents?: BigNumber;
+}
+
+export type SmartDcaNextBuyState = 'scheduled' | 'buying' | 'completed' | 'paused';
