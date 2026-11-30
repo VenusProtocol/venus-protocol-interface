@@ -33,7 +33,7 @@ export const ProgressLine: React.FC<ProgressLineProps> = ({ plan, isPaused }) =>
     </span>
   );
 
-  const separator = <span aria-hidden className="h-3.5 border-l border-default" />;
+  const separator = <span aria-hidden className="h-3.5 border-l border-default max-sm:hidden" />;
 
   return (
     <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
