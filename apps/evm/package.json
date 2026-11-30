@@ -14,7 +14,7 @@
     "extract-translations": "yarn i18next",
     "generate-contracts": "rimraf src/libs/contracts/generated && tsx src/libs/contracts/scripts/generateContractRecords/index.ts",
     "generate-pancake-swap-tokens": "tsx src/libs/tokens/scripts/generatePancakeSwapTokenRecords/index.ts",
-    "generate-version-files": "tsx src/scripts/generatePublicVersionFile.ts && yarn biome format --vcs-use-ignore-file=false --write public/version.json",
+    "generate-version-files": "tsx src/scripts/generatePublicVersionFile.ts && yarn biome format --vcs-use-ignore-file=false --write public/version.json src/constants/version.ts",
     "generate": "npm-run-all --parallel generate-version-files generate-contracts generate-pancake-swap-tokens",
     "storybook": "storybook dev -p 6006",
     "storybook:build": "storybook build"
