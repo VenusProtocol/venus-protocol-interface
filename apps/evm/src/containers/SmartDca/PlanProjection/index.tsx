@@ -82,7 +82,7 @@ export const PlanProjection: React.FC<PlanProjectionProps> = ({
               </b>
             </span>
 
-            <span aria-hidden className="h-3.5 border-l border-default" />
+            <span aria-hidden className="h-3.5 border-l border-default max-sm:hidden" />
 
             <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
               <Icon name="convert" className="size-3.5 text-brand" />
