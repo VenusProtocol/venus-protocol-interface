@@ -23,6 +23,7 @@ import { StartPlanSection } from './StartPlanSection';
 import { YourPlans } from './YourPlans';
 
 const HIGHLIGHT_DURATION_MS = 1600;
+const GROUP_EXPAND_DURATION_MS = 300;
 
 const SmartDca: React.FC = () => {
   const { t } = useTranslation();
@@ -34,6 +35,7 @@ const SmartDca: React.FC = () => {
   const [openAssetKeys, setOpenAssetKeys] = useState<string[]>();
   const [highlightedAssetKey, setHighlightedAssetKey] = useState<string>();
   const highlightTimeoutRef = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const scrollTimeoutRef = useRef<ReturnType<typeof setTimeout>>(undefined);
   const [searchParams] = useSearchParams();
   const linkedAssetKey = searchParams.get('asset')?.toLowerCase();
 
@@ -55,19 +57,26 @@ const SmartDca: React.FC = () => {
       HIGHLIGHT_DURATION_MS,
     );
 
-    requestAnimationFrame(() => {
+    clearTimeout(scrollTimeoutRef.current);
+    scrollTimeoutRef.current = setTimeout(() => {
       const footer = [
         ...document.querySelectorAll<HTMLElement>(`[data-smart-dca-asset="${assetKey}"]`),
       ].find(element => element.offsetParent !== null);
       const target = footer?.closest('tr')?.previousElementSibling ?? footer?.parentElement;
 
       target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    });
+    }, GROUP_EXPAND_DURATION_MS);
   }, []);
 
   const hasPlansData = !!plansQuery.data;
 
-  useEffect(() => () => clearTimeout(highlightTimeoutRef.current), []);
+  useEffect(
+    () => () => {
+      clearTimeout(highlightTimeoutRef.current);
+      clearTimeout(scrollTimeoutRef.current);
+    },
+    [],
+  );
 
   useEffect(() => {
     if (firstAssetKey) {
