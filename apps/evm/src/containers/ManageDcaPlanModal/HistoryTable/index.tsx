@@ -37,6 +37,7 @@ export const HistoryTable: React.FC<HistoryTableProps> = ({ plan }) => {
             href={generateExplorerUrl({ hash: buy.txHash, urlType: 'tx', chainId })}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={event => event.stopPropagation()}
             className="whitespace-nowrap text-primary hover:text-brand"
           >
             {formatSmartDcaDate(buy.date, 'fullDate')}
