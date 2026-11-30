@@ -133,7 +133,7 @@ export const formatToSpokeAsset = ({
   const { isLiquiditySide, isInactive } = getMarketRole(apiMarket);
 
   const { supplyTokenDistributions, borrowTokenDistributions } = formatApiRewardDistributors({
-    apiRewardDistributors: apiMarket.rewardsDistributors,
+    apiRewardDistributors: apiMarket.rewardsDistributors ?? [],
     tokens,
     blocksPerDay: getBlockTimeByChainId({ chainId })?.blocksPerDay,
     currentBlockNumber,

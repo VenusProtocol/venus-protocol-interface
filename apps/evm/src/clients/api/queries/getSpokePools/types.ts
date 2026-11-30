@@ -36,7 +36,7 @@ export interface ApiSpokeMarket {
   supplyCapsMantissa: string;
   borrowCapsMantissa: string;
   pausedActionsBitmap: number;
-  rewardsDistributors: ApiRewardDistributor[];
+  rewardsDistributors?: ApiRewardDistributor[];
 }
 
 export type ApiLocalizedText = Record<string, string>;

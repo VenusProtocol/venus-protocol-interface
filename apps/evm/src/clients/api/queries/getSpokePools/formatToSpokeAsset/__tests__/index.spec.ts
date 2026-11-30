@@ -90,6 +90,13 @@ describe('formatToSpokeAsset', () => {
     expect(asset?.borrowTokenDistributions).toEqual([]);
   });
 
+  it('has no reward distributions when the market has no reward data', () => {
+    const asset = format({ rewardsDistributors: undefined }, usdc);
+
+    expect(asset?.supplyTokenDistributions).toEqual([]);
+    expect(asset?.borrowTokenDistributions).toEqual([]);
+  });
+
   it('carries a non-gated Merkl borrow campaign as an active borrow distribution', () => {
     const asset = format({ rewardsDistributors: [buildMerklBorrowReward()] }, usdc);
 
