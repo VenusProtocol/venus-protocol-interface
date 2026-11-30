@@ -47,10 +47,10 @@ export const HistoryTable: React.FC<HistoryTableProps> = ({ plan }) => {
     },
     {
       key: 'spent',
-      label: <span className="max-sm:hidden">{t('smartDca.history.spent')}</span>,
+      label: t('smartDca.history.spent'),
       selectOptionLabel: t('smartDca.history.spent'),
       renderCell: buy => (
-        <span className="whitespace-nowrap max-sm:hidden">
+        <span className="whitespace-nowrap">
           {formatSmartDcaTokens({
             value: buy.spentTokens,
             token: stableToken,
@@ -61,10 +61,10 @@ export const HistoryTable: React.FC<HistoryTableProps> = ({ plan }) => {
     },
     {
       key: 'fee',
-      label: <span className="max-sm:hidden">{t('smartDca.history.fee')}</span>,
+      label: t('smartDca.history.fee'),
       selectOptionLabel: t('smartDca.history.fee'),
       renderCell: buy => (
-        <span className="whitespace-nowrap max-sm:hidden">
+        <span className="whitespace-nowrap">
           {formatSmartDcaTokens({
             value: buy.feeTokens,
             token: stableToken,
@@ -115,7 +115,8 @@ export const HistoryTable: React.FC<HistoryTableProps> = ({ plan }) => {
             data={pageBuys}
             rowKeyExtractor={buy => `${buy.buyIndex}`}
             size="compact"
-            className="border-0 bg-transparent p-0 shadow-none before:hidden [&_td]:px-3 [&_th]:px-3"
+            breakpoint="sm"
+            className="sm:border-0 sm:bg-transparent sm:p-0 sm:shadow-none sm:before:hidden [&_td]:px-3 [&_th]:px-3"
             tableLayout="auto"
             rowOnClick={(_event, buy) =>
               buy.txHash &&
