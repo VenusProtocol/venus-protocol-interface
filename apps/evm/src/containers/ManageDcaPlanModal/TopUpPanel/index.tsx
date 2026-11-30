@@ -85,8 +85,10 @@ export const TopUpPanel: React.FC<TopUpPanelProps> = ({ plan, isPaused, onBack, 
       }),
       value: t('smartDca.approximately', {
         value: formatSmartDcaTokenChange({
-          fromTokens: plan.waitingTokens.dividedBy(plan.buysLeft || 1),
-          toTokens: nextWaitingTokens.dividedBy(plan.buysLeft || 1),
+          fromTokens: plan.nextBuyTokens,
+          toTokens: plan.nextBuyTokens.plus(
+            nextWaitingTokens.minus(plan.waitingTokens).dividedBy(plan.buysLeft || 1),
+          ),
           token: pair.stableToken,
           isChanged: isValid,
         }),

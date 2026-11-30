@@ -64,6 +64,21 @@ describe('ManageDcaPlanModal', () => {
     expect(screen.getByRole('button', { name: /^Withdraw$/ })).toBeEnabled();
   });
 
+  it('shows the same next buy amount in the top up summary', () => {
+    (useGetSmartDcaPlan as Mock).mockImplementation(() => ({
+      data: { plan: { ...plan, nextBuyTokens: new BigNumber(500) } },
+    }));
+
+    renderComponent(
+      <ManageDcaPlanModal isOpen planId={plan.planId} config={config} handleClose={vi.fn()} />,
+      { accountAddress: fakeAccountAddress },
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: 'Top up' }));
+
+    expect(screen.getAllByText(/≈ 500\.00 USDT/)).toHaveLength(2);
+  });
+
   it('disables every action while paused', () => {
     renderComponent(
       <ManageDcaPlanModal
