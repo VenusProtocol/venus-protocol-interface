@@ -2144,6 +2144,24 @@
     "viewOnChain": "Beyaz listeyi zincir üzerinde görüntüle"
   },
   "statsPage": {
+    "collateralDebtPairs": {
+      "columns": {
+        "attributedDebt": "Atfedilen borç",
+        "borrowed": "Borçlanılan",
+        "collateral": "Teminat",
+        "users": "Kullanıcılar"
+      },
+      "noData": "Henüz teminat ve borç verisi yok.",
+      "note": "Her borçlunun borcu, teminat değeri × teminat faktörü oranında teminatlarına bölünür.",
+      "title": "En iyi {{limit}} teminat–borç çifti",
+      "unavailable": "Teminat ve borç çiftleri alınamıyor."
+    },
+    "debtByBorrowedAsset": {
+      "asset": "Varlık",
+      "noData": "Henüz borç verisi yok.",
+      "title": "Borç alınan varlığa göre borç",
+      "unavailable": "Borç alınan varlığa göre borç alınamıyor."
+    },
     "eModeTable": {
       "columns": {
         "asset": "Varlık",
