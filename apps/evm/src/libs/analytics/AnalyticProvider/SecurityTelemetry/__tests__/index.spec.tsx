@@ -45,6 +45,21 @@ describe('SecurityTelemetry', () => {
     expect(getCapturedEvents('app_embedded_in_iframe')).toHaveLength(0);
   });
 
+  it('reports an iframe embedding with its ancestor origins', () => {
+    vi.spyOn(window, 'top', 'get').mockReturnValue({} as Window);
+    vi.spyOn(document, 'referrer', 'get').mockReturnValue('https://app.safe.global/apps/open');
+
+    renderComponent(<SecurityTelemetry />);
+
+    const embeddings = getCapturedEvents('app_embedded_in_iframe');
+
+    expect(embeddings).toHaveLength(1);
+    expect(embeddings[0][1]).toMatchObject({
+      ancestorOrigins: [],
+      referrerOrigin: 'https://app.safe.global',
+    });
+  });
+
   it('captures each distinct violation once with origins only', () => {
     renderComponent(<SecurityTelemetry />);
 
