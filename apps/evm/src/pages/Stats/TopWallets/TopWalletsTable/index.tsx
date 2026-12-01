@@ -1,6 +1,5 @@
 import { theme } from '@venusprotocol/ui';
 import { type RiskDashboardTopWalletsKind, useGetRiskDashboardTopWallets } from 'clients/api';
-import { useGetVTokens } from 'libs/tokens/hooks/useGetVTokens';
 import { useTranslation } from 'libs/translations';
 import { useMemo } from 'react';
 import {
@@ -14,8 +13,9 @@ import {
   YAxis,
 } from 'recharts';
 import { truncateAddress } from 'utilities';
-import { getAddress } from 'viem';
 import { ChartContent } from '../../ChartContent';
+import { useGetMarketTokens } from '../../useGetMarketTokens';
+import { useGetVaiMarketAddress } from '../../useGetVaiMarketAddress';
 import { useMarketColors } from '../../useMarketColors';
 import { TopWalletsTooltip } from './TopWalletsTooltip';
 import { buildChartData } from './buildChartData';
@@ -33,20 +33,21 @@ export interface TopWalletsTableProps {
 export const TopWalletsTable: React.FC<TopWalletsTableProps> = ({ kind, limit }) => {
   const { t } = useTranslation();
   const { data, isLoading, isError } = useGetRiskDashboardTopWallets({ kind, limit });
-  const vTokens = useGetVTokens();
+  const tokenByMarketAddress = useGetMarketTokens();
+  const vaiMarketAddress = useGetVaiMarketAddress();
 
   const marketMetaByAddress = useMemo(() => {
     const map: Record<string, MarketMeta> = {};
-    for (const vToken of vTokens) {
-      map[getAddress(vToken.address)] = {
-        symbol: vToken.underlyingToken.symbol,
-        iconSrc: vToken.underlyingToken.iconSrc,
-      };
+    for (const [marketAddress, token] of tokenByMarketAddress) {
+      map[marketAddress] = { symbol: token.symbol, iconSrc: token.iconSrc };
     }
     return map;
-  }, [vTokens]);
+  }, [tokenByMarketAddress]);
 
-  const chartData = useMemo(() => (data ? buildChartData(data.wallets) : []), [data]);
+  const chartData = useMemo(
+    () => (data ? buildChartData({ wallets: data.wallets, vaiMarketAddress }) : []),
+    [data, vaiMarketAddress],
+  );
 
   const yAxisDomain = useMemo(() => getYAxisDomain(chartData), [chartData]);
 
