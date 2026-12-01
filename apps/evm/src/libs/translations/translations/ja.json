@@ -2363,6 +2363,58 @@
         "unavailable": "ステーブルコインの合計を取得できません。"
       }
     },
+    "risk": {
+      "affectedWallets": {
+        "columns": {
+          "badDebt": "不良債権",
+          "collateral": "担保",
+          "criticalDrawdown": "臨界下落率",
+          "debt": "負債",
+          "healthFactor": "ヘルスファクター",
+          "healthFactorAtDrawdown": "下落時のヘルスファクター",
+          "wallet": "ウォレット"
+        },
+        "description": "現在は清算対象ではないものの、価格が{{drawdownPercentage}}%下落すると清算対象になるウォレット。担保、負債、不良債権はその下落時の値です。",
+        "noData": "この下落率で清算対象になるウォレットはありません。",
+        "title": "影響を受けるウォレット",
+        "unavailable": "影響を受けるウォレットを取得できません。"
+      },
+      "calculator": {
+        "assetClass": "資産クラス",
+        "atRiskWallets": "リスクのあるウォレット",
+        "description": "1つの資産クラスの価格を下げ、すべてのポジションへの影響を確認します。",
+        "eligibleWallets": "清算対象のウォレット",
+        "estimatedBadDebt": "推定不良債権",
+        "title": "下落率シミュレーター"
+      },
+      "collateralAtRisk": "リスクのある担保",
+      "collateralAtRiskSection": {
+        "description": "ステーブルコインを除くすべての資産の価格が同じ割合で下落したときの、ヘルスファクターが1.0〜1.2のウォレットの担保。",
+        "title": "下落率別のリスクのある担保"
+      },
+      "drawdown": "価格下落率",
+      "noData": "リスクデータはまだありません。",
+      "scenarios": {
+        "all": "すべての資産",
+        "bnb": "BNB",
+        "btc": "BTC",
+        "eth": "ETH",
+        "stablecoin": "ステーブルコイン"
+      },
+      "stablecoinDebtRisk": {
+        "collateral": "担保",
+        "description": "ステーブルコインとVAIの負債を、各借入者の担保ごとに配分したもの。清算間近とは、ヘルスファクターが1.0〜1.2であることを意味します。",
+        "donutTitle": "担保別のステーブルコイン負債",
+        "nearLiquidationDebt": "HF 1.0〜1.2の負債",
+        "nearLiquidationShare": "HF 1.0〜1.2の割合",
+        "nearLiquidationShareTitle": "担保別、HF 1.0〜1.2のステーブルコイン負債の割合",
+        "noData": "ステーブルコイン負債のデータはまだありません。",
+        "shareOfTotal": "全体に占める割合",
+        "stablecoinDebt": "ステーブルコイン負債",
+        "title": "ステーブルコイン負債リスク"
+      },
+      "unavailable": "リスクデータを取得できません。"
+    },
     "riskParametersTable": {
       "columns": {
         "asset": "資産",
@@ -2393,6 +2445,7 @@
       "markets": "マーケット",
       "overview": "概要",
       "rates": "金利",
+      "risk": "リスク",
       "wallets": "ウォレット"
     },
     "title": "Venus 統計",
