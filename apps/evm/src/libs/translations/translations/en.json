@@ -2226,15 +2226,18 @@
       "vsLastMonth": "vs last month"
     },
     "marketsTable": {
+      "activeMarkets": "Active Markets",
       "columns": {
         "asset": "Asset",
         "bnbDebt": "BNB Debt",
         "borrowApy": "Borrow APY",
         "borrowCap": "Borrow Cap",
         "borrowCapFilled": "Borrow Cap %",
+        "borrowers": "Borrowers",
         "liquidity": "Liquidity",
         "otherDebt": "Other Debt",
         "stablecoinDebt": "Stablecoin Debt",
+        "suppliers": "Suppliers",
         "supplyApy": "Supply APY",
         "supplyCap": "Supply Cap",
         "supplyCapFilled": "Supply Cap %",
@@ -2246,6 +2249,8 @@
         "utilization": "Utilization"
       },
       "noData": "No market snapshot yet.",
+      "noMatch": "No market matches your search.",
+      "searchPlaceholder": "Search by symbol",
       "title": "Markets",
       "unavailable": "Markets data unavailable."
     },

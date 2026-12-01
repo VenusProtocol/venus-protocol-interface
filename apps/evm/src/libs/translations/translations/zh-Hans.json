@@ -2224,15 +2224,18 @@
       "vsLastMonth": "较上月"
     },
     "marketsTable": {
+      "activeMarkets": "活跃市场",
       "columns": {
         "asset": "资产",
         "bnbDebt": "BNB 债务",
         "borrowApy": "借款 APY",
         "borrowCap": "借款上限",
         "borrowCapFilled": "借款上限 %",
+        "borrowers": "借款人数",
         "liquidity": "流动性",
         "otherDebt": "其他债务",
         "stablecoinDebt": "稳定币债务",
+        "suppliers": "存款人数",
         "supplyApy": "存款 APY",
         "supplyCap": "存款上限",
         "supplyCapFilled": "存款上限 %",
@@ -2244,6 +2247,8 @@
         "utilization": "利用率"
       },
       "noData": "暂无市场快照。",
+      "noMatch": "没有符合搜索条件的市场。",
+      "searchPlaceholder": "按代币符号搜索",
       "title": "市场",
       "unavailable": "市场数据暂不可用。"
     },

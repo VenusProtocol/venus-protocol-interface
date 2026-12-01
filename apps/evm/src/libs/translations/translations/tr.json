@@ -2226,15 +2226,18 @@
       "vsLastMonth": "geçen aya göre"
     },
     "marketsTable": {
+      "activeMarkets": "Aktif piyasalar",
       "columns": {
         "asset": "Varlık",
         "bnbDebt": "BNB borcu",
         "borrowApy": "Borç APY",
         "borrowCap": "Borç limiti",
         "borrowCapFilled": "Borç limiti %",
+        "borrowers": "Borçlular",
         "liquidity": "Likidite",
         "otherDebt": "Diğer borçlar",
         "stablecoinDebt": "Stablecoin borcu",
+        "suppliers": "Sağlayanlar",
         "supplyApy": "Arz APY",
         "supplyCap": "Arz limiti",
         "supplyCapFilled": "Arz limiti %",
@@ -2246,6 +2249,8 @@
         "utilization": "Kullanım oranı"
       },
       "noData": "Henüz piyasa verisi yok.",
+      "noMatch": "Aramanızla eşleşen piyasa yok.",
+      "searchPlaceholder": "Sembole göre ara",
       "title": "Piyasalar",
       "unavailable": "Piyasa verileri alınamıyor."
     },
