@@ -1036,6 +1036,21 @@
       "oneYear": "1Y",
       "thirtyDays": "30D",
       "threeMonths": "3M"
+    },
+    "stress": {
+      "chartTitle": "価格下落率別のストレス時不良債権",
+      "columns": {
+        "resource": "リソース",
+        "stressedBadDebt": "ストレス時不良債権",
+        "stressedEligibleDebt": "ストレス時清算対象負債"
+      },
+      "description": "価格が下落したときに清算対象となる借入者にさらされるハブ預入の部分。",
+      "noData": "リスクデータはまだありません。",
+      "notCovered": "対象外",
+      "title": "価格下落ストレス",
+      "totalStressedBadDebt": "ストレス時不良債権の合計",
+      "totalStressedEligibleDebt": "ストレス時清算対象負債の合計",
+      "unavailable": "ストレスデータを取得できません。"
     }
   },
   "liquidityHubForm": {
