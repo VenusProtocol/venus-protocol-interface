@@ -2224,15 +2224,18 @@
       "vsLastMonth": "前月比"
     },
     "marketsTable": {
+      "activeMarkets": "アクティブなマーケット",
       "columns": {
         "asset": "資産",
         "bnbDebt": "BNB負債",
         "borrowApy": "借入APY",
         "borrowCap": "借入上限",
         "borrowCapFilled": "借入上限 %",
+        "borrowers": "借入者数",
         "liquidity": "流動性",
         "otherDebt": "その他の負債",
         "stablecoinDebt": "ステーブルコイン負債",
+        "suppliers": "供給者数",
         "supplyApy": "供給APY",
         "supplyCap": "供給上限",
         "supplyCapFilled": "供給上限 %",
@@ -2244,6 +2247,8 @@
         "utilization": "利用率"
       },
       "noData": "マーケットのスナップショットはまだありません。",
+      "noMatch": "検索に一致するマーケットはありません。",
+      "searchPlaceholder": "シンボルで検索",
       "title": "マーケット",
       "unavailable": "マーケットデータを取得できません。"
     },

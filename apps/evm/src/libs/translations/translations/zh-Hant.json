@@ -2224,15 +2224,18 @@
       "vsLastMonth": "較上月"
     },
     "marketsTable": {
+      "activeMarkets": "活躍市場",
       "columns": {
         "asset": "資產",
         "bnbDebt": "BNB 債務",
         "borrowApy": "借款 APY",
         "borrowCap": "借款上限",
         "borrowCapFilled": "借款上限 %",
+        "borrowers": "借款人數",
         "liquidity": "流動性",
         "otherDebt": "其他債務",
         "stablecoinDebt": "穩定幣債務",
+        "suppliers": "供應人數",
         "supplyApy": "供應 APY",
         "supplyCap": "供應上限",
         "supplyCapFilled": "供應上限 %",
@@ -2244,6 +2247,8 @@
         "utilization": "利用率"
       },
       "noData": "暫無市場快照。",
+      "noMatch": "沒有符合搜尋條件的市場。",
+      "searchPlaceholder": "按代幣符號搜尋",
       "title": "市場",
       "unavailable": "市場資料暫時無法取得。"
     },

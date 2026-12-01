@@ -2224,15 +2224,18 @@
       "vsLastMonth": "เทียบกับเดือนที่แล้ว"
     },
     "marketsTable": {
+      "activeMarkets": "ตลาดที่ใช้งานอยู่",
       "columns": {
         "asset": "สินทรัพย์",
         "bnbDebt": "หนี้ BNB",
         "borrowApy": "APY การยืม",
         "borrowCap": "ขีดจำกัดการยืม",
         "borrowCapFilled": "ขีดจำกัดการยืม %",
+        "borrowers": "ผู้ยืม",
         "liquidity": "สภาพคล่อง",
         "otherDebt": "หนี้อื่นๆ",
         "stablecoinDebt": "หนี้สเตเบิลคอยน์",
+        "suppliers": "ผู้ฝาก",
         "supplyApy": "APY การฝาก",
         "supplyCap": "ขีดจำกัดการฝาก",
         "supplyCapFilled": "ขีดจำกัดการฝาก %",
@@ -2244,6 +2247,8 @@
         "utilization": "อัตราการใช้งาน"
       },
       "noData": "ยังไม่มีข้อมูลตลาด",
+      "noMatch": "ไม่มีตลาดที่ตรงกับการค้นหาของคุณ",
+      "searchPlaceholder": "ค้นหาตามสัญลักษณ์",
       "title": "ตลาด",
       "unavailable": "ไม่สามารถโหลดข้อมูลตลาดได้"
     },

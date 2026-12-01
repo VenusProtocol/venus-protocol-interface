@@ -2224,15 +2224,18 @@
       "vsLastMonth": "so với tháng trước"
     },
     "marketsTable": {
+      "activeMarkets": "Thị trường hoạt động",
       "columns": {
         "asset": "Tài sản",
         "bnbDebt": "Nợ BNB",
         "borrowApy": "APY vay",
         "borrowCap": "Hạn mức vay",
         "borrowCapFilled": "Hạn mức vay %",
+        "borrowers": "Người vay",
         "liquidity": "Thanh khoản",
         "otherDebt": "Nợ khác",
         "stablecoinDebt": "Nợ stablecoin",
+        "suppliers": "Người cung cấp",
         "supplyApy": "APY cung cấp",
         "supplyCap": "Hạn mức cung cấp",
         "supplyCapFilled": "Hạn mức cung cấp %",
@@ -2244,6 +2247,8 @@
         "utilization": "Tỷ lệ sử dụng"
       },
       "noData": "Chưa có dữ liệu thị trường.",
+      "noMatch": "Không có thị trường nào khớp với tìm kiếm của bạn.",
+      "searchPlaceholder": "Tìm theo ký hiệu",
       "title": "Thị trường",
       "unavailable": "Không tải được dữ liệu thị trường."
     },
