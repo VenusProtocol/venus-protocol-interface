@@ -1,6 +1,7 @@
 import { theme } from '@venusprotocol/ui';
 import { useGetRiskDashboardMarketSnapshots } from 'clients/api';
 import { Card } from 'components';
+import { ChartContent } from 'containers/ChartContent';
 import { useBreakpointUp } from 'hooks/responsive';
 import { useTranslation } from 'libs/translations';
 import { useMemo } from 'react';
@@ -13,7 +14,6 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { ChartContent } from '../ChartContent';
 import { filterSeriesByDays } from '../filterSeriesByDays';
 import { formatAbsoluteDollarsToReadableValue } from '../formatAbsoluteDollarsToReadableValue';
 import { formatDateLabel } from '../formatDateLabel';

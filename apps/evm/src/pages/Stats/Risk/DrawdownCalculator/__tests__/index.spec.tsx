@@ -93,7 +93,7 @@ describe('DrawdownCalculator', () => {
   it('requests the curve of the selected asset class', async () => {
     renderComponent(<DrawdownCalculator />);
 
-    fireEvent.click(screen.getByText(en.statsPage.risk.scenarios.btc));
+    fireEvent.click(screen.getByText(en.drawdownControls.scenarios.btc));
 
     await waitFor(() =>
       expect(getRiskDashboardDrawdownCurve).toHaveBeenCalledWith({ scenario: 'btc' }),
@@ -130,7 +130,7 @@ describe('DrawdownCalculator', () => {
       ),
     );
 
-    fireEvent.click(screen.getByText(en.statsPage.risk.scenarios.btc));
+    fireEvent.click(screen.getByText(en.drawdownControls.scenarios.btc));
 
     await waitFor(() =>
       expect(getRiskDashboardAffectedWallets).toHaveBeenLastCalledWith(
