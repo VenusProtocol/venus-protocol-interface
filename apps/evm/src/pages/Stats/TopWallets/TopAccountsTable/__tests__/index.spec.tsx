@@ -1,0 +1,82 @@
+import { screen, waitFor } from '@testing-library/react';
+import type { Mock } from 'vitest';
+
+import { getRiskDashboardTopWallets, useGetRiskDashboardTopWallets } from 'clients/api';
+import en from 'libs/translations/translations/en.json';
+import { renderComponent } from 'testUtils/render';
+import { TopAccountsTable } from '..';
+
+const KNOWN_V_TOKEN_ADDRESS = '0xb7526572FFE56AB9D7489838Bf2E18e3323b441A';
+const UNKNOWN_MARKET_ADDRESS = '0x00000000000000000000000000000000000000bb';
+
+const supplier = {
+  address: '0x00000000000000000000000000000000000000aa',
+  totalSupplyUsdCents: '150000',
+  totalBorrowUsdCents: '0',
+  healthFactorMantissa:
+    '115792089237316195423570985008687907853269984665640564039457584007913129639935',
+  positions: [
+    {
+      marketAddress: UNKNOWN_MARKET_ADDRESS,
+      supplyUsdCents: '150000',
+      borrowUsdCents: '0',
+      isCollateral: true,
+    },
+  ],
+};
+
+const borrower = {
+  address: '0x00000000000000000000000000000000000000cc',
+  totalSupplyUsdCents: '300000',
+  totalBorrowUsdCents: '100000',
+  healthFactorMantissa: '1750000000000000000',
+  positions: [
+    {
+      marketAddress: KNOWN_V_TOKEN_ADDRESS.toLowerCase(),
+      supplyUsdCents: '300000',
+      borrowUsdCents: '0',
+      isCollateral: true,
+    },
+  ],
+};
+
+const mockTopWallets = (wallets: unknown[]) =>
+  (getRiskDashboardTopWallets as Mock).mockResolvedValue({
+    chainId: '97',
+    kind: 'suppliers',
+    asOf: null,
+    wallets,
+  });
+
+const waitForTopWallets = () =>
+  waitFor(() =>
+    expect((useGetRiskDashboardTopWallets as Mock).mock.results.at(-1)?.value.data).toBeDefined(),
+  );
+
+describe('TopAccountsTable', () => {
+  it('shows the net equity, health factor and largest position of each wallet', async () => {
+    mockTopWallets([supplier, borrower]);
+
+    renderComponent(<TopAccountsTable kind="suppliers" limit={10} />);
+
+    await waitForTopWallets();
+    expect(screen.getAllByText(en.statsPage.topAccounts.columns.netEquity).length).toBeGreaterThan(
+      0,
+    );
+    expect(screen.getAllByText('$1.5K').length).toBeGreaterThanOrEqual(2);
+    expect(screen.getAllByText('$2K').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('1.75').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('USDT').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('-').length).toBeGreaterThanOrEqual(2);
+    expect(getRiskDashboardTopWallets).toHaveBeenCalledWith({ kind: 'suppliers', limit: 10 });
+  });
+
+  it('renders nothing when there is no wallet', async () => {
+    mockTopWallets([]);
+
+    renderComponent(<TopAccountsTable kind="suppliers" limit={10} />);
+
+    await waitForTopWallets();
+    expect(screen.queryByText(en.statsPage.topAccounts.columns.netEquity)).not.toBeInTheDocument();
+  });
+});
