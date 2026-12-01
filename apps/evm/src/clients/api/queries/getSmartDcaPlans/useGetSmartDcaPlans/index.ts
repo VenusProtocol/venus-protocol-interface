@@ -6,8 +6,11 @@ import { useChainId } from 'libs/wallet';
 import type { ChainId } from 'types';
 import { callOrThrow } from 'utilities';
 
+import { generatePseudoRandomRefetchInterval } from 'utilities/generatePseudoRandomRefetchInterval';
 import { type GetSmartDcaPlansOutput, getSmartDcaPlans } from '..';
 import { useGetSmartDcaPairs } from '../../getSmartDcaPairs/useGetSmartDcaPairs';
+
+const refetchInterval = generatePseudoRandomRefetchInterval();
 
 export type UseGetSmartDcaPlansQueryKey = [
   FunctionKey.GET_SMART_DCA_PLANS,
@@ -43,6 +46,7 @@ export const useGetSmartDcaPlans = (
       previousQuery?.queryKey[1].chainId === chainId
         ? previousData
         : undefined,
+    refetchInterval,
     ...options,
     enabled: (options?.enabled === undefined || options?.enabled) && !!accountAddress && !!pairs,
   });
