@@ -4,7 +4,12 @@ import { convertCentsToDollars } from '../../../convertCentsToDollars';
 import { BORROW_KEY_PREFIX, SUPPLY_KEY_PREFIX } from '../constants';
 import type { ChartDatum } from '../types';
 
-export const buildChartData = (wallets: ApiRiskDashboardTopWallet[]) =>
+export interface BuildChartDataInput {
+  wallets: ApiRiskDashboardTopWallet[];
+  vaiMarketAddress?: string;
+}
+
+export const buildChartData = ({ wallets, vaiMarketAddress }: BuildChartDataInput) =>
   wallets.map(wallet => {
     const datum: ChartDatum = {
       address: wallet.address,
@@ -26,5 +31,13 @@ export const buildChartData = (wallets: ApiRiskDashboardTopWallet[]) =>
         datum.borrowTotal += borrow;
       }
     }
+
+    const vaiDebt = convertCentsToDollars(wallet.vaiDebtUsdCents ?? '0');
+    datum.borrowTotal += vaiDebt;
+
+    if (vaiDebt > 0 && vaiMarketAddress) {
+      datum[`${BORROW_KEY_PREFIX}${vaiMarketAddress}`] = -vaiDebt;
+    }
+
     return datum;
   });
