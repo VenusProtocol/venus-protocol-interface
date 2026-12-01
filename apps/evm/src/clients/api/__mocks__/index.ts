@@ -1115,6 +1115,38 @@ export const useGetRiskDashboardTopWallets = vi.fn((input: unknown) =>
   }),
 );
 
+export const getLiquidationsSummary = vi.fn();
+export const useGetLiquidationsSummary = vi.fn((input: unknown) =>
+  useQuery({
+    queryKey: [FunctionKey.GET_LIQUIDATIONS_SUMMARY, input],
+    queryFn: () => getLiquidationsSummary(input),
+  }),
+);
+
+export const getRiskDashboardWalletAggregates = vi.fn();
+export const useGetRiskDashboardWalletAggregates = vi.fn(() =>
+  useQuery({
+    queryKey: [FunctionKey.GET_RISK_DASHBOARD_WALLET_AGGREGATES],
+    queryFn: getRiskDashboardWalletAggregates,
+  }),
+);
+
+export const getLiquidationEvents = vi.fn();
+export const useGetLiquidationEvents = vi.fn((input: unknown) =>
+  useQuery({
+    queryKey: [FunctionKey.GET_LIQUIDATION_EVENTS, input],
+    queryFn: () => getLiquidationEvents(input),
+  }),
+);
+
+export const getLiquidatorsLeaderboard = vi.fn();
+export const useGetLiquidatorsLeaderboard = vi.fn((input: unknown) =>
+  useQuery({
+    queryKey: [FunctionKey.GET_LIQUIDATORS_LEADERBOARD, input],
+    queryFn: () => getLiquidatorsLeaderboard(input),
+  }),
+);
+
 // Mutations
 export const useApproveToken = vi.fn((_variables: never, options?: MutationObserverOptions) =>
   useMutation({
