@@ -1,34 +1,27 @@
-import { smartDcaPairsResponse } from '__mocks__/models/smartDca';
-import type { SmartDcaConfig, SmartDcaPair, Token } from 'types';
-import { convertRatioToPercentage } from 'utilities/convertRatioToPercentage';
+import type { ChainId, Token } from 'types';
 
-import { formatToSmartDcaPair } from '../getSmartDca/formatToSmartDcaPair';
+import { fetchSmartDcaApi } from '../getSmartDca/fetchSmartDcaApi';
+import {
+  type SmartDcaPairsOutput,
+  formatToSmartDcaPairsOutput,
+} from '../getSmartDca/formatToSmartDcaPairsOutput';
+import type { GetSmartDcaPairsResponse } from '../getSmartDca/types';
 
 export interface GetSmartDcaPairsInput {
+  chainId: ChainId;
   tokens: Token[];
 }
 
-export interface GetSmartDcaPairsOutput {
-  config: SmartDcaConfig;
-  pairs: SmartDcaPair[];
-}
+export type GetSmartDcaPairsOutput = SmartDcaPairsOutput;
 
 export const getSmartDcaPairs = async ({
+  chainId,
   tokens,
 }: GetSmartDcaPairsInput): Promise<GetSmartDcaPairsOutput> => {
-  // TODO: fetch from API
-  const { config, result } = smartDcaPairsResponse;
+  const response = await fetchSmartDcaApi<GetSmartDcaPairsResponse>({
+    endpoint: '/smart-dca/pairs',
+    chainId,
+  });
 
-  return {
-    config: {
-      isPaused: config.isPaused,
-      feeRatePercentage: convertRatioToPercentage(config.feeRateRatio),
-      maxSlippagePercentage: convertRatioToPercentage(config.maxSlippageRatio),
-      minBuys: config.minBuys,
-      maxBuys: config.maxBuys,
-    },
-    pairs: result
-      .filter(apiPair => apiPair.isEnabled)
-      .flatMap(apiPair => formatToSmartDcaPair({ apiPair, tokens }) ?? []),
-  };
+  return formatToSmartDcaPairsOutput({ response, tokens });
 };

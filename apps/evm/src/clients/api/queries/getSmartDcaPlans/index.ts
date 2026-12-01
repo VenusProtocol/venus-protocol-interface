@@ -1,26 +1,31 @@
-import { smartDcaPlansResponse } from '__mocks__/models/smartDca';
-import type { SmartDcaPair, SmartDcaPlan, SmartDcaPlansSummary } from 'types';
+import type { Address } from 'viem';
 
-import { formatToSmartDcaPlan } from '../getSmartDca/formatToSmartDcaPlan';
-import { formatToSmartDcaPlansSummary } from '../getSmartDca/formatToSmartDcaPlansSummary';
+import type { ChainId, SmartDcaPair } from 'types';
+
+import { fetchSmartDcaApi } from '../getSmartDca/fetchSmartDcaApi';
+import {
+  type SmartDcaPlansOutput,
+  formatToSmartDcaPlansOutput,
+} from '../getSmartDca/formatToSmartDcaPlansOutput';
+import type { GetSmartDcaAccountPlansResponse } from '../getSmartDca/types';
 
 export interface GetSmartDcaPlansInput {
+  chainId: ChainId;
+  accountAddress: Address;
   pairs: SmartDcaPair[];
 }
 
-export interface GetSmartDcaPlansOutput {
-  summary: SmartDcaPlansSummary;
-  plans: SmartDcaPlan[];
-}
+export type GetSmartDcaPlansOutput = SmartDcaPlansOutput;
 
 export const getSmartDcaPlans = async ({
+  chainId,
+  accountAddress,
   pairs,
 }: GetSmartDcaPlansInput): Promise<GetSmartDcaPlansOutput> => {
-  // TODO: fetch from API
-  const { totals, result } = smartDcaPlansResponse;
+  const response = await fetchSmartDcaApi<GetSmartDcaAccountPlansResponse>({
+    endpoint: `/account/${accountAddress}/smart-dca/plans`,
+    chainId,
+  });
 
-  return {
-    summary: formatToSmartDcaPlansSummary(totals),
-    plans: result.flatMap(apiPlan => formatToSmartDcaPlan({ apiPlan, pairs }) ?? []),
-  };
+  return formatToSmartDcaPlansOutput({ response, pairs });
 };

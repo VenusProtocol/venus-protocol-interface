@@ -25,7 +25,7 @@ export const useGetSmartDcaPairs = (options?: Partial<Options>) => {
 
   return useQuery({
     queryKey: [FunctionKey.GET_SMART_DCA_PAIRS, { chainId }],
-    queryFn: () => getSmartDcaPairs({ tokens }),
+    queryFn: () => getSmartDcaPairs({ chainId, tokens }),
     ...options,
     enabled: (options?.enabled === undefined || options?.enabled) && isSmartDcaEnabled,
   });

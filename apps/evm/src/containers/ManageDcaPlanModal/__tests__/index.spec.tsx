@@ -3,9 +3,9 @@ import BigNumber from 'bignumber.js';
 import type { Mock } from 'vitest';
 
 import fakeAccountAddress from '__mocks__/models/address';
-import { smartDcaPlans } from '__mocks__/models/smartDca';
+import { smartDcaPlanDetails } from '__mocks__/models/smartDca';
 import { useGetSmartDcaPlan } from 'clients/api';
-import { getSmartDcaPlan } from 'clients/api/queries/getSmartDcaPlan';
+import { formatToSmartDcaPlan } from 'clients/api/queries/getSmartDca/formatToSmartDcaPlan';
 import { getSmartDcaMockData } from 'testUtils/getSmartDcaMockData';
 import { renderComponent } from 'testUtils/render';
 import type { SmartDcaPlan } from 'types';
@@ -25,8 +25,10 @@ let plan: SmartDcaPlan;
 describe('ManageDcaPlanModal', () => {
   beforeEach(async () => {
     const { pairsData } = await getSmartDcaMockData();
-    const { plan: mockPlan } = await getSmartDcaPlan({
-      planId: smartDcaPlans[smartDcaPlans.length - 1].planId,
+    const apiPlan = smartDcaPlanDetails[smartDcaPlanDetails.length - 1];
+    const mockPlan = formatToSmartDcaPlan({
+      apiPlan,
+      apiBuys: apiPlan.buys,
       pairs: pairsData.pairs,
     });
 

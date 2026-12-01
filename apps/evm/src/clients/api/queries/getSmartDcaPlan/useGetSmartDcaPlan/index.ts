@@ -4,6 +4,7 @@ import type { Address } from 'viem';
 import FunctionKey from 'constants/functionKey';
 import { useChainId } from 'libs/wallet';
 import type { ChainId } from 'types';
+import { callOrThrow } from 'utilities';
 
 import { type GetSmartDcaPlanOutput, getSmartDcaPlan } from '..';
 import { useGetSmartDcaPairs } from '../../getSmartDcaPairs/useGetSmartDcaPairs';
@@ -36,7 +37,10 @@ export const useGetSmartDcaPlan = (
 
   return useQuery({
     queryKey: [FunctionKey.GET_SMART_DCA_PLAN, { chainId, accountAddress, planId, pairsUpdatedAt }],
-    queryFn: () => getSmartDcaPlan({ planId, pairs: pairs ?? [] }),
+    queryFn: () =>
+      callOrThrow({ accountAddress, pairs }, params =>
+        getSmartDcaPlan({ chainId, planId, ...params }),
+      ),
     placeholderData: (previousData, previousQuery) =>
       previousQuery?.queryKey[1].accountAddress === accountAddress &&
       previousQuery?.queryKey[1].chainId === chainId

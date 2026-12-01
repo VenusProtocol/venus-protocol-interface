@@ -1,12 +1,19 @@
 import { tokens } from '@venusprotocol/chains';
 
-import { getSmartDcaPairs } from 'clients/api/queries/getSmartDcaPairs';
-import { getSmartDcaPlans } from 'clients/api/queries/getSmartDcaPlans';
+import { smartDcaPairsResponse, smartDcaPlansResponse } from '__mocks__/models/smartDca';
+import { formatToSmartDcaPairsOutput } from 'clients/api/queries/getSmartDca/formatToSmartDcaPairsOutput';
+import { formatToSmartDcaPlansOutput } from 'clients/api/queries/getSmartDca/formatToSmartDcaPlansOutput';
 import { ChainId } from 'types';
 
 export const getSmartDcaMockData = async () => {
-  const pairsData = await getSmartDcaPairs({ tokens: tokens[ChainId.BSC_TESTNET] });
-  const plansData = await getSmartDcaPlans({ pairs: pairsData.pairs });
+  const pairsData = formatToSmartDcaPairsOutput({
+    response: smartDcaPairsResponse,
+    tokens: tokens[ChainId.BSC_TESTNET],
+  });
+  const plansData = formatToSmartDcaPlansOutput({
+    response: smartDcaPlansResponse,
+    pairs: pairsData.pairs,
+  });
 
   return { pairsData, plansData };
 };
