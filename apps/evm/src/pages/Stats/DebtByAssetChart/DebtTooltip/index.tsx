@@ -1,11 +1,11 @@
 import { ChartTooltipContent } from 'components';
 import { useTranslation } from 'libs/translations';
 import { formatCentsToReadableValue } from 'utilities';
-import type { DebtByBorrowedAssetDatum } from '../types';
+import type { DebtByAssetDatum } from '../types';
 
 export interface DebtTooltipProps {
   active?: boolean;
-  payload?: { payload: DebtByBorrowedAssetDatum }[];
+  payload?: { payload: DebtByAssetDatum }[];
 }
 
 export const DebtTooltip: React.FC<DebtTooltipProps> = ({ active, payload }) => {
