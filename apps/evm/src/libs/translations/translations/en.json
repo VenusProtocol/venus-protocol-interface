@@ -591,6 +591,17 @@
       "totalStakedValue": "Total supplied value"
     }
   },
+  "drawdownControls": {
+    "assetClass": "Asset class",
+    "drawdown": "Price drawdown",
+    "scenarios": {
+      "all": "All assets",
+      "bnb": "BNB",
+      "btc": "BTC",
+      "eth": "ETH",
+      "stablecoin": "Stablecoins"
+    }
+  },
   "eModeBanner": {
     "exploreButtonLabel": "Explore",
     "illustrationAltText": "E-mode illustration",
@@ -2414,7 +2425,6 @@
         "unavailable": "Affected wallets unavailable."
       },
       "calculator": {
-        "assetClass": "Asset class",
         "atRiskWallets": "Wallets at Risk",
         "description": "Lower the prices of one asset class and see the effect on all positions.",
         "eligibleWallets": "Wallets Eligible for Liquidation",
@@ -2426,15 +2436,7 @@
         "description": "Collateral of wallets with a health factor between 1.0 and 1.2 when the prices of all assets except stablecoins drop by the same percentage.",
         "title": "Collateral at Risk by Drawdown"
       },
-      "drawdown": "Price drawdown",
       "noData": "No risk data yet.",
-      "scenarios": {
-        "all": "All assets",
-        "bnb": "BNB",
-        "btc": "BTC",
-        "eth": "ETH",
-        "stablecoin": "Stablecoins"
-      },
       "stablecoinDebtRisk": {
         "collateral": "Collateral",
         "description": "Stablecoin and VAI debt, split across each borrower's collateral. Near liquidation means a health factor between 1.0 and 1.2.",

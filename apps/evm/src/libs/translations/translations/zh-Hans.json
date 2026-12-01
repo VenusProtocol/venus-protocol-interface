@@ -590,6 +590,17 @@
       "totalStakedValue": "总供应价值"
     }
   },
+  "drawdownControls": {
+    "assetClass": "资产类别",
+    "drawdown": "价格跌幅",
+    "scenarios": {
+      "all": "所有资产",
+      "bnb": "BNB",
+      "btc": "BTC",
+      "eth": "ETH",
+      "stablecoin": "稳定币"
+    }
+  },
   "eModeBanner": {
     "exploreButtonLabel": "探索",
     "illustrationAltText": "E-mode插图",
@@ -2412,7 +2423,6 @@
         "unavailable": "受影响的钱包暂不可用。"
       },
       "calculator": {
-        "assetClass": "资产类别",
         "atRiskWallets": "风险钱包",
         "description": "降低一种资产类别的价格，查看对所有仓位的影响。",
         "eligibleWallets": "可被清算的钱包",
@@ -2424,15 +2434,7 @@
         "description": "当除稳定币外所有资产的价格按相同比例下跌时，健康系数在 1.0 到 1.2 之间的钱包的抵押品。",
         "title": "按跌幅划分的风险抵押品"
       },
-      "drawdown": "价格跌幅",
       "noData": "暂无风险数据。",
-      "scenarios": {
-        "all": "所有资产",
-        "bnb": "BNB",
-        "btc": "BTC",
-        "eth": "ETH",
-        "stablecoin": "稳定币"
-      },
       "stablecoinDebtRisk": {
         "collateral": "抵押品",
         "description": "稳定币和 VAI 债务，按每个借款人的抵押品分摊。接近清算指健康系数在 1.0 到 1.2 之间。",

@@ -1,27 +1,24 @@
 import { useState } from 'react';
 
-import { useGetRiskDashboardDrawdownCurve } from 'clients/api';
-import { ButtonGroup, Card, Cell, Slider } from 'components';
+import { type ApiRiskDashboardScenario, useGetRiskDashboardDrawdownCurve } from 'clients/api';
+import { Card, Cell } from 'components';
 import { PLACEHOLDER_KEY } from 'constants/placeholders';
+import { ChartContent } from 'containers/ChartContent';
+import { DrawdownControls } from 'containers/DrawdownControls';
+import { DEFAULT_DRAWDOWN_PERCENTAGE } from 'containers/DrawdownControls/constants';
 import useDebounceValue from 'hooks/useDebounceValue';
 import { useUrlPagination } from 'hooks/useUrlPagination';
 import { useTranslation } from 'libs/translations';
 import { formatCentsToReadableValue } from 'utilities';
-import { ChartContent } from '../../ChartContent';
 import { formatInteger } from '../../formatInteger';
 import { CollateralAtRiskCurve } from '../CollateralAtRiskCurve';
-import {
-  AFFECTED_WALLETS_PAGE_PARAM_KEY,
-  DEFAULT_DRAWDOWN_PERCENTAGE,
-  MAX_DRAWDOWN_PERCENTAGE,
-  SCENARIOS,
-} from '../constants';
+import { AFFECTED_WALLETS_PAGE_PARAM_KEY } from '../constants';
 import { convertDrawdownPercentageToRatio } from '../convertDrawdownPercentageToRatio';
 import { AffectedWalletsTable } from './AffectedWalletsTable';
 
 export const DrawdownCalculator: React.FC = () => {
   const { t } = useTranslation();
-  const [scenarioIndex, setScenarioIndex] = useState(0);
+  const [scenario, setScenario] = useState<ApiRiskDashboardScenario>('all');
   const [drawdownPercentage, setDrawdownPercentage] = useState(DEFAULT_DRAWDOWN_PERCENTAGE);
   // Send one wallets request when the slider stops
   const debouncedDrawdownPercentage = useDebounceValue(drawdownPercentage);
@@ -29,18 +26,9 @@ export const DrawdownCalculator: React.FC = () => {
     paramKey: AFFECTED_WALLETS_PAGE_PARAM_KEY,
   });
 
-  const scenario = SCENARIOS[scenarioIndex];
   const { data, isLoading, isError } = useGetRiskDashboardDrawdownCurve({ scenario });
   // points[N] is the point at N% drawdown
   const point = data?.points[drawdownPercentage];
-
-  const scenarioLabels = {
-    all: t('statsPage.risk.scenarios.all'),
-    bnb: t('statsPage.risk.scenarios.bnb'),
-    btc: t('statsPage.risk.scenarios.btc'),
-    eth: t('statsPage.risk.scenarios.eth'),
-    stablecoin: t('statsPage.risk.scenarios.stablecoin'),
-  };
 
   const cells = [
     {
@@ -76,8 +64,8 @@ export const DrawdownCalculator: React.FC = () => {
     }
   };
 
-  const handleScenarioChange = (newScenarioIndex: number) => {
-    setScenarioIndex(newScenarioIndex);
+  const handleScenarioChange = (newScenario: ApiRiskDashboardScenario) => {
+    setScenario(newScenario);
     resetToFirstPage();
   };
 
@@ -93,33 +81,12 @@ export const DrawdownCalculator: React.FC = () => {
         <p className="text-b1r text-secondary">{t('statsPage.risk.calculator.description')}</p>
       </div>
 
-      <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:gap-8">
-        <div className="flex flex-col gap-2">
-          <span className="text-b2r text-secondary">
-            {t('statsPage.risk.calculator.assetClass')}
-          </span>
-          <ButtonGroup
-            buttonLabels={SCENARIOS.map(scenarioKey => scenarioLabels[scenarioKey])}
-            activeButtonIndex={scenarioIndex}
-            onButtonClick={handleScenarioChange}
-            ariaLabel={t('statsPage.risk.calculator.assetClass')}
-          />
-        </div>
-
-        <div className="flex flex-1 flex-col gap-3">
-          <div className="flex justify-between text-b2r text-secondary">
-            <span>{t('statsPage.risk.drawdown')}</span>
-            <span className="text-b1s text-primary">{drawdownPercentage}%</span>
-          </div>
-          <Slider
-            value={drawdownPercentage}
-            onChange={handleDrawdownChange}
-            max={MAX_DRAWDOWN_PERCENTAGE}
-            step={1}
-            valueIndicatorLabel={`${drawdownPercentage}%`}
-          />
-        </div>
-      </div>
+      <DrawdownControls
+        scenario={scenario}
+        onScenarioChange={handleScenarioChange}
+        drawdownPercentage={drawdownPercentage}
+        onDrawdownPercentageChange={handleDrawdownChange}
+      />
 
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-4 sm:gap-6">
         {cells.map(({ id, ...cell }) => (

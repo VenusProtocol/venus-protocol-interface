@@ -590,6 +590,17 @@
       "totalStakedValue": "総供給額"
     }
   },
+  "drawdownControls": {
+    "assetClass": "資産クラス",
+    "drawdown": "価格下落率",
+    "scenarios": {
+      "all": "すべての資産",
+      "bnb": "BNB",
+      "btc": "BTC",
+      "eth": "ETH",
+      "stablecoin": "ステーブルコイン"
+    }
+  },
   "eModeBanner": {
     "exploreButtonLabel": "探索",
     "illustrationAltText": "Eモードのイラスト",
@@ -2412,7 +2423,6 @@
         "unavailable": "影響を受けるウォレットを取得できません。"
       },
       "calculator": {
-        "assetClass": "資産クラス",
         "atRiskWallets": "リスクのあるウォレット",
         "description": "1つの資産クラスの価格を下げ、すべてのポジションへの影響を確認します。",
         "eligibleWallets": "清算対象のウォレット",
@@ -2424,15 +2434,7 @@
         "description": "ステーブルコインを除くすべての資産の価格が同じ割合で下落したときの、ヘルスファクターが1.0〜1.2のウォレットの担保。",
         "title": "下落率別のリスクのある担保"
       },
-      "drawdown": "価格下落率",
       "noData": "リスクデータはまだありません。",
-      "scenarios": {
-        "all": "すべての資産",
-        "bnb": "BNB",
-        "btc": "BTC",
-        "eth": "ETH",
-        "stablecoin": "ステーブルコイン"
-      },
       "stablecoinDebtRisk": {
         "collateral": "担保",
         "description": "ステーブルコインとVAIの負債を、各借入者の担保ごとに配分したもの。清算間近とは、ヘルスファクターが1.0〜1.2であることを意味します。",

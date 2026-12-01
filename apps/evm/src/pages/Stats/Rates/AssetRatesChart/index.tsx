@@ -1,11 +1,11 @@
 import { useGetPool } from 'clients/api';
 import { Card, Select, TokenIconWithSymbol } from 'components';
+import { ChartContent } from 'containers/ChartContent';
 import { useChain } from 'hooks/useChain';
 import { useTranslation } from 'libs/translations';
 import { useMemo, useState } from 'react';
 import { areAddressesEqual } from 'utilities';
 import { CardHeader } from '../../CardHeader';
-import { ChartContent } from '../../ChartContent';
 import { HistoryPeriodButtonGroup } from '../../HistoryPeriodButtonGroup';
 import { DEFAULT_HISTORY_PERIOD_DAYS } from '../../HistoryPeriodButtonGroup/constants';
 import { SupplyBorrowApyLegend } from '../SupplyBorrowApyLineChart/SupplyBorrowApyLegend';
