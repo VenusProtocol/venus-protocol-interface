@@ -8,6 +8,7 @@ import {
   type RiskDashboardTopWalletsKind,
   getRiskDashboardTopWallets,
 } from '.';
+import { getPlaceholderTopWallets } from './getPlaceholderTopWallets';
 
 export interface UseGetRiskDashboardTopWalletsInput {
   kind: RiskDashboardTopWalletsKind;
@@ -33,9 +34,21 @@ export const useGetRiskDashboardTopWallets = (
 ) => {
   const { chainId } = useChainId();
 
+  const queryKey: UseGetRiskDashboardTopWalletsQueryKey = [
+    FunctionKey.GET_RISK_DASHBOARD_TOP_WALLETS,
+    { chainId, kind, limit },
+  ];
+
   return useQuery({
-    queryKey: [FunctionKey.GET_RISK_DASHBOARD_TOP_WALLETS, { chainId, kind, limit }],
+    queryKey,
     queryFn: () => getRiskDashboardTopWallets({ chainId, kind, limit }),
+    placeholderData: (previousData, previousQuery) =>
+      getPlaceholderTopWallets({
+        previousData,
+        previousInput: previousQuery?.queryKey[1],
+        chainId,
+        kind,
+      }),
     ...options,
   });
 };

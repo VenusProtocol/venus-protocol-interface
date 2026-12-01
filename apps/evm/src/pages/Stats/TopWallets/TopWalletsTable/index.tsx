@@ -27,10 +27,10 @@ import type { MarketMeta } from './types';
 
 export interface TopWalletsTableProps {
   kind: RiskDashboardTopWalletsKind;
-  limit?: number;
+  limit: number;
 }
 
-export const TopWalletsTable: React.FC<TopWalletsTableProps> = ({ kind, limit = 10 }) => {
+export const TopWalletsTable: React.FC<TopWalletsTableProps> = ({ kind, limit }) => {
   const { t } = useTranslation();
   const { data, isLoading, isError } = useGetRiskDashboardTopWallets({ kind, limit });
   const vTokens = useGetVTokens();
