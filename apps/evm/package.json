@@ -91,7 +91,6 @@
   "devDependencies": {
     "@babel/core": "^7.29.0",
     "@biomejs/biome": "1.6.4",
-    "@changesets/cli": "^2.27.1",
     "@dotenvx/dotenvx": "^1.26.2",
     "@graphprotocol/client-cli": "^3.0.7",
     "@graphql-codegen/add": "^5.0.3",
