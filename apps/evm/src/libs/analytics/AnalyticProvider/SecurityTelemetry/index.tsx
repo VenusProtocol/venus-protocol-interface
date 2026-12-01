@@ -2,8 +2,9 @@ import { useEffect, useRef } from 'react';
 
 import config from 'config';
 import { useAnalytics } from '../../useAnalytics';
-import { getUrlOrigin, getUrlWithoutQuery } from './formatUrl';
 import { getInAppBrowser } from './getInAppBrowser';
+import { getUrlOrigin } from './getUrlOrigin';
+import { getUrlWithoutQuery } from './getUrlWithoutQuery';
 
 export const SUMMARY_DELAY_MS = 60_000;
 

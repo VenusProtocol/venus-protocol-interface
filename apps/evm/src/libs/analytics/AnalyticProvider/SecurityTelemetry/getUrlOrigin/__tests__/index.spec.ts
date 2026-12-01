@@ -1,4 +1,4 @@
-import { getUrlOrigin, getUrlWithoutQuery } from '..';
+import { getUrlOrigin } from '..';
 
 describe('getUrlOrigin', () => {
   it('returns the origin of web URLs', () => {
@@ -17,17 +17,5 @@ describe('getUrlOrigin', () => {
     expect(getUrlOrigin('eval')).toBe('eval');
     expect(getUrlOrigin('')).toBeUndefined();
     expect(getUrlOrigin(undefined)).toBeUndefined();
-  });
-});
-
-describe('getUrlWithoutQuery', () => {
-  it('drops the query and hash of web URLs', () => {
-    expect(getUrlWithoutQuery('https://venus.io/assets/index.js?v=1#top')).toBe(
-      'https://venus.io/assets/index.js',
-    );
-  });
-
-  it('returns the scheme of non-web URLs', () => {
-    expect(getUrlWithoutQuery('moz-extension://abcdef/content.js')).toBe('moz-extension:');
   });
 });
