@@ -18,6 +18,7 @@ const fakeResponse: GetRiskDashboardMarketsResponse = {
       totalSupplyUsdCents: '45000000000',
       totalBorrowsUsdCents: '30000000000',
       liquidityUsdCents: '15000000000',
+      collateralEnabledUsdCents: '40000000000',
       supplyCapUsdCents: '100000000000',
       borrowCapUsdCents: null,
       priceMantissa: '1000000000000000000',
