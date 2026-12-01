@@ -12,20 +12,28 @@ export interface FormatToSmartDcaPairsOutputInput {
 export interface SmartDcaPairsOutput {
   config: SmartDcaConfig;
   pairs: SmartDcaPair[];
+  allPairs: SmartDcaPair[];
 }
 
 export const formatToSmartDcaPairsOutput = ({
   response: { config, result },
   tokens,
-}: FormatToSmartDcaPairsOutputInput): SmartDcaPairsOutput => ({
-  config: {
-    isPaused: config.isPaused,
-    feeRatePercentage: convertRatioToPercentage(config.feeRateRatio),
-    maxSlippagePercentage: convertRatioToPercentage(config.maxSlippageRatio),
-    minBuys: config.minBuys,
-    maxBuys: config.maxBuys,
-  },
-  pairs: result
-    .filter(apiPair => apiPair.isEnabled)
-    .flatMap(apiPair => formatToSmartDcaPair({ apiPair, tokens }) ?? []),
-});
+}: FormatToSmartDcaPairsOutputInput): SmartDcaPairsOutput => {
+  const formattedPairs = result.flatMap(apiPair => {
+    const pair = formatToSmartDcaPair({ apiPair, tokens });
+
+    return pair ? [{ pair, isEnabled: apiPair.isEnabled }] : [];
+  });
+
+  return {
+    config: {
+      isPaused: config.isPaused,
+      feeRatePercentage: convertRatioToPercentage(config.feeRateRatio),
+      maxSlippagePercentage: convertRatioToPercentage(config.maxSlippageRatio),
+      minBuys: config.minBuys,
+      maxBuys: config.maxBuys,
+    },
+    pairs: formattedPairs.filter(({ isEnabled }) => isEnabled).map(({ pair }) => pair),
+    allPairs: formattedPairs.map(({ pair }) => pair),
+  };
+};

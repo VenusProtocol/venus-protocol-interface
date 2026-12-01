@@ -33,7 +33,7 @@ export const useGetSmartDcaPlan = (
 ) => {
   const { chainId } = useChainId();
   const { data: getSmartDcaPairsData, dataUpdatedAt: pairsUpdatedAt } = useGetSmartDcaPairs();
-  const pairs = getSmartDcaPairsData?.pairs;
+  const pairs = getSmartDcaPairsData?.allPairs;
 
   return useQuery({
     queryKey: [FunctionKey.GET_SMART_DCA_PLAN, { chainId, accountAddress, planId, pairsUpdatedAt }],
