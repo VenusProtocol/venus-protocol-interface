@@ -1037,6 +1037,21 @@
       "oneYear": "1Y",
       "thirtyDays": "30D",
       "threeMonths": "3M"
+    },
+    "stress": {
+      "chartTitle": "Fiyat düşüşüne göre stres altındaki kötü borç",
+      "columns": {
+        "resource": "Kaynak",
+        "stressedBadDebt": "Stres altındaki kötü borç",
+        "stressedEligibleDebt": "Stres altındaki likidasyona uygun borç"
+      },
+      "description": "Fiyatlar düştüğünde likidasyona uygun hale gelen borçlulara maruz kalan hub mevduatı kısmı.",
+      "noData": "Henüz risk verisi yok.",
+      "notCovered": "Kapsanmıyor",
+      "title": "Fiyat düşüşü stresi",
+      "totalStressedBadDebt": "Toplam stres altındaki kötü borç",
+      "totalStressedEligibleDebt": "Toplam stres altındaki likidasyona uygun borç",
+      "unavailable": "Stres verileri alınamıyor."
     }
   },
   "liquidityHubForm": {
