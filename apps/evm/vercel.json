@@ -1,9 +1,53 @@
 {
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }],
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",
-      "headers": [{ "key": "Content-Security-Policy", "value": "object-src 'none'; base-uri 'none'" }]
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "object-src 'none'; base-uri 'none'"
+        },
+        {
+          "key": "Reporting-Endpoints",
+          "value": "posthog=\"https://us.i.posthog.com/report/?token=phc_qRJZ3ykXIzlWmaYnJKSWzopz9aJKqYHwfKXwf4pTPNg\""
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "missing": [
+        {
+          "type": "host",
+          "value": ".*\\.vercel\\.app"
+        }
+      ],
+      "headers": [
+        {
+          "key": "Content-Security-Policy-Report-Only",
+          "value": "default-src 'self'; script-src 'self' 'report-sample'; style-src 'self' 'unsafe-inline' 'report-sample' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://api.web3modal.org; connect-src 'self' https://api.venus.io wss://api.venus.io https://api-preview.venus.io wss://api-preview.venus.io https://testnetapi.venus.io wss://testnetapi.venus.io https://*.nodereal.io https://*.g.alchemy.com https://56.rpc.thirdweb.com https://11155111.rpc.thirdweb.com https://eth.merkle.io https://arb1.arbitrum.io https://sepolia-rollup.arbitrum.io https://mainnet.base.org https://sepolia.base.org https://mainnet.optimism.io https://sepolia.optimism.io https://opbnb-mainnet-rpc.bnbchain.org https://opbnb-testnet-rpc.bnbchain.org https://data-seed-prebsc-1-s1.bnbchain.org:8545 https://mainnet.era.zksync.io https://sepolia.era.zksync.dev https://mainnet.unichain.org https://sepolia.unichain.org https://*.ingest.us.sentry.io https://us.i.posthog.com https://api.merkl.xyz https://api.zyfi.org https://*.safe.global https://network.biconomy.io https://sgp.freeipapi.com https://ipwho.is https://api.country.is https://get.geojs.io https://rpc.walletconnect.org wss://relay.walletconnect.org https://pulse.walletconnect.org https://verify.walletconnect.org https://verify.walletconnect.com https://api.web3modal.org https://metamask-sdk.api.cx.metamask.io wss://metamask-sdk.api.cx.metamask.io https://mm-sdk-analytics.api.cx.metamask.io wss://nbstream.binance.com; frame-src https://app.hex.tech https://verify.walletconnect.org https://verify.walletconnect.com; frame-ancestors 'self' https://app.safe.global; worker-src 'self' blob:; manifest-src 'self'; form-action 'self'; report-uri https://us.i.posthog.com/report/?token=phc_qRJZ3ykXIzlWmaYnJKSWzopz9aJKqYHwfKXwf4pTPNg; report-to posthog"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": ".*\\.vercel\\.app"
+        }
+      ],
+      "headers": [
+        {
+          "key": "Content-Security-Policy-Report-Only",
+          "value": "default-src 'self'; script-src 'self' 'report-sample' https://vercel.live; style-src 'self' 'unsafe-inline' 'report-sample' https://fonts.googleapis.com https://vercel.live; font-src 'self' https://fonts.gstatic.com https://vercel.live https://assets.vercel.com; img-src 'self' data: blob: https://api.web3modal.org https://vercel.live https://vercel.com; connect-src 'self' https://api.venus.io wss://api.venus.io https://api-preview.venus.io wss://api-preview.venus.io https://testnetapi.venus.io wss://testnetapi.venus.io https://*.nodereal.io https://*.g.alchemy.com https://56.rpc.thirdweb.com https://11155111.rpc.thirdweb.com https://eth.merkle.io https://arb1.arbitrum.io https://sepolia-rollup.arbitrum.io https://mainnet.base.org https://sepolia.base.org https://mainnet.optimism.io https://sepolia.optimism.io https://opbnb-mainnet-rpc.bnbchain.org https://opbnb-testnet-rpc.bnbchain.org https://data-seed-prebsc-1-s1.bnbchain.org:8545 https://mainnet.era.zksync.io https://sepolia.era.zksync.dev https://mainnet.unichain.org https://sepolia.unichain.org https://*.ingest.us.sentry.io https://us.i.posthog.com https://api.merkl.xyz https://api.zyfi.org https://*.safe.global https://network.biconomy.io https://sgp.freeipapi.com https://ipwho.is https://api.country.is https://get.geojs.io https://rpc.walletconnect.org wss://relay.walletconnect.org https://pulse.walletconnect.org https://verify.walletconnect.org https://verify.walletconnect.com https://api.web3modal.org https://metamask-sdk.api.cx.metamask.io wss://metamask-sdk.api.cx.metamask.io https://mm-sdk-analytics.api.cx.metamask.io wss://nbstream.binance.com https://vercel.live wss://ws-us3.pusher.com; frame-src https://app.hex.tech https://verify.walletconnect.org https://verify.walletconnect.com https://vercel.live; frame-ancestors 'self' https://app.safe.global; worker-src 'self' blob:; manifest-src 'self'; form-action 'self'; report-uri https://us.i.posthog.com/report/?token=phc_qRJZ3ykXIzlWmaYnJKSWzopz9aJKqYHwfKXwf4pTPNg; report-to posthog"
+        }
+      ]
     }
   ]
 }
