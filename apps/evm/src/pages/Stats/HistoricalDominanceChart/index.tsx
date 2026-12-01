@@ -2,7 +2,7 @@ import { theme } from '@venusprotocol/ui';
 import { useGetRiskDashboardMarketSnapshots } from 'clients/api';
 import { Card } from 'components';
 import { useTranslation } from 'libs/translations';
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import {
   CartesianGrid,
   Line,
@@ -12,8 +12,12 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
+import { CardHeader } from '../CardHeader';
 import { ChartContent } from '../ChartContent';
+import { HistoryPeriodButtonGroup } from '../HistoryPeriodButtonGroup';
+import { DEFAULT_HISTORY_PERIOD_DAYS } from '../HistoryPeriodButtonGroup/constants';
 import { convertCentsToDollars } from '../convertCentsToDollars';
+import { filterSeriesByDays } from '../filterSeriesByDays';
 import { formatDateLabel } from '../formatDateLabel';
 import type { Metric } from '../types';
 import { DominanceTooltip } from './DominanceTooltip';
@@ -26,6 +30,7 @@ export interface HistoricalDominanceChartProps {
 
 export const HistoricalDominanceChart: React.FC<HistoricalDominanceChartProps> = ({ metric }) => {
   const { t } = useTranslation();
+  const [days, setDays] = useState(DEFAULT_HISTORY_PERIOD_DAYS);
   const { data, isLoading, isError } = useGetRiskDashboardMarketSnapshots({ kind: 'year' });
 
   const chartData = useMemo<ChartDatum[]>(() => {
@@ -33,7 +38,7 @@ export const HistoricalDominanceChart: React.FC<HistoricalDominanceChartProps> =
       return [];
     }
     const points: ChartDatum[] = [];
-    for (const slot of data.series) {
+    for (const slot of filterSeriesByDays({ series: data.series, days })) {
       const supply = convertCentsToDollars(slot.totalSupplyUsdCents);
       const borrows = convertCentsToDollars(slot.totalBorrowsUsdCents);
       const liquidity = supply - borrows;
@@ -48,7 +53,7 @@ export const HistoricalDominanceChart: React.FC<HistoricalDominanceChartProps> =
       });
     }
     return points;
-  }, [data, metric]);
+  }, [data, metric, days]);
 
   // t('statsPage.historicalDominance.supply.title')
   // t('statsPage.historicalDominance.supply.unavailable')
@@ -66,7 +71,9 @@ export const HistoricalDominanceChart: React.FC<HistoricalDominanceChartProps> =
 
   return (
     <Card className="p-4 sm:p-6">
-      <h2 className="text-lg mb-4">{title}</h2>
+      <CardHeader title={title}>
+        <HistoryPeriodButtonGroup days={days} onDaysChange={setDays} />
+      </CardHeader>
 
       <div className="w-full h-100 flex items-center justify-center">
         <ChartContent

@@ -2,8 +2,8 @@ import { cn } from '@venusprotocol/ui';
 import { chartTooltipContainerClassName } from 'components';
 import { formatAbsoluteDollarsToReadableValue } from '../../formatAbsoluteDollarsToReadableValue';
 import { formatTooltipDate } from '../../formatTooltipDate';
-import { OTHERS_KEY } from '../constants';
-import type { ChartDatum, MarketMeta } from '../types';
+import { OTHERS_KEY, TOTAL_KEY } from '../constants';
+import type { ChartDatum } from '../types';
 
 interface TooltipPayloadItem {
   dataKey: unknown;
@@ -15,14 +15,14 @@ interface TooltipPayloadItem {
 export interface HistoricalTooltipProps {
   active?: boolean;
   payload?: TooltipPayloadItem[];
-  marketMetaByAddress: Record<string, MarketMeta>;
+  getMarketLabel: (marketAddress: string) => string;
   othersLabel: string;
 }
 
 export const HistoricalTooltip: React.FC<HistoricalTooltipProps> = ({
   active,
   payload,
-  marketMetaByAddress,
+  getMarketLabel,
   othersLabel,
 }) => {
   if (!active || !payload || payload.length === 0) {
@@ -32,7 +32,7 @@ export const HistoricalTooltip: React.FC<HistoricalTooltipProps> = ({
 
   const breakdown = payload
     .map(item => {
-      if (typeof item.dataKey !== 'string') {
+      if (typeof item.dataKey !== 'string' || item.dataKey === TOTAL_KEY) {
         return null;
       }
       if (item.value === 0) {
@@ -57,10 +57,7 @@ export const HistoricalTooltip: React.FC<HistoricalTooltipProps> = ({
       </div>
 
       {breakdown.map(item => {
-        const label =
-          item.key === OTHERS_KEY
-            ? othersLabel
-            : marketMetaByAddress[item.key]?.symbol ?? item.key.slice(0, 8);
+        const label = item.key === OTHERS_KEY ? othersLabel : getMarketLabel(item.key);
         return (
           <div key={item.key} className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-2 min-w-0">
