@@ -590,6 +590,17 @@
       "totalStakedValue": "Tổng giá trị đã cung cấp"
     }
   },
+  "drawdownControls": {
+    "assetClass": "Loại tài sản",
+    "drawdown": "Mức giảm giá",
+    "scenarios": {
+      "all": "Tất cả tài sản",
+      "bnb": "BNB",
+      "btc": "BTC",
+      "eth": "ETH",
+      "stablecoin": "Stablecoin"
+    }
+  },
   "eModeBanner": {
     "exploreButtonLabel": "Khám phá",
     "illustrationAltText": "Hình minh họa E-mode",
@@ -2412,7 +2423,6 @@
         "unavailable": "Không tải được ví bị ảnh hưởng."
       },
       "calculator": {
-        "assetClass": "Loại tài sản",
         "atRiskWallets": "Ví có rủi ro",
         "description": "Giảm giá của một loại tài sản và xem ảnh hưởng đến tất cả các vị thế.",
         "eligibleWallets": "Ví đủ điều kiện thanh lý",
@@ -2424,15 +2434,7 @@
         "description": "Tài sản thế chấp của các ví có chỉ số sức khỏe từ 1.0 đến 1.2 khi giá của tất cả tài sản trừ stablecoin giảm cùng một tỷ lệ.",
         "title": "Tài sản thế chấp có rủi ro theo mức giảm giá"
       },
-      "drawdown": "Mức giảm giá",
       "noData": "Chưa có dữ liệu rủi ro.",
-      "scenarios": {
-        "all": "Tất cả tài sản",
-        "bnb": "BNB",
-        "btc": "BTC",
-        "eth": "ETH",
-        "stablecoin": "Stablecoin"
-      },
       "stablecoinDebtRisk": {
         "collateral": "Tài sản thế chấp",
         "description": "Nợ stablecoin và VAI, được chia theo tài sản thế chấp của từng người vay. Gần thanh lý nghĩa là chỉ số sức khỏe từ 1.0 đến 1.2.",

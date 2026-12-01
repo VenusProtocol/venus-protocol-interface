@@ -1,7 +1,7 @@
 import { useGetRiskDashboardDrawdownCurve } from 'clients/api';
 import { Card } from 'components';
+import { ChartContent } from 'containers/ChartContent';
 import { useTranslation } from 'libs/translations';
-import { ChartContent } from '../../ChartContent';
 import { CollateralAtRiskCurve } from '../CollateralAtRiskCurve';
 
 export const CollateralAtRiskSection: React.FC = () => {

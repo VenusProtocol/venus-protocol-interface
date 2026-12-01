@@ -1,5 +1,6 @@
 import { theme } from '@venusprotocol/ui';
 import { type RiskDashboardTopWalletsKind, useGetRiskDashboardTopWallets } from 'clients/api';
+import { ChartContent } from 'containers/ChartContent';
 import { useTranslation } from 'libs/translations';
 import { useMemo } from 'react';
 import {
@@ -13,7 +14,6 @@ import {
   YAxis,
 } from 'recharts';
 import { truncateAddress } from 'utilities';
-import { ChartContent } from '../../ChartContent';
 import { useGetMarketTokens } from '../../useGetMarketTokens';
 import { useGetVaiMarketAddress } from '../../useGetVaiMarketAddress';
 import { useMarketColors } from '../../useMarketColors';

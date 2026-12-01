@@ -1,5 +1,6 @@
 import { theme } from '@venusprotocol/ui';
 import type { ApiRiskDashboardDrawdownPoint } from 'clients/api';
+import { DRAWDOWN_TICKS, MAX_DRAWDOWN_PERCENTAGE } from 'containers/DrawdownControls/constants';
 import { useMemo } from 'react';
 import {
   CartesianGrid,
@@ -12,7 +13,6 @@ import {
   YAxis,
 } from 'recharts';
 import { formatDollarsToReadableValue } from '../../formatDollarsToReadableValue';
-import { MAX_DRAWDOWN_PERCENTAGE } from '../constants';
 import { CurveTooltip } from './CurveTooltip';
 import { buildCurveData } from './buildCurveData';
 
@@ -36,7 +36,7 @@ export const CollateralAtRiskCurve: React.FC<CollateralAtRiskCurveProps> = ({
           dataKey="drawdownPercentage"
           type="number"
           domain={[0, MAX_DRAWDOWN_PERCENTAGE]}
-          ticks={[0, 10, 20, 30, 40, 50, 60, 70, 80]}
+          ticks={DRAWDOWN_TICKS}
           axisLine={false}
           tickLine={false}
           tickMargin={8}
