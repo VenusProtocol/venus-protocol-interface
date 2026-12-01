@@ -72,6 +72,7 @@ const SmartDca: React.FC = () => {
   }, []);
 
   const hasPlansData = !!plansQuery.data;
+  const isPlansLoading = !!accountAddress && plansQuery.isLoading;
 
   useEffect(
     () => () => {
@@ -153,7 +154,9 @@ const SmartDca: React.FC = () => {
     <div className="space-y-5 sm:space-y-12">
       <PageHero />
 
-      {hasPlans && plansQuery.data ? (
+      {isPlansLoading && <Spinner />}
+
+      {!isPlansLoading && hasPlans && plansQuery.data && (
         <YourPlans
           summary={plansQuery.data.summary}
           groups={groups}
@@ -165,7 +168,9 @@ const SmartDca: React.FC = () => {
           onAddPlan={(group: SmartDcaAssetGroup) => handleStartPlan(group.assetToken.address)}
           onManage={setManagePlanId}
         />
-      ) : (
+      )}
+
+      {!isPlansLoading && !hasPlans && (
         <>
           <PlanPreview pairs={pairs} config={config} onStart={setNewPlanValues} />
           <HowItWorks
