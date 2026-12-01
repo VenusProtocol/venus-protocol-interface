@@ -347,6 +347,8 @@ export * from './queries/getRiskDashboardMarkets';
 export * from './queries/getRiskDashboardMarkets/useGetRiskDashboardMarkets';
 export * from './queries/getRiskDashboardEModePools';
 export * from './queries/getRiskDashboardEModePools/useGetRiskDashboardEModePools';
+export * from './queries/getRiskDashboardCollateralAttribution';
+export * from './queries/getRiskDashboardCollateralAttribution/useGetRiskDashboardCollateralAttribution';
 export * from './queries/getRiskDashboardMarketSnapshots';
 export * from './queries/getRiskDashboardMarketSnapshots/useGetRiskDashboardMarketSnapshots';
 export * from './queries/getRiskDashboardWalletAggregates';
