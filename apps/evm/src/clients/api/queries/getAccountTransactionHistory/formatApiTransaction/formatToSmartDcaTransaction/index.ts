@@ -1,39 +1,8 @@
 import BigNumber from 'bignumber.js';
-import type { SmartDcaTx, SmartDcaTxType, Token, TxAmount } from 'types';
-import {
-  areAddressesEqual,
-  convertDollarsToCents,
-  convertMantissaToTokens,
-  convertPriceMantissaToDollars,
-} from 'utilities';
+import type { SmartDcaTx, SmartDcaTxType, Token } from 'types';
+import { areAddressesEqual, convertMantissaToTokens } from 'utilities';
 import type { ApiAccountHistoricalTransaction } from '../../types';
-
-const formatAmount = ({
-  token,
-  amountMantissa,
-  priceMantissa,
-}: {
-  token: Token;
-  amountMantissa?: string | null;
-  priceMantissa?: string | null;
-}): TxAmount | undefined => {
-  if (!amountMantissa) {
-    return undefined;
-  }
-
-  const amountTokens = convertMantissaToTokens({ value: new BigNumber(amountMantissa), token });
-  const priceCents = priceMantissa
-    ? convertDollarsToCents(
-        convertPriceMantissaToDollars({ priceMantissa, decimals: token.decimals }),
-      )
-    : undefined;
-
-  return {
-    token,
-    amountTokens,
-    amountCents: priceCents ? amountTokens.multipliedBy(priceCents).toNumber() : Number.NaN,
-  };
-};
+import { formatSmartDcaTxAmount } from './formatSmartDcaTxAmount';
 
 export const formatToSmartDcaTransaction = ({
   tokens,
@@ -66,12 +35,12 @@ export const formatToSmartDcaTransaction = ({
     return undefined;
   }
 
-  const stableAmount = formatAmount({
+  const stableAmount = formatSmartDcaTxAmount({
     token: stableToken,
     amountMantissa: apiTransaction.smartDcaStableAmountMantissa,
     priceMantissa: apiTransaction.smartDcaStableTokenPriceMantissa,
   });
-  const assetAmount = formatAmount({
+  const assetAmount = formatSmartDcaTxAmount({
     token: assetToken,
     amountMantissa: apiTransaction.smartDcaAssetAmountMantissa,
     priceMantissa: apiTransaction.smartDcaAssetTokenPriceMantissa,

@@ -1,20 +1,11 @@
 import type { TFunction } from 'i18next';
 
 import { PLACEHOLDER_KEY } from 'constants/placeholders';
-import type { SmartDcaTx, TxAmount } from 'types';
-import { formatCentsToReadableValue, formatTokensToReadableValue } from 'utilities';
+import type { SmartDcaTx } from 'types';
+import { formatTokensToReadableValue } from 'utilities';
 
 import type { EventProps } from '../Event';
-
-const formatAmountEvent = (amount: TxAmount, source: string): EventProps => ({
-  token: amount.token,
-  title: formatTokensToReadableValue({ token: amount.token, value: amount.amountTokens }),
-  description: `${
-    Number.isNaN(amount.amountCents)
-      ? PLACEHOLDER_KEY
-      : formatCentsToReadableValue({ value: amount.amountCents })
-  } • ${source}`,
-});
+import { formatSmartDcaAmountEvent } from './formatSmartDcaAmountEvent';
 
 export const formatToSmartDcaTxEvents = ({
   transaction,
@@ -35,19 +26,21 @@ export const formatToSmartDcaTxEvents = ({
   const toWallet = t('account.transactions.smartDca.toWallet');
 
   if (isDeposit && stableAmount) {
-    events.push(formatAmountEvent(stableAmount, t('account.transactions.txSource.smartDca')));
+    events.push(
+      formatSmartDcaAmountEvent(stableAmount, t('account.transactions.txSource.smartDca')),
+    );
   }
 
   if (isPayout && assetAmount) {
-    events.push(formatAmountEvent(assetAmount, destination));
+    events.push(formatSmartDcaAmountEvent(assetAmount, destination));
   }
 
   if (txType === 'smartDcaCancel' && assetAmount?.amountTokens.isGreaterThan(0)) {
-    events.push(formatAmountEvent(assetAmount, toWallet));
+    events.push(formatSmartDcaAmountEvent(assetAmount, toWallet));
   }
 
   if (txType === 'smartDcaCancel' && stableAmount) {
-    events.push(formatAmountEvent(stableAmount, toWallet));
+    events.push(formatSmartDcaAmountEvent(stableAmount, toWallet));
   }
 
   const buys = { completed: completedBuys ?? PLACEHOLDER_KEY, total: totalBuys ?? PLACEHOLDER_KEY };
