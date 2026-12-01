@@ -1,8 +1,8 @@
 import { useGetMarketHistory } from 'clients/api';
+import { ChartContent } from 'containers/ChartContent';
 import { useTranslation } from 'libs/translations';
 import { useMemo } from 'react';
 import type { VToken } from 'types';
-import { ChartContent } from '../../../ChartContent';
 import { filterSeriesByDays } from '../../../filterSeriesByDays';
 import { SupplyBorrowApyLineChart } from '../../SupplyBorrowApyLineChart';
 
