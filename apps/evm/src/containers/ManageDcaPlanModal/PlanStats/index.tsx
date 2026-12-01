@@ -1,4 +1,5 @@
 import { cn } from '@venusprotocol/ui';
+import BigNumber from 'bignumber.js';
 
 import { PLACEHOLDER_KEY } from 'constants/placeholders';
 import { ApyPill } from 'containers/SmartDca/ApyPill';
@@ -16,6 +17,7 @@ export const PlanStats: React.FC<PlanStatsProps> = ({ plan }) => {
   const { t } = useTranslation();
   const { pair } = plan;
   const hasBuys = plan.totalBoughtTokens.isGreaterThan(0);
+  const roundedPnlCents = plan.pnlCents?.integerValue(BigNumber.ROUND_HALF_UP);
 
   return (
     <div className="grid grid-cols-2 gap-4 border-y border-subtle py-4 sm:grid-cols-3">
@@ -106,8 +108,8 @@ export const PlanStats: React.FC<PlanStatsProps> = ({ plan }) => {
       <PlanStat
         label={t('smartDca.manage.pnl')}
         valueClassName={cn(
-          plan.pnlCents?.isLessThan(0) && 'text-danger',
-          plan.pnlCents?.isGreaterThanOrEqualTo(0) && 'text-success',
+          roundedPnlCents?.isLessThan(0) && 'text-danger',
+          roundedPnlCents?.isGreaterThanOrEqualTo(0) && 'text-success',
         )}
         value={formatSmartDcaCents({ value: plan.pnlCents, sign: true })}
       />

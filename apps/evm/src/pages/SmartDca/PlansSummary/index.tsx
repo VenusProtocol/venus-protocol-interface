@@ -1,4 +1,5 @@
 import { cn } from '@venusprotocol/ui';
+import BigNumber from 'bignumber.js';
 import { useState } from 'react';
 
 import { ButtonGroup, InfoIcon } from 'components';
@@ -18,7 +19,7 @@ export const PlansSummary: React.FC<PlansSummaryProps> = ({ summary }) => {
   const [totalViewIndex, setTotalViewIndex] = useState(0);
   const isPnlView = totalViewIndex === 1;
   const totalCents = isPnlView ? summary.pnlCents : summary.earnedCents;
-  const isNegative = !!totalCents?.isLessThan(0);
+  const isNegative = !!totalCents?.integerValue(BigNumber.ROUND_HALF_UP).isLessThan(0);
 
   const label = (text: string) => (
     <span className="whitespace-nowrap text-xs text-secondary xl:text-sm">{text}</span>
