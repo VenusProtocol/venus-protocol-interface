@@ -2239,6 +2239,21 @@
         },
         "unavailable": "Distribution unavailable."
       },
+      "events": {
+        "columns": {
+          "borrower": "Borrower",
+          "collateralAsset": "Collateral asset",
+          "collateralSeized": "Collateral Seized",
+          "debtAsset": "Debt asset",
+          "debtRepaid": "Debt Repaid",
+          "liquidator": "Liquidator",
+          "time": "Time",
+          "transaction": "Transaction"
+        },
+        "noData": "No liquidations in the selected period.",
+        "title": "Recent Liquidations",
+        "unavailable": "Liquidation events unavailable."
+      },
       "kpis": {
         "activeLiquidators": "Active Liquidators",
         "bonus": "Liquidation Bonus",
@@ -2246,12 +2261,27 @@
         "count": "Liquidations",
         "debtRepaid": "Debt Repaid",
         "unavailable": "Liquidations data unavailable.",
+        "uniqueBorrowers": "Unique Borrowers",
         "walletsWithBadDebt": "Wallets with Bad Debt"
+      },
+      "leaderboard": {
+        "columns": {
+          "bonus": "Liquidation Bonus",
+          "collateralSeized": "Collateral Seized",
+          "debtRepaid": "Debt Repaid",
+          "liquidations": "Liquidations",
+          "liquidator": "Liquidator",
+          "rank": "#"
+        },
+        "noData": "No liquidators in the selected period.",
+        "title": "Liquidator Leaderboard",
+        "unavailable": "Liquidator leaderboard unavailable."
       },
       "period": {
         "24h": "24h",
         "30d": "30d",
-        "7d": "7d"
+        "7d": "7d",
+        "all": "All"
       }
     },
     "marketKpis": {

@@ -2239,6 +2239,21 @@
         },
         "unavailable": "Dağılım alınamıyor."
       },
+      "events": {
+        "columns": {
+          "borrower": "Borçlu",
+          "collateralAsset": "Teminat varlığı",
+          "collateralSeized": "El konulan teminat",
+          "debtAsset": "Borç varlığı",
+          "debtRepaid": "Geri ödenen borç",
+          "liquidator": "Likidatör",
+          "time": "Zaman",
+          "transaction": "İşlem"
+        },
+        "noData": "Seçilen dönemde likidasyon yok.",
+        "title": "Son likidasyonlar",
+        "unavailable": "Likidasyon olayları alınamıyor."
+      },
       "kpis": {
         "activeLiquidators": "Aktif likidatörler",
         "bonus": "Likidasyon bonusu",
@@ -2246,12 +2261,27 @@
         "count": "Likidasyonlar",
         "debtRepaid": "Geri ödenen borç",
         "unavailable": "Likidasyon verileri alınamıyor.",
+        "uniqueBorrowers": "Farklı borçlular",
         "walletsWithBadDebt": "Kötü borçlu cüzdanlar"
+      },
+      "leaderboard": {
+        "columns": {
+          "bonus": "Likidasyon bonusu",
+          "collateralSeized": "El konulan teminat",
+          "debtRepaid": "Geri ödenen borç",
+          "liquidations": "Likidasyonlar",
+          "liquidator": "Likidatör",
+          "rank": "#"
+        },
+        "noData": "Seçilen dönemde likidatör yok.",
+        "title": "Likidatör sıralaması",
+        "unavailable": "Likidatör sıralaması alınamıyor."
       },
       "period": {
         "24h": "24s",
         "30d": "30g",
-        "7d": "7g"
+        "7d": "7g",
+        "all": "Tümü"
       }
     },
     "marketKpis": {

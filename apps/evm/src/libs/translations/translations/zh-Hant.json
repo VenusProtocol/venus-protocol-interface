@@ -2237,6 +2237,21 @@
         },
         "unavailable": "分佈資料暫時無法取得。"
       },
+      "events": {
+        "columns": {
+          "borrower": "借款人",
+          "collateralAsset": "抵押資產",
+          "collateralSeized": "被扣押抵押品",
+          "debtAsset": "債務資產",
+          "debtRepaid": "已償還債務",
+          "liquidator": "清算人",
+          "time": "時間",
+          "transaction": "交易"
+        },
+        "noData": "所選時段內沒有清算。",
+        "title": "最近清算",
+        "unavailable": "清算事件暫時無法取得。"
+      },
       "kpis": {
         "activeLiquidators": "活躍清算人",
         "bonus": "清算獎勵",
@@ -2244,12 +2259,27 @@
         "count": "清算",
         "debtRepaid": "已償還債務",
         "unavailable": "清算資料暫時無法取得。",
+        "uniqueBorrowers": "獨立借款人",
         "walletsWithBadDebt": "有壞帳的錢包"
+      },
+      "leaderboard": {
+        "columns": {
+          "bonus": "清算獎勵",
+          "collateralSeized": "被扣押抵押品",
+          "debtRepaid": "已償還債務",
+          "liquidations": "清算",
+          "liquidator": "清算人",
+          "rank": "#"
+        },
+        "noData": "所選時段內沒有清算人。",
+        "title": "清算人排行榜",
+        "unavailable": "清算人排行榜暫時無法取得。"
       },
       "period": {
         "24h": "24 小時",
         "30d": "30 天",
-        "7d": "7 天"
+        "7d": "7 天",
+        "all": "全部"
       }
     },
     "marketKpis": {
