@@ -2142,6 +2142,24 @@
     "viewOnChain": "在鏈上查看白名單"
   },
   "statsPage": {
+    "collateralDebtPairs": {
+      "columns": {
+        "attributedDebt": "歸屬債務",
+        "borrowed": "已借入",
+        "collateral": "抵押品",
+        "users": "用戶"
+      },
+      "noData": "暫無抵押品和債務資料。",
+      "note": "每個借款人的債務按抵押品價值 × 抵押係數的比例分攤到其抵押品上。",
+      "title": "前 {{limit}} 個抵押–借款組合",
+      "unavailable": "抵押品與債務組合暫時無法取得。"
+    },
+    "debtByBorrowedAsset": {
+      "asset": "資產",
+      "noData": "暫無債務資料。",
+      "title": "按借入資產劃分的債務",
+      "unavailable": "按借入資產劃分的債務暫時無法取得。"
+    },
     "eModeTable": {
       "columns": {
         "asset": "資產",

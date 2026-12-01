@@ -2142,6 +2142,24 @@
     "viewOnChain": "オンチェーンでホワイトリストを表示"
   },
   "statsPage": {
+    "collateralDebtPairs": {
+      "columns": {
+        "attributedDebt": "配分された負債",
+        "borrowed": "借入",
+        "collateral": "担保",
+        "users": "ユーザー"
+      },
+      "noData": "担保と負債のデータはまだありません。",
+      "note": "各借入者の負債は、担保価値 × 担保係数に比例して担保ごとに配分されます。",
+      "title": "担保・借入ペア上位{{limit}}",
+      "unavailable": "担保と負債のペアを取得できません。"
+    },
+    "debtByBorrowedAsset": {
+      "asset": "資産",
+      "noData": "負債データはまだありません。",
+      "title": "借入資産別の負債",
+      "unavailable": "借入資産別の負債を取得できません。"
+    },
     "eModeTable": {
       "columns": {
         "asset": "資産",

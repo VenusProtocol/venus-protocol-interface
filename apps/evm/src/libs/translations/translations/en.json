@@ -2144,6 +2144,24 @@
     "viewOnChain": "View whitelist on-chain"
   },
   "statsPage": {
+    "collateralDebtPairs": {
+      "columns": {
+        "attributedDebt": "Attributed Debt",
+        "borrowed": "Borrowed",
+        "collateral": "Collateral",
+        "users": "Users"
+      },
+      "noData": "No collateral and debt data yet.",
+      "note": "Each borrower's debt is split across their collateral, in proportion to collateral value × collateral factor.",
+      "title": "Top {{limit}} Collateral–Borrow Pairs",
+      "unavailable": "Collateral and debt pairs unavailable."
+    },
+    "debtByBorrowedAsset": {
+      "asset": "Asset",
+      "noData": "No debt data yet.",
+      "title": "Debt by Borrowed Asset",
+      "unavailable": "Debt by borrowed asset unavailable."
+    },
     "eModeTable": {
       "columns": {
         "asset": "Asset",

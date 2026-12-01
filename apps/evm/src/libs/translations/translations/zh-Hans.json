@@ -2142,6 +2142,24 @@
     "viewOnChain": "在链上查看白名单"
   },
   "statsPage": {
+    "collateralDebtPairs": {
+      "columns": {
+        "attributedDebt": "归属债务",
+        "borrowed": "已借入",
+        "collateral": "抵押品",
+        "users": "用户"
+      },
+      "noData": "暂无抵押品和债务数据。",
+      "note": "每个借款人的债务按抵押品价值 × 抵押系数的比例分摊到其抵押品上。",
+      "title": "前 {{limit}} 个抵押–借款组合",
+      "unavailable": "抵押品与债务组合暂不可用。"
+    },
+    "debtByBorrowedAsset": {
+      "asset": "资产",
+      "noData": "暂无债务数据。",
+      "title": "按借入资产划分的债务",
+      "unavailable": "按借入资产划分的债务暂不可用。"
+    },
     "eModeTable": {
       "columns": {
         "asset": "资产",
