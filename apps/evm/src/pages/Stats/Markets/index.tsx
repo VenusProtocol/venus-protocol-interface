@@ -1,5 +1,3 @@
-import { CollateralDebtPairsTable } from '../CollateralDebtPairsTable';
-import { DebtByBorrowedAssetChart } from '../DebtByBorrowedAssetChart';
 import { EModeTable } from '../EModeTable';
 import { MarketsTable } from '../MarketsTable';
 import { RiskParametersTable } from '../RiskParametersTable';
@@ -11,7 +9,5 @@ export const Markets: React.FC = () => (
     <RiskParametersTable />
     <EModeTable />
     <TransactionsVolume />
-    <DebtByBorrowedAssetChart />
-    <CollateralDebtPairsTable />
   </div>
 );
