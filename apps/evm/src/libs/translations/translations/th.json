@@ -2165,15 +2165,20 @@
     "historicalMarketChart": {
       "borrows": {
         "noData": "ยังไม่มีข้อมูลย้อนหลัง",
-        "title": "การยืมตามสินทรัพย์ตามช่วงเวลา",
+        "title": "การยืม",
         "unavailable": "ไม่สามารถโหลดการยืมย้อนหลังได้"
       },
       "others": "อื่นๆ",
       "supply": {
         "noData": "ยังไม่มีข้อมูลย้อนหลัง",
-        "title": "เงินฝากตามสินทรัพย์ตามช่วงเวลา",
+        "title": "การฝาก",
         "unavailable": "ไม่สามารถโหลดการฝากย้อนหลังได้"
       }
+    },
+    "historyPeriod": {
+      "1y": "1 ปี",
+      "30d": "30 วัน",
+      "90d": "90 วัน"
     },
     "illustrationAlt": "ภาพประกอบสถิติ",
     "marketKpis": {
@@ -2181,9 +2186,18 @@
       "totalBorrows": "ยอดยืมรวม",
       "totalSupply": "ยอดฝากรวม",
       "unavailable": "ไม่สามารถโหลดข้อมูลตลาดได้",
-      "utilization": "อัตราการใช้งาน"
+      "utilization": "อัตราการใช้งาน",
+      "vsLastMonth": "เทียบกับเดือนที่แล้ว"
     },
     "subtitle": "พารามิเตอร์ความเสี่ยงแบบเรียลไทม์สำหรับตลาด Venus Protocol",
+    "supplyBorrows": {
+      "currentBreakdown": "รายละเอียดปัจจุบัน",
+      "title": "การฝากและการยืม",
+      "views": {
+        "byAsset": "ตามสินทรัพย์",
+        "total": "รวม"
+      }
+    },
     "tabs": {
       "liquidations": "การชำระบัญชี",
       "markets": "ตลาด",
@@ -2191,6 +2205,18 @@
       "wallets": "วอลเล็ต"
     },
     "title": "สถิติ Venus",
+    "topAccounts": {
+      "columns": {
+        "debt": "หนี้",
+        "healthFactor": "ค่าสุขภาพ",
+        "largestPosition": "สถานะที่ใหญ่ที่สุด",
+        "markets": "ตลาด",
+        "netEquity": "ส่วนของเจ้าของสุทธิ",
+        "supply": "ฝาก",
+        "wallet": "วอลเล็ต"
+      }
+    },
+    "topCount": "{{topCount}} อันดับแรก",
     "topWallets": {
       "noData": "ยังไม่มีข้อมูล",
       "tooltip": {

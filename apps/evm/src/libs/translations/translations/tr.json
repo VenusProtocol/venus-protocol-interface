@@ -2167,15 +2167,20 @@
     "historicalMarketChart": {
       "borrows": {
         "noData": "Henüz geçmiş veri yok.",
-        "title": "Zaman içinde varlıklara göre borçlar",
+        "title": "Borçlar",
         "unavailable": "Geçmiş borçlar alınamıyor."
       },
       "others": "Diğerleri",
       "supply": {
         "noData": "Henüz geçmiş veri yok.",
-        "title": "Zaman içinde varlıklara göre mevduatlar",
+        "title": "Arz",
         "unavailable": "Geçmiş arz alınamıyor."
       }
+    },
+    "historyPeriod": {
+      "1y": "1Y",
+      "30d": "30G",
+      "90d": "90G"
     },
     "illustrationAlt": "İstatistik illüstrasyonu",
     "marketKpis": {
@@ -2183,9 +2188,18 @@
       "totalBorrows": "Toplam borç",
       "totalSupply": "Toplam arz",
       "unavailable": "Piyasa verileri alınamıyor.",
-      "utilization": "Kullanım oranı"
+      "utilization": "Kullanım oranı",
+      "vsLastMonth": "geçen aya göre"
     },
     "subtitle": "Venus Protocol piyasaları için gerçek zamanlı risk parametreleri",
+    "supplyBorrows": {
+      "currentBreakdown": "Güncel dağılım",
+      "title": "Arz ve Borçlar",
+      "views": {
+        "byAsset": "Varlığa göre",
+        "total": "Toplam"
+      }
+    },
     "tabs": {
       "liquidations": "Likidasyonlar",
       "markets": "Piyasalar",
@@ -2193,6 +2207,18 @@
       "wallets": "Cüzdanlar"
     },
     "title": "Venus İstatistikleri",
+    "topAccounts": {
+      "columns": {
+        "debt": "Borç",
+        "healthFactor": "Sağlık faktörü",
+        "largestPosition": "En büyük pozisyon",
+        "markets": "Piyasalar",
+        "netEquity": "Net özsermaye",
+        "supply": "Arz",
+        "wallet": "Cüzdan"
+      }
+    },
+    "topCount": "İlk {{topCount}}",
     "topWallets": {
       "noData": "Henüz veri yok.",
       "tooltip": {

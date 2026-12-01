@@ -2165,15 +2165,20 @@
     "historicalMarketChart": {
       "borrows": {
         "noData": "暂无历史快照。",
-        "title": "按资产划分的借款走势",
+        "title": "借款",
         "unavailable": "历史借款暂不可用。"
       },
       "others": "其他",
       "supply": {
         "noData": "暂无历史快照。",
-        "title": "按资产划分的存款走势",
+        "title": "存款",
         "unavailable": "历史存款暂不可用。"
       }
+    },
+    "historyPeriod": {
+      "1y": "1年",
+      "30d": "30天",
+      "90d": "90天"
     },
     "illustrationAlt": "统计插图",
     "marketKpis": {
@@ -2181,9 +2186,18 @@
       "totalBorrows": "总借款",
       "totalSupply": "总存款",
       "unavailable": "市场数据暂不可用。",
-      "utilization": "利用率"
+      "utilization": "利用率",
+      "vsLastMonth": "较上月"
     },
     "subtitle": "Venus Protocol 市场的实时风险参数",
+    "supplyBorrows": {
+      "currentBreakdown": "当前构成",
+      "title": "存款与借款",
+      "views": {
+        "byAsset": "按资产",
+        "total": "总计"
+      }
+    },
     "tabs": {
       "liquidations": "清算",
       "markets": "市场",
@@ -2191,6 +2205,18 @@
       "wallets": "钱包"
     },
     "title": "Venus 统计",
+    "topAccounts": {
+      "columns": {
+        "debt": "债务",
+        "healthFactor": "健康系数",
+        "largestPosition": "最大仓位",
+        "markets": "市场",
+        "netEquity": "净资产",
+        "supply": "存款",
+        "wallet": "钱包"
+      }
+    },
+    "topCount": "前 {{topCount}}",
     "topWallets": {
       "noData": "暂无数据。",
       "tooltip": {
