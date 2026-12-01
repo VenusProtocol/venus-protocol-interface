@@ -5,6 +5,7 @@ import { MarketPageGrid, Page } from 'components';
 import { LiquidityHubForm } from 'containers/LiquidityHubForm';
 import LiquidityHubLoader from 'containers/LiquidityHubLoader';
 import { AllocationDetails } from './AllocationDetails';
+import { HubStress } from './HubStress';
 import { LiquidityHubHistory } from './LiquidityHubHistory';
 import { LiquidityHubInfo } from './LiquidityHubInfo';
 
@@ -24,6 +25,8 @@ const LiquidityHub: React.FC = () => {
                 <LiquidityHubHistory liquidityHub={liquidityHub} />
 
                 <AllocationDetails liquidityHub={liquidityHub} />
+
+                <HubStress liquidityHub={liquidityHub} />
 
                 <LiquidityHubInfo liquidityHub={liquidityHub} />
               </div>
