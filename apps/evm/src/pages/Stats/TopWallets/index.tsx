@@ -1,21 +1,13 @@
-import { Card } from 'components';
 import { useTranslation } from 'libs/translations';
-import { TopWalletsTable } from './TopWalletsTable';
+import { TopWalletsCard } from './TopWalletsCard';
 
 export const TopWallets: React.FC = () => {
   const { t } = useTranslation();
 
   return (
-    <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-      <Card className="p-4 sm:p-6">
-        <h2 className="text-lg mb-4">{t('statsPage.topWallets.topSuppliers')}</h2>
-        <TopWalletsTable kind="suppliers" />
-      </Card>
-
-      <Card className="p-4 sm:p-6">
-        <h2 className="text-lg mb-4">{t('statsPage.topWallets.topBorrowers')}</h2>
-        <TopWalletsTable kind="borrowers" />
-      </Card>
+    <div className="flex flex-col gap-6">
+      <TopWalletsCard kind="suppliers" title={t('statsPage.topWallets.topSuppliers')} />
+      <TopWalletsCard kind="borrowers" title={t('statsPage.topWallets.topBorrowers')} />
     </div>
   );
 };
