@@ -494,6 +494,7 @@
   "contractErrors": {
     "actionPaused": "ขณะนี้การดำเนินการนี้ถูกระงับในตลาดนี้",
     "borrowCapExceeded": "ถึงขีดจำกัดการกู้ยืมของตลาดนี้แล้ว",
+    "depositTooSmall": "TRANSLATION NEEDED",
     "hubCapacityExceeded": "Liquidity Hub นี้เต็มแล้ว คุณไม่สามารถฝากเพิ่มได้จนกว่าจะมีการถอนหรือเพิ่มขีดจำกัดการฝาก",
     "insufficientCollateral": "หลักประกันไม่เพียงพอสำหรับการดำเนินการนี้",
     "insufficientLiquidity": "สภาพคล่องไม่เพียงพอสำหรับการดำเนินการนี้",
@@ -504,6 +505,10 @@
       "hideRawError": "ซ่อนข้อผิดพลาดดิบ",
       "showRawError": "แสดงข้อผิดพลาดดิบ"
     },
+    "pairUnavailable": "TRANSLATION NEEDED",
+    "planInRunningRound": "TRANSLATION NEEDED",
+    "planMatured": "TRANSLATION NEEDED",
+    "planNotActive": "TRANSLATION NEEDED",
     "slippageExceeded": "ราคาเปลี่ยนแปลงเกินความคลาดเคลื่อนที่ยอมรับได้ของคุณ โปรดลองอีกครั้ง",
     "supplyCapExceeded": "ถึงขีดจำกัดการฝากของตลาดนี้แล้ว",
     "supplyNotAllowed": "ตลาดนี้รับฝากเฉพาะจากผู้ที่ได้รับอนุญาตเท่านั้น",

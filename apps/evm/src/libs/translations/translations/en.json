@@ -494,6 +494,7 @@
   "contractErrors": {
     "actionPaused": "This action is currently paused on this market.",
     "borrowCapExceeded": "Borrow cap reached for this market.",
+    "depositTooSmall": "The amount is below the minimum for this plan.",
     "hubCapacityExceeded": "This Liquidity Hub is full. You can't supply more until withdrawals are made or its supply cap is increased.",
     "insufficientCollateral": "Not enough collateral for this operation.",
     "insufficientLiquidity": "Not enough liquidity available for this operation.",
@@ -504,6 +505,10 @@
       "hideRawError": "Hide raw error",
       "showRawError": "Show raw error"
     },
+    "pairUnavailable": "This Smart DCA pair is not taking deposits right now.",
+    "planInRunningRound": "This plan is in the buy running now. Try again after it settles.",
+    "planMatured": "This plan has finished all its buys. Claim it instead.",
+    "planNotActive": "This plan is no longer active. Refresh to see its latest state.",
     "slippageExceeded": "Price moved beyond your slippage tolerance. Please try again.",
     "supplyCapExceeded": "Supply cap reached for this market.",
     "supplyNotAllowed": "This market only accepts deposits from approved suppliers.",

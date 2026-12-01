@@ -494,6 +494,7 @@
   "contractErrors": {
     "actionPaused": "Bu işlem şu anda bu pazarda duraklatıldı.",
     "borrowCapExceeded": "Bu pazar için borçlanma üst sınırına ulaşıldı.",
+    "depositTooSmall": "TRANSLATION NEEDED",
     "hubCapacityExceeded": "Bu Likidite Merkezi dolu. Çekimler yapılana veya arz üst sınırı artırılana kadar daha fazla arz sağlayamazsınız.",
     "insufficientCollateral": "Bu işlem için yeterli teminat yok.",
     "insufficientLiquidity": "Bu işlem için yeterli likidite mevcut değil.",
@@ -504,6 +505,10 @@
       "hideRawError": "Ham hatayı gizle",
       "showRawError": "Ham hatayı göster"
     },
+    "pairUnavailable": "TRANSLATION NEEDED",
+    "planInRunningRound": "TRANSLATION NEEDED",
+    "planMatured": "TRANSLATION NEEDED",
+    "planNotActive": "TRANSLATION NEEDED",
     "slippageExceeded": "Fiyat, kayma toleransınızın ötesinde değişti. Lütfen tekrar deneyin.",
     "supplyCapExceeded": "Bu pazar için arz üst sınırına ulaşıldı.",
     "supplyNotAllowed": "Bu pazar yalnızca onaylı sağlayıcılardan yatırma kabul eder.",
