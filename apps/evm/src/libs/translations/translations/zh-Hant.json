@@ -2142,6 +2142,33 @@
     "viewOnChain": "在鏈上查看白名單"
   },
   "statsPage": {
+    "collateral": {
+      "breakdown": {
+        "share": "佔比"
+      },
+      "collateralDeepDive": {
+        "breakdownTitle": "債務明細",
+        "collateralAsset": "抵押資產",
+        "collateralEnabled": "已啟用抵押",
+        "debtAssets": "債務資產",
+        "debtSupported": "支撐的債務",
+        "description": "選擇一種抵押資產，查看它支撐的債務。",
+        "title": "抵押品深度分析",
+        "totalDeposited": "存入總額",
+        "usedAsCollateral": "用作抵押"
+      },
+      "debtSpotlight": {
+        "breakdownTitle": "抵押品明細",
+        "collateralSources": "抵押品來源",
+        "debtAsset": "債務資產",
+        "description": "選擇一種借入資產，查看其債務背後的抵押品。",
+        "title": "債務聚焦",
+        "totalAttributedDebt": "歸屬債務總額"
+      },
+      "distinctUsers": "獨立用戶",
+      "noData": "暫無抵押品資料。",
+      "unavailable": "抵押品資料暫時無法取得。"
+    },
     "collateralDebtPairs": {
       "columns": {
         "attributedDebt": "歸屬債務",
@@ -2159,6 +2186,11 @@
       "noData": "暫無債務資料。",
       "title": "按借入資產劃分的債務",
       "unavailable": "按借入資產劃分的債務暫時無法取得。"
+    },
+    "debtByCollateralAsset": {
+      "noData": "暫無債務資料。",
+      "title": "按抵押資產劃分的債務",
+      "unavailable": "按抵押資產劃分的債務暫時無法取得。"
     },
     "eModeTable": {
       "columns": {
@@ -2441,6 +2473,7 @@
       }
     },
     "tabs": {
+      "collateral": "抵押品",
       "liquidations": "清算",
       "markets": "市場",
       "overview": "概覽",

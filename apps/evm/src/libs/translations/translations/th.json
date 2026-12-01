@@ -2142,6 +2142,33 @@
     "viewOnChain": "ดูไวท์ลิสต์บนเชน"
   },
   "statsPage": {
+    "collateral": {
+      "breakdown": {
+        "share": "สัดส่วน"
+      },
+      "collateralDeepDive": {
+        "breakdownTitle": "รายละเอียดหนี้",
+        "collateralAsset": "สินทรัพย์หลักประกัน",
+        "collateralEnabled": "เปิดใช้เป็นหลักประกัน",
+        "debtAssets": "สินทรัพย์หนี้",
+        "debtSupported": "หนี้ที่ค้ำประกัน",
+        "description": "เลือกสินทรัพย์หลักประกันหนึ่งรายการเพื่อดูหนี้ที่สินทรัพย์นั้นค้ำประกัน",
+        "title": "เจาะลึกหลักประกัน",
+        "totalDeposited": "ยอดฝากรวม",
+        "usedAsCollateral": "ใช้เป็นหลักประกัน"
+      },
+      "debtSpotlight": {
+        "breakdownTitle": "รายละเอียดหลักประกัน",
+        "collateralSources": "แหล่งหลักประกัน",
+        "debtAsset": "สินทรัพย์หนี้",
+        "description": "เลือกสินทรัพย์ที่ยืมหนึ่งรายการเพื่อดูหลักประกันที่ค้ำประกันหนี้นั้น",
+        "title": "เจาะลึกหนี้",
+        "totalAttributedDebt": "หนี้ที่จัดสรรรวม"
+      },
+      "distinctUsers": "ผู้ใช้ไม่ซ้ำ",
+      "noData": "ยังไม่มีข้อมูลหลักประกัน",
+      "unavailable": "ไม่สามารถโหลดข้อมูลหลักประกันได้"
+    },
     "collateralDebtPairs": {
       "columns": {
         "attributedDebt": "หนี้ที่จัดสรร",
@@ -2159,6 +2186,11 @@
       "noData": "ยังไม่มีข้อมูลหนี้",
       "title": "หนี้ตามสินทรัพย์ที่ยืม",
       "unavailable": "ไม่สามารถโหลดหนี้ตามสินทรัพย์ที่ยืมได้"
+    },
+    "debtByCollateralAsset": {
+      "noData": "ยังไม่มีข้อมูลหนี้",
+      "title": "หนี้ตามสินทรัพย์หลักประกัน",
+      "unavailable": "ไม่สามารถโหลดหนี้ตามสินทรัพย์หลักประกันได้"
     },
     "eModeTable": {
       "columns": {
@@ -2441,6 +2473,7 @@
       }
     },
     "tabs": {
+      "collateral": "หลักประกัน",
       "liquidations": "การชำระบัญชี",
       "markets": "ตลาด",
       "overview": "ภาพรวม",

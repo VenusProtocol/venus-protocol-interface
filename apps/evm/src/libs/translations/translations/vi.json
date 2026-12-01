@@ -2142,6 +2142,33 @@
     "viewOnChain": "Xem danh sách trắng trên chain"
   },
   "statsPage": {
+    "collateral": {
+      "breakdown": {
+        "share": "Tỷ trọng"
+      },
+      "collateralDeepDive": {
+        "breakdownTitle": "Cơ cấu nợ",
+        "collateralAsset": "Tài sản thế chấp",
+        "collateralEnabled": "Đã bật thế chấp",
+        "debtAssets": "Tài sản nợ",
+        "debtSupported": "Nợ được bảo đảm",
+        "description": "Chọn một tài sản thế chấp để xem khoản nợ mà nó bảo đảm.",
+        "title": "Phân tích chi tiết tài sản thế chấp",
+        "totalDeposited": "Tổng đã gửi",
+        "usedAsCollateral": "Dùng làm tài sản thế chấp"
+      },
+      "debtSpotlight": {
+        "breakdownTitle": "Cơ cấu tài sản thế chấp",
+        "collateralSources": "Nguồn tài sản thế chấp",
+        "debtAsset": "Tài sản nợ",
+        "description": "Chọn một tài sản đã vay để xem tài sản thế chấp đứng sau khoản nợ của nó.",
+        "title": "Tiêu điểm nợ",
+        "totalAttributedDebt": "Tổng nợ được phân bổ"
+      },
+      "distinctUsers": "Người dùng riêng biệt",
+      "noData": "Chưa có dữ liệu tài sản thế chấp.",
+      "unavailable": "Không tải được dữ liệu tài sản thế chấp."
+    },
     "collateralDebtPairs": {
       "columns": {
         "attributedDebt": "Nợ được phân bổ",
@@ -2159,6 +2186,11 @@
       "noData": "Chưa có dữ liệu nợ.",
       "title": "Nợ theo tài sản vay",
       "unavailable": "Không tải được nợ theo tài sản vay."
+    },
+    "debtByCollateralAsset": {
+      "noData": "Chưa có dữ liệu nợ.",
+      "title": "Nợ theo tài sản thế chấp",
+      "unavailable": "Không tải được nợ theo tài sản thế chấp."
     },
     "eModeTable": {
       "columns": {
@@ -2441,6 +2473,7 @@
       }
     },
     "tabs": {
+      "collateral": "Tài sản thế chấp",
       "liquidations": "Thanh lý",
       "markets": "Thị trường",
       "overview": "Tổng quan",
