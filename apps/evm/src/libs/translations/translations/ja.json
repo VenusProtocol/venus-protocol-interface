@@ -2165,15 +2165,20 @@
     "historicalMarketChart": {
       "borrows": {
         "noData": "履歴スナップショットはまだありません。",
-        "title": "資産別借入の推移",
+        "title": "借入",
         "unavailable": "借入の履歴を取得できません。"
       },
       "others": "その他",
       "supply": {
         "noData": "履歴スナップショットはまだありません。",
-        "title": "資産別預入の推移",
+        "title": "供給",
         "unavailable": "供給の履歴を取得できません。"
       }
+    },
+    "historyPeriod": {
+      "1y": "1年",
+      "30d": "30日",
+      "90d": "90日"
     },
     "illustrationAlt": "統計イラスト",
     "marketKpis": {
@@ -2181,9 +2186,18 @@
       "totalBorrows": "総借入",
       "totalSupply": "総供給",
       "unavailable": "マーケットデータを取得できません。",
-      "utilization": "利用率"
+      "utilization": "利用率",
+      "vsLastMonth": "前月比"
     },
     "subtitle": "Venus Protocol マーケットのリアルタイムリスクパラメータ",
+    "supplyBorrows": {
+      "currentBreakdown": "現在の内訳",
+      "title": "供給と借入",
+      "views": {
+        "byAsset": "資産別",
+        "total": "合計"
+      }
+    },
     "tabs": {
       "liquidations": "清算",
       "markets": "マーケット",
@@ -2191,6 +2205,18 @@
       "wallets": "ウォレット"
     },
     "title": "Venus 統計",
+    "topAccounts": {
+      "columns": {
+        "debt": "負債",
+        "healthFactor": "ヘルスファクター",
+        "largestPosition": "最大ポジション",
+        "markets": "マーケット",
+        "netEquity": "純資産",
+        "supply": "供給",
+        "wallet": "ウォレット"
+      }
+    },
+    "topCount": "上位{{topCount}}",
     "topWallets": {
       "noData": "データはまだありません。",
       "tooltip": {

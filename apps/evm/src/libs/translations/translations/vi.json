@@ -2165,15 +2165,20 @@
     "historicalMarketChart": {
       "borrows": {
         "noData": "Chưa có dữ liệu lịch sử.",
-        "title": "Khoản vay theo tài sản theo thời gian",
+        "title": "Vay",
         "unavailable": "Không tải được lịch sử vay."
       },
       "others": "Khác",
       "supply": {
         "noData": "Chưa có dữ liệu lịch sử.",
-        "title": "Tiền gửi theo tài sản theo thời gian",
+        "title": "Cung cấp",
         "unavailable": "Không tải được lịch sử cung cấp."
       }
+    },
+    "historyPeriod": {
+      "1y": "1 năm",
+      "30d": "30 ngày",
+      "90d": "90 ngày"
     },
     "illustrationAlt": "Hình minh họa thống kê",
     "marketKpis": {
@@ -2181,9 +2186,18 @@
       "totalBorrows": "Tổng vay",
       "totalSupply": "Tổng cung cấp",
       "unavailable": "Không tải được dữ liệu thị trường.",
-      "utilization": "Tỷ lệ sử dụng"
+      "utilization": "Tỷ lệ sử dụng",
+      "vsLastMonth": "so với tháng trước"
     },
     "subtitle": "Thông số rủi ro thời gian thực cho thị trường Venus Protocol",
+    "supplyBorrows": {
+      "currentBreakdown": "Cơ cấu hiện tại",
+      "title": "Cung cấp và Vay",
+      "views": {
+        "byAsset": "Theo tài sản",
+        "total": "Tổng"
+      }
+    },
     "tabs": {
       "liquidations": "Thanh lý",
       "markets": "Thị trường",
@@ -2191,6 +2205,18 @@
       "wallets": "Ví"
     },
     "title": "Thống kê Venus",
+    "topAccounts": {
+      "columns": {
+        "debt": "Nợ",
+        "healthFactor": "Chỉ số sức khỏe",
+        "largestPosition": "Vị thế lớn nhất",
+        "markets": "Thị trường",
+        "netEquity": "Vốn ròng",
+        "supply": "Cung cấp",
+        "wallet": "Ví"
+      }
+    },
+    "topCount": "Top {{topCount}}",
     "topWallets": {
       "noData": "Chưa có dữ liệu.",
       "tooltip": {

@@ -2167,15 +2167,20 @@
     "historicalMarketChart": {
       "borrows": {
         "noData": "No historical snapshots yet.",
-        "title": "Borrows by Assets over Time",
+        "title": "Borrows",
         "unavailable": "Historical borrows unavailable."
       },
       "others": "Others",
       "supply": {
         "noData": "No historical snapshots yet.",
-        "title": "Deposits by Assets over Time",
+        "title": "Supply",
         "unavailable": "Historical supply unavailable."
       }
+    },
+    "historyPeriod": {
+      "1y": "1Y",
+      "30d": "30D",
+      "90d": "90D"
     },
     "illustrationAlt": "Stats illustration",
     "marketKpis": {
@@ -2183,9 +2188,18 @@
       "totalBorrows": "Total Borrows",
       "totalSupply": "Total Supply",
       "unavailable": "Market data unavailable.",
-      "utilization": "Utilization"
+      "utilization": "Utilization",
+      "vsLastMonth": "vs last month"
     },
     "subtitle": "Real-time risk parameters for Venus Protocol markets",
+    "supplyBorrows": {
+      "currentBreakdown": "Current Breakdown",
+      "title": "Supply & Borrows",
+      "views": {
+        "byAsset": "By Asset",
+        "total": "Total"
+      }
+    },
     "tabs": {
       "liquidations": "Liquidations",
       "markets": "Markets",
@@ -2193,6 +2207,18 @@
       "wallets": "Wallets"
     },
     "title": "Venus Stats",
+    "topAccounts": {
+      "columns": {
+        "debt": "Debt",
+        "healthFactor": "Health Factor",
+        "largestPosition": "Largest Position",
+        "markets": "Markets",
+        "netEquity": "Net Equity",
+        "supply": "Supply",
+        "wallet": "Wallet"
+      }
+    },
+    "topCount": "Top {{topCount}}",
     "topWallets": {
       "noData": "No data yet.",
       "tooltip": {
