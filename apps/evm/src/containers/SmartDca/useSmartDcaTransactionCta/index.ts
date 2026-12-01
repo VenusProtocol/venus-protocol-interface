@@ -1,13 +1,15 @@
-import BigNumber from 'bignumber.js';
-import { useState } from 'react';
+import type BigNumber from 'bignumber.js';
 
-import { useApproveSmartDcaToken } from 'clients/api';
+import { useApproveToken, useGetAllowance } from 'clients/api';
+import { NULL_ADDRESS } from 'constants/address';
+import { useGetContractAddress } from 'hooks/useGetContractAddress';
 import { useTranslation } from 'libs/translations';
+import { useAccountAddress } from 'libs/wallet';
 import type { SmartDcaPair } from 'types';
-import { formatSmartDcaTokens } from 'utilities';
+import { convertMantissaToTokens, convertTokensToMantissa, formatSmartDcaTokens } from 'utilities';
 
 export interface UseSmartDcaTransactionCtaInput {
-  pair?: SmartDcaPair;
+  pair: SmartDcaPair;
   amountTokens: BigNumber;
   isValid: boolean;
   isPaused: boolean;
@@ -26,15 +28,28 @@ export const useSmartDcaTransactionCta = ({
   onSubmit,
 }: UseSmartDcaTransactionCtaInput) => {
   const { t } = useTranslation();
-  const [approvedTokensByPairId, setApprovedTokensByPairId] = useState<Record<number, string>>({});
-  const { mutate: approve, isPending: isApproving } = useApproveSmartDcaToken();
-  const approvedTokens = pair && approvedTokensByPairId[pair.pairId];
-  const isApproved =
-    !!approvedTokens && new BigNumber(approvedTokens).isGreaterThanOrEqualTo(amountTokens);
+  const { accountAddress } = useAccountAddress();
+  const { address: smartDcaAddress } = useGetContractAddress({ name: 'SmartDca' });
+  const { mutate: approveToken, isPending: isApproving } = useApproveToken({
+    waitForConfirmation: true,
+  });
+  const { data: allowanceData, isLoading: isAllowanceLoading } = useGetAllowance(
+    {
+      token: pair.stableToken,
+      spenderAddress: smartDcaAddress ?? NULL_ADDRESS,
+      accountAddress: accountAddress ?? NULL_ADDRESS,
+    },
+    { enabled: !!smartDcaAddress && !!accountAddress },
+  );
+
+  const allowanceTokens =
+    allowanceData &&
+    convertMantissaToTokens({ value: allowanceData.allowanceMantissa, token: pair.stableToken });
+  const isApproved = !!allowanceTokens && allowanceTokens.isGreaterThanOrEqualTo(amountTokens);
 
   const amountText = formatSmartDcaTokens({
     value: amountTokens,
-    token: pair?.stableToken,
+    token: pair.stableToken,
     isStable: true,
     decimalPlaces: amountTokens.isInteger() ? 0 : 2,
   });
@@ -45,7 +60,7 @@ export const useSmartDcaTransactionCta = ({
     }
 
     if (isApproving) {
-      return t('smartDca.cta.approving', { tokenSymbol: pair?.stableToken.symbol });
+      return t('smartDca.cta.approving', { tokenSymbol: pair.stableToken.symbol });
     }
 
     if (isSubmitting && submitLabelKey === 'deposit') {
@@ -70,7 +85,7 @@ export const useSmartDcaTransactionCta = ({
   };
 
   const handleClick = () => {
-    if (!pair) {
+    if (!smartDcaAddress) {
       return;
     }
 
@@ -79,22 +94,17 @@ export const useSmartDcaTransactionCta = ({
       return;
     }
 
-    approve(
-      { pairId: pair.pairId, amountTokens },
-      {
-        onSuccess: () =>
-          setApprovedTokensByPairId(approved => ({
-            ...approved,
-            [pair.pairId]: amountTokens.toFixed(),
-          })),
-      },
-    );
+    approveToken({
+      tokenAddress: pair.stableToken.address,
+      spenderAddress: smartDcaAddress,
+      allowanceMantissa: convertTokensToMantissa({ value: amountTokens, token: pair.stableToken }),
+    });
   };
 
   return {
     label: getLabel(),
     isLoading: isApproving || isSubmitting,
-    isDisabled: isPaused || !isValid || isApproving || isSubmitting,
+    isDisabled: isPaused || !isValid || isApproving || isSubmitting || isAllowanceLoading,
     onClick: handleClick,
   };
 };
