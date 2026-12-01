@@ -6,6 +6,7 @@ import { useMemo } from 'react';
 import {
   Bar,
   CartesianGrid,
+  Cell,
   BarChart as RCBarChart,
   ResponsiveContainer,
   Tooltip,
@@ -13,27 +14,54 @@ import {
   YAxis,
 } from 'recharts';
 import { ChartContent } from '../ChartContent';
+import { OTHERS_KEY } from '../HistoricalMarketChart/constants';
 import { BAR_ROW_HEIGHT_PX, X_AXIS_HEIGHT_PX } from '../constants';
 import { formatDollarsToReadableValue } from '../formatDollarsToReadableValue';
 import { useGetTokenByMarketAddress } from '../useGetTokenByMarketAddress';
 import { DebtTooltip } from './DebtTooltip';
 import { buildChartData } from './buildChartData';
+import { TOP_COLLATERAL_ASSET_COUNT } from './constants';
+import type { DebtByAssetSide } from './types';
 
-export const DebtByBorrowedAssetChart: React.FC = () => {
+// t('statsPage.debtByBorrowedAsset.title')
+// t('statsPage.debtByBorrowedAsset.unavailable')
+// t('statsPage.debtByBorrowedAsset.noData')
+// t('statsPage.debtByCollateralAsset.title')
+// t('statsPage.debtByCollateralAsset.unavailable')
+// t('statsPage.debtByCollateralAsset.noData')
+const TRANSLATION_KEY_PREFIX: Record<DebtByAssetSide, string> = {
+  borrowed: 'statsPage.debtByBorrowedAsset',
+  collateral: 'statsPage.debtByCollateralAsset',
+};
+
+export interface DebtByAssetChartProps {
+  side: DebtByAssetSide;
+}
+
+export const DebtByAssetChart: React.FC<DebtByAssetChartProps> = ({ side }) => {
   const { t } = useTranslation();
   const { data, isLoading, isError } = useGetRiskDashboardCollateralAttribution();
   const getTokenByMarketAddress = useGetTokenByMarketAddress();
 
+  const othersLabel = t('statsPage.historicalMarketChart.others');
+  const translationKeyPrefix = TRANSLATION_KEY_PREFIX[side];
+
   const chartData = useMemo(
-    () => buildChartData({ debtMarkets: data?.debtMarkets ?? [], getTokenByMarketAddress }),
-    [data, getTokenByMarketAddress],
+    () =>
+      buildChartData({
+        markets: (side === 'borrowed' ? data?.debtMarkets : data?.collateralMarkets) ?? [],
+        getTokenByMarketAddress,
+        othersLabel,
+        topCount: side === 'collateral' ? TOP_COLLATERAL_ASSET_COUNT : undefined,
+      }),
+    [data, side, getTokenByMarketAddress, othersLabel],
   );
 
   const chartHeightPx = chartData.length * BAR_ROW_HEIGHT_PX + X_AXIS_HEIGHT_PX;
 
   return (
     <Card className="p-4 sm:p-6">
-      <h2 className="text-lg mb-4">{t('statsPage.debtByBorrowedAsset.title')}</h2>
+      <h2 className="text-lg mb-4">{t(`${translationKeyPrefix}.title`)}</h2>
 
       <div
         className="w-full min-h-64 flex items-center justify-center"
@@ -42,9 +70,9 @@ export const DebtByBorrowedAssetChart: React.FC = () => {
         <ChartContent
           isLoading={isLoading}
           isUnavailable={isError || !data}
-          unavailableMessage={t('statsPage.debtByBorrowedAsset.unavailable')}
+          unavailableMessage={t(`${translationKeyPrefix}.unavailable`)}
           isEmpty={chartData.length === 0}
-          noDataMessage={t('statsPage.debtByBorrowedAsset.noData')}
+          noDataMessage={t(`${translationKeyPrefix}.noData`)}
         >
           <ResponsiveContainer>
             <RCBarChart
@@ -85,7 +113,16 @@ export const DebtByBorrowedAssetChart: React.FC = () => {
                 content={<DebtTooltip />}
               />
 
-              <Bar dataKey="attributedDebtDollars" fill={theme.colors.blue} radius={[0, 4, 4, 0]} />
+              <Bar dataKey="attributedDebtDollars" radius={[0, 4, 4, 0]}>
+                {chartData.map(datum => (
+                  <Cell
+                    key={datum.marketAddress}
+                    fill={
+                      datum.marketAddress === OTHERS_KEY ? theme.colors.grey : theme.colors.blue
+                    }
+                  />
+                ))}
+              </Bar>
             </RCBarChart>
           </ResponsiveContainer>
         </ChartContent>
