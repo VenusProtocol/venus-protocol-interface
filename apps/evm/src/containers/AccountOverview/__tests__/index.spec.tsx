@@ -10,6 +10,7 @@ import {
   useGetAccountPerformanceHistory,
   useGetLiquidityHubs,
   useGetPool,
+  useGetSmartDcaPlans,
   useGetSpokePools,
   useGetVaults,
 } from 'clients/api';
@@ -268,6 +269,41 @@ describe('AccountOverview', () => {
     );
 
     await waitFor(() => expect(queryByText('$500')).toBeInTheDocument());
+  });
+
+  it('adds Smart DCA holdings and waiting balances to the net worth', async () => {
+    (useIsFeatureEnabled as Mock).mockImplementation(({ name }) => name === 'smartDca');
+    (useGetPool as Mock).mockImplementation(() => ({
+      isLoading: false,
+      data: {
+        pool: {
+          ...poolData[0],
+          userSupplyBalanceCents: new BigNumber(0),
+          userBorrowBalanceCents: new BigNumber(0),
+          vai: undefined,
+        },
+      },
+    }));
+    (useGetVaults as Mock).mockImplementation(() => ({ isLoading: false, data: [] }));
+    (useGetLiquidityHubs as Mock).mockImplementation(() => ({
+      isLoading: false,
+      data: { liquidityHubs: [] },
+    }));
+    (useGetSmartDcaPlans as Mock).mockImplementation(() => ({
+      isLoading: false,
+      data: {
+        plans: [],
+        summary: { holdingsCents: new BigNumber(30000), waitingCents: new BigNumber(12000) },
+      },
+    }));
+
+    const { container } = renderComponent(<AccountOverview accountAddress={fakeAccountAddress} />, {
+      accountAddress: fakeAccountAddress,
+    });
+
+    await waitFor(() =>
+      expect(container.textContent).toContain(`${en.dashboard.overview.netWorth.label}$420`),
+    );
   });
 
   it('counts Liquidity Hub deposits and Spoke positions together in the net worth', async () => {
