@@ -373,3 +373,7 @@ export * from './queries/getRiskDashboardWallets';
 export * from './queries/getRiskDashboardWallets/useGetRiskDashboardWallets';
 export * from './queries/getRiskDashboardTransactionsVolume';
 export * from './queries/getRiskDashboardTransactionsVolume/useGetRiskDashboardTransactionsVolume';
+export * from './queries/getRiskDashboardDrawdownCurve';
+export * from './queries/getRiskDashboardDrawdownCurve/useGetRiskDashboardDrawdownCurve';
+export * from './queries/getRiskDashboardAffectedWallets';
+export * from './queries/getRiskDashboardAffectedWallets/useGetRiskDashboardAffectedWallets';
