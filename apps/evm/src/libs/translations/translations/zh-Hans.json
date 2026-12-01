@@ -1036,6 +1036,21 @@
       "oneYear": "1Y",
       "thirtyDays": "30D",
       "threeMonths": "3M"
+    },
+    "stress": {
+      "chartTitle": "按价格跌幅划分的压力坏账",
+      "columns": {
+        "resource": "资源",
+        "stressedBadDebt": "压力坏账",
+        "stressedEligibleDebt": "压力可清算债务"
+      },
+      "description": "价格下跌时，中心存款中暴露于变为可被清算借款人的部分。",
+      "noData": "暂无风险数据。",
+      "notCovered": "未覆盖",
+      "title": "价格下跌压力",
+      "totalStressedBadDebt": "压力坏账总额",
+      "totalStressedEligibleDebt": "压力可清算债务总额",
+      "unavailable": "压力数据暂不可用。"
     }
   },
   "liquidityHubForm": {

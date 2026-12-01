@@ -1036,6 +1036,21 @@
       "oneYear": "1Y",
       "thirtyDays": "30D",
       "threeMonths": "3M"
+    },
+    "stress": {
+      "chartTitle": "按價格跌幅劃分的壓力壞帳",
+      "columns": {
+        "resource": "資源",
+        "stressedBadDebt": "壓力壞帳",
+        "stressedEligibleDebt": "壓力可清算債務"
+      },
+      "description": "價格下跌時，中心存款中暴露於變為可被清算借款人的部分。",
+      "noData": "暫無風險資料。",
+      "notCovered": "未涵蓋",
+      "title": "價格下跌壓力",
+      "totalStressedBadDebt": "壓力壞帳總額",
+      "totalStressedEligibleDebt": "壓力可清算債務總額",
+      "unavailable": "壓力資料暫時無法取得。"
     }
   },
   "liquidityHubForm": {

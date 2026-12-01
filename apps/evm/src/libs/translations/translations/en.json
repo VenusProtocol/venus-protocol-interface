@@ -1037,6 +1037,21 @@
       "oneYear": "1Y",
       "thirtyDays": "30D",
       "threeMonths": "3M"
+    },
+    "stress": {
+      "chartTitle": "Stressed Bad Debt by Drawdown",
+      "columns": {
+        "resource": "Resource",
+        "stressedBadDebt": "Stressed Bad Debt",
+        "stressedEligibleDebt": "Stressed Eligible Debt"
+      },
+      "description": "The part of the hub deposit exposed to borrowers who become eligible for liquidation when prices drop.",
+      "noData": "No risk data yet.",
+      "notCovered": "Not covered",
+      "title": "Price Drop Stress",
+      "totalStressedBadDebt": "Total Stressed Bad Debt",
+      "totalStressedEligibleDebt": "Total Stressed Eligible Debt",
+      "unavailable": "Stress data unavailable."
     }
   },
   "liquidityHubForm": {
