@@ -238,6 +238,27 @@ type IosRiskDetectFailed = AnalyticEvent & {
   user_agent: string;
 };
 
+type AppEmbeddedInIframe = AnalyticEvent & {
+  ancestorOrigins: string[];
+  referrerOrigin?: string;
+  isSafeApp: boolean;
+};
+
+type CspViolationObserved = AnalyticEvent & {
+  effectiveDirective: string;
+  blockedOrigin: string;
+  sourceFile?: string;
+  sample?: string;
+  disposition: string;
+  inAppBrowser?: string;
+};
+
+type CspSessionSummary = AnalyticEvent & {
+  violationCounts: Record<string, number>;
+  resourceOrigins: Record<string, string[]>;
+  inAppBrowser?: string;
+};
+
 type EventMap = {
   connect_wallet_initiated: AnalyticEvent;
   wallet_connected: AnalyticEvent;
@@ -338,6 +359,10 @@ type EventMap = {
   ios_risk_update_clicked: IosRiskEvent;
   ios_risk_acknowledged: IosRiskAcknowledged;
   ios_risk_detect_failed: IosRiskDetectFailed;
+
+  app_embedded_in_iframe: AppEmbeddedInIframe;
+  csp_violation_observed: CspViolationObserved;
+  csp_session_summary: CspSessionSummary;
 };
 
 export type AnalyticEventName = keyof EventMap;
