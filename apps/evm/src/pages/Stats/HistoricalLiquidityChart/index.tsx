@@ -2,7 +2,7 @@ import { theme } from '@venusprotocol/ui';
 import { useGetRiskDashboardMarketSnapshots } from 'clients/api';
 import { Card } from 'components';
 import { useTranslation } from 'libs/translations';
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import {
   Area,
   CartesianGrid,
@@ -12,8 +12,12 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
+import { CardHeader } from '../CardHeader';
 import { ChartContent } from '../ChartContent';
+import { HistoryPeriodButtonGroup } from '../HistoryPeriodButtonGroup';
+import { DEFAULT_HISTORY_PERIOD_DAYS } from '../HistoryPeriodButtonGroup/constants';
 import { convertCentsToDollars } from '../convertCentsToDollars';
+import { filterSeriesByDays } from '../filterSeriesByDays';
 import { formatAbsoluteDollarsToReadableValue } from '../formatAbsoluteDollarsToReadableValue';
 import { formatDateLabel } from '../formatDateLabel';
 import { roundUpToScale } from '../roundUpToScale';
@@ -22,26 +26,25 @@ import type { ChartDatum } from './types';
 
 export const HistoricalLiquidityChart: React.FC = () => {
   const { t, language } = useTranslation();
+  const [days, setDays] = useState(DEFAULT_HISTORY_PERIOD_DAYS);
   const { data, isLoading, isError } = useGetRiskDashboardMarketSnapshots({ kind: 'year' });
 
   const chartData = useMemo<ChartDatum[]>(() => {
     if (!data) {
       return [];
     }
-    return data.series.map(slot => {
-      const supply = convertCentsToDollars(slot.totalSupplyUsdCents);
-      const borrows = convertCentsToDollars(slot.totalBorrowsUsdCents);
-      return {
-        timestamp: new Date(slot.blockTimestamp).getTime(),
-        blockNumber: slot.blockNumber,
-        liquidity: supply - borrows,
-      };
-    });
-  }, [data]);
+    return filterSeriesByDays({ series: data.series, days }).map(slot => ({
+      timestamp: new Date(slot.blockTimestamp).getTime(),
+      blockNumber: slot.blockNumber,
+      liquidity: convertCentsToDollars(slot.totalLiquidityUsdCents),
+    }));
+  }, [data, days]);
 
   return (
     <Card className="p-4 sm:p-6">
-      <h2 className="text-lg mb-4">{t('statsPage.historicalLiquidity.title')}</h2>
+      <CardHeader title={t('statsPage.historicalLiquidity.title')}>
+        <HistoryPeriodButtonGroup days={days} onDaysChange={setDays} />
+      </CardHeader>
 
       <div className="w-full h-100 flex items-center justify-center">
         <ChartContent

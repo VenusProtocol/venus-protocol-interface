@@ -1,8 +1,8 @@
 import { cn } from '@venusprotocol/ui';
 import { chartTooltipContainerClassName } from 'components';
 import { useTranslation } from 'libs/translations';
+import { formatPercentageToReadableValue } from 'utilities';
 import { formatTooltipDate } from '../../formatTooltipDate';
-import { formatRatioPercent } from '../formatRatioPercent';
 import type { ChartDatum } from '../types';
 
 interface TooltipPayloadItem {
@@ -37,7 +37,9 @@ export const DominanceTooltip: React.FC<DominanceTooltipProps> = ({
       </div>
       <div className="flex items-center justify-between gap-3">
         <span className="text-b2r text-secondary">{ratioLabel}</span>
-        <span className="text-b2s text-primary">{formatRatioPercent(datum.ratio)}</span>
+        <span className="text-b2s text-primary">
+          {formatPercentageToReadableValue(datum.ratio * 100)}
+        </span>
       </div>
     </div>
   );
