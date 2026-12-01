@@ -2,7 +2,7 @@ import { cn } from '@venusprotocol/ui';
 import { chartTooltipContainerClassName } from 'components';
 import { useTranslation } from 'libs/translations';
 import { formatCentsToReadableValue } from 'utilities';
-import { formatDayShort } from '../../../formatDayShort';
+import { formatDayWithYear } from '../formatDayWithYear';
 import type { ChartDatum } from '../types';
 
 interface TooltipPayloadItem {
@@ -24,7 +24,7 @@ export const DailyTooltip: React.FC<DailyTooltipProps> = ({ active, payload }) =
 
   return (
     <div className={cn(chartTooltipContainerClassName, 'min-w-[200px]')}>
-      <p className="text-b2s text-secondary mb-2">{formatDayShort(datum.day)}</p>
+      <p className="text-b2s text-secondary mb-2">{formatDayWithYear(datum.day)}</p>
       <div className="flex items-center justify-between gap-3">
         <span className="text-b2r text-secondary">
           {t('statsPage.liquidations.dailyChart.tooltip.count')}
