@@ -2537,10 +2537,12 @@
         "badDebt": "Kötü borç",
         "badDebtDuration": "Kötü borç süresi",
         "borrow": "Borç",
+        "borrowTooltip": "VAI borcunu içerir.",
         "collateral": "Teminat",
         "healthFactor": "Sağlık faktörü",
         "suppliedAssets": "Sağlanan varlıklar",
         "supply": "Arz",
+        "vaiDebt": "VAI borcu",
         "wallet": "Cüzdan"
       },
       "filters": {

@@ -2537,10 +2537,12 @@
         "badDebt": "Bad Debt",
         "badDebtDuration": "Bad Debt Duration",
         "borrow": "Borrow",
+        "borrowTooltip": "Includes VAI debt.",
         "collateral": "Collateral",
         "healthFactor": "Health Factor",
         "suppliedAssets": "Supplied Assets",
         "supply": "Supply",
+        "vaiDebt": "VAI Debt",
         "wallet": "Wallet"
       },
       "filters": {

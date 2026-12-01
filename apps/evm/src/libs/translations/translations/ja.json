@@ -2535,10 +2535,12 @@
         "badDebt": "不良債権",
         "badDebtDuration": "不良債権の期間",
         "borrow": "借入",
+        "borrowTooltip": "VAI負債を含みます。",
         "collateral": "担保",
         "healthFactor": "ヘルスファクター",
         "suppliedAssets": "供給資産",
         "supply": "供給",
+        "vaiDebt": "VAI負債",
         "wallet": "ウォレット"
       },
       "filters": {
