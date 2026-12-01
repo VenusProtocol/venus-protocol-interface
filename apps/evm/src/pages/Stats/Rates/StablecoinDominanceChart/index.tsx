@@ -30,14 +30,13 @@ export interface StablecoinDominanceChartProps {
 export const StablecoinDominanceChart: React.FC<StablecoinDominanceChartProps> = ({ metric }) => {
   const { t, language } = useTranslation();
   const { data, isLoading, isError } = useGetRiskDashboardStablecoinRates();
-  const { colorByMarket } = useMarketColors();
-
   const getMarketLabel = useGetMarketLabel();
 
   const markets = useMemo(
     () => (data ? collectMarketsByLatestShare(data.series, metric) : []),
     [data, metric],
   );
+  const { colorByMarket } = useMarketColors(markets);
 
   const chartData = useMemo(
     () => (data ? buildChartData(data.series, metric) : []),

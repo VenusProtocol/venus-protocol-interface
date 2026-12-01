@@ -69,7 +69,7 @@ export const TopWalletsTable: React.FC<TopWalletsTableProps> = ({ kind, limit })
     );
   }, [chartData, marketAddresses]);
 
-  const { colorByMarket } = useMarketColors();
+  const { colorByMarket } = useMarketColors(marketAddresses);
 
   const unavailableMessage =
     kind === 'suppliers'
