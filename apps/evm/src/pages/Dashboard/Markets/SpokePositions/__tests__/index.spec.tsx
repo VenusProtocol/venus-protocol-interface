@@ -4,11 +4,13 @@ import type { Mock } from 'vitest';
 
 import fakeAccountAddress from '__mocks__/models/address';
 import { spokePools } from '__mocks__/models/spokePools';
+import { fakeMerklCampaigns } from 'clients/api/queries/getPendingRewards/__testUtils__/fakeData';
 import { HIDDEN_BALANCE_KEY } from 'constants/placeholders';
+import { useIsSmDown } from 'hooks/responsive';
 import { defaultUserChainSettings, useUserChainSettings } from 'hooks/useUserChainSettings';
 import { en } from 'libs/translations';
 import { renderComponent } from 'testUtils/render';
-import { formatTokensToReadableValue } from 'utilities';
+import { formatPercentageToReadableValue, formatTokensToReadableValue } from 'utilities';
 
 import { SpokePositions } from '..';
 
@@ -21,6 +23,15 @@ vi.mock('components/ProtectionModeIndicator', () => ({
     tooltipType: string;
   }) => <span>{`protected-${tokenName}-${tooltipType}`}</span>,
 }));
+
+vi.mock('hooks/responsive', async () => {
+  const actual = await vi.importActual<typeof import('hooks/responsive')>('hooks/responsive');
+
+  return {
+    ...actual,
+    useIsSmDown: vi.fn(() => false),
+  };
+});
 
 const spokePool = spokePools[0];
 
@@ -114,10 +125,31 @@ describe('SpokePositions', () => {
       accountAddress: fakeAccountAddress,
     });
 
-    expect(container.querySelector('.sm\\:grid-cols-3, .sm\\:grid-cols-2')).not.toBeNull();
+    expect(container.querySelector('.sm\\:grid-cols-3, .sm\\:grid-cols-2')).toHaveClass(
+      'bg-transparent',
+    );
   });
 
-  it('colours the borrow APY like the Core net APY', () => {
+  it('switches between supplied and borrowed assets below the sm breakpoint', () => {
+    (useIsSmDown as Mock).mockReturnValue(true);
+
+    renderComponent(<SpokePositions spokePool={spokePool} />, {
+      accountAddress: fakeAccountAddress,
+    });
+
+    expect(screen.getByText(en.account.marketBreakdown.tables.tabletTitle)).toBeInTheDocument();
+    expect(screen.getAllByText('USDC').length).toBeGreaterThan(0);
+    expect(screen.queryByText('USDT')).not.toBeInTheDocument();
+
+    fireEvent.click(
+      screen.getByRole('button', { name: en.account.marketBreakdown.tables.tabletBorrowTabTitle }),
+    );
+
+    expect(screen.getAllByText('USDT').length).toBeGreaterThan(0);
+    expect(screen.queryByText('USDC')).not.toBeInTheDocument();
+  });
+
+  it('shows the summary borrow APY in green', () => {
     renderComponent(<SpokePositions spokePool={spokePool} />, {
       accountAddress: fakeAccountAddress,
     });
@@ -126,6 +158,34 @@ describe('SpokePositions', () => {
       .getAllByText(en.account.spoke.summary.borrowApy)[0]
       .closest('.text-success, .text-danger');
 
+    expect(borrowApyCell).toHaveClass('text-success');
+  });
+
+  it('nets active Merkl borrow rewards out of the summary borrow APY', () => {
+    const [merklCampaign] = Object.values(fakeMerklCampaigns)[0];
+    const rewardedPool = {
+      ...spokePool,
+      assets: spokePool.assets.map(asset => ({
+        ...asset,
+        borrowTokenDistributions: [
+          {
+            ...merklCampaign,
+            isActive: true,
+            apyPercentage: asset.borrowApyPercentage.plus(2),
+          },
+        ],
+      })),
+    };
+
+    renderComponent(<SpokePositions spokePool={rewardedPool} />, {
+      accountAddress: fakeAccountAddress,
+    });
+
+    const borrowApyCell = screen
+      .getAllByText(en.account.spoke.summary.borrowApy)[0]
+      .closest('.text-success, .text-danger');
+
+    expect(borrowApyCell).toHaveTextContent(formatPercentageToReadableValue(new BigNumber(-2)));
     expect(borrowApyCell).toHaveClass('text-success');
   });
 
