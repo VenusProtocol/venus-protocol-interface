@@ -17,6 +17,7 @@ export interface ApiRiskDashboardCollateralDebtPair {
 export interface ApiRiskDashboardAttributedDebtMarket {
   marketAddress: Address;
   attributedDebtUsdCents: string;
+  accountCount?: number | null;
 }
 
 export interface ApiRiskDashboardAttributedCollateralMarket
