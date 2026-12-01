@@ -1036,6 +1036,21 @@
       "oneYear": "1Y",
       "thirtyDays": "30D",
       "threeMonths": "3M"
+    },
+    "stress": {
+      "chartTitle": "Nợ xấu khi căng thẳng theo mức giảm giá",
+      "columns": {
+        "resource": "Tài nguyên",
+        "stressedBadDebt": "Nợ xấu khi căng thẳng",
+        "stressedEligibleDebt": "Nợ đủ điều kiện thanh lý khi căng thẳng"
+      },
+      "description": "Phần tiền gửi của hub chịu rủi ro từ những người vay đủ điều kiện thanh lý khi giá giảm.",
+      "noData": "Chưa có dữ liệu rủi ro.",
+      "notCovered": "Không bao gồm",
+      "title": "Căng thẳng khi giá giảm",
+      "totalStressedBadDebt": "Tổng nợ xấu khi căng thẳng",
+      "totalStressedEligibleDebt": "Tổng nợ đủ điều kiện thanh lý khi căng thẳng",
+      "unavailable": "Không tải được dữ liệu căng thẳng."
     }
   },
   "liquidityHubForm": {
