@@ -522,7 +522,7 @@
       "showRawError": "Show raw error"
     },
     "pairUnavailable": "This Smart DCA pair is not taking deposits right now.",
-    "planInRunningRound": "This plan is in the buy running now. Try again after it settles.",
+    "planInRunningRound": "This month's buy has started. Top-ups and cancellations reopen after settlement.",
     "planMatured": "This plan has finished all its buys. Claim it instead.",
     "planNotActive": "This plan is no longer active. Refresh to see its latest state.",
     "slippageExceeded": "Price moved beyond your slippage tolerance. Please try again.",
