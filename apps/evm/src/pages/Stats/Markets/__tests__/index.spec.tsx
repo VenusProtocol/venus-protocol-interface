@@ -19,6 +19,14 @@ vi.mock('../../TransactionsVolume', () => ({
   TransactionsVolume: () => <div data-testid="transactions-volume" />,
 }));
 
+vi.mock('../../DebtByBorrowedAssetChart', () => ({
+  DebtByBorrowedAssetChart: () => <div data-testid="debt-by-borrowed-asset-chart" />,
+}));
+
+vi.mock('../../CollateralDebtPairsTable', () => ({
+  CollateralDebtPairsTable: () => <div data-testid="collateral-debt-pairs-table" />,
+}));
+
 describe('pages/Stats/Markets', () => {
   it('renders every section', () => {
     renderComponent(<Markets />);
@@ -27,5 +35,7 @@ describe('pages/Stats/Markets', () => {
     expect(screen.getByTestId('risk-parameters-table')).toBeInTheDocument();
     expect(screen.getByTestId('e-mode-table')).toBeInTheDocument();
     expect(screen.getByTestId('transactions-volume')).toBeInTheDocument();
+    expect(screen.getByTestId('debt-by-borrowed-asset-chart')).toBeInTheDocument();
+    expect(screen.getByTestId('collateral-debt-pairs-table')).toBeInTheDocument();
   });
 });
