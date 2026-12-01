@@ -11,6 +11,7 @@ export interface ApiRiskDashboardMarket {
   totalSupplyUsdCents: string;
   totalBorrowsUsdCents: string;
   liquidityUsdCents: string;
+  collateralEnabledUsdCents: string;
   supplyCapUsdCents: string;
   borrowCapUsdCents: string;
   priceMantissa: string;
