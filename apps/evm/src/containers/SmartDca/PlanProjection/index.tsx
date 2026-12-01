@@ -48,7 +48,7 @@ export const PlanProjection: React.FC<PlanProjectionProps> = ({
   return (
     <div className={cn('flex min-w-0 flex-col gap-5', className)}>
       <div className="flex min-w-0 flex-col gap-2">
-        <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-lg font-semibold">
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-lg font-semibold">
           <span className="inline-flex items-center gap-2 whitespace-nowrap">
             <TokenIcon token={stableToken} size="lg" />
             {projection
@@ -67,7 +67,7 @@ export const PlanProjection: React.FC<PlanProjectionProps> = ({
             <TokenIcon token={assetToken} size="lg" />
             {assetToken.symbol}
           </span>
-        </p>
+        </div>
 
         {projection && lastBuyDate ? (
           <div className="flex flex-wrap items-center gap-3 text-sm text-secondary">
