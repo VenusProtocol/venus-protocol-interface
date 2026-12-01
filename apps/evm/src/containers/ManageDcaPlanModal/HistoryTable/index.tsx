@@ -1,5 +1,7 @@
 import { Pagination, Table, type TableColumn } from 'components';
 import { PLACEHOLDER_KEY } from 'constants/placeholders';
+import { ChainExplorerLink } from 'containers/ChainExplorerLink';
+import { useGetContractAddress } from 'hooks/useGetContractAddress';
 import { useUrlPagination } from 'hooks/useUrlPagination';
 import { useTranslation } from 'libs/translations';
 import { useChainId } from 'libs/wallet';
@@ -16,6 +18,7 @@ const HISTORY_PAGE_PARAM_KEY = 'dcaHistoryPage';
 export const HistoryTable: React.FC<HistoryTableProps> = ({ plan }) => {
   const { t } = useTranslation();
   const { chainId } = useChainId();
+  const { address: smartDcaAddress } = useGetContractAddress({ name: 'SmartDca' });
   const { currentPage: pageIndex, setCurrentPage } = useUrlPagination({
     paramKey: HISTORY_PAGE_PARAM_KEY,
   });
@@ -99,7 +102,13 @@ export const HistoryTable: React.FC<HistoryTableProps> = ({ plan }) => {
 
   return (
     <div className="flex flex-col gap-1">
-      <h3 className="text-base font-semibold">{t('smartDca.history.title')}</h3>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h3 className="text-base font-semibold">{t('smartDca.history.title')}</h3>
+
+        {!!smartDcaAddress && (
+          <ChainExplorerLink hash={smartDcaAddress} urlType="address" chainId={chainId} />
+        )}
+      </div>
 
       {doneBuys.length === 0 ? (
         <p className="py-3 text-sm text-secondary">
