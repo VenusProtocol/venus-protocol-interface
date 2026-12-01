@@ -2535,10 +2535,12 @@
         "badDebt": "Nợ xấu",
         "badDebtDuration": "Thời gian nợ xấu",
         "borrow": "Vay",
+        "borrowTooltip": "Bao gồm nợ VAI.",
         "collateral": "Tài sản thế chấp",
         "healthFactor": "Chỉ số sức khỏe",
         "suppliedAssets": "Tài sản đã cung cấp",
         "supply": "Cung cấp",
+        "vaiDebt": "Nợ VAI",
         "wallet": "Ví"
       },
       "filters": {

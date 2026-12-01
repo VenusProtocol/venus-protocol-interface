@@ -2535,10 +2535,12 @@
         "badDebt": "หนี้เสีย",
         "badDebtDuration": "ระยะเวลาหนี้เสีย",
         "borrow": "ยืม",
+        "borrowTooltip": "รวมหนี้ VAI",
         "collateral": "หลักประกัน",
         "healthFactor": "ค่าสุขภาพ",
         "suppliedAssets": "สินทรัพย์ที่ฝาก",
         "supply": "ฝาก",
+        "vaiDebt": "หนี้ VAI",
         "wallet": "วอลเล็ต"
       },
       "filters": {
