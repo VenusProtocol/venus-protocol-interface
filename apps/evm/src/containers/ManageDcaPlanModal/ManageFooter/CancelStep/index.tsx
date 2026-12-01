@@ -44,12 +44,7 @@ export const CancelStep: React.FC<CancelStepProps> = ({ plan, isPaused, onBack, 
           className="min-w-34 border-transparent bg-danger bg-none px-6 text-on-color shadow-none"
           loading={isPending}
           disabled={!canCancel}
-          onClick={() =>
-            cancelPlan(
-              { planId: plan.planId, amountTokens: plan.waitingTokens },
-              { onSuccess: onCancelled },
-            )
-          }
+          onClick={() => cancelPlan({ planId: plan.planId }, { onSuccess: onCancelled })}
         >
           {isPending ? t('smartDca.manage.cancelling') : t('smartDca.manage.cancelPlan')}
         </Button>

@@ -10,6 +10,7 @@ import { useWalletBalance } from 'containers/SmartDca/useWalletBalance';
 import { useTranslation } from 'libs/translations';
 import type { SmartDcaPlan } from 'types';
 import {
+  convertTokensToMantissa,
   formatSmartDcaDate,
   formatSmartDcaTokenChange,
   formatSmartDcaTokens,
@@ -64,7 +65,14 @@ export const TopUpPanel: React.FC<TopUpPanelProps> = ({ plan, isPaused, onBack, 
     isPaused,
     submitLabelKey: 'topUp',
     isSubmitting: isPending,
-    onSubmit: () => topUp({ planId: plan.planId, amountTokens }, { onSuccess: onDone }),
+    onSubmit: () =>
+      topUp(
+        {
+          planId: plan.planId,
+          amountMantissa: convertTokensToMantissa({ value: amountTokens, token: pair.stableToken }),
+        },
+        { onSuccess: onDone },
+      ),
   });
 
   const rows = [

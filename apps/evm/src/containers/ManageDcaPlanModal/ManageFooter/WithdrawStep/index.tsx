@@ -23,7 +23,7 @@ export const WithdrawStep: React.FC<WithdrawStepProps> = ({ plan, isPaused, onBa
   const handleWithdraw = (newDestination: WithdrawSmartDcaPlanInput['destination']) => {
     setDestination(newDestination);
     withdraw(
-      { planId: plan.planId, destination: newDestination, amountTokens: plan.holdingTokens },
+      { planId: plan.planId, destination: newDestination },
       { onSuccess: onBack, onSettled: () => setDestination(undefined) },
     );
   };

@@ -16,7 +16,11 @@ import { useWalletBalance } from 'containers/SmartDca/useWalletBalance';
 import { useTranslation } from 'libs/translations';
 import { useAccountAddress, useAuthModal } from 'libs/wallet';
 import type { SmartDcaConfig, SmartDcaPair } from 'types';
-import { formatPercentageToReadableValue, formatSmartDcaCents } from 'utilities';
+import {
+  convertTokensToMantissa,
+  formatPercentageToReadableValue,
+  formatSmartDcaCents,
+} from 'utilities';
 
 import { PlanTerms } from './PlanTerms';
 
@@ -67,8 +71,11 @@ export const NewDcaPlanModal: React.FC<NewDcaPlanModalProps> = ({
       createPlan(
         {
           pairId: pair.pairId,
-          amountTokens: form.amountTokens,
-          months: form.monthsNumber,
+          amountMantissa: convertTokensToMantissa({
+            value: form.amountTokens,
+            token: pair.stableToken,
+          }),
+          buys: form.monthsNumber,
         },
         { onSuccess: () => setIsDone(true) },
       ),

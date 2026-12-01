@@ -1,26 +1,36 @@
-import { useMutation, useQueryClient } from '@tanstack/react-query';
-import type BigNumber from 'bignumber.js';
+import { useGetContractAddress } from 'hooks/useGetContractAddress';
+import { type UseSendTransactionOptions, useSendTransaction } from 'hooks/useSendTransaction';
+import { smartDcaAbi } from 'libs/contracts';
+import { VError } from 'libs/errors';
+import { useAccountAddress } from 'libs/wallet';
 
-import FunctionKey from 'constants/functionKey';
+import { invalidateSmartDcaQueries } from '../invalidateSmartDcaQueries';
 
-import { waitForSmartDcaMockTransaction } from '../waitForSmartDcaMockTransaction';
-
-export interface ClaimSmartDcaPlanInput {
+export type ClaimSmartDcaPlanInput = {
   planId: string;
   destination: 'wallet' | 'core';
-  amountTokens: BigNumber;
-}
+};
 
-export const useClaimSmartDcaPlan = () => {
-  const queryClient = useQueryClient();
+type Options = UseSendTransactionOptions<ClaimSmartDcaPlanInput>;
 
-  return useMutation({
-    // TODO: send the contract transaction
-    mutationFn: async (_input: ClaimSmartDcaPlanInput) => waitForSmartDcaMockTransaction(),
-    onSuccess: () =>
-      Promise.all([
-        queryClient.invalidateQueries({ queryKey: [FunctionKey.GET_SMART_DCA_PLANS] }),
-        queryClient.invalidateQueries({ queryKey: [FunctionKey.GET_SMART_DCA_PLAN] }),
-      ]),
+export const useClaimSmartDcaPlan = (options?: Partial<Options>) => {
+  const { accountAddress } = useAccountAddress();
+  const { address: smartDcaAddress } = useGetContractAddress({ name: 'SmartDca' });
+
+  return useSendTransaction({
+    fn: ({ planId, destination }: ClaimSmartDcaPlanInput) => {
+      if (!accountAddress || !smartDcaAddress) {
+        throw new VError({ type: 'unexpected', code: 'somethingWentWrong' });
+      }
+
+      return {
+        abi: smartDcaAbi,
+        address: smartDcaAddress,
+        functionName: 'claimPlan' as const,
+        args: [BigInt(planId), destination === 'core', accountAddress] as const,
+      };
+    },
+    onConfirmed: invalidateSmartDcaQueries,
+    options: { waitForConfirmation: true, ...options },
   });
 };

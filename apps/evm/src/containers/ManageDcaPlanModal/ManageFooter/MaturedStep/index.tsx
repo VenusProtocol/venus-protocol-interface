@@ -28,7 +28,7 @@ export const MaturedStep: React.FC<MaturedStepProps> = ({ plan, isPaused, onClai
   const handleClaim = (newDestination: ClaimSmartDcaPlanInput['destination']) => {
     setDestination(newDestination);
     claim(
-      { planId: plan.planId, destination: newDestination, amountTokens: plan.holdingTokens },
+      { planId: plan.planId, destination: newDestination },
       {
         onSuccess: () =>
           onClaimed(

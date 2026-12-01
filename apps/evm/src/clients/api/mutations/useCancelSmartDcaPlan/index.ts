@@ -1,25 +1,35 @@
-import { useMutation, useQueryClient } from '@tanstack/react-query';
-import type BigNumber from 'bignumber.js';
+import { useGetContractAddress } from 'hooks/useGetContractAddress';
+import { type UseSendTransactionOptions, useSendTransaction } from 'hooks/useSendTransaction';
+import { smartDcaAbi } from 'libs/contracts';
+import { VError } from 'libs/errors';
+import { useAccountAddress } from 'libs/wallet';
 
-import FunctionKey from 'constants/functionKey';
+import { invalidateSmartDcaQueries } from '../invalidateSmartDcaQueries';
 
-import { waitForSmartDcaMockTransaction } from '../waitForSmartDcaMockTransaction';
-
-export interface CancelSmartDcaPlanInput {
+export type CancelSmartDcaPlanInput = {
   planId: string;
-  amountTokens: BigNumber;
-}
+};
 
-export const useCancelSmartDcaPlan = () => {
-  const queryClient = useQueryClient();
+type Options = UseSendTransactionOptions<CancelSmartDcaPlanInput>;
 
-  return useMutation({
-    // TODO: send the contract transaction
-    mutationFn: async (_input: CancelSmartDcaPlanInput) => waitForSmartDcaMockTransaction(),
-    onSuccess: () =>
-      Promise.all([
-        queryClient.invalidateQueries({ queryKey: [FunctionKey.GET_SMART_DCA_PLANS] }),
-        queryClient.invalidateQueries({ queryKey: [FunctionKey.GET_SMART_DCA_PLAN] }),
-      ]),
+export const useCancelSmartDcaPlan = (options?: Partial<Options>) => {
+  const { accountAddress } = useAccountAddress();
+  const { address: smartDcaAddress } = useGetContractAddress({ name: 'SmartDca' });
+
+  return useSendTransaction({
+    fn: ({ planId }: CancelSmartDcaPlanInput) => {
+      if (!accountAddress || !smartDcaAddress) {
+        throw new VError({ type: 'unexpected', code: 'somethingWentWrong' });
+      }
+
+      return {
+        abi: smartDcaAbi,
+        address: smartDcaAddress,
+        functionName: 'cancelPlan' as const,
+        args: [BigInt(planId), false, accountAddress] as const,
+      };
+    },
+    onConfirmed: invalidateSmartDcaQueries,
+    options: { waitForConfirmation: true, ...options },
   });
 };

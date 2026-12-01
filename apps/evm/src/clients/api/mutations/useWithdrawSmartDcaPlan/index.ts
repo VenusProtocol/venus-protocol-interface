@@ -1,26 +1,38 @@
-import { useMutation, useQueryClient } from '@tanstack/react-query';
-import type BigNumber from 'bignumber.js';
+import { maxUint256 } from 'viem';
 
-import FunctionKey from 'constants/functionKey';
+import { useGetContractAddress } from 'hooks/useGetContractAddress';
+import { type UseSendTransactionOptions, useSendTransaction } from 'hooks/useSendTransaction';
+import { smartDcaAbi } from 'libs/contracts';
+import { VError } from 'libs/errors';
+import { useAccountAddress } from 'libs/wallet';
 
-import { waitForSmartDcaMockTransaction } from '../waitForSmartDcaMockTransaction';
+import { invalidateSmartDcaQueries } from '../invalidateSmartDcaQueries';
 
-export interface WithdrawSmartDcaPlanInput {
+export type WithdrawSmartDcaPlanInput = {
   planId: string;
   destination: 'wallet' | 'core';
-  amountTokens: BigNumber;
-}
+};
 
-export const useWithdrawSmartDcaPlan = () => {
-  const queryClient = useQueryClient();
+type Options = UseSendTransactionOptions<WithdrawSmartDcaPlanInput>;
 
-  return useMutation({
-    // TODO: send the contract transaction
-    mutationFn: async (_input: WithdrawSmartDcaPlanInput) => waitForSmartDcaMockTransaction(),
-    onSuccess: () =>
-      Promise.all([
-        queryClient.invalidateQueries({ queryKey: [FunctionKey.GET_SMART_DCA_PLANS] }),
-        queryClient.invalidateQueries({ queryKey: [FunctionKey.GET_SMART_DCA_PLAN] }),
-      ]),
+export const useWithdrawSmartDcaPlan = (options?: Partial<Options>) => {
+  const { accountAddress } = useAccountAddress();
+  const { address: smartDcaAddress } = useGetContractAddress({ name: 'SmartDca' });
+
+  return useSendTransaction({
+    fn: ({ planId, destination }: WithdrawSmartDcaPlanInput) => {
+      if (!accountAddress || !smartDcaAddress) {
+        throw new VError({ type: 'unexpected', code: 'somethingWentWrong' });
+      }
+
+      return {
+        abi: smartDcaAbi,
+        address: smartDcaAddress,
+        functionName: 'withdrawBought' as const,
+        args: [BigInt(planId), maxUint256, destination === 'core', accountAddress] as const,
+      };
+    },
+    onConfirmed: invalidateSmartDcaQueries,
+    options: { waitForConfirmation: true, ...options },
   });
 };
