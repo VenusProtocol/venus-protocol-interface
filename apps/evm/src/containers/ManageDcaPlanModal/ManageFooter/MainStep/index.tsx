@@ -1,5 +1,6 @@
 import { Button } from '@venusprotocol/ui';
 
+import { SMART_DCA_SETTLEMENT_ESTIMATE_MS } from 'constants/smartDca';
 import { PausedNotice } from 'containers/SmartDca/PausedNotice';
 import { useTranslation } from 'libs/translations';
 import type { SmartDcaPlan } from 'types';
@@ -25,10 +26,14 @@ export const MainStep: React.FC<MainStepProps> = ({
 }) => {
   const { t } = useTranslation();
   const actions = getSmartDcaPlanActions({ plan, isPaused });
+  const settlementDate =
+    plan.nextBuyDate && new Date(plan.nextBuyDate.getTime() + SMART_DCA_SETTLEMENT_ESTIMATE_MS);
   const lockedTooltip =
-    actions.isInThisBuy && plan.nextBuyDate
+    actions.isInThisBuy && plan.nextBuyDate && settlementDate
       ? t('smartDca.manage.lockedTooltip', {
           date: formatSmartDcaDate(plan.nextBuyDate, 'shortDate'),
+          settlementDate: formatSmartDcaDate(settlementDate, 'shortDate'),
+          time: formatSmartDcaDate(settlementDate, 'time'),
         })
       : undefined;
 

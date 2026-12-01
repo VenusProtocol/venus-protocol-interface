@@ -2130,7 +2130,7 @@
       "claimToCore": "Claim to Core pool",
       "claimToWallet": "Claim to wallet",
       "keepPlan": "Keep plan",
-      "lockedTooltip": "Locked while the {{date}} buy runs.",
+      "lockedTooltip": "Locked while the {{date}} buy runs. Est. settlement {{settlementDate}}, ~{{time}}.",
       "matured": "Matured",
       "notInBuy": "Not in the {{date}} buy",
       "pnl": "PnL",
