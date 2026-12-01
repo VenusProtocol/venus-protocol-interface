@@ -1,0 +1,55 @@
+import type { Mock } from 'vitest';
+
+import { spokePools } from '__mocks__/models/spokePools';
+import { vUsdc, vXvs } from '__mocks__/models/vTokens';
+import { useGetSpokePools } from 'clients/api';
+import { useGetVTokens } from 'libs/tokens/hooks/useGetVTokens';
+import { renderHook } from 'testUtils/render';
+import { getAddress } from 'viem';
+import { useGetMarketLabel } from '..';
+
+vi.mock('libs/tokens/hooks/useGetVTokens', () => ({
+  useGetVTokens: vi.fn(),
+}));
+
+const UNKNOWN_MARKET_ADDRESS = '0xd43e18D5568E544aA98b2EB1f3039f4a24267B7c';
+
+describe('useGetMarketLabel', () => {
+  beforeEach(() => {
+    (useGetVTokens as Mock).mockReturnValue([vXvs, vUsdc]);
+  });
+
+  it('labels each market with its asset symbol, and adds the pool name for spoke markets', () => {
+    (useGetSpokePools as Mock).mockReturnValue({ data: { spokePools } });
+    const [pool] = spokePools;
+    const [asset] = pool.assets;
+
+    const { result } = renderHook(() => useGetMarketLabel());
+
+    expect(result.current(getAddress(vXvs.address))).toBe(vXvs.underlyingToken.symbol);
+    expect(result.current(getAddress(asset.vToken.address))).toBe(
+      `${asset.vToken.underlyingToken.symbol} (${pool.name})`,
+    );
+  });
+
+  it('uses the plain symbol when a spoke market is also a vToken', () => {
+    const [pool] = spokePools;
+    const [asset] = pool.assets;
+    (useGetVTokens as Mock).mockReturnValue([asset.vToken]);
+    (useGetSpokePools as Mock).mockReturnValue({ data: { spokePools } });
+
+    const { result } = renderHook(() => useGetMarketLabel());
+
+    expect(result.current(getAddress(asset.vToken.address))).toBe(
+      asset.vToken.underlyingToken.symbol,
+    );
+  });
+
+  it('shows a short address for an unknown market, for example while the spoke pools load', () => {
+    (useGetSpokePools as Mock).mockReturnValue({ data: undefined });
+
+    const { result } = renderHook(() => useGetMarketLabel());
+
+    expect(result.current(UNKNOWN_MARKET_ADDRESS)).toBe('0xd4...7B7c');
+  });
+});
