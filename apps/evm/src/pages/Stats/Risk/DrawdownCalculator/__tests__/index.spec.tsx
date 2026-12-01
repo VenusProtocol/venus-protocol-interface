@@ -1,0 +1,178 @@
+import { fireEvent, screen, waitFor } from '@testing-library/react';
+import type { Mock } from 'vitest';
+
+import {
+  type GetRiskDashboardDrawdownCurveResponse,
+  getRiskDashboardAffectedWallets,
+  getRiskDashboardDrawdownCurve,
+} from 'clients/api';
+import en from 'libs/translations/translations/en.json';
+import { renderComponent } from 'testUtils/render';
+import { DrawdownCalculator } from '..';
+
+vi.mock('@radix-ui/react-slider', () => ({
+  Root: ({
+    value = [0],
+    max = 100,
+    onValueChange,
+  }: {
+    value?: number[];
+    max?: number;
+    onValueChange?: (value: number[]) => void;
+  }) => (
+    <input
+      data-testid="slider"
+      type="range"
+      max={max}
+      value={value[0]}
+      onChange={event => onValueChange?.([Number(event.currentTarget.value)])}
+    />
+  ),
+  Track: ({ children }: { children?: React.ReactNode }) => <div>{children}</div>,
+  Range: () => <div />,
+  Thumb: () => <div />,
+}));
+
+const fakeCurve: GetRiskDashboardDrawdownCurveResponse = {
+  chainId: '56',
+  scenario: 'all',
+  asOf: { blockNumber: '136574548', blockTimestamp: '2026-11-30T07:30:00.000Z' },
+  points: Array.from({ length: 81 }, (_, index) => ({
+    drawdownRatio: index / 100,
+    eligibleWalletCount: 1000 + index,
+    atRiskWalletCount: 2000 + index,
+    collateralAtRiskUsdCents: String((index + 1) * 1000),
+    eligibleDebtUsdCents: '0',
+    estimatedBadDebtUsdCents: String((index + 1) * 100),
+  })),
+};
+
+const fakeAffectedWallets = {
+  chainId: '56',
+  scenario: 'all',
+  drawdownRatio: 0.3,
+  asOf: fakeCurve.asOf,
+  page: 1,
+  limit: 50,
+  total: 0,
+  wallets: [],
+};
+
+describe('DrawdownCalculator', () => {
+  beforeEach(() => {
+    (getRiskDashboardDrawdownCurve as Mock).mockResolvedValue(fakeCurve);
+    (getRiskDashboardAffectedWallets as Mock).mockResolvedValue(fakeAffectedWallets);
+  });
+
+  it('shows the values of the point at the default drawdown (30%)', async () => {
+    renderComponent(<DrawdownCalculator />);
+
+    await waitFor(() => expect(screen.getByText('$31')).toBeInTheDocument());
+    expect(screen.getByText('$310')).toBeInTheDocument();
+    expect(screen.getByText('1,030')).toBeInTheDocument();
+    expect(screen.getByText('2,030')).toBeInTheDocument();
+    expect(getRiskDashboardDrawdownCurve).toHaveBeenCalledWith({ scenario: 'all' });
+  });
+
+  it('reads the next point when the slider moves, with no new curve request', async () => {
+    renderComponent(<DrawdownCalculator />);
+    await waitFor(() => expect(screen.getByText('$31')).toBeInTheDocument());
+
+    fireEvent.change(screen.getByTestId('slider'), { target: { value: '80' } });
+
+    await waitFor(() => expect(screen.getByText('$81')).toBeInTheDocument());
+    expect(screen.getByText('1,080')).toBeInTheDocument();
+    expect(getRiskDashboardDrawdownCurve).toHaveBeenCalledTimes(1);
+    await waitFor(() =>
+      expect(getRiskDashboardAffectedWallets).toHaveBeenLastCalledWith(
+        expect.objectContaining({ drawdownRatio: 0.8 }),
+      ),
+    );
+  });
+
+  it('requests the curve of the selected asset class', async () => {
+    renderComponent(<DrawdownCalculator />);
+
+    fireEvent.click(screen.getByText(en.statsPage.risk.scenarios.btc));
+
+    await waitFor(() =>
+      expect(getRiskDashboardDrawdownCurve).toHaveBeenCalledWith({ scenario: 'btc' }),
+    );
+  });
+
+  it('requests the affected wallets at the selected drawdown', async () => {
+    renderComponent(<DrawdownCalculator />);
+
+    await waitFor(() =>
+      expect(getRiskDashboardAffectedWallets).toHaveBeenCalledWith({
+        scenario: 'all',
+        drawdownRatio: 0.3,
+        page: 1,
+        limit: 50,
+      }),
+    );
+    expect(await screen.findByText(en.statsPage.risk.affectedWallets.noData)).toBeInTheDocument();
+  });
+
+  it('goes back to the first page of wallets when the asset class changes', async () => {
+    (getRiskDashboardAffectedWallets as Mock).mockResolvedValue({
+      ...fakeAffectedWallets,
+      total: 500,
+    });
+
+    renderComponent(<DrawdownCalculator />, {
+      routerInitialEntries: ['/?affectedWalletsPage=3'],
+    });
+
+    await waitFor(() =>
+      expect(getRiskDashboardAffectedWallets).toHaveBeenCalledWith(
+        expect.objectContaining({ page: 3 }),
+      ),
+    );
+
+    fireEvent.click(screen.getByText(en.statsPage.risk.scenarios.btc));
+
+    await waitFor(() =>
+      expect(getRiskDashboardAffectedWallets).toHaveBeenLastCalledWith(
+        expect.objectContaining({ scenario: 'btc', page: 1 }),
+      ),
+    );
+  });
+
+  it('goes back to the first page of wallets when the slider moves', async () => {
+    (getRiskDashboardAffectedWallets as Mock).mockResolvedValue({
+      ...fakeAffectedWallets,
+      total: 500,
+    });
+
+    renderComponent(<DrawdownCalculator />, {
+      routerInitialEntries: ['/?affectedWalletsPage=3'],
+    });
+
+    await waitFor(() =>
+      expect(getRiskDashboardAffectedWallets).toHaveBeenCalledWith(
+        expect.objectContaining({ page: 3 }),
+      ),
+    );
+
+    fireEvent.change(screen.getByTestId('slider'), { target: { value: '50' } });
+
+    await waitFor(() =>
+      expect(getRiskDashboardAffectedWallets).toHaveBeenLastCalledWith(
+        expect.objectContaining({ drawdownRatio: 0.5, page: 1 }),
+      ),
+    );
+  });
+
+  it('shows the empty state when the API has no snapshot yet', async () => {
+    (getRiskDashboardDrawdownCurve as Mock).mockResolvedValue({
+      ...fakeCurve,
+      asOf: null,
+      points: [],
+    });
+
+    renderComponent(<DrawdownCalculator />);
+
+    await waitFor(() => expect(screen.getByText(en.statsPage.risk.noData)).toBeInTheDocument());
+  });
+});

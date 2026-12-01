@@ -5,6 +5,7 @@ import { Liquidations } from './Liquidations';
 import { Markets } from './Markets';
 import { Overview } from './Overview';
 import { Rates } from './Rates';
+import { Risk } from './Risk';
 import { Wallets } from './Wallets';
 
 const Stats: React.FC = () => {
@@ -28,6 +29,7 @@ const Stats: React.FC = () => {
             content: <Liquidations />,
           },
           { id: 'rates', title: t('statsPage.tabs.rates'), content: <Rates /> },
+          { id: 'risk', title: t('statsPage.tabs.risk'), content: <Risk /> },
         ]}
       />
     </Page>
