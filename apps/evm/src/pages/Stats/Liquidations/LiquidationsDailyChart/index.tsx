@@ -1,5 +1,5 @@
 import { theme } from '@venusprotocol/ui';
-import { useGetRiskDashboardLiquidationsDaily } from 'clients/api';
+import { useGetLiquidationsDaily } from 'clients/api';
 import { Card } from 'components';
 import { useTranslation } from 'libs/translations';
 import {
@@ -12,18 +12,19 @@ import {
   YAxis,
 } from 'recharts';
 import { ChartContent } from '../../ChartContent';
-import { formatDayShort } from '../../formatDayShort';
+import { formatInteger } from '../../formatInteger';
 import { roundUpToScale } from '../../roundUpToScale';
 import { DailyTooltip } from './DailyTooltip';
 import { buildChartData } from './buildChartData';
+import { selectDayTickFormatter } from './selectDayTickFormatter';
 
 export interface LiquidationsDailyChartProps {
-  days: number;
+  fromMs?: number;
 }
 
-export const LiquidationsDailyChart: React.FC<LiquidationsDailyChartProps> = ({ days }) => {
-  const { t } = useTranslation();
-  const { data, isLoading, isError } = useGetRiskDashboardLiquidationsDaily({ days });
+export const LiquidationsDailyChart: React.FC<LiquidationsDailyChartProps> = ({ fromMs }) => {
+  const { t, language } = useTranslation();
+  const { data, isLoading, isError } = useGetLiquidationsDaily({ fromMs });
   const chartData = data ? buildChartData(data.series) : [];
 
   return (
@@ -46,7 +47,10 @@ export const LiquidationsDailyChart: React.FC<LiquidationsDailyChartProps> = ({ 
                 dataKey="day"
                 axisLine={false}
                 tickLine={false}
-                tickFormatter={formatDayShort}
+                tickFormatter={selectDayTickFormatter({
+                  series: chartData,
+                  languageTag: language.bcp47Tag,
+                })}
                 stroke={theme.colors.grey}
                 tickMargin={8}
                 minTickGap={48}
@@ -56,10 +60,11 @@ export const LiquidationsDailyChart: React.FC<LiquidationsDailyChartProps> = ({ 
                 axisLine={false}
                 tickLine={false}
                 tickMargin={8}
-                width={48}
+                width={64}
                 stroke={theme.colors.grey}
                 domain={[0, roundUpToScale]}
                 allowDecimals={false}
+                tickFormatter={formatInteger}
               />
 
               <Tooltip

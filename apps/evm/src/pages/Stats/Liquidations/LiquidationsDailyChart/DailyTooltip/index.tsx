@@ -2,7 +2,8 @@ import { cn } from '@venusprotocol/ui';
 import { chartTooltipContainerClassName } from 'components';
 import { useTranslation } from 'libs/translations';
 import { formatCentsToReadableValue } from 'utilities';
-import { formatDayShort } from '../../../formatDayShort';
+import { formatDayWithYear } from '../../../formatDayWithYear';
+import { formatInteger } from '../../../formatInteger';
 import type { ChartDatum } from '../types';
 
 interface TooltipPayloadItem {
@@ -15,7 +16,7 @@ export interface DailyTooltipProps {
 }
 
 export const DailyTooltip: React.FC<DailyTooltipProps> = ({ active, payload }) => {
-  const { t } = useTranslation();
+  const { t, language } = useTranslation();
 
   if (!active || !payload || payload.length === 0) {
     return null;
@@ -24,12 +25,14 @@ export const DailyTooltip: React.FC<DailyTooltipProps> = ({ active, payload }) =
 
   return (
     <div className={cn(chartTooltipContainerClassName, 'min-w-[200px]')}>
-      <p className="text-b2s text-secondary mb-2">{formatDayShort(datum.day)}</p>
+      <p className="text-b2s text-secondary mb-2">
+        {formatDayWithYear({ day: datum.day, languageTag: language.bcp47Tag })}
+      </p>
       <div className="flex items-center justify-between gap-3">
         <span className="text-b2r text-secondary">
           {t('statsPage.liquidations.dailyChart.tooltip.count')}
         </span>
-        <span className="text-b2s text-primary">{datum.count}</span>
+        <span className="text-b2s text-primary">{formatInteger(datum.count)}</span>
       </div>
       <div className="flex items-center justify-between gap-3">
         <span className="text-b2r text-secondary">
@@ -51,7 +54,7 @@ export const DailyTooltip: React.FC<DailyTooltipProps> = ({ active, payload }) =
         <span className="text-b2r text-secondary">
           {t('statsPage.liquidations.dailyChart.tooltip.activeLiquidators')}
         </span>
-        <span className="text-b2s text-primary">{datum.activeLiquidators}</span>
+        <span className="text-b2s text-primary">{formatInteger(datum.activeLiquidators)}</span>
       </div>
     </div>
   );

@@ -1,7 +1,7 @@
-import type { ApiRiskDashboardLiquidationsDailyDay } from 'clients/api';
+import type { ApiLiquidationsDailyDay } from 'clients/api';
 import type { ChartDatum } from '../types';
 
-export const buildChartData = (series: ApiRiskDashboardLiquidationsDailyDay[]): ChartDatum[] =>
+export const buildChartData = (series: ApiLiquidationsDailyDay[]): ChartDatum[] =>
   series.map(day => ({
     day: day.day,
     count: Number(day.count),

@@ -1,10 +1,6 @@
 import { theme } from '@venusprotocol/ui';
-import {
-  type LiquidationsDistributionAxis,
-  useGetRiskDashboardLiquidationsDistribution,
-} from 'clients/api';
+import { type LiquidationsDistributionAxis, useGetLiquidationsDistribution } from 'clients/api';
 import { Card } from 'components';
-import { useGetVTokens } from 'libs/tokens/hooks/useGetVTokens';
 import { useTranslation } from 'libs/translations';
 import { useMemo } from 'react';
 import {
@@ -17,39 +13,33 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { getAddress } from 'viem';
 import { ChartContent } from '../../ChartContent';
+import { OTHERS_KEY } from '../../HistoricalMarketChart/constants';
 import { formatDollarsToReadableValue } from '../../formatDollarsToReadableValue';
 import { roundUpToScale } from '../../roundUpToScale';
+import { useGetMarketLabel } from '../../useGetMarketLabel';
 import { useMarketColors } from '../../useMarketColors';
 import { DistributionTooltip } from './DistributionTooltip';
 import { buildChartData } from './buildChartData';
 
 export interface LiquidationsDistributionChartProps {
-  days: number;
   by: LiquidationsDistributionAxis;
+  fromMs?: number;
 }
 
 export const LiquidationsDistributionChart: React.FC<LiquidationsDistributionChartProps> = ({
-  days,
   by,
+  fromMs,
 }) => {
   const { t } = useTranslation();
-  const vTokens = useGetVTokens();
-  const { data, isLoading, isError } = useGetRiskDashboardLiquidationsDistribution({ days, by });
+  const { data, isLoading, isError } = useGetLiquidationsDistribution({ by, fromMs });
   const { colorByMarket } = useMarketColors();
-
-  const symbolByMarket = useMemo(() => {
-    const map = new Map<string, string>();
-    for (const vToken of vTokens) {
-      map.set(getAddress(vToken.address), vToken.underlyingToken.symbol);
-    }
-    return map;
-  }, [vTokens]);
+  const getMarketLabel = useGetMarketLabel();
+  const othersLabel = t('statsPage.historicalMarketChart.others');
 
   const chartData = useMemo(
-    () => (data ? buildChartData(data.rows, symbolByMarket) : []),
-    [data, symbolByMarket],
+    () => (data ? buildChartData({ rows: data.rows, getMarketLabel, othersLabel }) : []),
+    [data, getMarketLabel, othersLabel],
   );
 
   // t('statsPage.liquidations.distributionChart.byCollateralTitle')
@@ -100,7 +90,7 @@ export const LiquidationsDistributionChart: React.FC<LiquidationsDistributionCha
                 axisLine={false}
                 tickLine={false}
                 tickMargin={8}
-                width={72}
+                width={136}
                 stroke={theme.colors.grey}
                 tick={{ fill: theme.colors.white, fontSize: 12 }}
               />
@@ -114,7 +104,11 @@ export const LiquidationsDistributionChart: React.FC<LiquidationsDistributionCha
                 {chartData.map(datum => (
                   <Cell
                     key={datum.marketAddress}
-                    fill={colorByMarket[datum.marketAddress] ?? theme.colors.red}
+                    fill={
+                      datum.marketAddress === OTHERS_KEY
+                        ? theme.colors.grey
+                        : colorByMarket[datum.marketAddress] ?? theme.colors.red
+                    }
                   />
                 ))}
               </Bar>

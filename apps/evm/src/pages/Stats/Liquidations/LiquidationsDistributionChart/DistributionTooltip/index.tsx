@@ -2,6 +2,7 @@ import { cn } from '@venusprotocol/ui';
 import { chartTooltipContainerClassName } from 'components';
 import { useTranslation } from 'libs/translations';
 import { formatCentsToReadableValue } from 'utilities';
+import { formatInteger } from '../../../formatInteger';
 import type { ChartDatum } from '../types';
 
 interface TooltipPayloadItem {
@@ -36,7 +37,7 @@ export const DistributionTooltip: React.FC<DistributionTooltipProps> = ({ active
         <span className="text-b2r text-secondary">
           {t('statsPage.liquidations.distributionChart.tooltip.count')}
         </span>
-        <span className="text-b2s text-primary">{datum.count}</span>
+        <span className="text-b2s text-primary">{formatInteger(datum.count)}</span>
       </div>
     </div>
   );

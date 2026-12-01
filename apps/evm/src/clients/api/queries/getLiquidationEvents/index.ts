@@ -22,7 +22,8 @@ export interface ApiLiquidationEvent {
   repayAmountMantissa: string;
   seizeTokensMantissa: string;
   repayAmountUsdCents: string;
-  collateralSeizedUsdCents: string;
+  // Null when the collateral price failed in the block
+  collateralSeizedUsdCents: string | null;
 }
 
 export interface GetLiquidationEventsResponse {
