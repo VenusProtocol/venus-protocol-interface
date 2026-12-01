@@ -1,7 +1,7 @@
 import { HistoricalDominanceChart } from '../HistoricalDominanceChart';
 import { HistoricalLiquidityChart } from '../HistoricalLiquidityChart';
-import { HistoricalMarketChart } from '../HistoricalMarketChart';
 import { MarketKpis } from '../MarketKpis';
+import { SupplyBorrowsSection } from '../SupplyBorrowsSection';
 import { TopWallets } from '../TopWallets';
 import { TransactionsVolume } from '../TransactionsVolume';
 import { WalletKpis } from '../WalletKpis';
@@ -10,10 +10,7 @@ export const Overview: React.FC = () => (
   <div className="flex flex-col gap-6 pb-12">
     <MarketKpis />
     <WalletKpis />
-    <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-      <HistoricalMarketChart metric="supply" />
-      <HistoricalMarketChart metric="borrows" />
-    </div>
+    <SupplyBorrowsSection />
     <HistoricalLiquidityChart />
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
       <HistoricalDominanceChart metric="supply" />

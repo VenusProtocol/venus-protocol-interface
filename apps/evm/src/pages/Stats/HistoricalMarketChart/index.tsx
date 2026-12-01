@@ -1,7 +1,6 @@
 import { theme } from '@venusprotocol/ui';
 import { useGetRiskDashboardMarketSnapshots } from 'clients/api';
 import { Card } from 'components';
-import { useGetVTokens } from 'libs/tokens/hooks/useGetVTokens';
 import { useTranslation } from 'libs/translations';
 import { useMemo } from 'react';
 import {
@@ -13,56 +12,75 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { getAddress } from 'viem';
 import { ChartContent } from '../ChartContent';
+import { filterSeriesByDays } from '../filterSeriesByDays';
 import { formatAbsoluteDollarsToReadableValue } from '../formatAbsoluteDollarsToReadableValue';
 import { formatDateLabel } from '../formatDateLabel';
 import { roundUpToScale } from '../roundUpToScale';
 import type { Metric } from '../types';
+import { useGetMarketLabel } from '../useGetMarketLabel';
 import { useMarketColors } from '../useMarketColors';
+import { CurrentBreakdown } from './CurrentBreakdown';
 import { HistoricalTooltip } from './HistoricalTooltip';
 import { buildChartData } from './buildChartData';
-import { computePeakByMarket } from './computePeakByMarket';
-import { OTHERS_KEY } from './constants';
-import { orderMajorMarketsByPeak } from './orderMajorMarketsByPeak';
-import type { MarketMeta } from './types';
+import { OTHERS_KEY, TOTAL_KEY } from './constants';
+import { selectTopMarkets } from './selectTopMarkets';
+import type { SupplyBorrowsView } from './types';
 
 export interface HistoricalMarketChartProps {
   metric: Metric;
+  view: SupplyBorrowsView;
+  marketCount: number;
+  days: number;
 }
 
-export const HistoricalMarketChart: React.FC<HistoricalMarketChartProps> = ({ metric }) => {
+export const HistoricalMarketChart: React.FC<HistoricalMarketChartProps> = ({
+  metric,
+  view,
+  marketCount,
+  days,
+}) => {
   const { t } = useTranslation();
   const { data, isLoading, isError } = useGetRiskDashboardMarketSnapshots({ kind: 'year' });
-  const vTokens = useGetVTokens();
   const { colorByMarket } = useMarketColors();
+  const getMarketLabel = useGetMarketLabel();
 
-  const marketMetaByAddress = useMemo(() => {
-    const map: Record<string, MarketMeta> = {};
-    for (const vToken of vTokens) {
-      map[getAddress(vToken.address)] = { symbol: vToken.underlyingToken.symbol };
-    }
-    return map;
-  }, [vTokens]);
-
-  const peakByMarket = useMemo(
-    () => (data ? computePeakByMarket(data.series, metric) : new Map<string, number>()),
-    [data, metric],
+  const series = useMemo(
+    () => (data ? filterSeriesByDays({ series: data.series, days }) : []),
+    [data, days],
   );
 
-  const majorMarkets = useMemo(() => orderMajorMarketsByPeak(peakByMarket), [peakByMarket]);
+  const topMarkets = useMemo(
+    () => selectTopMarkets({ slot: series[series.length - 1], metric, count: marketCount }),
+    [series, metric, marketCount],
+  );
 
-  const majorMarketSet = useMemo(() => new Set(majorMarkets), [majorMarkets]);
+  const topMarketAddresses = useMemo(
+    () => topMarkets.map(market => market.marketAddress),
+    [topMarkets],
+  );
 
-  const chartData = useMemo(
-    () => (data ? buildChartData(data.series, metric, market => majorMarketSet.has(market)) : []),
-    [data, metric, majorMarketSet],
+  const chartData = useMemo(() => {
+    const topMarketAddressSet = new Set<string>(topMarketAddresses);
+    return buildChartData(series, metric, market => topMarketAddressSet.has(market));
+  }, [series, metric, topMarketAddresses]);
+
+  const breakdownData = useMemo(
+    () =>
+      topMarkets.map(market => ({
+        ...market,
+        label: getMarketLabel(market.marketAddress),
+        color: colorByMarket[market.marketAddress] ?? theme.colors.grey,
+      })),
+    [topMarkets, getMarketLabel, colorByMarket],
   );
 
   const hasOthers = useMemo(
     () => chartData.some(datum => typeof datum[OTHERS_KEY] === 'number'),
     [chartData],
   );
+
+  const totalColor = metric === 'supply' ? theme.colors.blue : theme.colors.red;
 
   // t('statsPage.historicalMarketChart.supply.title')
   // t('statsPage.historicalMarketChart.supply.unavailable')
@@ -122,27 +140,36 @@ export const HistoricalMarketChart: React.FC<HistoricalMarketChartProps> = ({ me
               <Tooltip
                 cursor={{ stroke: theme.colors.lightGrey, strokeOpacity: 0.5 }}
                 content={
-                  <HistoricalTooltip
-                    marketMetaByAddress={marketMetaByAddress}
-                    othersLabel={othersLabel}
-                  />
+                  <HistoricalTooltip getMarketLabel={getMarketLabel} othersLabel={othersLabel} />
                 }
               />
 
-              {majorMarkets.map(market => (
+              {view === 'total' && (
                 <Area
-                  key={market}
-                  dataKey={market}
-                  stackId="metric"
-                  fill={colorByMarket[market] ?? theme.colors.grey}
-                  fillOpacity={0.8}
-                  stroke={colorByMarket[market] ?? theme.colors.grey}
-                  strokeWidth={0}
+                  dataKey={TOTAL_KEY}
+                  fill={totalColor}
+                  fillOpacity={0.4}
+                  stroke={totalColor}
+                  strokeWidth={2}
                   isAnimationActive={false}
                 />
-              ))}
+              )}
 
-              {hasOthers && (
+              {view === 'byAsset' &&
+                topMarketAddresses.map(market => (
+                  <Area
+                    key={market}
+                    dataKey={market}
+                    stackId="metric"
+                    fill={colorByMarket[market] ?? theme.colors.grey}
+                    fillOpacity={0.8}
+                    stroke={colorByMarket[market] ?? theme.colors.grey}
+                    strokeWidth={0}
+                    isAnimationActive={false}
+                  />
+                ))}
+
+              {view === 'byAsset' && hasOthers && (
                 <Area
                   key={OTHERS_KEY}
                   dataKey={OTHERS_KEY}
@@ -158,6 +185,8 @@ export const HistoricalMarketChart: React.FC<HistoricalMarketChartProps> = ({ me
           </ResponsiveContainer>
         </ChartContent>
       </div>
+
+      {view === 'total' && breakdownData.length > 0 && <CurrentBreakdown data={breakdownData} />}
     </Card>
   );
 };

@@ -11,10 +11,8 @@ vi.mock('../../WalletKpis', () => ({
   WalletKpis: () => <div data-testid="wallet-kpis" />,
 }));
 
-vi.mock('../../HistoricalMarketChart', () => ({
-  HistoricalMarketChart: ({ metric }: { metric: string }) => (
-    <div data-testid={`historical-market-chart-${metric}`} />
-  ),
+vi.mock('../../SupplyBorrowsSection', () => ({
+  SupplyBorrowsSection: () => <div data-testid="supply-borrows-section" />,
 }));
 
 vi.mock('../../HistoricalLiquidityChart', () => ({
@@ -41,8 +39,7 @@ describe('pages/Stats/Overview', () => {
 
     expect(screen.getByTestId('market-kpis')).toBeInTheDocument();
     expect(screen.getByTestId('wallet-kpis')).toBeInTheDocument();
-    expect(screen.getByTestId('historical-market-chart-supply')).toBeInTheDocument();
-    expect(screen.getByTestId('historical-market-chart-borrows')).toBeInTheDocument();
+    expect(screen.getByTestId('supply-borrows-section')).toBeInTheDocument();
     expect(screen.getByTestId('historical-liquidity-chart')).toBeInTheDocument();
     expect(screen.getByTestId('historical-dominance-chart-supply')).toBeInTheDocument();
     expect(screen.getByTestId('historical-dominance-chart-borrows')).toBeInTheDocument();
