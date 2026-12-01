@@ -2237,6 +2237,21 @@
         },
         "unavailable": "分布を取得できません。"
       },
+      "events": {
+        "columns": {
+          "borrower": "借入者",
+          "collateralAsset": "担保資産",
+          "collateralSeized": "差し押さえ担保",
+          "debtAsset": "負債資産",
+          "debtRepaid": "返済された負債",
+          "liquidator": "清算人",
+          "time": "日時",
+          "transaction": "トランザクション"
+        },
+        "noData": "選択した期間に清算はありません。",
+        "title": "最近の清算",
+        "unavailable": "清算イベントを取得できません。"
+      },
       "kpis": {
         "activeLiquidators": "アクティブな清算人",
         "bonus": "清算ボーナス",
@@ -2244,12 +2259,27 @@
         "count": "清算",
         "debtRepaid": "返済された負債",
         "unavailable": "清算データを取得できません。",
+        "uniqueBorrowers": "ユニーク借入者",
         "walletsWithBadDebt": "不良債権のあるウォレット"
+      },
+      "leaderboard": {
+        "columns": {
+          "bonus": "清算ボーナス",
+          "collateralSeized": "差し押さえ担保",
+          "debtRepaid": "返済された負債",
+          "liquidations": "清算",
+          "liquidator": "清算人",
+          "rank": "#"
+        },
+        "noData": "選択した期間に清算人はいません。",
+        "title": "清算人ランキング",
+        "unavailable": "清算人ランキングを取得できません。"
       },
       "period": {
         "24h": "24時間",
         "30d": "30日",
-        "7d": "7日"
+        "7d": "7日",
+        "all": "すべて"
       }
     },
     "marketKpis": {

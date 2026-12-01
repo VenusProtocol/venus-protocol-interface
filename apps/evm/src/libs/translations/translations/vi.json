@@ -2237,6 +2237,21 @@
         },
         "unavailable": "Không tải được phân bổ."
       },
+      "events": {
+        "columns": {
+          "borrower": "Người vay",
+          "collateralAsset": "Tài sản thế chấp",
+          "collateralSeized": "Tài sản thế chấp bị tịch thu",
+          "debtAsset": "Tài sản nợ",
+          "debtRepaid": "Nợ đã hoàn trả",
+          "liquidator": "Người thanh lý",
+          "time": "Thời gian",
+          "transaction": "Giao dịch"
+        },
+        "noData": "Không có thanh lý trong khoảng thời gian đã chọn.",
+        "title": "Thanh lý gần đây",
+        "unavailable": "Không tải được các sự kiện thanh lý."
+      },
       "kpis": {
         "activeLiquidators": "Người thanh lý hoạt động",
         "bonus": "Thưởng thanh lý",
@@ -2244,12 +2259,27 @@
         "count": "Thanh lý",
         "debtRepaid": "Nợ đã hoàn trả",
         "unavailable": "Không tải được dữ liệu thanh lý.",
+        "uniqueBorrowers": "Người vay riêng biệt",
         "walletsWithBadDebt": "Ví có nợ xấu"
+      },
+      "leaderboard": {
+        "columns": {
+          "bonus": "Thưởng thanh lý",
+          "collateralSeized": "Tài sản thế chấp bị tịch thu",
+          "debtRepaid": "Nợ đã hoàn trả",
+          "liquidations": "Thanh lý",
+          "liquidator": "Người thanh lý",
+          "rank": "#"
+        },
+        "noData": "Không có người thanh lý trong khoảng thời gian đã chọn.",
+        "title": "Bảng xếp hạng người thanh lý",
+        "unavailable": "Không tải được bảng xếp hạng người thanh lý."
       },
       "period": {
         "24h": "24h",
         "30d": "30 ngày",
-        "7d": "7 ngày"
+        "7d": "7 ngày",
+        "all": "Tất cả"
       }
     },
     "marketKpis": {
