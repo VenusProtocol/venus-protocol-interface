@@ -126,15 +126,25 @@
       },
       "selects": {
         "source": {
-          "all": "Tất cả nguồn"
+          "all": "Tất cả nguồn",
+          "smartDcaPair": "TRANSLATION NEEDED"
         },
         "txType": {
           "all": "Tất cả giao dịch"
         }
       },
+      "smartDca": {
+        "buys": "TRANSLATION NEEDED",
+        "cancelledAt": "TRANSLATION NEEDED",
+        "monthlyBuys_other": "TRANSLATION NEEDED",
+        "planTitle": "TRANSLATION NEEDED",
+        "toCore": "TRANSLATION NEEDED",
+        "toWallet": "TRANSLATION NEEDED"
+      },
       "today": "Hôm nay",
       "txSource": {
         "liquidityHub": "Trung tâm thanh khoản",
+        "smartDca": "TRANSLATION NEEDED",
         "trade": "Trade",
         "venusCore": "Venus Core",
         "venusSpoke": "Venus Spoke"
@@ -163,7 +173,12 @@
         "principalWithdrawn": "Rút",
         "realizedPnl": "Lãi/lỗ đã thực hiện",
         "redeem": "Rút",
-        "repay": "Hoàn trả"
+        "repay": "Hoàn trả",
+        "smartDcaCancel": "TRANSLATION NEEDED",
+        "smartDcaClaim": "TRANSLATION NEEDED",
+        "smartDcaCreate": "TRANSLATION NEEDED",
+        "smartDcaTopUp": "TRANSLATION NEEDED",
+        "smartDcaWithdraw": "TRANSLATION NEEDED"
       },
       "yesterday": "Hôm qua"
     },

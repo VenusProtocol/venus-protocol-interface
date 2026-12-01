@@ -126,15 +126,26 @@
       },
       "selects": {
         "source": {
-          "all": "All sources"
+          "all": "All sources",
+          "smartDcaPair": "{{stableSymbol}} → {{assetSymbol}} - DCA"
         },
         "txType": {
           "all": "All transactions"
         }
       },
+      "smartDca": {
+        "buys": "{{completed}} / {{total}} buys",
+        "cancelledAt": "Cancelled at {{completed}} / {{total}} buys",
+        "monthlyBuys_one": "{{count}} monthly buy",
+        "monthlyBuys_other": "{{count}} monthly buys",
+        "planTitle": "{{assetSymbol}} plan · {{amount}}",
+        "toCore": "To Core pool",
+        "toWallet": "To wallet"
+      },
       "today": "Today",
       "txSource": {
         "liquidityHub": "Liquidity Hub",
+        "smartDca": "Smart DCA",
         "trade": "Trade",
         "venusCore": "Venus Core",
         "venusSpoke": "Venus Spoke"
@@ -163,7 +174,12 @@
         "principalWithdrawn": "Withdraw",
         "realizedPnl": "Realized PnL",
         "redeem": "Withdraw",
-        "repay": "Repay"
+        "repay": "Repay",
+        "smartDcaCancel": "Cancel plan",
+        "smartDcaClaim": "Claim",
+        "smartDcaCreate": "Create plan",
+        "smartDcaTopUp": "Top up",
+        "smartDcaWithdraw": "Withdraw"
       },
       "yesterday": "Yesterday"
     },

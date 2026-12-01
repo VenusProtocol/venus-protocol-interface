@@ -126,15 +126,25 @@
       },
       "selects": {
         "source": {
-          "all": "แหล่งที่มาทั้งหมด"
+          "all": "แหล่งที่มาทั้งหมด",
+          "smartDcaPair": "TRANSLATION NEEDED"
         },
         "txType": {
           "all": "ธุรกรรมทั้งหมด"
         }
       },
+      "smartDca": {
+        "buys": "TRANSLATION NEEDED",
+        "cancelledAt": "TRANSLATION NEEDED",
+        "monthlyBuys_other": "TRANSLATION NEEDED",
+        "planTitle": "TRANSLATION NEEDED",
+        "toCore": "TRANSLATION NEEDED",
+        "toWallet": "TRANSLATION NEEDED"
+      },
       "today": "วันนี้",
       "txSource": {
         "liquidityHub": "ศูนย์สภาพคล่อง",
+        "smartDca": "TRANSLATION NEEDED",
         "trade": "Trade",
         "venusCore": "Venus Core",
         "venusSpoke": "Venus Spoke"
@@ -163,7 +173,12 @@
         "principalWithdrawn": "ถอน",
         "realizedPnl": "กำไร/ขาดทุนที่รับรู้",
         "redeem": "ถอน",
-        "repay": "ชำระคืน"
+        "repay": "ชำระคืน",
+        "smartDcaCancel": "TRANSLATION NEEDED",
+        "smartDcaClaim": "TRANSLATION NEEDED",
+        "smartDcaCreate": "TRANSLATION NEEDED",
+        "smartDcaTopUp": "TRANSLATION NEEDED",
+        "smartDcaWithdraw": "TRANSLATION NEEDED"
       },
       "yesterday": "เมื่อวาน"
     },

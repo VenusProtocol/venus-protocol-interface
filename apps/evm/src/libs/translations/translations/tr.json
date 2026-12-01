@@ -126,15 +126,26 @@
       },
       "selects": {
         "source": {
-          "all": "Tüm kaynaklar"
+          "all": "Tüm kaynaklar",
+          "smartDcaPair": "TRANSLATION NEEDED"
         },
         "txType": {
           "all": "Tüm işlemler"
         }
       },
+      "smartDca": {
+        "buys": "TRANSLATION NEEDED",
+        "cancelledAt": "TRANSLATION NEEDED",
+        "monthlyBuys_one": "TRANSLATION NEEDED",
+        "monthlyBuys_other": "TRANSLATION NEEDED",
+        "planTitle": "TRANSLATION NEEDED",
+        "toCore": "TRANSLATION NEEDED",
+        "toWallet": "TRANSLATION NEEDED"
+      },
       "today": "Bugün",
       "txSource": {
         "liquidityHub": "Likidite Merkezi",
+        "smartDca": "TRANSLATION NEEDED",
         "trade": "Trade",
         "venusCore": "Venus Core",
         "venusSpoke": "Venus Spoke"
@@ -163,7 +174,12 @@
         "principalWithdrawn": "Çek",
         "realizedPnl": "Gerçekleşen K/Z",
         "redeem": "Çek",
-        "repay": "Geri öde"
+        "repay": "Geri öde",
+        "smartDcaCancel": "TRANSLATION NEEDED",
+        "smartDcaClaim": "TRANSLATION NEEDED",
+        "smartDcaCreate": "TRANSLATION NEEDED",
+        "smartDcaTopUp": "TRANSLATION NEEDED",
+        "smartDcaWithdraw": "TRANSLATION NEEDED"
       },
       "yesterday": "Dün"
     },

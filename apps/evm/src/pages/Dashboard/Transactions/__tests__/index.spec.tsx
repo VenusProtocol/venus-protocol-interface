@@ -19,6 +19,10 @@ vi.mock('clients/api', async () => {
       data: transactions,
       isLoading: false,
     })),
+    useGetSmartDcaPairs: vi.fn(() => ({
+      data: undefined,
+      isLoading: false,
+    })),
     useGetLiquidityHubs: vi.fn(() => ({
       data: {
         liquidityHubs,

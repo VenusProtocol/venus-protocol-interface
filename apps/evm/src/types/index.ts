@@ -5,6 +5,7 @@ import type BigNumber from 'bignumber.js';
 import type {
   LIQUIDITY_HUB_TX_TYPES,
   MARKET_TX_TYPES,
+  SMART_DCA_TX_TYPES,
   TRADE_TX_TYPES,
 } from 'constants/marketTxTypes';
 import type { VError } from 'libs/errors';
@@ -895,7 +896,9 @@ export type MarketTxType = (typeof MARKET_TX_TYPES)[number];
 
 export type LiquidityHubTxType = (typeof LIQUIDITY_HUB_TX_TYPES)[number];
 
-export type TxType = TradeTxType | MarketTxType | LiquidityHubTxType;
+export type SmartDcaTxType = (typeof SMART_DCA_TX_TYPES)[number];
+
+export type TxType = TradeTxType | MarketTxType | LiquidityHubTxType | SmartDcaTxType;
 
 export interface TxAmount {
   token: Token;
@@ -931,7 +934,19 @@ export interface TradeTx extends BaseTx {
   cycleId: string;
 }
 
-export type Tx = MarketTx | LiquidityHubTx | TradeTx;
+export interface SmartDcaTx extends BaseTx {
+  txType: SmartDcaTxType;
+  stableToken: Token;
+  assetToken: Token;
+  planDepositedTokens?: BigNumber;
+  totalBuys?: number;
+  completedBuys?: number;
+  isToCore?: boolean;
+  stableAmount?: TxAmount;
+  assetAmount?: TxAmount;
+}
+
+export type Tx = MarketTx | LiquidityHubTx | TradeTx | SmartDcaTx;
 
 export enum ApiOhlcInterval {
   '1m' = '1m',

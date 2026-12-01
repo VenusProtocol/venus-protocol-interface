@@ -126,15 +126,25 @@
       },
       "selects": {
         "source": {
-          "all": "所有來源"
+          "all": "所有來源",
+          "smartDcaPair": "TRANSLATION NEEDED"
         },
         "txType": {
           "all": "所有交易"
         }
       },
+      "smartDca": {
+        "buys": "TRANSLATION NEEDED",
+        "cancelledAt": "TRANSLATION NEEDED",
+        "monthlyBuys_other": "TRANSLATION NEEDED",
+        "planTitle": "TRANSLATION NEEDED",
+        "toCore": "TRANSLATION NEEDED",
+        "toWallet": "TRANSLATION NEEDED"
+      },
       "today": "今天",
       "txSource": {
         "liquidityHub": "流動性中心",
+        "smartDca": "TRANSLATION NEEDED",
         "trade": "Trade",
         "venusCore": "Venus Core",
         "venusSpoke": "Venus Spoke"
@@ -163,7 +173,12 @@
         "principalWithdrawn": "提取",
         "realizedPnl": "已實現盈虧",
         "redeem": "提取",
-        "repay": "還款"
+        "repay": "還款",
+        "smartDcaCancel": "TRANSLATION NEEDED",
+        "smartDcaClaim": "TRANSLATION NEEDED",
+        "smartDcaCreate": "TRANSLATION NEEDED",
+        "smartDcaTopUp": "TRANSLATION NEEDED",
+        "smartDcaWithdraw": "TRANSLATION NEEDED"
       },
       "yesterday": "昨天"
     },

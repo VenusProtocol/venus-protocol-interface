@@ -126,15 +126,25 @@
       },
       "selects": {
         "source": {
-          "all": "すべてのソース"
+          "all": "すべてのソース",
+          "smartDcaPair": "TRANSLATION NEEDED"
         },
         "txType": {
           "all": "すべての取引"
         }
       },
+      "smartDca": {
+        "buys": "TRANSLATION NEEDED",
+        "cancelledAt": "TRANSLATION NEEDED",
+        "monthlyBuys_other": "TRANSLATION NEEDED",
+        "planTitle": "TRANSLATION NEEDED",
+        "toCore": "TRANSLATION NEEDED",
+        "toWallet": "TRANSLATION NEEDED"
+      },
       "today": "今日",
       "txSource": {
         "liquidityHub": "流動性ハブ",
+        "smartDca": "TRANSLATION NEEDED",
         "trade": "Trade",
         "venusCore": "Venus Core",
         "venusSpoke": "Venus Spoke"
@@ -163,7 +173,12 @@
         "principalWithdrawn": "引き出し",
         "realizedPnl": "実現損益",
         "redeem": "引き出し",
-        "repay": "返済"
+        "repay": "返済",
+        "smartDcaCancel": "TRANSLATION NEEDED",
+        "smartDcaClaim": "TRANSLATION NEEDED",
+        "smartDcaCreate": "TRANSLATION NEEDED",
+        "smartDcaTopUp": "TRANSLATION NEEDED",
+        "smartDcaWithdraw": "TRANSLATION NEEDED"
       },
       "yesterday": "昨日"
     },
