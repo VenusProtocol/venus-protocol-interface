@@ -1,19 +1,28 @@
 import { getBlockTimeByChainId } from '@venusprotocol/chains';
-import { type ApiRiskDashboardMarket, useGetRiskDashboardMarkets } from 'clients/api';
-import { Spinner, Table, type TableColumn, TokenIconWithSymbol } from 'components';
+import { type ApiRiskDashboardMarket, useGetPool, useGetRiskDashboardMarkets } from 'clients/api';
+import { Cell, Spinner, Table, type TableColumn, TextField, TokenIconWithSymbol } from 'components';
 import { PLACEHOLDER_KEY } from 'constants/placeholders';
-import { useGetVTokens } from 'libs/tokens/hooks/useGetVTokens';
+import { useChain } from 'hooks/useChain';
 import { useTranslation } from 'libs/translations';
 import { useChainId } from 'libs/wallet';
-import { useMemo } from 'react';
-import type { Token } from 'types';
+import { useMemo, useState } from 'react';
+import type { Asset, Token } from 'types';
 import { formatPercentageToReadableValue } from 'utilities';
 import { getAddress } from 'viem';
+import { useGetTokenByMarketAddress } from '../useGetTokenByMarketAddress';
 import { calculateApyPercentage } from './calculateApyPercentage';
 import { calculateRatio } from './calculateRatio';
 import { compareNullable } from './compareNullable';
+import {
+  CAP_FILLED_DANGER_FRACTION,
+  CAP_FILLED_WARNING_FRACTION,
+  UTILIZATION_DANGER_FRACTION,
+  UTILIZATION_WARNING_FRACTION,
+} from './constants';
 import { convertNullableCentsToNumber } from './convertNullableCentsToNumber';
+import { countActiveMarkets } from './countActiveMarkets';
 import { renderPercentageCell } from './renderPercentageCell';
+import { renderRiskLevelPercentageCell } from './renderRiskLevelPercentageCell';
 import { renderUsdCell } from './renderUsdCell';
 
 interface MarketRow extends ApiRiskDashboardMarket {
@@ -25,52 +34,87 @@ interface MarketRow extends ApiRiskDashboardMarket {
   borrowCapFilledFraction: number | null;
   topSupplierShareFraction: number | null;
   topBorrowerShareFraction: number | null;
+  supplierCount: number | null;
+  borrowerCount: number | null;
 }
 
 export const MarketsTable: React.FC = () => {
   const { t } = useTranslation();
   const { chainId } = useChainId();
-  const vTokens = useGetVTokens({ chainId });
+  const { corePoolComptrollerContractAddress } = useChain();
+  const getTokenByMarketAddress = useGetTokenByMarketAddress();
   const { data, isLoading, isError } = useGetRiskDashboardMarkets();
+  const { data: corePoolData } = useGetPool({
+    poolComptrollerAddress: corePoolComptrollerContractAddress,
+  });
+  const [searchValue, setSearchValue] = useState('');
 
   const blocksPerDay = getBlockTimeByChainId({ chainId })?.blocksPerDay;
 
-  const underlyingByVToken = useMemo(() => {
-    const map = new Map<string, Token>();
-    for (const vToken of vTokens) {
-      map.set(getAddress(vToken.address), vToken.underlyingToken);
+  const assetByVToken = useMemo(() => {
+    const map = new Map<string, Asset>();
+    for (const asset of corePoolData?.pool?.assets ?? []) {
+      map.set(getAddress(asset.vToken.address), asset);
     }
     return map;
-  }, [vTokens]);
+  }, [corePoolData]);
 
-  const rows = useMemo<MarketRow[]>(() => {
-    if (!data) {
-      return [];
-    }
-    return data.markets.map(market => ({
-      ...market,
-      underlyingToken: underlyingByVToken.get(market.marketAddress) ?? null,
-      utilization: calculateRatio(market.totalBorrowsUsdCents, market.totalSupplyUsdCents),
-      supplyApyPercentage: calculateApyPercentage(market.supplyRatePerBlockMantissa, blocksPerDay),
-      borrowApyPercentage: calculateApyPercentage(market.borrowRatePerBlockMantissa, blocksPerDay),
-      supplyCapFilledFraction: calculateRatio(
-        market.totalSupplyUsdCents,
-        market.supplyCapUsdCents ?? '0',
-      ),
-      borrowCapFilledFraction: calculateRatio(
-        market.totalBorrowsUsdCents,
-        market.borrowCapUsdCents ?? '0',
-      ),
-      topSupplierShareFraction: calculateRatio(
-        market.topSupplierUsdCents,
-        market.totalSupplyUsdCents,
-      ),
-      topBorrowerShareFraction: calculateRatio(
-        market.topBorrowerUsdCents,
-        market.totalBorrowsUsdCents,
-      ),
-    }));
-  }, [data, underlyingByVToken, blocksPerDay]);
+  const coreMarkets = useMemo(
+    () => (data?.markets ?? []).filter(market => !market.isSpokeMarket),
+    [data],
+  );
+
+  const activeMarketCount = useMemo(
+    () => countActiveMarkets({ markets: coreMarkets, getTokenByMarketAddress }),
+    [coreMarkets, getTokenByMarketAddress],
+  );
+
+  const rows = useMemo<MarketRow[]>(
+    () =>
+      coreMarkets.map(market => {
+        const asset = assetByVToken.get(getAddress(market.marketAddress));
+
+        return {
+          ...market,
+          underlyingToken: getTokenByMarketAddress(market.marketAddress) ?? null,
+          supplierCount: asset?.supplierCount ?? null,
+          borrowerCount: asset?.borrowerCount ?? null,
+          utilization: calculateRatio(market.totalBorrowsUsdCents, market.totalSupplyUsdCents),
+          supplyApyPercentage: calculateApyPercentage(
+            market.supplyRatePerBlockMantissa,
+            blocksPerDay,
+          ),
+          borrowApyPercentage: calculateApyPercentage(
+            market.borrowRatePerBlockMantissa,
+            blocksPerDay,
+          ),
+          supplyCapFilledFraction: calculateRatio(
+            market.totalSupplyUsdCents,
+            market.supplyCapUsdCents ?? '0',
+          ),
+          borrowCapFilledFraction: calculateRatio(
+            market.totalBorrowsUsdCents,
+            market.borrowCapUsdCents ?? '0',
+          ),
+          topSupplierShareFraction: calculateRatio(
+            market.topSupplierUsdCents,
+            market.totalSupplyUsdCents,
+          ),
+          topBorrowerShareFraction: calculateRatio(
+            market.topBorrowerUsdCents,
+            market.totalBorrowsUsdCents,
+          ),
+        };
+      }),
+    [coreMarkets, getTokenByMarketAddress, assetByVToken, blocksPerDay],
+  );
+
+  const filteredRows = useMemo(() => {
+    const searchText = searchValue.trim().toLowerCase();
+    return rows.filter(row =>
+      (row.underlyingToken?.symbol ?? row.marketAddress).toLowerCase().includes(searchText),
+    );
+  }, [rows, searchValue]);
 
   const columns = useMemo<TableColumn<MarketRow>[]>(
     () => [
@@ -124,7 +168,12 @@ export const MarketsTable: React.FC = () => {
         label: t('statsPage.marketsTable.columns.utilization'),
         selectOptionLabel: t('statsPage.marketsTable.columns.utilization'),
         align: 'right',
-        renderCell: row => renderPercentageCell(row.utilization),
+        renderCell: row =>
+          renderRiskLevelPercentageCell({
+            fraction: row.utilization,
+            warningFraction: UTILIZATION_WARNING_FRACTION,
+            dangerFraction: UTILIZATION_DANGER_FRACTION,
+          }),
         sortRows: (a, b, direction) => compareNullable(a.utilization, b.utilization, direction),
       },
       {
@@ -223,7 +272,12 @@ export const MarketsTable: React.FC = () => {
         label: t('statsPage.marketsTable.columns.supplyCapFilled'),
         selectOptionLabel: t('statsPage.marketsTable.columns.supplyCapFilled'),
         align: 'right',
-        renderCell: row => renderPercentageCell(row.supplyCapFilledFraction),
+        renderCell: row =>
+          renderRiskLevelPercentageCell({
+            fraction: row.supplyCapFilledFraction,
+            warningFraction: CAP_FILLED_WARNING_FRACTION,
+            dangerFraction: CAP_FILLED_DANGER_FRACTION,
+          }),
         sortRows: (a, b, direction) =>
           compareNullable(a.supplyCapFilledFraction, b.supplyCapFilledFraction, direction),
       },
@@ -232,7 +286,12 @@ export const MarketsTable: React.FC = () => {
         label: t('statsPage.marketsTable.columns.borrowCapFilled'),
         selectOptionLabel: t('statsPage.marketsTable.columns.borrowCapFilled'),
         align: 'right',
-        renderCell: row => renderPercentageCell(row.borrowCapFilledFraction),
+        renderCell: row =>
+          renderRiskLevelPercentageCell({
+            fraction: row.borrowCapFilledFraction,
+            warningFraction: CAP_FILLED_WARNING_FRACTION,
+            dangerFraction: CAP_FILLED_DANGER_FRACTION,
+          }),
         sortRows: (a, b, direction) =>
           compareNullable(a.borrowCapFilledFraction, b.borrowCapFilledFraction, direction),
       },
@@ -253,6 +312,22 @@ export const MarketsTable: React.FC = () => {
         renderCell: row => renderPercentageCell(row.topBorrowerShareFraction),
         sortRows: (a, b, direction) =>
           compareNullable(a.topBorrowerShareFraction, b.topBorrowerShareFraction, direction),
+      },
+      {
+        key: 'suppliers',
+        label: t('statsPage.marketsTable.columns.suppliers'),
+        selectOptionLabel: t('statsPage.marketsTable.columns.suppliers'),
+        align: 'right',
+        renderCell: row => row.supplierCount ?? PLACEHOLDER_KEY,
+        sortRows: (a, b, direction) => compareNullable(a.supplierCount, b.supplierCount, direction),
+      },
+      {
+        key: 'borrowers',
+        label: t('statsPage.marketsTable.columns.borrowers'),
+        selectOptionLabel: t('statsPage.marketsTable.columns.borrowers'),
+        align: 'right',
+        renderCell: row => row.borrowerCount ?? PLACEHOLDER_KEY,
+        sortRows: (a, b, direction) => compareNullable(a.borrowerCount, b.borrowerCount, direction),
       },
     ],
     [t],
@@ -280,7 +355,24 @@ export const MarketsTable: React.FC = () => {
     <Table
       className="pt-4"
       title={t('statsPage.marketsTable.title')}
-      data={rows}
+      header={
+        <div className="flex flex-wrap items-end justify-between gap-4 px-4">
+          <Cell label={t('statsPage.marketsTable.activeMarkets')} value={activeMarketCount} />
+
+          <TextField
+            size="xs"
+            value={searchValue}
+            onChange={event => setSearchValue(event.currentTarget.value)}
+            placeholder={t('statsPage.marketsTable.searchPlaceholder')}
+            leftIconSrc="magnifier"
+            className="w-full sm:w-60"
+          />
+        </div>
+      }
+      placeholder={
+        <p className="px-4 pb-4 text-secondary">{t('statsPage.marketsTable.noMatch')}</p>
+      }
+      data={filteredRows}
       columns={columns}
       rowKeyExtractor={row => row.marketAddress}
       minWidth="1600px"
