@@ -9,9 +9,9 @@ import { useMemo, useState } from 'react';
 import type { Asset, Token } from 'types';
 import { formatPercentageToReadableValue } from 'utilities';
 import { getAddress } from 'viem';
+import { calculateRatio } from '../calculateRatio';
 import { useGetTokenByMarketAddress } from '../useGetTokenByMarketAddress';
 import { calculateApyPercentage } from './calculateApyPercentage';
-import { calculateRatio } from './calculateRatio';
 import { compareNullable } from './compareNullable';
 import {
   CAP_FILLED_DANGER_FRACTION,
