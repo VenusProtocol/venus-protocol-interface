@@ -1,19 +1,16 @@
-import {
-  useGetRiskDashboardLiquidationsSummary,
-  useGetRiskDashboardWalletAggregates,
-} from 'clients/api';
+import { useGetLiquidationsSummary, useGetRiskDashboardWalletAggregates } from 'clients/api';
 import { Card, Cell, Spinner } from 'components';
 import { useTranslation } from 'libs/translations';
 import { formatCentsToReadableValue } from 'utilities';
 import { formatInteger } from '../../formatInteger';
 
 export interface LiquidationsKpisProps {
-  days: number;
+  fromMs?: number;
 }
 
-export const LiquidationsKpis: React.FC<LiquidationsKpisProps> = ({ days }) => {
+export const LiquidationsKpis: React.FC<LiquidationsKpisProps> = ({ fromMs }) => {
   const { t } = useTranslation();
-  const summary = useGetRiskDashboardLiquidationsSummary({ days });
+  const summary = useGetLiquidationsSummary({ fromMs });
   const walletAggregates = useGetRiskDashboardWalletAggregates();
 
   if (summary.isLoading || walletAggregates.isLoading) {
@@ -55,6 +52,11 @@ export const LiquidationsKpis: React.FC<LiquidationsKpisProps> = ({ days }) => {
       value: formatInteger(summary.data.activeLiquidators),
     },
     {
+      id: 'uniqueBorrowers',
+      label: t('statsPage.liquidations.kpis.uniqueBorrowers'),
+      value: formatInteger(summary.data.uniqueBorrowers),
+    },
+    {
       id: 'walletsWithBadDebt',
       label: t('statsPage.liquidations.kpis.walletsWithBadDebt'),
       value: walletAggregates.data ? formatInteger(walletAggregates.data.walletsWithBadDebt) : '—',
@@ -63,7 +65,7 @@ export const LiquidationsKpis: React.FC<LiquidationsKpisProps> = ({ days }) => {
 
   return (
     <Card className="p-4 sm:p-6">
-      <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6 sm:gap-6">
+      <div className="grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-7 sm:gap-6">
         {cells.map(({ id, ...cell }) => (
           <Cell key={id} className="min-w-0 whitespace-normal" {...cell} />
         ))}
