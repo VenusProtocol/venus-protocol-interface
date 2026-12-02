@@ -1,8 +1,8 @@
 import { useGetRiskDashboardMarketSnapshots } from 'clients/api';
 import { useImageAccentColors } from 'hooks/useImageAccentColors';
-import { useGetVTokens } from 'libs/tokens/hooks/useGetVTokens';
 import { useMemo } from 'react';
 import { getAddress } from 'viem';
+import { useGetMarketTokens } from '../useGetMarketTokens';
 import { assignHues } from './assignHues';
 import { formatHsl } from './formatHsl';
 import { getHueFromHexColor } from './getHueFromHexColor';
@@ -12,24 +12,20 @@ export interface MarketColors {
 }
 
 export const useMarketColors = (): MarketColors => {
-  const vTokens = useGetVTokens();
+  const tokenByMarketAddress = useGetMarketTokens();
   const { data: snapshots } = useGetRiskDashboardMarketSnapshots({ kind: 'day' });
 
-  const marketAddresses = useMemo(
-    () => vTokens.map(vToken => getAddress(vToken.address)),
-    [vTokens],
-  );
+  const marketAddresses = useMemo(() => [...tokenByMarketAddress.keys()], [tokenByMarketAddress]);
 
   const iconByMarket = useMemo(() => {
     const map: Record<string, string> = {};
-    for (const vToken of vTokens) {
-      const iconSrc = vToken.underlyingToken.iconSrc;
-      if (iconSrc) {
-        map[getAddress(vToken.address)] = iconSrc;
+    for (const [marketAddress, token] of tokenByMarketAddress) {
+      if (token.iconSrc) {
+        map[marketAddress] = token.iconSrc;
       }
     }
     return map;
-  }, [vTokens]);
+  }, [tokenByMarketAddress]);
 
   const iconPaths = useMemo(() => Object.values(iconByMarket), [iconByMarket]);
   const colorsByIcon = useImageAccentColors(iconPaths);

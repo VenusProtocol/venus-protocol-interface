@@ -2535,10 +2535,12 @@
         "badDebt": "坏账",
         "badDebtDuration": "坏账持续时间",
         "borrow": "借款",
+        "borrowTooltip": "包含 VAI 债务。",
         "collateral": "抵押品",
         "healthFactor": "健康系数",
         "suppliedAssets": "存款资产",
         "supply": "存款",
+        "vaiDebt": "VAI 债务",
         "wallet": "钱包"
       },
       "filters": {

@@ -19,6 +19,8 @@ export interface ApiRiskDashboardWallet {
   totalSupplyUsdCents: string;
   totalCollateralUsdCents: string;
   totalBorrowUsdCents: string;
+  // Optional until API #1151 is deployed
+  vaiDebtUsdCents?: string;
   healthFactorMantissa: string;
   badDebtUsdCents: string;
   badDebtStartedAt: string | null;

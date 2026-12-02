@@ -9,6 +9,7 @@ import {
 import {
   HealthFactorPill,
   ImgGroup,
+  InfoIcon,
   type Order,
   Pagination,
   Table,
@@ -22,6 +23,7 @@ import { getAddress } from 'viem';
 import { convertHealthFactorMantissaToNumber } from '../../convertHealthFactorMantissaToNumber';
 import { formatBadDebtDuration } from './formatBadDebtDuration';
 import { formatUsdCents } from './formatUsdCents';
+import { formatVaiDebt } from './formatVaiDebt';
 import { isOrderByKey } from './isOrderByKey';
 
 export const WALLETS_PAGE_PARAM_KEY = 'walletsPage';
@@ -100,11 +102,23 @@ export const WalletsTable: React.FC<WalletsTableProps> = ({
     },
     {
       key: 'borrow',
-      label: t('statsPage.walletsTable.columns.borrow'),
+      label: (
+        <div className="flex items-center gap-x-1">
+          <span>{t('statsPage.walletsTable.columns.borrow')}</span>
+          <InfoIcon tooltip={t('statsPage.walletsTable.columns.borrowTooltip')} />
+        </div>
+      ),
       selectOptionLabel: t('statsPage.walletsTable.columns.borrow'),
       align: 'right',
       sortable: true,
       renderCell: wallet => formatUsdCents(wallet.totalBorrowUsdCents),
+    },
+    {
+      key: 'vaiDebt',
+      label: t('statsPage.walletsTable.columns.vaiDebt'),
+      selectOptionLabel: t('statsPage.walletsTable.columns.vaiDebt'),
+      align: 'right',
+      renderCell: wallet => formatVaiDebt(wallet.vaiDebtUsdCents),
     },
     {
       key: 'healthFactor',
