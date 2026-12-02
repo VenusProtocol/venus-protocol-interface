@@ -121,7 +121,7 @@ jobs:
           out fix_tag "$FIX_TAG"
           out fix_sha "$FIX_SHA"
 
-          if git diff --quiet "$BASE_SHA" "$GITHUB_SHA" -- packages/chains; then
+          if git diff --quiet "$BASE_SHA" "$GITHUB_SHA" -- packages/chains ':!packages/chains/CHANGELOG.md'; then
             echo "packages/chains has not changed since $BASE_SHA. No release."
             echo "packages/chains has not changed since $BASE_SHA. No release." >> "$GITHUB_STEP_SUMMARY"
             exit 0
