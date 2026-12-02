@@ -2340,6 +2340,13 @@
           "unavailable": "Supply APY unavailable."
         }
       },
+      "assetRates": {
+        "asset": "Asset",
+        "noData": "No rate history yet.",
+        "title": "Interest Rates by Asset",
+        "unavailable": "Interest rates unavailable."
+      },
+      "corePoolStablecoinsOnly": "Only the stablecoins of the Venus Core pool.",
       "dominance": {
         "borrows": {
           "noData": "No historical snapshots yet.",

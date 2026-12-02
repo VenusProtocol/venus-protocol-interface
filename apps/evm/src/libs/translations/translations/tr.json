@@ -2340,6 +2340,13 @@
           "unavailable": "Arz APY alınamıyor."
         }
       },
+      "assetRates": {
+        "asset": "Varlık",
+        "noData": "Henüz faiz oranı geçmişi yok.",
+        "title": "Varlığa göre faiz oranları",
+        "unavailable": "Faiz oranları alınamıyor."
+      },
+      "corePoolStablecoinsOnly": "Yalnızca Venus Core havuzundaki stablecoin'ler.",
       "dominance": {
         "borrows": {
           "noData": "Henüz geçmiş veri yok.",
