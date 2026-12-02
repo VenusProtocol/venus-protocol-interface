@@ -183,7 +183,8 @@ export const AccountOverview: React.FC<AccountOverviewProps> = ({
     isAccountDataAvailable &&
     !isGetLiquidityHubsLoading &&
     !isGetLiquidityHubsLoadingError &&
-    (!isTradeFeatureEnabled || !isGetTradePositionsLoading);
+    (!isTradeFeatureEnabled || !isGetTradePositionsLoading) &&
+    (!isSmartDcaFeatureEnabled || !isGetSmartDcaPlansLoading);
 
   const {
     data: getAccountPerformanceHistoryData,
@@ -208,6 +209,7 @@ export const AccountOverview: React.FC<AccountOverviewProps> = ({
       spokePools,
       liquidityHubs: getLiquidityHubsData.liquidityHubs,
       tradePositions,
+      smartDcaPlans: isSmartDcaFeatureEnabled ? getSmartDcaPlansData?.plans : undefined,
     },
   );
 
