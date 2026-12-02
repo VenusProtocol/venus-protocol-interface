@@ -1,4 +1,3 @@
-import { compareVersions } from 'compare-versions';
 import { useEffect } from 'react';
 
 import { useGetLatestAppVersion } from 'clients/api';
@@ -12,7 +11,7 @@ const AppVersionChecker: React.FC = () => {
   const latestAppVersion = data?.version;
 
   useEffect(() => {
-    if (latestAppVersion && compareVersions(latestAppVersion, APP_VERSION)) {
+    if (latestAppVersion && latestAppVersion !== APP_VERSION) {
       displayNotification({
         description: t('appVersionChecker.newVersionMessage'),
         autoClose: false,
