@@ -2142,6 +2142,40 @@
     "viewOnChain": "ดูไวท์ลิสต์บนเชน"
   },
   "statsPage": {
+    "collateralDebtPairs": {
+      "columns": {
+        "attributedDebt": "หนี้ที่จัดสรร",
+        "borrowed": "ยืมแล้ว",
+        "collateral": "หลักประกัน",
+        "users": "ผู้ใช้"
+      },
+      "noData": "ยังไม่มีข้อมูลหลักประกันและหนี้",
+      "note": "หนี้ของผู้ยืมแต่ละรายจะถูกแบ่งตามหลักประกัน ตามสัดส่วนของมูลค่าหลักประกัน × ตัวคูณหลักประกัน",
+      "title": "คู่หลักประกัน–การยืม {{limit}} อันดับแรก",
+      "unavailable": "ไม่สามารถโหลดคู่หลักประกันและหนี้ได้"
+    },
+    "debtByBorrowedAsset": {
+      "asset": "สินทรัพย์",
+      "noData": "ยังไม่มีข้อมูลหนี้",
+      "title": "หนี้ตามสินทรัพย์ที่ยืม",
+      "unavailable": "ไม่สามารถโหลดหนี้ตามสินทรัพย์ที่ยืมได้"
+    },
+    "eModeTable": {
+      "columns": {
+        "asset": "สินทรัพย์",
+        "borrowable": "ยืมได้",
+        "collateral": "หลักประกัน",
+        "collateralFactor": "ตัวคูณหลักประกัน",
+        "group": "กลุ่ม E-mode",
+        "liquidationIncentive": "แรงจูงใจการชำระบัญชี",
+        "liquidationThreshold": "เกณฑ์การชำระบัญชี"
+      },
+      "no": "ไม่",
+      "noData": "ยังไม่มีการตั้งค่ากลุ่ม E-mode",
+      "title": "กลุ่ม E-mode",
+      "unavailable": "ไม่สามารถโหลดข้อมูล E-mode ได้",
+      "yes": "ใช่"
+    },
     "historicalDominance": {
       "borrows": {
         "noData": "ยังไม่มีข้อมูลย้อนหลัง",
@@ -2188,6 +2222,51 @@
       "unavailable": "ไม่สามารถโหลดข้อมูลตลาดได้",
       "utilization": "อัตราการใช้งาน",
       "vsLastMonth": "เทียบกับเดือนที่แล้ว"
+    },
+    "marketsTable": {
+      "activeMarkets": "ตลาดที่ใช้งานอยู่",
+      "columns": {
+        "asset": "สินทรัพย์",
+        "bnbDebt": "หนี้ BNB",
+        "borrowApy": "APY การยืม",
+        "borrowCap": "ขีดจำกัดการยืม",
+        "borrowCapFilled": "ขีดจำกัดการยืม %",
+        "borrowers": "ผู้ยืม",
+        "liquidity": "สภาพคล่อง",
+        "otherDebt": "หนี้อื่นๆ",
+        "stablecoinDebt": "หนี้สเตเบิลคอยน์",
+        "suppliers": "ผู้ฝาก",
+        "supplyApy": "APY การฝาก",
+        "supplyCap": "ขีดจำกัดการฝาก",
+        "supplyCapFilled": "ขีดจำกัดการฝาก %",
+        "topBorrowerShare": "ผู้ยืมสูงสุด %",
+        "topSupplierShare": "ผู้ฝากสูงสุด %",
+        "totalBorrows": "ยอดยืมรวม",
+        "totalDebtAgainst": "หนี้รวมที่ค้ำด้วยสินทรัพย์นี้",
+        "totalSupply": "ยอดฝากรวม",
+        "utilization": "อัตราการใช้งาน"
+      },
+      "noData": "ยังไม่มีข้อมูลตลาด",
+      "noMatch": "ไม่มีตลาดที่ตรงกับการค้นหาของคุณ",
+      "searchPlaceholder": "ค้นหาตามสัญลักษณ์",
+      "title": "ตลาด",
+      "unavailable": "ไม่สามารถโหลดข้อมูลตลาดได้"
+    },
+    "riskParametersTable": {
+      "columns": {
+        "asset": "สินทรัพย์",
+        "borrowCap": "ขีดจำกัดการยืม",
+        "collateralFactor": "ตัวคูณหลักประกัน",
+        "liquidationIncentive": "แรงจูงใจการชำระบัญชี",
+        "liquidationThreshold": "เกณฑ์การชำระบัญชี",
+        "price": "ราคา",
+        "reserveFactor": "ตัวคูณสำรอง",
+        "supplyCap": "ขีดจำกัดการฝาก",
+        "utilization": "อัตราการใช้งาน"
+      },
+      "noData": "ยังไม่มีข้อมูลตลาด",
+      "title": "พารามิเตอร์ความเสี่ยงตามตลาด",
+      "unavailable": "ไม่สามารถโหลดพารามิเตอร์ความเสี่ยงได้"
     },
     "subtitle": "พารามิเตอร์ความเสี่ยงแบบเรียลไทม์สำหรับตลาด Venus Protocol",
     "supplyBorrows": {

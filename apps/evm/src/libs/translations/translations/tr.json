@@ -2144,6 +2144,40 @@
     "viewOnChain": "Beyaz listeyi zincir üzerinde görüntüle"
   },
   "statsPage": {
+    "collateralDebtPairs": {
+      "columns": {
+        "attributedDebt": "Atfedilen borç",
+        "borrowed": "Borçlanılan",
+        "collateral": "Teminat",
+        "users": "Kullanıcılar"
+      },
+      "noData": "Henüz teminat ve borç verisi yok.",
+      "note": "Her borçlunun borcu, teminat değeri × teminat faktörü oranında teminatlarına bölünür.",
+      "title": "En iyi {{limit}} teminat–borç çifti",
+      "unavailable": "Teminat ve borç çiftleri alınamıyor."
+    },
+    "debtByBorrowedAsset": {
+      "asset": "Varlık",
+      "noData": "Henüz borç verisi yok.",
+      "title": "Borç alınan varlığa göre borç",
+      "unavailable": "Borç alınan varlığa göre borç alınamıyor."
+    },
+    "eModeTable": {
+      "columns": {
+        "asset": "Varlık",
+        "borrowable": "Borç alınabilir",
+        "collateral": "Teminat",
+        "collateralFactor": "Teminat faktörü",
+        "group": "E-mode grubu",
+        "liquidationIncentive": "Likidasyon teşviki",
+        "liquidationThreshold": "Likidasyon eşiği"
+      },
+      "no": "Hayır",
+      "noData": "Yapılandırılmış E-mode grubu yok.",
+      "title": "E-mode grupları",
+      "unavailable": "E-mode verileri alınamıyor.",
+      "yes": "Evet"
+    },
     "historicalDominance": {
       "borrows": {
         "noData": "Henüz geçmiş veri yok.",
@@ -2190,6 +2224,51 @@
       "unavailable": "Piyasa verileri alınamıyor.",
       "utilization": "Kullanım oranı",
       "vsLastMonth": "geçen aya göre"
+    },
+    "marketsTable": {
+      "activeMarkets": "Aktif piyasalar",
+      "columns": {
+        "asset": "Varlık",
+        "bnbDebt": "BNB borcu",
+        "borrowApy": "Borç APY",
+        "borrowCap": "Borç limiti",
+        "borrowCapFilled": "Borç limiti %",
+        "borrowers": "Borçlular",
+        "liquidity": "Likidite",
+        "otherDebt": "Diğer borçlar",
+        "stablecoinDebt": "Stablecoin borcu",
+        "suppliers": "Sağlayanlar",
+        "supplyApy": "Arz APY",
+        "supplyCap": "Arz limiti",
+        "supplyCapFilled": "Arz limiti %",
+        "topBorrowerShare": "En büyük borçlu %",
+        "topSupplierShare": "En büyük sağlayan %",
+        "totalBorrows": "Toplam borç",
+        "totalDebtAgainst": "Karşılığındaki toplam borç",
+        "totalSupply": "Toplam arz",
+        "utilization": "Kullanım oranı"
+      },
+      "noData": "Henüz piyasa verisi yok.",
+      "noMatch": "Aramanızla eşleşen piyasa yok.",
+      "searchPlaceholder": "Sembole göre ara",
+      "title": "Piyasalar",
+      "unavailable": "Piyasa verileri alınamıyor."
+    },
+    "riskParametersTable": {
+      "columns": {
+        "asset": "Varlık",
+        "borrowCap": "Borç limiti",
+        "collateralFactor": "Teminat faktörü",
+        "liquidationIncentive": "Likidasyon teşviki",
+        "liquidationThreshold": "Likidasyon eşiği",
+        "price": "Fiyat",
+        "reserveFactor": "Rezerv faktörü",
+        "supplyCap": "Arz limiti",
+        "utilization": "Kullanım oranı"
+      },
+      "noData": "Henüz piyasa verisi yok.",
+      "title": "Piyasaya göre risk parametreleri",
+      "unavailable": "Risk parametreleri alınamıyor."
     },
     "subtitle": "Venus Protocol piyasaları için gerçek zamanlı risk parametreleri",
     "supplyBorrows": {

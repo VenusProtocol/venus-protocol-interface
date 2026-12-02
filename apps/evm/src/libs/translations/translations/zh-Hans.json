@@ -2142,6 +2142,40 @@
     "viewOnChain": "在链上查看白名单"
   },
   "statsPage": {
+    "collateralDebtPairs": {
+      "columns": {
+        "attributedDebt": "归属债务",
+        "borrowed": "已借入",
+        "collateral": "抵押品",
+        "users": "用户"
+      },
+      "noData": "暂无抵押品和债务数据。",
+      "note": "每个借款人的债务按抵押品价值 × 抵押系数的比例分摊到其抵押品上。",
+      "title": "前 {{limit}} 个抵押–借款组合",
+      "unavailable": "抵押品与债务组合暂不可用。"
+    },
+    "debtByBorrowedAsset": {
+      "asset": "资产",
+      "noData": "暂无债务数据。",
+      "title": "按借入资产划分的债务",
+      "unavailable": "按借入资产划分的债务暂不可用。"
+    },
+    "eModeTable": {
+      "columns": {
+        "asset": "资产",
+        "borrowable": "可借",
+        "collateral": "抵押品",
+        "collateralFactor": "抵押系数",
+        "group": "E-mode 组",
+        "liquidationIncentive": "清算激励",
+        "liquidationThreshold": "清算阈值"
+      },
+      "no": "否",
+      "noData": "未配置 E-mode 组。",
+      "title": "E-mode 组",
+      "unavailable": "E-mode 数据暂不可用。",
+      "yes": "是"
+    },
     "historicalDominance": {
       "borrows": {
         "noData": "暂无历史快照。",
@@ -2188,6 +2222,51 @@
       "unavailable": "市场数据暂不可用。",
       "utilization": "利用率",
       "vsLastMonth": "较上月"
+    },
+    "marketsTable": {
+      "activeMarkets": "活跃市场",
+      "columns": {
+        "asset": "资产",
+        "bnbDebt": "BNB 债务",
+        "borrowApy": "借款 APY",
+        "borrowCap": "借款上限",
+        "borrowCapFilled": "借款上限 %",
+        "borrowers": "借款人数",
+        "liquidity": "流动性",
+        "otherDebt": "其他债务",
+        "stablecoinDebt": "稳定币债务",
+        "suppliers": "存款人数",
+        "supplyApy": "存款 APY",
+        "supplyCap": "存款上限",
+        "supplyCapFilled": "存款上限 %",
+        "topBorrowerShare": "最大借款人 %",
+        "topSupplierShare": "最大存款人 %",
+        "totalBorrows": "总借款",
+        "totalDebtAgainst": "以其抵押的债务总额",
+        "totalSupply": "总存款",
+        "utilization": "利用率"
+      },
+      "noData": "暂无市场快照。",
+      "noMatch": "没有符合搜索条件的市场。",
+      "searchPlaceholder": "按代币符号搜索",
+      "title": "市场",
+      "unavailable": "市场数据暂不可用。"
+    },
+    "riskParametersTable": {
+      "columns": {
+        "asset": "资产",
+        "borrowCap": "借款上限",
+        "collateralFactor": "抵押系数",
+        "liquidationIncentive": "清算激励",
+        "liquidationThreshold": "清算阈值",
+        "price": "价格",
+        "reserveFactor": "准备金系数",
+        "supplyCap": "存款上限",
+        "utilization": "利用率"
+      },
+      "noData": "暂无市场快照。",
+      "title": "按市场划分的风险参数",
+      "unavailable": "风险参数暂不可用。"
     },
     "subtitle": "Venus Protocol 市场的实时风险参数",
     "supplyBorrows": {
