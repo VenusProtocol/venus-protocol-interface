@@ -2047,7 +2047,7 @@
       "yourPlans": "Your plans"
     },
     "cta": {
-      "approve": "Approve {{amount}}",
+      "approve": "Approve {{tokenSymbol}}",
       "approving": "Approving {{tokenSymbol}}…",
       "deposit": "Deposit {{amount}}",
       "depositing": "Depositing…",

@@ -6,7 +6,7 @@ import { useGetContractAddress } from 'hooks/useGetContractAddress';
 import { useTranslation } from 'libs/translations';
 import { useAccountAddress } from 'libs/wallet';
 import type { SmartDcaPair } from 'types';
-import { convertMantissaToTokens, convertTokensToMantissa, formatSmartDcaTokens } from 'utilities';
+import { convertMantissaToTokens, formatSmartDcaTokens } from 'utilities';
 
 export interface UseSmartDcaTransactionCtaInput {
   pair: SmartDcaPair;
@@ -76,7 +76,7 @@ export const useSmartDcaTransactionCta = ({
     }
 
     if (!isApproved) {
-      return t('smartDca.cta.approve', { amount: amountText });
+      return t('smartDca.cta.approve', { tokenSymbol: pair.stableToken.symbol });
     }
 
     return submitLabelKey === 'deposit'
@@ -97,7 +97,6 @@ export const useSmartDcaTransactionCta = ({
     approveToken({
       tokenAddress: pair.stableToken.address,
       spenderAddress: smartDcaAddress,
-      allowanceMantissa: convertTokensToMantissa({ value: amountTokens, token: pair.stableToken }),
     });
   };
 
