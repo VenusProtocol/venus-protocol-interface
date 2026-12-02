@@ -2319,6 +2319,50 @@
       "title": "マーケット",
       "unavailable": "マーケットデータを取得できません。"
     },
+    "rates": {
+      "apyChart": {
+        "borrows": {
+          "noData": "履歴スナップショットはまだありません。",
+          "title": "資産別借入APYの推移",
+          "unavailable": "借入APYを取得できません。"
+        },
+        "supply": {
+          "noData": "履歴スナップショットはまだありません。",
+          "title": "資産別供給APYの推移",
+          "unavailable": "供給APYを取得できません。"
+        }
+      },
+      "assetRates": {
+        "asset": "資産",
+        "noData": "金利の履歴はまだありません。",
+        "title": "資産別の金利",
+        "unavailable": "金利を取得できません。"
+      },
+      "dominance": {
+        "borrows": {
+          "noData": "履歴スナップショットはまだありません。",
+          "title": "ステーブルコイン借入占有率の推移",
+          "unavailable": "借入占有率を取得できません。"
+        },
+        "supply": {
+          "noData": "履歴スナップショットはまだありません。",
+          "title": "ステーブルコイン供給占有率の推移",
+          "unavailable": "供給占有率を取得できません。"
+        }
+      },
+      "stablecoinRates": {
+        "noData": "履歴スナップショットはまだありません。",
+        "title": "ステーブルコイン加重平均金利の推移",
+        "unavailable": "ステーブルコイン金利を取得できません。"
+      },
+      "totals": {
+        "borrowLabel": "総借入",
+        "noData": "履歴スナップショットはまだありません。",
+        "supplyLabel": "総供給",
+        "title": "ステーブルコイン総供給と総借入の推移",
+        "unavailable": "ステーブルコインの合計を取得できません。"
+      }
+    },
     "riskParametersTable": {
       "columns": {
         "asset": "資産",
@@ -2348,6 +2392,7 @@
       "liquidations": "清算",
       "markets": "マーケット",
       "overview": "概要",
+      "rates": "金利",
       "wallets": "ウォレット"
     },
     "title": "Venus 統計",
