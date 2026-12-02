@@ -4,30 +4,146 @@ on:
   push:
     branches:
       - main
+  workflow_dispatch:
 
 concurrency:
-  group: ${{ github.ref }}
-  cancel-in-progress: true
-
-permissions:
-  id-token: write # Required for OIDC
-  contents: read
+  group: release-main
+  cancel-in-progress: false
 
 env:
   NODE_OPTIONS: "--max_old_space_size=4096"
   VITE_ENV: "ci"
-  CLI_NODE_REAL_API_KEY: ${{ secrets.CLI_NODE_REAL_API_KEY }}
-  CLI_ALCHEMY_API_KEY: ${{ secrets.CLI_ALCHEMY_API_KEY }}
+
+permissions:
+  contents: read
 
 jobs:
-  release:
-    environment: release
+  check:
     runs-on: ubuntu-22.04
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      release: ${{ steps.check.outputs.release }}
+      version: ${{ steps.check.outputs.version }}
+      fix_tag: ${{ steps.check.outputs.fix_tag }}
+      fix_sha: ${{ steps.check.outputs.fix_sha }}
     steps:
       - name: Checkout
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           fetch-depth: 0
+          persist-credentials: false
+
+      - id: check
+        name: Decide release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          out() { echo "$1=$2" >> "$GITHUB_OUTPUT"; }
+          out release false
+          out fix_tag ""
+          out fix_sha ""
+
+          NAME=$(node -p 'require("./packages/chains/package.json").name')
+          LAST=$(git tag --merged "$GITHUB_SHA" --list 'chains-v*' --sort=-v:refname | sed -n '1p')
+          if [ -z "$LAST" ]; then
+            echo "::error::No chains-v* tag reachable from this commit. Create the baseline tag first."
+            exit 1
+          fi
+          COVER=$(git tag --contains "$GITHUB_SHA" --list 'chains-v*' --sort=-v:refname | sed -n '1p')
+          if [ -n "$COVER" ]; then
+            echo "$GITHUB_SHA is already contained in $COVER. No release."
+            echo "$GITHUB_SHA is already contained in $COVER. No release." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          is_published() {
+            npm view "$NAME@$1" version >/dev/null 2>&1
+          }
+          published_head() {
+            local sha
+            npm view "$NAME@$1" gitHead 2>/dev/null || true
+          }
+          bump_level() {
+            local sha pr prs labels minor major minor_any=0 major_any=0 commits
+            commits=$(git rev-list --first-parent "$1..$GITHUB_SHA") || { echo "::error::Could not list commits" >&2; return 1; }
+            for sha in $commits; do
+              prs=$(gh api "repos/$GH_REPO/commits/$sha/pulls" --jq '.[] | select(.merged_at != null) | .number') || { echo "::error::Could not list PRs for $sha" >&2; return 1; }
+              for pr in $prs; do
+                labels=$(gh pr view "$pr" -R "$GH_REPO" --json labels --jq '.labels[].name') || { echo "::error::Could not read labels of PR #$pr" >&2; return 1; }
+                minor=$(echo "$labels" | grep -cx 'chains:minor' || true)
+                major=$(echo "$labels" | grep -cx 'chains:major' || true)
+                if [ "$minor" -gt 0 ] && [ "$major" -gt 0 ]; then
+                  echo "::error::PR #$pr has both chains:minor and chains:major. Keep one." >&2
+                  return 1
+                fi
+                if [ "$minor" -gt 0 ]; then minor_any=1; fi
+                if [ "$major" -gt 0 ]; then major_any=1; fi
+              done
+            done
+            if [ "$major_any" = 1 ]; then echo major; elif [ "$minor_any" = 1 ]; then echo minor; else echo patch; fi
+          }
+          bump() {
+            IFS=. read -r ma mi pa <<< "$1"
+            case "$2" in
+              major) echo "$((ma + 1)).0.0" ;;
+              minor) echo "$ma.$((mi + 1)).0" ;;
+              *) echo "$ma.$mi.$((pa + 1))" ;;
+            esac
+          }
+
+          BASE=${LAST#chains-v}
+          BASE_SHA=$(git rev-list -n 1 "$LAST")
+          FIX_TAG=""
+          FIX_SHA=""
+          while :; do
+            LEVEL=$(bump_level "$BASE_SHA") || exit 1
+            NEXT=$(bump "$BASE" "$LEVEL")
+            if ! is_published "$NEXT"; then break; fi
+            if git rev-parse -q --verify "refs/tags/chains-v$NEXT" >/dev/null; then
+              echo "::error::chains-v$NEXT exists but is not reachable from this commit."
+              exit 1
+            fi
+            HEAD_SHA=$(published_head "$NEXT")
+            if [ -z "$HEAD_SHA" ] || ! git merge-base --is-ancestor "$HEAD_SHA" "$GITHUB_SHA"; then
+              echo "::error::$NAME@$NEXT is on npm without a tag, and its source commit is unknown. Tag it by hand."
+              exit 1
+            fi
+            echo "$NAME@$NEXT is on npm without a tag. It will be tagged at $HEAD_SHA."
+            FIX_TAG=$NEXT
+            FIX_SHA=$HEAD_SHA
+            BASE=$NEXT
+            BASE_SHA=$HEAD_SHA
+          done
+          out fix_tag "$FIX_TAG"
+          out fix_sha "$FIX_SHA"
+
+          if git diff --quiet "$BASE_SHA" "$GITHUB_SHA" -- packages/chains ':!packages/chains/CHANGELOG.md'; then
+            echo "packages/chains has not changed since $BASE_SHA. No release."
+            echo "packages/chains has not changed since $BASE_SHA. No release." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          out version "$NEXT"
+          out release true
+          echo "Base chains-v$BASE at $BASE_SHA, labels give $LEVEL, next version $NEXT."
+          echo "Base chains-v$BASE at $BASE_SHA, labels give $LEVEL, next version $NEXT." >> "$GITHUB_STEP_SUMMARY"
+
+  build:
+    needs: check
+    if: needs.check.outputs.release == 'true' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-22.04
+    permissions:
+      contents: read
+    env:
+      CLI_NODE_REAL_API_KEY: ${{ secrets.CLI_NODE_REAL_API_KEY }}
+      CLI_ALCHEMY_API_KEY: ${{ secrets.CLI_ALCHEMY_API_KEY }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
           persist-credentials: false
 
       - name: Enable Corepack
@@ -40,38 +156,97 @@ jobs:
           cache: "yarn"
 
       - name: Install dependencies
-        run: |
-          yarn install --immutable
+        run: yarn install --immutable --mode=skip-build
 
-          # Install required npm version to use trusted publisher
-          # (https://docs.npmjs.com/trusted-publishers)
-          npm install -g npm@11.5.1
-
-      - name: Run tests and collect coverage
+      - name: Run tests
         run: yarn test --coverage
 
-      # Bump package versions based on changesets and commit changes to the main branch
-      - name: Publish
+      - name: Set package version from tag
+        working-directory: packages/chains
         env:
-          GH_TOKEN: ${{ secrets.SEMANTIC_RELEASE_TOKEN }}
-          GITHUB_TOKEN: ${{ secrets.SEMANTIC_RELEASE_TOKEN }}
+          VERSION: ${{ needs.check.outputs.version }}
+        run: npm pkg set version="$VERSION"
+
+      - name: Build chains package
+        run: yarn workspace @venusprotocol/chains build
+
+      - name: Upload package files
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: chains-package
+          retention-days: 1
+          if-no-files-found: error
+          path: |
+            packages/chains/package.json
+            packages/chains/README.md
+            packages/chains/build/
+
+  publish:
+    needs: [check, build]
+    if: needs.check.outputs.release == 'true' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-22.04
+    environment: release
+    permissions:
+      contents: read
+      id-token: write # OIDC for npm trusted publishing
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version-file: ".nvmrc"
+
+      - name: Download package files
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: chains-package
+          path: packages/chains
+
+      - name: Install npm with trusted publishing support
+        run: npm install -g npm@11.5.1 # https://docs.npmjs.com/trusted-publishers
+
+      - name: Check artifact version
+        working-directory: packages/chains
+        env:
+          VERSION: ${{ needs.check.outputs.version }}
         run: |
-          git config user.name toolsvenus
-          git config user.email tools@venus.io
-          # Authenticate Git only in this step; gh reads GH_TOKEN without storing the token in Git config.
-          gh auth setup-git --hostname github.com
-          git fetch origin
-          git rebase --strategy-option=theirs origin/main
+          node -e 'const p = require("./package.json"); if (p.version !== process.env.VERSION) { console.error("version mismatch"); process.exit(1) }'
 
-          npx changeset version
+      - name: Publish
+        working-directory: packages/chains
+        run: npm publish --ignore-scripts
 
-          if git diff -- "packages/chains/package.json" | grep -qE '^\+ *"version":'; then
-            yarn workspace @venusprotocol/chains build
+  tag:
+    needs: [check, publish]
+    if: ${{ always() && github.ref == 'refs/heads/main' && (needs.check.outputs.fix_sha != '' || needs.publish.result == 'success') }}
+    runs-on: ubuntu-22.04
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0
+
+      - name: Create and push tags
+        env:
+          FIX_TAG: ${{ needs.check.outputs.fix_tag }}
+          FIX_SHA: ${{ needs.check.outputs.fix_sha }}
+          VERSION: ${{ needs.check.outputs.version }}
+          PUBLISH_RESULT: ${{ needs.publish.result }}
+        run: |
+          set -euo pipefail
+          if [ -n "$FIX_SHA" ]; then
+            git tag "chains-v$FIX_TAG" "$FIX_SHA"
+            git push origin "refs/tags/chains-v$FIX_TAG"
+            echo "Tagged chains-v$FIX_TAG at $FIX_SHA (published earlier)" >> "$GITHUB_STEP_SUMMARY"
           fi
-
-          npx changeset publish
-
-          git add -A
-          git status
-          git commit --verbose -a -m "chore: bump package versions" || exit 0
-          git push
+          if [ "$PUBLISH_RESULT" = "success" ]; then
+            git tag "chains-v$VERSION" "$GITHUB_SHA"
+            git push origin "refs/tags/chains-v$VERSION"
+            echo "Tagged chains-v$VERSION at $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
+          fi
