@@ -2345,9 +2345,7 @@
         }
       },
       "stablecoinRates": {
-        "borrowLabel": "借款 APY",
         "noData": "暫無歷史快照。",
-        "supplyLabel": "供應 APY",
         "title": "穩定幣加權平均利率走勢",
         "unavailable": "穩定幣利率暫時無法取得。"
       },

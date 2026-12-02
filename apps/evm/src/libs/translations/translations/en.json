@@ -2347,9 +2347,7 @@
         }
       },
       "stablecoinRates": {
-        "borrowLabel": "Borrow APY",
         "noData": "No historical snapshots yet.",
-        "supplyLabel": "Supply APY",
         "title": "Weighted Average Stablecoin Rates over Time",
         "unavailable": "Stablecoin rates unavailable."
       },

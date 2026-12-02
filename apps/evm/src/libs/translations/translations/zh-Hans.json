@@ -2345,9 +2345,7 @@
         }
       },
       "stablecoinRates": {
-        "borrowLabel": "借款 APY",
         "noData": "暂无历史快照。",
-        "supplyLabel": "存款 APY",
         "title": "稳定币加权平均利率走势",
         "unavailable": "稳定币利率暂不可用。"
       },
