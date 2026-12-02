@@ -2332,6 +2332,12 @@
           "unavailable": "Không tải được APY cung cấp."
         }
       },
+      "assetRates": {
+        "asset": "Tài sản",
+        "noData": "Chưa có lịch sử lãi suất.",
+        "title": "Lãi suất theo tài sản",
+        "unavailable": "Không tải được lãi suất."
+      },
       "dominance": {
         "borrows": {
           "noData": "Chưa có dữ liệu lịch sử.",

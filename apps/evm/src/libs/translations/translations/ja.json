@@ -1409,7 +1409,7 @@
     "assetColumn": {
       "eMode": "このマーケットは{{eModeGroupName}}のEモードグループに含まれます",
       "isolated": "隔離",
-      "isolatedTooltip": "この資産は対応する隔離モードで���み利用可能です。",
+      "isolatedTooltip": "この資産は対応する隔離モードでのみ利用可能です。",
       "isolationMode": "このマーケットは{{eModeGroupName}}の隔離モードグループに含まれます",
       "pausedAssetTooltip": "資産はVenusガバナンスにより停止されています。借入と供給が無効化されています。",
       "protectionMode": "価格変動により、{{tokenName}} のプロテクションモードが有効になっています。担保価格と借入価格に影響します。 <LearnMore>詳細はこちら</LearnMore>",
@@ -2331,6 +2331,12 @@
           "title": "資産別供給APYの推移",
           "unavailable": "供給APYを取得できません。"
         }
+      },
+      "assetRates": {
+        "asset": "資産",
+        "noData": "金利の履歴はまだありません。",
+        "title": "資産別の金利",
+        "unavailable": "金利を取得できません。"
       },
       "dominance": {
         "borrows": {

@@ -2332,6 +2332,12 @@
           "unavailable": "供應 APY 暫時無法取得。"
         }
       },
+      "assetRates": {
+        "asset": "資產",
+        "noData": "暫無利率歷史。",
+        "title": "按資產劃分的利率",
+        "unavailable": "利率暫時無法取得。"
+      },
       "dominance": {
         "borrows": {
           "noData": "暫無歷史快照。",
