@@ -1115,6 +1115,14 @@ export const useGetRiskDashboardTopWallets = vi.fn((input: unknown) =>
   }),
 );
 
+export const getRiskDashboardWallets = vi.fn();
+export const useGetRiskDashboardWallets = vi.fn((input: unknown) =>
+  useQuery({
+    queryKey: [FunctionKey.GET_RISK_DASHBOARD_WALLETS, input],
+    queryFn: () => getRiskDashboardWallets(input),
+  }),
+);
+
 export const getLiquidationsSummary = vi.fn();
 export const useGetLiquidationsSummary = vi.fn((input: unknown) =>
   useQuery({
