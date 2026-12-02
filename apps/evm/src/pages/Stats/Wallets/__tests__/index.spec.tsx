@@ -5,33 +5,42 @@ import { renderComponent } from 'testUtils/render';
 import { getAddress } from 'viem';
 import { Wallets } from '..';
 
-vi.mock('../WalletsTable', () => ({
-  WALLETS_PAGE_PARAM_KEY: 'walletsPage',
-  WalletsTable: ({
-    riskStatus,
-    marketAddresses,
-    suppliedMarketAddresses,
-    borrowedMarketAddresses,
-    currentPage,
-  }: {
-    riskStatus?: string;
-    marketAddresses: string[];
-    suppliedMarketAddresses: string[];
-    borrowedMarketAddresses: string[];
-    currentPage: number;
-  }) => (
-    <div
-      data-testid="wallets-table"
-      data-props={JSON.stringify({
-        riskStatus,
-        marketAddresses,
-        suppliedMarketAddresses,
-        borrowedMarketAddresses,
-        currentPage,
-      })}
-    />
-  ),
-}));
+vi.mock('../WalletsTable', async () => {
+  const { useState } = await import('react');
+
+  return {
+    WALLETS_PAGE_PARAM_KEY: 'walletsPage',
+    WalletsTable: ({
+      riskStatus,
+      marketAddresses,
+      suppliedMarketAddresses,
+      borrowedMarketAddresses,
+      currentPage,
+    }: {
+      riskStatus?: string;
+      marketAddresses: string[];
+      suppliedMarketAddresses: string[];
+      borrowedMarketAddresses: string[];
+      currentPage: number;
+    }) => {
+      const [mountRiskStatus] = useState(riskStatus);
+
+      return (
+        <div
+          data-testid="wallets-table"
+          data-props={JSON.stringify({
+            riskStatus,
+            mountRiskStatus,
+            marketAddresses,
+            suppliedMarketAddresses,
+            borrowedMarketAddresses,
+            currentPage,
+          })}
+        />
+      );
+    },
+  };
+});
 
 // The first BNB option is vBNB, because the sort keeps the order of equal labels.
 const bnbVTokenAddress = getAddress(
@@ -62,6 +71,15 @@ describe('pages/Stats/Wallets', () => {
 
     expect(getWalletsTableProps().riskStatus).toBe('at_risk');
     expect(getWalletsTableProps().currentPage).toBe(0);
+  });
+
+  it('remounts the table when the risk status changes, so the sort resets', () => {
+    renderComponent(<Wallets />);
+
+    fireEvent.click(screen.getByText('All'));
+    fireEvent.click(screen.getAllByText('Eligible for liquidation')[0]);
+
+    expect(getWalletsTableProps().mountRiskStatus).toBe('eligible_for_liquidation');
   });
 
   it.each([

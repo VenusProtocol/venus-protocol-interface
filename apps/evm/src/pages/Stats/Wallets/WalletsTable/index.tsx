@@ -46,7 +46,9 @@ export const WalletsTable: React.FC<WalletsTableProps> = ({
   const { t } = useTranslation();
   const containerRef = useRef<HTMLDivElement>(null);
 
-  const [orderBy, setOrderBy] = useState<RiskDashboardWalletsOrderBy>('supply');
+  const [orderBy, setOrderBy] = useState<RiskDashboardWalletsOrderBy>(
+    riskStatus === 'eligible_for_liquidation' ? 'borrow' : 'supply',
+  );
   const [order, setOrder] = useState<'asc' | 'desc'>('desc');
 
   const { data, isLoading } = useGetRiskDashboardWallets({
@@ -171,6 +173,8 @@ export const WalletsTable: React.FC<WalletsTableProps> = ({
     <div ref={containerRef} className="flex flex-1 flex-col justify-between">
       <Table
         variant="primary"
+        minWidth="1200px"
+        tableLayout="auto"
         columns={columns}
         data={wallets}
         isFetching={isLoading}
