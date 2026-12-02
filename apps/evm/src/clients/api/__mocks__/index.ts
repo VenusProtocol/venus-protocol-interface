@@ -1075,6 +1075,30 @@ export const useGetRawTradePositions = vi.fn(() =>
 
 export const useKLineWebSocket = vi.fn();
 
+export const getRiskDashboardMarketAggregates = vi.fn();
+export const useGetRiskDashboardMarketAggregates = vi.fn(() =>
+  useQuery({
+    queryKey: [FunctionKey.GET_RISK_DASHBOARD_MARKET_AGGREGATES],
+    queryFn: getRiskDashboardMarketAggregates,
+  }),
+);
+
+export const getRiskDashboardMarketSnapshots = vi.fn();
+export const useGetRiskDashboardMarketSnapshots = vi.fn((input: unknown) =>
+  useQuery({
+    queryKey: [FunctionKey.GET_RISK_DASHBOARD_MARKET_SNAPSHOTS, input],
+    queryFn: () => getRiskDashboardMarketSnapshots(input),
+  }),
+);
+
+export const getRiskDashboardTopWallets = vi.fn();
+export const useGetRiskDashboardTopWallets = vi.fn((input: unknown) =>
+  useQuery({
+    queryKey: [FunctionKey.GET_RISK_DASHBOARD_TOP_WALLETS, input],
+    queryFn: () => getRiskDashboardTopWallets(input),
+  }),
+);
+
 // Mutations
 export const useApproveToken = vi.fn((_variables: never, options?: MutationObserverOptions) =>
   useMutation({
