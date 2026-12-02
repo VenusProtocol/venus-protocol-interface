@@ -1,0 +1,77 @@
+import { theme } from '@venusprotocol/ui';
+import { useGetLiquidationsDaily } from 'clients/api';
+import { Card } from 'components';
+import { useTranslation } from 'libs/translations';
+import {
+  Bar,
+  CartesianGrid,
+  BarChart as RCBarChart,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from 'recharts';
+import { ChartContent } from '../../ChartContent';
+import { roundUpToScale } from '../../roundUpToScale';
+import { DailyTooltip } from './DailyTooltip';
+import { buildChartData } from './buildChartData';
+import { selectDayTickFormatter } from './selectDayTickFormatter';
+
+export interface LiquidationsDailyChartProps {
+  fromMs?: number;
+}
+
+export const LiquidationsDailyChart: React.FC<LiquidationsDailyChartProps> = ({ fromMs }) => {
+  const { t } = useTranslation();
+  const { data, isLoading, isError } = useGetLiquidationsDaily({ fromMs });
+  const chartData = data ? buildChartData(data.series) : [];
+
+  return (
+    <Card className="p-4 sm:p-6">
+      <h2 className="text-lg mb-4">{t('statsPage.liquidations.dailyChart.title')}</h2>
+
+      <div className="w-full h-100 flex items-center justify-center">
+        <ChartContent
+          isLoading={isLoading}
+          isUnavailable={isError || !data}
+          unavailableMessage={t('statsPage.liquidations.dailyChart.unavailable')}
+          isEmpty={chartData.length === 0}
+          noDataMessage={t('statsPage.liquidations.dailyChart.noData')}
+        >
+          <ResponsiveContainer>
+            <RCBarChart data={chartData} margin={{ top: 20, left: 0, right: 8, bottom: 0 }}>
+              <CartesianGrid stroke={theme.colors.lightGrey} strokeOpacity={0.3} vertical={false} />
+
+              <XAxis
+                dataKey="day"
+                axisLine={false}
+                tickLine={false}
+                tickFormatter={selectDayTickFormatter(chartData)}
+                stroke={theme.colors.grey}
+                tickMargin={8}
+                minTickGap={48}
+              />
+
+              <YAxis
+                axisLine={false}
+                tickLine={false}
+                tickMargin={8}
+                width={64}
+                stroke={theme.colors.grey}
+                domain={[0, roundUpToScale]}
+                allowDecimals={false}
+              />
+
+              <Tooltip
+                cursor={{ fill: theme.colors.lightGrey, fillOpacity: 0.1 }}
+                content={<DailyTooltip />}
+              />
+
+              <Bar dataKey="count" fill={theme.colors.red} radius={[4, 4, 0, 0]} />
+            </RCBarChart>
+          </ResponsiveContainer>
+        </ChartContent>
+      </div>
+    </Card>
+  );
+};
