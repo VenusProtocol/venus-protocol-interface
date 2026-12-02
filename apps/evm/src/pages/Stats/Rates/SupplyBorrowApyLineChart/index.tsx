@@ -1,5 +1,4 @@
 import { theme } from '@venusprotocol/ui';
-import { useTranslation } from 'libs/translations';
 import {
   CartesianGrid,
   Line,
@@ -9,7 +8,8 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { formatPercentageToReadableValue, formatToReadableDate } from 'utilities';
+import { formatPercentageToReadableValue } from 'utilities';
+import { formatDateLabel } from '../../formatDateLabel';
 import { RatesTooltip } from './RatesTooltip';
 import type { SupplyBorrowApyDatum } from './types';
 
@@ -18,8 +18,6 @@ export interface SupplyBorrowApyLineChartProps {
 }
 
 export const SupplyBorrowApyLineChart: React.FC<SupplyBorrowApyLineChartProps> = ({ data }) => {
-  const { t } = useTranslation();
-
   return (
     <ResponsiveContainer>
       <RCLineChart data={data} margin={{ top: 16, left: 0, right: 8, bottom: 0 }}>
@@ -35,7 +33,7 @@ export const SupplyBorrowApyLineChart: React.FC<SupplyBorrowApyLineChartProps> =
           tickMargin={8}
           minTickGap={64}
           stroke={theme.colors.grey}
-          tickFormatter={(value: number) => formatToReadableDate({ timestampMs: value, t })}
+          tickFormatter={formatDateLabel}
           tick={{ fill: theme.colors.grey, fontSize: 11 }}
         />
 

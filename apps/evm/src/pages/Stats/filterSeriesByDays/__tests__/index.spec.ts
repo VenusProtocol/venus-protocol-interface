@@ -19,6 +19,12 @@ describe('filterSeriesByDays', () => {
     expect(filterSeriesByDays({ series, days: 365 })).toEqual(series);
   });
 
+  it('accepts timestamps in milliseconds', () => {
+    const msSeries = series.map(point => ({ blockTimestamp: Date.parse(point.blockTimestamp) }));
+
+    expect(filterSeriesByDays({ series: msSeries, days: 10 })).toEqual(msSeries.slice(2));
+  });
+
   it('returns an empty series as is', () => {
     expect(filterSeriesByDays({ series: [], days: 30 })).toEqual([]);
   });

@@ -4,6 +4,7 @@ import { useTranslation } from 'libs/translations';
 import { useMemo } from 'react';
 import { ChartContent } from '../../ChartContent';
 import { SupplyBorrowApyLineChart } from '../SupplyBorrowApyLineChart';
+import { SupplyBorrowApyLegend } from '../SupplyBorrowApyLineChart/SupplyBorrowApyLegend';
 import { buildChartData } from './buildChartData';
 
 export const StablecoinRatesChart: React.FC = () => {
@@ -14,7 +15,8 @@ export const StablecoinRatesChart: React.FC = () => {
 
   return (
     <Card className="p-4 sm:p-6">
-      <h2 className="text-lg mb-4">{t('statsPage.rates.stablecoinRates.title')}</h2>
+      <h2 className="text-lg mb-2">{t('statsPage.rates.stablecoinRates.title')}</h2>
+      <SupplyBorrowApyLegend className="mb-4" />
 
       <div className="w-full h-100 flex items-center justify-center">
         <ChartContent
