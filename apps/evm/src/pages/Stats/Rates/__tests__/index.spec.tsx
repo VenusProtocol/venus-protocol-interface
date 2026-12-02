@@ -9,6 +9,10 @@ vi.mock('../RatesApyChart', () => ({
   ),
 }));
 
+vi.mock('../AssetRatesChart', () => ({
+  AssetRatesChart: () => <div data-testid="asset-rates-chart" />,
+}));
+
 vi.mock('../StablecoinRatesChart', () => ({
   StablecoinRatesChart: () => <div data-testid="stablecoin-rates-chart" />,
 }));
@@ -29,6 +33,7 @@ describe('pages/Stats/Rates', () => {
 
     expect(screen.getByTestId('rates-apy-chart-supply')).toBeInTheDocument();
     expect(screen.getByTestId('rates-apy-chart-borrows')).toBeInTheDocument();
+    expect(screen.getByTestId('asset-rates-chart')).toBeInTheDocument();
     expect(screen.getByTestId('stablecoin-rates-chart')).toBeInTheDocument();
     expect(screen.getByTestId('stablecoin-dominance-chart-supply')).toBeInTheDocument();
     expect(screen.getByTestId('stablecoin-dominance-chart-borrows')).toBeInTheDocument();

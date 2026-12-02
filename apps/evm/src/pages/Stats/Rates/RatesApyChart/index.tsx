@@ -1,7 +1,6 @@
 import { theme } from '@venusprotocol/ui';
 import { useGetRiskDashboardRatesHistory } from 'clients/api';
 import { Card } from 'components';
-import { useGetVTokens } from 'libs/tokens/hooks/useGetVTokens';
 import { useTranslation } from 'libs/translations';
 import { useMemo } from 'react';
 import {
@@ -13,10 +12,12 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { formatPercentageToReadableValue, formatToReadableDate } from 'utilities';
-import { getAddress } from 'viem';
+import { formatPercentageToReadableValue } from 'utilities';
 import { ChartContent } from '../../ChartContent';
+import { ChartLegend } from '../../ChartLegend';
+import { formatDateLabel } from '../../formatDateLabel';
 import type { Metric } from '../../types';
+import { useGetMarketLabel } from '../../useGetMarketLabel';
 import { useMarketColors } from '../../useMarketColors';
 import { ApyTooltip } from './ApyTooltip';
 import { buildChartData } from './buildChartData';
@@ -29,16 +30,9 @@ export interface RatesApyChartProps {
 export const RatesApyChart: React.FC<RatesApyChartProps> = ({ metric }) => {
   const { t } = useTranslation();
   const { data, isLoading, isError } = useGetRiskDashboardRatesHistory({ topTokens: true });
-  const vTokens = useGetVTokens();
   const { colorByMarket } = useMarketColors();
 
-  const symbolByMarket = useMemo(() => {
-    const map: Record<string, string> = {};
-    for (const vToken of vTokens) {
-      map[getAddress(vToken.address)] = vToken.underlyingToken.symbol;
-    }
-    return map;
-  }, [vTokens]);
+  const getMarketLabel = useGetMarketLabel();
 
   const markets = useMemo(
     () => (data ? collectMarketsByLatestApy(data.series, metric) : []),
@@ -62,7 +56,15 @@ export const RatesApyChart: React.FC<RatesApyChartProps> = ({ metric }) => {
 
   return (
     <Card className="p-4 sm:p-6">
-      <h2 className="text-lg mb-4">{title}</h2>
+      <h2 className="text-lg mb-2">{title}</h2>
+      <ChartLegend
+        className="mb-4"
+        items={markets.map(market => ({
+          key: market,
+          label: getMarketLabel(market),
+          color: colorByMarket[market] ?? theme.colors.grey,
+        }))}
+      />
 
       <div className="w-full h-100 flex items-center justify-center">
         <ChartContent
@@ -86,7 +88,7 @@ export const RatesApyChart: React.FC<RatesApyChartProps> = ({ metric }) => {
                 tickMargin={8}
                 minTickGap={64}
                 stroke={theme.colors.grey}
-                tickFormatter={(value: number) => formatToReadableDate({ timestampMs: value, t })}
+                tickFormatter={formatDateLabel}
                 tick={{ fill: theme.colors.grey, fontSize: 11 }}
               />
 
@@ -105,7 +107,7 @@ export const RatesApyChart: React.FC<RatesApyChartProps> = ({ metric }) => {
 
               <Tooltip
                 cursor={{ stroke: theme.colors.lightGrey, strokeOpacity: 0.5 }}
-                content={<ApyTooltip symbolByMarket={symbolByMarket} />}
+                content={<ApyTooltip getMarketLabel={getMarketLabel} />}
               />
 
               {markets.map(market => (

@@ -13,13 +13,13 @@ import {
 } from 'recharts';
 import { formatCentsToReadableValue } from 'utilities';
 import { ChartContent } from '../ChartContent';
+import { ChartLegend } from '../ChartLegend';
 import { formatDayShort } from '../formatDayShort';
 import { formatDollarsToReadableValue } from '../formatDollarsToReadableValue';
 import { roundUpToScale } from '../roundUpToScale';
-import { Legend } from './Legend';
 import { TransactionsVolumeTooltip } from './TransactionsVolumeTooltip';
 import { buildChartData } from './buildChartData';
-import { KINDS, KIND_COLOR } from './constants';
+import { KINDS, KIND_COLOR, KIND_TRANSLATION_KEY } from './constants';
 
 export interface TransactionsVolumeProps {
   days?: number;
@@ -45,9 +45,14 @@ export const TransactionsVolume: React.FC<TransactionsVolumeProps> = ({ days = 3
         )}
       </div>
 
-      <div className="mb-4">
-        <Legend />
-      </div>
+      <ChartLegend
+        className="mb-4"
+        items={KINDS.map(kind => ({
+          key: kind,
+          label: t(KIND_TRANSLATION_KEY[kind]),
+          color: KIND_COLOR[kind],
+        }))}
+      />
 
       <div className="w-full h-100 flex items-center justify-center">
         <ChartContent
