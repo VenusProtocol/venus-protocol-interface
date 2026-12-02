@@ -18,6 +18,7 @@ import { useGetVTokens } from 'libs/tokens/hooks/useGetVTokens';
 import { useTranslation } from 'libs/translations';
 import type { Token } from 'types';
 import { getAddress } from 'viem';
+import { UpdatedAtLabel } from '../../UpdatedAtLabel';
 import { WalletAddressLink } from '../../WalletAddressLink';
 import { formatBadDebtDuration } from './formatBadDebtDuration';
 import { formatUsdCents } from './formatUsdCents';
@@ -46,7 +47,9 @@ export const WalletsTable: React.FC<WalletsTableProps> = ({
   const { t } = useTranslation();
   const containerRef = useRef<HTMLDivElement>(null);
 
-  const [orderBy, setOrderBy] = useState<RiskDashboardWalletsOrderBy>('supply');
+  const [orderBy, setOrderBy] = useState<RiskDashboardWalletsOrderBy>(
+    riskStatus === 'eligible_for_liquidation' ? 'borrow' : 'supply',
+  );
   const [order, setOrder] = useState<'asc' | 'desc'>('desc');
 
   const { data, isLoading } = useGetRiskDashboardWallets({
@@ -169,6 +172,9 @@ export const WalletsTable: React.FC<WalletsTableProps> = ({
     <div ref={containerRef} className="flex flex-1 flex-col justify-between">
       <Table
         variant="primary"
+        minWidth="1200px"
+        tableLayout="auto"
+        header={data?.asOf && <UpdatedAtLabel asOf={data.asOf} className="px-4 pt-4" />}
         columns={columns}
         data={wallets}
         isFetching={isLoading}
