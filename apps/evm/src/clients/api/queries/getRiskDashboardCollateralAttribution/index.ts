@@ -19,6 +19,13 @@ export interface ApiRiskDashboardAttributedDebtMarket {
   attributedDebtUsdCents: string;
 }
 
+// Optional until API #1151 is deployed
+export interface ApiRiskDashboardAttributedCollateralMarket
+  extends ApiRiskDashboardAttributedDebtMarket {
+  stablecoinDebtUsdCents?: string;
+  stablecoinDebtNearLiquidationUsdCents?: string;
+}
+
 export interface GetRiskDashboardCollateralAttributionInput {
   chainId: ChainId;
 }
@@ -29,7 +36,7 @@ export interface GetRiskDashboardCollateralAttributionResponse {
   totalAttributedDebtUsdCents: string;
   pairs: ApiRiskDashboardCollateralDebtPair[];
   debtMarkets: ApiRiskDashboardAttributedDebtMarket[];
-  collateralMarkets: ApiRiskDashboardAttributedDebtMarket[];
+  collateralMarkets: ApiRiskDashboardAttributedCollateralMarket[];
 }
 
 export const getRiskDashboardCollateralAttribution = ({

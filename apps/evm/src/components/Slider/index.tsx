@@ -14,6 +14,8 @@ export interface SliderProps {
   disabled?: boolean;
   className?: string;
   rangeClassName?: string;
+  // Default: the track position in percent
+  valueIndicatorLabel?: string;
 }
 
 export const Slider: React.FC<SliderProps> = ({
@@ -25,6 +27,7 @@ export const Slider: React.FC<SliderProps> = ({
   disabled = false,
   className,
   rangeClassName,
+  valueIndicatorLabel,
 }) => {
   const [isValueIndicatorVisible, setIsValueIndicatorVisible] = useState(false);
 
@@ -80,7 +83,7 @@ export const Slider: React.FC<SliderProps> = ({
       >
         {isValueIndicatorVisible && (
           <div className="absolute left-[50%] translate-x-[-50%] bottom-5 px-1 py-0.5 bg-neutral-hover rounded-md text-center text-xs">
-            {valuePercentage}%
+            {valueIndicatorLabel ?? `${valuePercentage}%`}
           </div>
         )}
       </SliderPrimitive.Thumb>

@@ -2363,6 +2363,58 @@
         "unavailable": "穩定幣總額暫時無法取得。"
       }
     },
+    "risk": {
+      "affectedWallets": {
+        "columns": {
+          "badDebt": "壞帳",
+          "collateral": "抵押品",
+          "criticalDrawdown": "臨界跌幅",
+          "debt": "債務",
+          "healthFactor": "健康係數",
+          "healthFactorAtDrawdown": "下跌時的健康係數",
+          "wallet": "錢包"
+        },
+        "description": "目前不可被清算、但價格下跌 {{drawdownPercentage}}% 時將可被清算的錢包。抵押品、債務和壞帳為該跌幅下的數值。",
+        "noData": "在此跌幅下沒有錢包變為可被清算。",
+        "title": "受影響的錢包",
+        "unavailable": "受影響的錢包暫時無法取得。"
+      },
+      "calculator": {
+        "assetClass": "資產類別",
+        "atRiskWallets": "風險錢包",
+        "description": "降低一種資產類別的價格，查看對所有倉位的影響。",
+        "eligibleWallets": "可被清算的錢包",
+        "estimatedBadDebt": "預估壞帳",
+        "title": "跌幅計算器"
+      },
+      "collateralAtRisk": "風險抵押品",
+      "collateralAtRiskSection": {
+        "description": "當除穩定幣外所有資產的價格按相同比例下跌時，健康係數在 1.0 到 1.2 之間的錢包的抵押品。",
+        "title": "按跌幅劃分的風險抵押品"
+      },
+      "drawdown": "價格跌幅",
+      "noData": "暫無風險資料。",
+      "scenarios": {
+        "all": "所有資產",
+        "bnb": "BNB",
+        "btc": "BTC",
+        "eth": "ETH",
+        "stablecoin": "穩定幣"
+      },
+      "stablecoinDebtRisk": {
+        "collateral": "抵押品",
+        "description": "穩定幣和 VAI 債務，按每個借款人的抵押品分攤。接近清算指健康係數在 1.0 到 1.2 之間。",
+        "donutTitle": "按抵押品劃分的穩定幣債務",
+        "nearLiquidationDebt": "HF 1.0–1.2 的債務",
+        "nearLiquidationShare": "HF 1.0–1.2 的佔比",
+        "nearLiquidationShareTitle": "按抵押品劃分的 HF 1.0–1.2 穩定幣債務佔比",
+        "noData": "暫無穩定幣債務資料。",
+        "shareOfTotal": "佔總額比例",
+        "stablecoinDebt": "穩定幣債務",
+        "title": "穩定幣債務風險"
+      },
+      "unavailable": "風險資料暫時無法取得。"
+    },
     "riskParametersTable": {
       "columns": {
         "asset": "資產",
@@ -2393,6 +2445,7 @@
       "markets": "市場",
       "overview": "概覽",
       "rates": "利率",
+      "risk": "風險",
       "wallets": "錢包"
     },
     "title": "Venus 統計",

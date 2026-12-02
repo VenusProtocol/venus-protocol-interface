@@ -2365,6 +2365,58 @@
         "unavailable": "Stablecoin toplamları alınamıyor."
       }
     },
+    "risk": {
+      "affectedWallets": {
+        "columns": {
+          "badDebt": "Kötü borç",
+          "collateral": "Teminat",
+          "criticalDrawdown": "Kritik düşüş",
+          "debt": "Borç",
+          "healthFactor": "Sağlık faktörü",
+          "healthFactorAtDrawdown": "Düşüşteki sağlık faktörü",
+          "wallet": "Cüzdan"
+        },
+        "description": "Şu anda likidasyona uygun olmayan, ancak %{{drawdownPercentage}} fiyat düşüşünde uygun hale gelen cüzdanlar. Teminat, borç ve kötü borç bu düşüşteki değerlerdir.",
+        "noData": "Bu düşüşte likidasyona uygun hale gelen cüzdan yok.",
+        "title": "Etkilenen cüzdanlar",
+        "unavailable": "Etkilenen cüzdanlar alınamıyor."
+      },
+      "calculator": {
+        "assetClass": "Varlık sınıfı",
+        "atRiskWallets": "Risk altındaki cüzdanlar",
+        "description": "Bir varlık sınıfının fiyatlarını düşürün ve tüm pozisyonlar üzerindeki etkisini görün.",
+        "eligibleWallets": "Likidasyona uygun cüzdanlar",
+        "estimatedBadDebt": "Tahmini kötü borç",
+        "title": "Düşüş hesaplayıcı"
+      },
+      "collateralAtRisk": "Risk altındaki teminat",
+      "collateralAtRiskSection": {
+        "description": "Stablecoin dışındaki tüm varlıkların fiyatları aynı oranda düştüğünde, sağlık faktörü 1.0 ile 1.2 arasında olan cüzdanların teminatı.",
+        "title": "Düşüşe göre risk altındaki teminat"
+      },
+      "drawdown": "Fiyat düşüşü",
+      "noData": "Henüz risk verisi yok.",
+      "scenarios": {
+        "all": "Tüm varlıklar",
+        "bnb": "BNB",
+        "btc": "BTC",
+        "eth": "ETH",
+        "stablecoin": "Stablecoin'ler"
+      },
+      "stablecoinDebtRisk": {
+        "collateral": "Teminat",
+        "description": "Her borçlunun teminatına bölünmüş stablecoin ve VAI borcu. Likidasyona yakın, sağlık faktörünün 1.0 ile 1.2 arasında olması demektir.",
+        "donutTitle": "Teminata göre stablecoin borcu",
+        "nearLiquidationDebt": "HF 1.0–1.2 olan borç",
+        "nearLiquidationShare": "HF 1.0–1.2 olan pay",
+        "nearLiquidationShareTitle": "Teminata göre HF 1.0–1.2 olan stablecoin borcu payı",
+        "noData": "Henüz stablecoin borç verisi yok.",
+        "shareOfTotal": "Toplamdaki pay",
+        "stablecoinDebt": "Stablecoin borcu",
+        "title": "Stablecoin borç riski"
+      },
+      "unavailable": "Risk verileri alınamıyor."
+    },
     "riskParametersTable": {
       "columns": {
         "asset": "Varlık",
@@ -2395,6 +2447,7 @@
       "markets": "Piyasalar",
       "overview": "Genel bakış",
       "rates": "Oranlar",
+      "risk": "Risk",
       "wallets": "Cüzdanlar"
     },
     "title": "Venus İstatistikleri",

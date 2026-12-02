@@ -64,6 +64,22 @@ export const useGetRiskDashboardMarkets = vi.fn(() =>
   }),
 );
 
+export const getRiskDashboardDrawdownCurve = vi.fn();
+export const useGetRiskDashboardDrawdownCurve = vi.fn((input: unknown) =>
+  useQuery({
+    queryKey: [FunctionKey.GET_RISK_DASHBOARD_DRAWDOWN_CURVE, input],
+    queryFn: () => getRiskDashboardDrawdownCurve(input),
+  }),
+);
+
+export const getRiskDashboardAffectedWallets = vi.fn();
+export const useGetRiskDashboardAffectedWallets = vi.fn((input: unknown) =>
+  useQuery({
+    queryKey: [FunctionKey.GET_RISK_DASHBOARD_AFFECTED_WALLETS, input],
+    queryFn: () => getRiskDashboardAffectedWallets(input),
+  }),
+);
+
 export const getProportionalCloseTolerancePercentage = vi.fn(() => ({
   proportionalCloseTolerancePercentage: 2,
 }));
