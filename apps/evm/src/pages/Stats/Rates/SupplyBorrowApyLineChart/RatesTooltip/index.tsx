@@ -3,10 +3,10 @@ import { chartTooltipContainerClassName } from 'components';
 import { useTranslation } from 'libs/translations';
 import { formatPercentageToReadableValue } from 'utilities';
 import { formatTooltipDate } from '../../../formatTooltipDate';
-import type { ChartDatum } from '../types';
+import type { SupplyBorrowApyDatum } from '../types';
 
 interface TooltipPayloadItem {
-  payload: ChartDatum;
+  payload: SupplyBorrowApyDatum;
 }
 
 export interface RatesTooltipProps {
@@ -36,7 +36,7 @@ export const RatesTooltip: React.FC<RatesTooltipProps> = ({ active, payload }) =
             style={{ backgroundColor: theme.colors.blue }}
           />
           <span className="text-b2r text-secondary">
-            {t('statsPage.rates.stablecoinRates.supplyLabel')}
+            {t('apyChart.tooltipItemLabels.supplyApy')}
           </span>
         </div>
         <span className="text-b2s text-primary">
@@ -50,7 +50,7 @@ export const RatesTooltip: React.FC<RatesTooltipProps> = ({ active, payload }) =
             style={{ backgroundColor: theme.colors.red }}
           />
           <span className="text-b2r text-secondary">
-            {t('statsPage.rates.stablecoinRates.borrowLabel')}
+            {t('apyChart.tooltipItemLabels.borrowApy')}
           </span>
         </div>
         <span className="text-b2s text-primary">
