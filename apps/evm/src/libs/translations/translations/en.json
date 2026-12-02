@@ -2334,6 +2334,12 @@
           "unavailable": "Supply APY unavailable."
         }
       },
+      "assetRates": {
+        "asset": "Asset",
+        "noData": "No rate history yet.",
+        "title": "Interest Rates by Asset",
+        "unavailable": "Interest rates unavailable."
+      },
       "dominance": {
         "borrows": {
           "noData": "No historical snapshots yet.",

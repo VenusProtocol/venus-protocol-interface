@@ -2332,6 +2332,12 @@
           "unavailable": "存款 APY 暂不可用。"
         }
       },
+      "assetRates": {
+        "asset": "资产",
+        "noData": "暂无利率历史。",
+        "title": "按资产划分的利率",
+        "unavailable": "利率暂不可用。"
+      },
       "dominance": {
         "borrows": {
           "noData": "暂无历史快照。",
