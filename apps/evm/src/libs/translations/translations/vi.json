@@ -2345,9 +2345,7 @@
         }
       },
       "stablecoinRates": {
-        "borrowLabel": "APY vay",
         "noData": "Chưa có dữ liệu lịch sử.",
-        "supplyLabel": "APY cung cấp",
         "title": "Lãi suất stablecoin bình quân gia quyền theo thời gian",
         "unavailable": "Không tải được lãi suất stablecoin."
       },

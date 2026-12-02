@@ -1409,7 +1409,7 @@
     "assetColumn": {
       "eMode": "このマーケットは{{eModeGroupName}}のEモードグループに含まれます",
       "isolated": "隔離",
-      "isolatedTooltip": "この資産は対応する隔離モードでのみ利用可能です。",
+      "isolatedTooltip": "この資産は対応する隔離モードで���み利用可能です。",
       "isolationMode": "このマーケットは{{eModeGroupName}}の隔離モードグループに含まれます",
       "pausedAssetTooltip": "資産はVenusガバナンスにより停止されています。借入と供給が無効化されています。",
       "protectionMode": "価格変動により、{{tokenName}} のプロテクションモードが有効になっています。担保価格と借入価格に影響します。 <LearnMore>詳細はこちら</LearnMore>",
@@ -2345,9 +2345,7 @@
         }
       },
       "stablecoinRates": {
-        "borrowLabel": "借入APY",
         "noData": "履歴スナップショットはまだありません。",
-        "supplyLabel": "供給APY",
         "title": "ステーブルコイン加重平均金利の推移",
         "unavailable": "ステーブルコイン金利を取得できません。"
       },

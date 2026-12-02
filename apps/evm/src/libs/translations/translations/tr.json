@@ -2347,9 +2347,7 @@
         }
       },
       "stablecoinRates": {
-        "borrowLabel": "Borç APY",
         "noData": "Henüz geçmiş veri yok.",
-        "supplyLabel": "Arz APY",
         "title": "Zaman içinde ağırlıklı ortalama stablecoin oranları",
         "unavailable": "Stablecoin oranları alınamıyor."
       },
