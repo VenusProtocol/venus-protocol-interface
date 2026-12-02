@@ -15,13 +15,13 @@ interface TooltipPayloadItem {
 export interface DominanceTooltipProps {
   active?: boolean;
   payload?: TooltipPayloadItem[];
-  symbolByMarket: Record<string, string>;
+  getMarketLabel: (marketAddress: string) => string;
 }
 
 export const DominanceTooltip: React.FC<DominanceTooltipProps> = ({
   active,
   payload,
-  symbolByMarket,
+  getMarketLabel,
 }) => {
   const { language } = useTranslation();
 
@@ -55,9 +55,7 @@ export const DominanceTooltip: React.FC<DominanceTooltipProps> = ({
               className="inline-block w-2 h-2 rounded-full shrink-0"
               style={{ backgroundColor: item.color }}
             />
-            <span className="text-b2r text-secondary truncate">
-              {symbolByMarket[item.key] ?? item.key.slice(0, 8)}
-            </span>
+            <span className="text-b2r text-secondary truncate">{getMarketLabel(item.key)}</span>
           </div>
           <span className="text-b2s text-primary whitespace-nowrap">
             {formatPercentageToReadableValue(convertDecimalToPercentage(item.value))}

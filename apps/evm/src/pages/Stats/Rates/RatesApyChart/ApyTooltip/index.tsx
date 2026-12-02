@@ -15,10 +15,10 @@ interface TooltipPayloadItem {
 export interface ApyTooltipProps {
   active?: boolean;
   payload?: TooltipPayloadItem[];
-  symbolByMarket: Record<string, string>;
+  getMarketLabel: (marketAddress: string) => string;
 }
 
-export const ApyTooltip: React.FC<ApyTooltipProps> = ({ active, payload, symbolByMarket }) => {
+export const ApyTooltip: React.FC<ApyTooltipProps> = ({ active, payload, getMarketLabel }) => {
   const { language } = useTranslation();
 
   if (!active || !payload || payload.length === 0) {
@@ -51,9 +51,7 @@ export const ApyTooltip: React.FC<ApyTooltipProps> = ({ active, payload, symbolB
               className="inline-block w-2 h-2 rounded-full shrink-0"
               style={{ backgroundColor: item.color }}
             />
-            <span className="text-b2r text-secondary truncate">
-              {symbolByMarket[item.key] ?? item.key.slice(0, 8)}
-            </span>
+            <span className="text-b2r text-secondary truncate">{getMarketLabel(item.key)}</span>
           </div>
           <span className="text-b2s text-primary whitespace-nowrap">
             {formatPercentageToReadableValue(item.value)}

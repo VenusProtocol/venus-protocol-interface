@@ -12,21 +12,37 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { formatToReadableDate } from 'utilities';
 import { ChartContent } from '../../ChartContent';
+import { ChartLegend } from '../../ChartLegend';
 import { formatAbsoluteDollarsToReadableValue } from '../../formatAbsoluteDollarsToReadableValue';
+import { formatDateLabel } from '../../formatDateLabel';
 import { TotalsTooltip } from './TotalsTooltip';
 import { buildChartData } from './buildChartData';
 
 export const StablecoinTotalsChart: React.FC = () => {
-  const { t } = useTranslation();
+  const { t, language } = useTranslation();
   const { data, isLoading, isError } = useGetRiskDashboardStablecoinRates();
 
   const chartData = useMemo(() => (data ? buildChartData(data.series) : []), [data]);
 
   return (
     <Card className="p-4 sm:p-6">
-      <h2 className="text-lg mb-4">{t('statsPage.rates.totals.title')}</h2>
+      <h2 className="text-lg mb-2">{t('statsPage.rates.totals.title')}</h2>
+      <ChartLegend
+        className="mb-4"
+        items={[
+          {
+            key: 'supply',
+            label: t('statsPage.rates.totals.supplyLabel'),
+            color: theme.colors.blue,
+          },
+          {
+            key: 'borrows',
+            label: t('statsPage.rates.totals.borrowLabel'),
+            color: theme.colors.red,
+          },
+        ]}
+      />
 
       <div className="w-full h-100 flex items-center justify-center">
         <ChartContent
@@ -50,7 +66,9 @@ export const StablecoinTotalsChart: React.FC = () => {
                 tickMargin={8}
                 minTickGap={64}
                 stroke={theme.colors.grey}
-                tickFormatter={(value: number) => formatToReadableDate({ timestampMs: value, t })}
+                tickFormatter={(timestampMs: number) =>
+                  formatDateLabel({ timestampMs, languageTag: language.bcp47Tag })
+                }
                 tick={{ fill: theme.colors.grey, fontSize: 11 }}
               />
 
