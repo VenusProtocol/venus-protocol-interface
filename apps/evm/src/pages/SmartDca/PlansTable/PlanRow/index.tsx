@@ -14,6 +14,7 @@ import {
   formatSmartDcaDate,
   formatSmartDcaTokens,
   getSmartDcaNextBuyState,
+  getSmartDcaPlanActions,
 } from 'utilities';
 
 import { NextBuyCell } from '../NextBuyCell';
@@ -29,7 +30,7 @@ export const PlanRow: React.FC<PlanRowProps> = ({ plan, isPaused, onManage }) =>
   const { t } = useTranslation();
   const { pair } = plan;
   const isMatured = plan.status === 'matured';
-  const isNotInThisBuy = pair.isLocked && !plan.isInCurrentRound && !isMatured;
+  const { isNotInThisBuy } = getSmartDcaPlanActions({ plan, isPaused });
   const scheduleDate = plan.nextBuyDate ?? plan.lastBuyDate ?? pair.nextBuyDate;
 
   const nextBuyState = getSmartDcaNextBuyState({

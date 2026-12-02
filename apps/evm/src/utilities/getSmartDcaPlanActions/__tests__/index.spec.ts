@@ -4,6 +4,8 @@ import type { SmartDcaPlan } from 'types';
 
 import { getSmartDcaPlanActions } from '..';
 
+const ROUND_LOCK_DATE = new Date('2026-12-02T04:30:00Z');
+
 const makePlan = (overrides: Partial<SmartDcaPlan> & { isLocked?: boolean }): SmartDcaPlan => {
   const { isLocked = false, ...planOverrides } = overrides;
 
@@ -11,7 +13,7 @@ const makePlan = (overrides: Partial<SmartDcaPlan> & { isLocked?: boolean }): Sm
     status: 'active',
     isInCurrentRound: true,
     holdingTokens: new BigNumber(1),
-    pair: { isLocked },
+    pair: { isLocked, nextBuyDate: ROUND_LOCK_DATE },
     ...planOverrides,
   } as SmartDcaPlan;
 };
@@ -43,6 +45,19 @@ describe('getSmartDcaPlanActions', () => {
         isPaused: false,
       }),
     ).toMatchObject({ canTopUp: true, canCancel: true, canWithdraw: false, isNotInThisBuy: true });
+  });
+
+  it('does not mark a plan that just bought in this buy as outside it', () => {
+    expect(
+      getSmartDcaPlanActions({
+        plan: makePlan({
+          isLocked: true,
+          isInCurrentRound: false,
+          lastBuyDate: new Date(ROUND_LOCK_DATE.getTime() + 24000),
+        }),
+        isPaused: false,
+      }),
+    ).toMatchObject({ canTopUp: true, canCancel: true, isNotInThisBuy: false });
   });
 
   it('offers only claim for a matured plan', () => {

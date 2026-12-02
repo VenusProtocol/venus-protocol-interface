@@ -9,7 +9,7 @@ import { PeriodChip } from 'containers/SmartDca/PeriodChip';
 import { useTranslation } from 'libs/translations';
 import { useAccountAddress } from 'libs/wallet';
 import type { SmartDcaConfig, SmartDcaPlan } from 'types';
-import { formatSmartDcaDate, formatSmartDcaTokens } from 'utilities';
+import { formatSmartDcaDate, formatSmartDcaTokens, getSmartDcaPlanActions } from 'utilities';
 
 import { HistoryTable } from './HistoryTable';
 import { ManageFooter } from './ManageFooter';
@@ -54,7 +54,7 @@ export const ManageDcaPlanModal: React.FC<ManageDcaPlanModalProps> = ({
 
   const { pair } = plan;
   const isMatured = plan.status === 'matured';
-  const isNotInThisBuy = pair.isLocked && !plan.isInCurrentRound && !isMatured;
+  const { isNotInThisBuy } = getSmartDcaPlanActions({ plan, isPaused: config.isPaused });
 
   return (
     <Modal

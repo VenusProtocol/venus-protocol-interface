@@ -20,7 +20,16 @@ export const getSmartDcaPlanActions = ({
 }: GetSmartDcaPlanActionsInput): SmartDcaPlanActions => {
   const hasHolding = plan.holdingTokens.isGreaterThan(0);
   const isInThisBuy = plan.pair.isLocked && plan.isInCurrentRound;
-  const isNotInThisBuy = plan.pair.isLocked && !plan.isInCurrentRound;
+  // The pair period can lag behind a settled buy
+  const hasBoughtInThisBuy =
+    !!plan.lastBuyDate &&
+    !!plan.pair.nextBuyDate &&
+    plan.lastBuyDate.getTime() >= plan.pair.nextBuyDate.getTime();
+  const isNotInThisBuy =
+    plan.status !== 'matured' &&
+    plan.pair.isLocked &&
+    !plan.isInCurrentRound &&
+    !hasBoughtInThisBuy;
 
   if (isPaused) {
     return {
