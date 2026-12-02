@@ -2142,6 +2142,33 @@
     "viewOnChain": "オンチェーンでホワイトリストを表示"
   },
   "statsPage": {
+    "collateral": {
+      "breakdown": {
+        "share": "シェア"
+      },
+      "collateralDeepDive": {
+        "breakdownTitle": "負債の内訳",
+        "collateralAsset": "担保資産",
+        "collateralEnabled": "担保として有効",
+        "debtAssets": "負債資産",
+        "debtSupported": "支えている負債",
+        "description": "担保資産を1つ選択すると、その資産が支えている負債を確認できます。",
+        "title": "担保の詳細分析",
+        "totalDeposited": "預入総額",
+        "usedAsCollateral": "担保として使用"
+      },
+      "debtSpotlight": {
+        "breakdownTitle": "担保の内訳",
+        "collateralSources": "担保の内訳元",
+        "debtAsset": "負債資産",
+        "description": "借入資産を1つ選択すると、その負債を支えている担保を確認できます。",
+        "title": "負債スポットライト",
+        "totalAttributedDebt": "配分された負債の合計"
+      },
+      "distinctUsers": "ユニークユーザー",
+      "noData": "担保データはまだありません。",
+      "unavailable": "担保データを取得できません。"
+    },
     "collateralDebtPairs": {
       "columns": {
         "attributedDebt": "配分された負債",
@@ -2159,6 +2186,11 @@
       "noData": "負債データはまだありません。",
       "title": "借入資産別の負債",
       "unavailable": "借入資産別の負債を取得できません。"
+    },
+    "debtByCollateralAsset": {
+      "noData": "負債データはまだありません。",
+      "title": "担保資産別の負債",
+      "unavailable": "担保資産別の負債を取得できません。"
     },
     "eModeTable": {
       "columns": {
@@ -2441,6 +2473,7 @@
       }
     },
     "tabs": {
+      "collateral": "担保",
       "liquidations": "清算",
       "markets": "マーケット",
       "overview": "概要",

@@ -2144,6 +2144,33 @@
     "viewOnChain": "Beyaz listeyi zincir üzerinde görüntüle"
   },
   "statsPage": {
+    "collateral": {
+      "breakdown": {
+        "share": "Pay"
+      },
+      "collateralDeepDive": {
+        "breakdownTitle": "Borç dağılımı",
+        "collateralAsset": "Teminat varlığı",
+        "collateralEnabled": "Teminat olarak etkin",
+        "debtAssets": "Borç varlıkları",
+        "debtSupported": "Desteklenen borç",
+        "description": "Desteklediği borcu görmek için bir teminat varlığı seçin.",
+        "title": "Teminat detay analizi",
+        "totalDeposited": "Toplam yatırılan",
+        "usedAsCollateral": "Teminat olarak kullanılan"
+      },
+      "debtSpotlight": {
+        "breakdownTitle": "Teminat dağılımı",
+        "collateralSources": "Teminat kaynakları",
+        "debtAsset": "Borç varlığı",
+        "description": "Borcunun arkasındaki teminatı görmek için borç alınan bir varlık seçin.",
+        "title": "Borç odağı",
+        "totalAttributedDebt": "Toplam atfedilen borç"
+      },
+      "distinctUsers": "Farklı kullanıcılar",
+      "noData": "Henüz teminat verisi yok.",
+      "unavailable": "Teminat verileri alınamıyor."
+    },
     "collateralDebtPairs": {
       "columns": {
         "attributedDebt": "Atfedilen borç",
@@ -2161,6 +2188,11 @@
       "noData": "Henüz borç verisi yok.",
       "title": "Borç alınan varlığa göre borç",
       "unavailable": "Borç alınan varlığa göre borç alınamıyor."
+    },
+    "debtByCollateralAsset": {
+      "noData": "Henüz borç verisi yok.",
+      "title": "Teminat varlığına göre borç",
+      "unavailable": "Teminat varlığına göre borç alınamıyor."
     },
     "eModeTable": {
       "columns": {
@@ -2443,6 +2475,7 @@
       }
     },
     "tabs": {
+      "collateral": "Teminat",
       "liquidations": "Likidasyonlar",
       "markets": "Piyasalar",
       "overview": "Genel bakış",
