@@ -9,8 +9,9 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { formatPercentageToReadableValue, formatToReadableDate } from 'utilities';
+import { formatDateLabel } from '../../formatDateLabel';
 import { RatesTooltip } from './RatesTooltip';
+import { formatApyAxisTick } from './formatApyAxisTick';
 import type { SupplyBorrowApyDatum } from './types';
 
 export interface SupplyBorrowApyLineChartProps {
@@ -18,7 +19,7 @@ export interface SupplyBorrowApyLineChartProps {
 }
 
 export const SupplyBorrowApyLineChart: React.FC<SupplyBorrowApyLineChartProps> = ({ data }) => {
-  const { t } = useTranslation();
+  const { language } = useTranslation();
 
   return (
     <ResponsiveContainer>
@@ -35,7 +36,9 @@ export const SupplyBorrowApyLineChart: React.FC<SupplyBorrowApyLineChartProps> =
           tickMargin={8}
           minTickGap={64}
           stroke={theme.colors.grey}
-          tickFormatter={(value: number) => formatToReadableDate({ timestampMs: value, t })}
+          tickFormatter={(timestampMs: number) =>
+            formatDateLabel({ timestampMs, languageTag: language.bcp47Tag })
+          }
           tick={{ fill: theme.colors.grey, fontSize: 11 }}
         />
 
@@ -47,7 +50,7 @@ export const SupplyBorrowApyLineChart: React.FC<SupplyBorrowApyLineChartProps> =
           stroke={theme.colors.grey}
           tick={({ payload, x, y }) => (
             <text x={x} y={y} dy={4} textAnchor="end" fill={theme.colors.grey} fontSize={12}>
-              {formatPercentageToReadableValue(payload.value)}
+              {formatApyAxisTick(payload.value)}
             </text>
           )}
         />
