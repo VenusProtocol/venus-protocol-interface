@@ -2,20 +2,26 @@
 import * as path from 'node:path';
 import { searchForWorkspaceRoot } from 'vite';
 
-import { version } from 'constants/version';
+import getAppVersion from 'utilities/getAppVersion';
+import getCommitSha from 'utilities/getCommitSha';
 import writeFile from 'utilities/writeFile';
 
 const generatePublicVersionFile = async () => {
-  const content = JSON.stringify({
-    version,
+  const version = getAppVersion({ buildDate: new Date(), commitSha: getCommitSha() });
+  const workspaceRoot = searchForWorkspaceRoot(__dirname);
+
+  writeFile({
+    outputPath: path.join(workspaceRoot, './apps/evm/src/constants/version.ts'),
+    content: `export const version = '${version}';`,
   });
 
-  // Generate file
-  const outputPath = path.join(searchForWorkspaceRoot(__dirname), './apps/evm/public/version.json');
+  const outputPath = path.join(workspaceRoot, './apps/evm/public/version.json');
 
   writeFile({
     outputPath,
-    content,
+    content: JSON.stringify({
+      version,
+    }),
   });
 
   return outputPath;
