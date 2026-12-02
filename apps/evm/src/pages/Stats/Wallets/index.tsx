@@ -102,7 +102,9 @@ export const Wallets: React.FC = () => {
         />
       </div>
 
+      {/* Remount to reset the sort when the risk status changes */}
       <WalletsTable
+        key={riskStatus}
         riskStatus={riskStatus === '' ? undefined : riskStatus}
         marketAddresses={marketAddresses}
         suppliedMarketAddresses={suppliedMarketAddresses}
