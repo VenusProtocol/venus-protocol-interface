@@ -81,6 +81,34 @@ describe('ManageDcaPlanModal', () => {
     expect(screen.getAllByText(/≈ 500\.00 USDT/)).toHaveLength(2);
   });
 
+  it('closes when the plan has ended before it loaded', () => {
+    const handleClose = vi.fn();
+    (useGetSmartDcaPlan as Mock).mockImplementation(() => ({ data: { plan: undefined } }));
+
+    renderComponent(
+      <ManageDcaPlanModal isOpen planId={plan.planId} config={config} handleClose={handleClose} />,
+      { accountAddress: fakeAccountAddress },
+    );
+
+    expect(handleClose).toHaveBeenCalled();
+  });
+
+  it('keeps showing a plan that ends while open', () => {
+    const handleClose = vi.fn();
+    const { rerender } = renderComponent(
+      <ManageDcaPlanModal isOpen planId={plan.planId} config={config} handleClose={handleClose} />,
+      { accountAddress: fakeAccountAddress },
+    );
+
+    (useGetSmartDcaPlan as Mock).mockImplementation(() => ({ data: { plan: undefined } }));
+    rerender(
+      <ManageDcaPlanModal isOpen planId={plan.planId} config={config} handleClose={handleClose} />,
+    );
+
+    expect(handleClose).not.toHaveBeenCalled();
+    expect(screen.getByText('Total bought')).toBeInTheDocument();
+  });
+
   it('disables every action while paused', () => {
     renderComponent(
       <ManageDcaPlanModal

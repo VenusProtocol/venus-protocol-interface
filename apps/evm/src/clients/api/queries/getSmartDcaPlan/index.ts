@@ -23,10 +23,15 @@ export const getSmartDcaPlan = async ({
   planId,
   pairs,
 }: GetSmartDcaPlanInput): Promise<GetSmartDcaPlanOutput> => {
-  const apiPlan = await fetchSmartDcaApi<GetSmartDcaAccountPlanResponse>({
+  const apiPlan = await fetchSmartDcaApi<GetSmartDcaAccountPlanResponse | undefined>({
     endpoint: `/account/${accountAddress}/smart-dca/plans/${planId}`,
     chainId,
+    isNotFoundAllowed: true,
   });
+
+  if (!apiPlan) {
+    return { plan: undefined };
+  }
 
   return {
     plan: formatToSmartDcaPlan({ apiPlan, apiBuys: apiPlan.buys, pairs }),

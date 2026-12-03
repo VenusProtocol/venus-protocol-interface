@@ -5,14 +5,23 @@ import { restService } from 'utilities';
 export interface FetchSmartDcaApiInput {
   endpoint: string;
   chainId: ChainId;
+  isNotFoundAllowed?: boolean;
 }
 
-export const fetchSmartDcaApi = async <TResponse>({ endpoint, chainId }: FetchSmartDcaApiInput) => {
+export const fetchSmartDcaApi = async <TResponse>({
+  endpoint,
+  chainId,
+  isNotFoundAllowed = false,
+}: FetchSmartDcaApiInput) => {
   const response = await restService<TResponse>({
     endpoint,
     method: 'GET',
     params: { chainId },
   });
+
+  if (isNotFoundAllowed && response.status === 404) {
+    return undefined as TResponse;
+  }
 
   const payload = response.data;
 

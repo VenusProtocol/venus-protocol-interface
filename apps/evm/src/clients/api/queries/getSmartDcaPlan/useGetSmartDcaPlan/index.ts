@@ -49,7 +49,8 @@ export const useGetSmartDcaPlan = (
       previousQuery?.queryKey[1].chainId === chainId
         ? previousData
         : undefined,
-    refetchInterval,
+    refetchInterval: query =>
+      query.state.data && !query.state.data.plan ? false : refetchInterval,
     ...options,
     enabled: (options?.enabled === undefined || options?.enabled) && !!accountAddress && !!pairs,
   });

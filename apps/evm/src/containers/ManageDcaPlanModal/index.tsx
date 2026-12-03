@@ -1,5 +1,5 @@
 import { Spinner } from '@venusprotocol/ui';
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
 
 import { useGetSmartDcaPlan } from 'clients/api';
 import { ErrorState, Modal } from 'components';
@@ -39,6 +39,13 @@ export const ManageDcaPlanModal: React.FC<ManageDcaPlanModalProps> = ({
   }
 
   const { plan } = lastPlanRef.current;
+  const isPlanGone = !!data && !plan;
+
+  useEffect(() => {
+    if (isPlanGone) {
+      handleClose();
+    }
+  }, [isPlanGone, handleClose]);
 
   if (!plan) {
     return (
