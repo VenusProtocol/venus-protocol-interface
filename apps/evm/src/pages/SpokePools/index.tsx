@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-import { useGetSpokePools } from 'clients/api';
+import { useGetSpokeInterestRateModelKinks, useGetSpokePools } from 'clients/api';
 import { type CellProps, MultiSelect, NoResults, Page, PageStatHeader, Spinner } from 'components';
 import { PLACEHOLDER_KEY } from 'constants/placeholders';
 import { Controls } from 'containers/Controls';
@@ -27,6 +27,13 @@ const SpokePools: React.FC = () => {
   });
   const spokePools = getSpokePoolsData?.spokePools ?? [];
   const totals = getSpokePoolsData?.totals;
+
+  const { data: getSpokeInterestRateModelKinksData } = useGetSpokeInterestRateModelKinks({
+    vTokenAddresses: spokePools.flatMap(spokePool =>
+      spokePool.assets.filter(asset => asset.isBorrowable).map(asset => asset.vToken.address),
+    ),
+  });
+  const kinkPercentages = getSpokeInterestRateModelKinksData?.kinkPercentages ?? {};
 
   const {
     loanAssets: loanAssetParams,
@@ -185,6 +192,7 @@ const SpokePools: React.FC = () => {
         spokePool={spokePool}
         loanAssets={loanAssets}
         collaterals={collaterals}
+        kinkPercentages={kinkPercentages}
       />
     ),
   );

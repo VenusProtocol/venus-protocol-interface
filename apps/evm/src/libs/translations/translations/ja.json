@@ -2119,13 +2119,17 @@
         },
         "borrowed": "借入額",
         "collateral": {
-          "selectOptionLabel": "担保",
           "title": "担保 <InfoIcon/>",
           "tooltip": "このプールが担保として受け入れる資産と最大LTVです。"
         },
         "liquidity": "流動性",
         "loanAsset": "借入資産",
-        "totalBorrow": "総借入額"
+        "totalBorrow": "総借入額",
+        "utilizationRate": {
+          "selectOptionLabel": "利用率",
+          "title": "利用率 <InfoIcon/>",
+          "tooltip": "このマーケットに供給された資産のうち、借り入れられている割合です。金利モデルのキンク以上になると、バーが黄色に変わり、借入APYの上昇が速くなります。"
+        }
       }
     }
   },
