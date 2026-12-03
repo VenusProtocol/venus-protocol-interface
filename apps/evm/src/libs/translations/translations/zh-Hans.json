@@ -2119,13 +2119,17 @@
         },
         "borrowed": "已借",
         "collateral": {
-          "selectOptionLabel": "抵押品",
           "title": "抵押品 <InfoIcon/>",
           "tooltip": "该资金池接受的抵押品及其最高抵押率。"
         },
         "liquidity": "流动性",
         "loanAsset": "借贷资产",
-        "totalBorrow": "总借款"
+        "totalBorrow": "总借款",
+        "utilizationRate": {
+          "selectOptionLabel": "利用率",
+          "title": "利用率 <InfoIcon/>",
+          "tooltip": "该市场已供应资产中被借出的比例。达到或超过利率模型的拐点（kink）时，进度条变为黄色，借款 APY 上升更快。"
+        }
       }
     }
   },
@@ -2555,6 +2559,12 @@
     }
   },
   "vault": {
+    "borrowerForm": {
+      "button": "申请金库",
+      "fallback": "表单无法加载？<Link>在新标签页中打开</Link>",
+      "iframeTitle": "借款人申请表",
+      "modalTitle": "借款人申请"
+    },
     "card": {
       "apr": "APR",
       "blockingPendingWithdrawalsWarning": "您必须先完成待处理的提款才能与此金库互动。",

@@ -346,6 +346,9 @@ type EventMap = {
   'Institutional vault redeem': InstitutionalVaultTx;
   'Institutional vault withdraw': InstitutionalVaultTx;
 
+  vault_request_modal_viewed: AnalyticEvent;
+  vault_request_modal_closed: AnalyticEvent;
+
   pro_shortcut_viewed: ProShortcut;
   pro_shortcut_click: ProShortcutClick;
 
