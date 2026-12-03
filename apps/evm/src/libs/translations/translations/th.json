@@ -2555,6 +2555,12 @@
     }
   },
   "vault": {
+    "borrowerForm": {
+      "button": "ขอเปิดวอลต์",
+      "fallback": "ฟอร์มไม่โหลดใช่ไหม? <Link>เปิดในแท็บใหม่</Link>",
+      "iframeTitle": "แบบฟอร์มใบสมัครผู้กู้",
+      "modalTitle": "ใบสมัครผู้กู้"
+    },
     "card": {
       "apr": "APR",
       "blockingPendingWithdrawalsWarning": "คุณต้องดำเนินการถอนเงินที่รอดำเนินการให้เสร็จสิ้นก่อนจึงจะสามารถโต้ตอบกับ vault นี้ได้",

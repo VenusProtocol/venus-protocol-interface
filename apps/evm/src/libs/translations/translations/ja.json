@@ -2555,6 +2555,12 @@
     }
   },
   "vault": {
+    "borrowerForm": {
+      "button": "ボールトをリクエスト",
+      "fallback": "フォームが読み込まれない場合は、<Link>新しいタブで開いてください</Link>",
+      "iframeTitle": "借り手申請フォーム",
+      "modalTitle": "借り手申請"
+    },
     "card": {
       "apr": "APR",
       "blockingPendingWithdrawalsWarning": "このボールトを操作するには、保留中の引き出しを完了する必要があります。",

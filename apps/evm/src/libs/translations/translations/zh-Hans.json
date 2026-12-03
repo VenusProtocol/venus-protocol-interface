@@ -2555,6 +2555,12 @@
     }
   },
   "vault": {
+    "borrowerForm": {
+      "button": "申请金库",
+      "fallback": "表单无法加载？<Link>在新标签页中打开</Link>",
+      "iframeTitle": "借款人申请表",
+      "modalTitle": "借款人申请"
+    },
     "card": {
       "apr": "APR",
       "blockingPendingWithdrawalsWarning": "您必须先完成待处理的提款才能与此金库互动。",

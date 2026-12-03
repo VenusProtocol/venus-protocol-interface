@@ -2555,6 +2555,12 @@
     }
   },
   "vault": {
+    "borrowerForm": {
+      "button": "申請金庫",
+      "fallback": "表單無法載入？<Link>在新分頁中開啟</Link>",
+      "iframeTitle": "借款人申請表",
+      "modalTitle": "借款人申請"
+    },
     "card": {
       "apr": "APR",
       "blockingPendingWithdrawalsWarning": "您必須先完成待處理的提款才能與此金庫互動。",
