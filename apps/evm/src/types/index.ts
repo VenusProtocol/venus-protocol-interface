@@ -288,6 +288,8 @@ export interface SpokeAsset extends Asset {
   hasWhitelist: boolean;
   // Connected wallet is on this market's supply allowlist
   isUserWhitelisted: boolean;
+  // Undefined when the market has borrows but nothing left supplied
+  utilizationRatePercentage?: number;
 }
 
 export interface SpokePool extends Omit<Pool, 'assets'> {

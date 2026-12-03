@@ -2119,13 +2119,17 @@
         },
         "borrowed": "已借",
         "collateral": {
-          "selectOptionLabel": "抵押品",
           "title": "抵押品 <InfoIcon/>",
           "tooltip": "該資金池接受的抵押品及其最高抵押率。"
         },
         "liquidity": "流動性",
         "loanAsset": "借貸資產",
-        "totalBorrow": "總借款"
+        "totalBorrow": "總借款",
+        "utilizationRate": {
+          "selectOptionLabel": "利用率",
+          "title": "利用率 <InfoIcon/>",
+          "tooltip": "該市場已供應資產中被借出的比例。達到或超過利率模型的拐點（kink）時，進度條變為黃色，借款 APY 上升更快。"
+        }
       }
     }
   },

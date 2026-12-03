@@ -4,8 +4,8 @@ import {
   Apy,
   InfoIcon,
   LayeredValues,
+  ProgressBar,
   ProtectionModeIndicator,
-  SpokeCollateralGroup,
   type TableColumn,
   TokenIconWithSymbol,
 } from 'components';
@@ -15,16 +15,16 @@ import type { SpokeAsset } from 'types';
 import {
   compareBigNumbers,
   formatCentsToReadableValue,
+  formatPercentageToReadableValue,
   formatTokensToReadableValue,
   getCombinedDistributionApys,
 } from 'utilities';
 
 export interface UseColumnsInput {
-  collaterals: SpokeAsset[];
-  onCollateralClick: (collateral: SpokeAsset) => void;
+  kinkPercentages: Record<string, number>;
 }
 
-export const useColumns = ({ collaterals, onCollateralClick }: UseColumnsInput) => {
+export const useColumns = ({ kinkPercentages }: UseColumnsInput) => {
   const { t, Trans } = useTranslation();
 
   const columns: TableColumn<SpokeAsset>[] = [
@@ -134,27 +134,6 @@ export const useColumns = ({ collaterals, onCollateralClick }: UseColumnsInput) 
       ),
     },
     {
-      key: 'collateral',
-      label: (
-        <Trans
-          i18nKey="spokePools.table.columns.collateral.title"
-          components={{
-            InfoIcon: (
-              <InfoIcon
-                tooltip={t('spokePools.table.columns.collateral.tooltip')}
-                className="align-sub ml-1"
-              />
-            ),
-          }}
-        />
-      ),
-      selectOptionLabel: t('spokePools.table.columns.collateral.selectOptionLabel'),
-      align: 'right',
-      renderCell: () => (
-        <SpokeCollateralGroup collaterals={collaterals} onRowClick={onCollateralClick} />
-      ),
-    },
-    {
       key: 'totalBorrow',
       label: t('spokePools.table.columns.totalBorrow'),
       selectOptionLabel: t('spokePools.table.columns.totalBorrow'),
@@ -172,6 +151,60 @@ export const useColumns = ({ collaterals, onCollateralClick }: UseColumnsInput) 
           bottomValue={formatCentsToReadableValue({ value: asset.borrowBalanceCents })}
         />
       ),
+    },
+    {
+      key: 'utilizationRate',
+      label: (
+        <Trans
+          i18nKey="spokePools.table.columns.utilizationRate.title"
+          components={{
+            InfoIcon: (
+              <InfoIcon
+                tooltip={t('spokePools.table.columns.utilizationRate.tooltip')}
+                className="align-sub ml-1"
+              />
+            ),
+          }}
+        />
+      ),
+      selectOptionLabel: t('spokePools.table.columns.utilizationRate.selectOptionLabel'),
+      align: 'right',
+      renderCell: asset => {
+        if (asset.utilizationRatePercentage === undefined) {
+          return PLACEHOLDER_KEY;
+        }
+
+        const kinkPercentage = kinkPercentages[asset.vToken.address.toLowerCase()];
+
+        return (
+          <div className="space-y-1">
+            <p className={cn('text-b1r', asset.isInactive && 'text-secondary')}>
+              {formatPercentageToReadableValue(asset.utilizationRatePercentage)}
+            </p>
+
+            <ProgressBar
+              min={0}
+              max={100}
+              progressBars={[
+                {
+                  value: asset.utilizationRatePercentage,
+                  className:
+                    kinkPercentage !== undefined &&
+                    asset.utilizationRatePercentage >= kinkPercentage
+                      ? 'bg-warning'
+                      : undefined,
+                },
+              ]}
+              marks={
+                kinkPercentage !== undefined && kinkPercentage < 100
+                  ? [{ value: kinkPercentage, className: 'bg-neutral-bold' }]
+                  : undefined
+              }
+              className="max-lg:w-24"
+            />
+          </div>
+        );
+      },
     },
   ];
 

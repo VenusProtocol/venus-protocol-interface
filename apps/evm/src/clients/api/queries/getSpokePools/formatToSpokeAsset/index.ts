@@ -18,6 +18,7 @@ import type { Address } from 'viem';
 
 import type { ApiSpokeMarket, SpokeUserPosition } from '../types';
 import { getMarketRole } from './getMarketRole';
+import { getUtilizationRatePercentage } from './getUtilizationRatePercentage';
 
 export interface FormatToSpokeAssetInput {
   apiMarket: ApiSpokeMarket;
@@ -132,6 +133,8 @@ export const formatToSpokeAsset = ({
 
   const { isLiquiditySide, isInactive } = getMarketRole(apiMarket);
 
+  const utilizationRatePercentage = getUtilizationRatePercentage(apiMarket);
+
   const { supplyTokenDistributions, borrowTokenDistributions } = formatApiRewardDistributors({
     apiRewardDistributors: apiMarket.rewardsDistributors ?? [],
     tokens,
@@ -200,6 +203,7 @@ export const formatToSpokeAsset = ({
     userBorrowLimitSharePercentage: 0,
     isBorrowableByUser: isLiquiditySide && !isInactive,
     isCollateralOfUser: !!userPosition?.isCollateral,
+    utilizationRatePercentage,
   };
 
   return spokeAsset;

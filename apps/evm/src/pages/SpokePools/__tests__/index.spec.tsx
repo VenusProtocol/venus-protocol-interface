@@ -5,7 +5,7 @@ import type { Mock } from 'vitest';
 import fakeAccountAddress from '__mocks__/models/address';
 import { spokePools } from '__mocks__/models/spokePools';
 import { xvs } from '__mocks__/models/tokens';
-import { useGetSpokePools } from 'clients/api';
+import { useGetSpokeInterestRateModelKinks, useGetSpokePools } from 'clients/api';
 import { useBreakpointUp } from 'hooks/responsive';
 import { defaultUserChainSettings, useUserChainSettings } from 'hooks/useUserChainSettings';
 import { en } from 'libs/translations';
@@ -20,6 +20,7 @@ vi.mock('hooks/responsive', async importOriginal => ({
 
 const spokePool = spokePools[0];
 const collateral = spokePool.assets.find(({ isBorrowable }) => !isBorrowable)!;
+const loanAsset = spokePool.assets.find(({ isBorrowable }) => isBorrowable)!;
 
 const withBalances = ({
   collateralWalletTokens,
@@ -141,6 +142,79 @@ describe('SpokePools', () => {
     renderComponent(<SpokePools />, { accountAddress: fakeAccountAddress });
 
     expect(screen.getByText(spokePool.name)).toBeInTheDocument();
+  });
+
+  it('shows the collateral once in the pool header instead of a table column', () => {
+    (useUserChainSettings as Mock).mockImplementation(() => [defaultUserChainSettings, vi.fn()]);
+    mockSpokePools([spokePool]);
+
+    renderComponent(<SpokePools />);
+
+    expect(screen.getAllByText('Collateral')).toHaveLength(1);
+    expect(screen.getAllByText('Utilization rate').length).toBeGreaterThan(0);
+  });
+
+  it('hides the collateral row when the pool has no visible collateral', () => {
+    (useUserChainSettings as Mock).mockImplementation(() => [defaultUserChainSettings, vi.fn()]);
+    mockSpokePools([
+      { ...spokePool, assets: spokePool.assets.filter(({ isBorrowable }) => isBorrowable) },
+    ]);
+
+    renderComponent(<SpokePools />);
+
+    expect(screen.queryByText('Collateral')).not.toBeInTheDocument();
+  });
+
+  it.each([
+    { utilizationRatePercentage: 95, kinkPercentage: 90, isWarning: true, hasMark: true },
+    { utilizationRatePercentage: 90, kinkPercentage: 90, isWarning: true, hasMark: true },
+    { utilizationRatePercentage: 50, kinkPercentage: 90, isWarning: false, hasMark: true },
+    { utilizationRatePercentage: 99, kinkPercentage: 100, isWarning: false, hasMark: false },
+    { utilizationRatePercentage: 95, kinkPercentage: undefined, isWarning: false, hasMark: false },
+  ])(
+    'renders a $utilizationRatePercentage% utilization against a $kinkPercentage% kink',
+    ({ utilizationRatePercentage, kinkPercentage, isWarning, hasMark }) => {
+      (useUserChainSettings as Mock).mockImplementation(() => [defaultUserChainSettings, vi.fn()]);
+      mockSpokePools([
+        {
+          ...spokePool,
+          assets: spokePool.assets.map(asset =>
+            asset === loanAsset ? { ...asset, utilizationRatePercentage } : asset,
+          ),
+        },
+      ]);
+      (useGetSpokeInterestRateModelKinks as Mock).mockImplementation(() => ({
+        isLoading: false,
+        data: {
+          kinkPercentages:
+            kinkPercentage === undefined
+              ? {}
+              : { [loanAsset.vToken.address.toLowerCase()]: kinkPercentage },
+        },
+      }));
+
+      const { container } = renderComponent(<SpokePools />);
+
+      expect(screen.getAllByText(`${utilizationRatePercentage}%`).length).toBeGreaterThan(0);
+      expect(container.querySelectorAll('.bg-warning').length > 0).toBe(isWarning);
+      expect(container.querySelectorAll('.bg-neutral-bold').length > 0).toBe(hasMark);
+    },
+  );
+
+  it('shows a placeholder when the market has borrows but nothing supplied', () => {
+    (useUserChainSettings as Mock).mockImplementation(() => [defaultUserChainSettings, vi.fn()]);
+    mockSpokePools([
+      {
+        ...spokePool,
+        assets: spokePool.assets.map(asset =>
+          asset.isBorrowable ? { ...asset, utilizationRatePercentage: undefined } : asset,
+        ),
+      },
+    ]);
+
+    const { container } = renderComponent(<SpokePools />);
+
+    expect(container.querySelector('.isolate.h-2.bg-neutral')).not.toBeInTheDocument();
   });
 
   it('opens the collateral modal when clicking a collateral in the popover', async () => {
