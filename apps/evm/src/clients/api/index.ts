@@ -113,6 +113,9 @@ export * from './queries/getLiquidityHub/useGetLiquidityHub';
 export * from './queries/getLiquidityHubHistory';
 export * from './queries/getLiquidityHubHistory/useGetLiquidityHubHistory';
 
+export * from './queries/getLiquidityHubStress';
+export * from './queries/getLiquidityHubStress/useGetLiquidityHubStress';
+
 export * from './queries/getSpokePools';
 export * from './queries/getSpokePools/useGetSpokePools';
 

@@ -590,6 +590,17 @@
       "totalStakedValue": "總供應價值"
     }
   },
+  "drawdownControls": {
+    "assetClass": "資產類別",
+    "drawdown": "價格跌幅",
+    "scenarios": {
+      "all": "所有資產",
+      "bnb": "BNB",
+      "btc": "BTC",
+      "eth": "ETH",
+      "stablecoin": "穩定幣"
+    }
+  },
   "eModeBanner": {
     "exploreButtonLabel": "探索",
     "illustrationAltText": "E-mode插圖",
@@ -1025,6 +1036,21 @@
       "oneYear": "1Y",
       "thirtyDays": "30D",
       "threeMonths": "3M"
+    },
+    "stress": {
+      "chartTitle": "按價格跌幅劃分的壓力壞帳",
+      "columns": {
+        "resource": "資源",
+        "stressedBadDebt": "壓力壞帳",
+        "stressedEligibleDebt": "壓力可清算債務"
+      },
+      "description": "價格下跌時，中心存款中暴露於變為可被清算借款人的部分。",
+      "noData": "暫無風險資料。",
+      "notCovered": "未涵蓋",
+      "title": "價格下跌壓力",
+      "totalStressedBadDebt": "壓力壞帳總額",
+      "totalStressedEligibleDebt": "壓力可清算債務總額",
+      "unavailable": "壓力資料暫時無法取得。"
     }
   },
   "liquidityHubForm": {
@@ -2412,7 +2438,6 @@
         "unavailable": "受影響的錢包暫時無法取得。"
       },
       "calculator": {
-        "assetClass": "資產類別",
         "atRiskWallets": "風險錢包",
         "description": "降低一種資產類別的價格，查看對所有倉位的影響。",
         "eligibleWallets": "可被清算的錢包",
@@ -2424,15 +2449,7 @@
         "description": "當除穩定幣外所有資產的價格按相同比例下跌時，健康係數在 1.0 到 1.2 之間的錢包的抵押品。",
         "title": "按跌幅劃分的風險抵押品"
       },
-      "drawdown": "價格跌幅",
       "noData": "暫無風險資料。",
-      "scenarios": {
-        "all": "所有資產",
-        "bnb": "BNB",
-        "btc": "BTC",
-        "eth": "ETH",
-        "stablecoin": "穩定幣"
-      },
       "stablecoinDebtRisk": {
         "collateral": "抵押品",
         "description": "穩定幣和 VAI 債務，按每個借款人的抵押品分攤。接近清算指健康係數在 1.0 到 1.2 之間。",

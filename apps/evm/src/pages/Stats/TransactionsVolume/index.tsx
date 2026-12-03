@@ -1,6 +1,7 @@
 import { theme } from '@venusprotocol/ui';
 import { useGetRiskDashboardTransactionsVolume } from 'clients/api';
 import { Card } from 'components';
+import { ChartContent } from 'containers/ChartContent';
 import { useTranslation } from 'libs/translations';
 import {
   Bar,
@@ -12,7 +13,6 @@ import {
   YAxis,
 } from 'recharts';
 import { formatCentsToReadableValue } from 'utilities';
-import { ChartContent } from '../ChartContent';
 import { ChartLegend } from '../ChartLegend';
 import { formatDayShort } from '../formatDayShort';
 import { formatDollarsToReadableValue } from '../formatDollarsToReadableValue';

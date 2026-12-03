@@ -591,6 +591,17 @@
       "totalStakedValue": "Toplam sağlanan değer"
     }
   },
+  "drawdownControls": {
+    "assetClass": "Varlık sınıfı",
+    "drawdown": "Fiyat düşüşü",
+    "scenarios": {
+      "all": "Tüm varlıklar",
+      "bnb": "BNB",
+      "btc": "BTC",
+      "eth": "ETH",
+      "stablecoin": "Stablecoin'ler"
+    }
+  },
   "eModeBanner": {
     "exploreButtonLabel": "Keşfet",
     "illustrationAltText": "E-modu illüstrasyonu",
@@ -1026,6 +1037,21 @@
       "oneYear": "1Y",
       "thirtyDays": "30D",
       "threeMonths": "3M"
+    },
+    "stress": {
+      "chartTitle": "Fiyat düşüşüne göre stres altındaki kötü borç",
+      "columns": {
+        "resource": "Kaynak",
+        "stressedBadDebt": "Stres altındaki kötü borç",
+        "stressedEligibleDebt": "Stres altındaki likidasyona uygun borç"
+      },
+      "description": "Fiyatlar düştüğünde likidasyona uygun hale gelen borçlulara maruz kalan hub mevduatı kısmı.",
+      "noData": "Henüz risk verisi yok.",
+      "notCovered": "Kapsanmıyor",
+      "title": "Fiyat düşüşü stresi",
+      "totalStressedBadDebt": "Toplam stres altındaki kötü borç",
+      "totalStressedEligibleDebt": "Toplam stres altındaki likidasyona uygun borç",
+      "unavailable": "Stres verileri alınamıyor."
     }
   },
   "liquidityHubForm": {
@@ -2414,7 +2440,6 @@
         "unavailable": "Etkilenen cüzdanlar alınamıyor."
       },
       "calculator": {
-        "assetClass": "Varlık sınıfı",
         "atRiskWallets": "Risk altındaki cüzdanlar",
         "description": "Bir varlık sınıfının fiyatlarını düşürün ve tüm pozisyonlar üzerindeki etkisini görün.",
         "eligibleWallets": "Likidasyona uygun cüzdanlar",
@@ -2426,15 +2451,7 @@
         "description": "Stablecoin dışındaki tüm varlıkların fiyatları aynı oranda düştüğünde, sağlık faktörü 1.0 ile 1.2 arasında olan cüzdanların teminatı.",
         "title": "Düşüşe göre risk altındaki teminat"
       },
-      "drawdown": "Fiyat düşüşü",
       "noData": "Henüz risk verisi yok.",
-      "scenarios": {
-        "all": "Tüm varlıklar",
-        "bnb": "BNB",
-        "btc": "BTC",
-        "eth": "ETH",
-        "stablecoin": "Stablecoin'ler"
-      },
       "stablecoinDebtRisk": {
         "collateral": "Teminat",
         "description": "Her borçlunun teminatına bölünmüş stablecoin ve VAI borcu. Likidasyona yakın, sağlık faktörünün 1.0 ile 1.2 arasında olması demektir.",

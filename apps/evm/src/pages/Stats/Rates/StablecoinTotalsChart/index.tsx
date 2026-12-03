@@ -1,6 +1,7 @@
 import { theme } from '@venusprotocol/ui';
 import { useGetRiskDashboardStablecoinRates } from 'clients/api';
 import { Card } from 'components';
+import { ChartContent } from 'containers/ChartContent';
 import { useTranslation } from 'libs/translations';
 import { useMemo } from 'react';
 import {
@@ -12,7 +13,6 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { ChartContent } from '../../ChartContent';
 import { ChartLegend } from '../../ChartLegend';
 import { formatAbsoluteDollarsToReadableValue } from '../../formatAbsoluteDollarsToReadableValue';
 import { formatDateLabel } from '../../formatDateLabel';

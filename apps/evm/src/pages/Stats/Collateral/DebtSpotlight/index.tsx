@@ -2,9 +2,9 @@ import { useMemo, useState } from 'react';
 
 import { useGetRiskDashboardCollateralAttribution } from 'clients/api';
 import { Card, Cell } from 'components';
+import { ChartContent } from 'containers/ChartContent';
 import { useTranslation } from 'libs/translations';
 import { formatCentsToReadableValue } from 'utilities';
-import { ChartContent } from '../../ChartContent';
 import { formatInteger } from '../../formatInteger';
 import { useGetTokenByMarketAddress } from '../../useGetTokenByMarketAddress';
 import { BreakdownChart } from '../BreakdownChart';

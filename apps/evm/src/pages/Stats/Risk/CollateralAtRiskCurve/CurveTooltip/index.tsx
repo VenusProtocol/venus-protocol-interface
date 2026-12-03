@@ -20,7 +20,7 @@ export const CurveTooltip: React.FC<CurveTooltipProps> = ({ active, payload }) =
     <ChartTooltipContent
       items={[
         {
-          label: t('statsPage.risk.drawdown'),
+          label: t('drawdownControls.drawdown'),
           value: formatPercentageToReadableValue(datum.drawdownPercentage),
         },
         {

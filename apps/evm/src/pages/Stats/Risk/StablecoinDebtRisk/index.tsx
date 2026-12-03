@@ -1,8 +1,8 @@
 import { useGetRiskDashboardCollateralAttribution } from 'clients/api';
 import { Card } from 'components';
+import { ChartContent } from 'containers/ChartContent';
 import { useTranslation } from 'libs/translations';
 import { useMemo } from 'react';
-import { ChartContent } from '../../ChartContent';
 import { useGetTokenByMarketAddress } from '../../useGetTokenByMarketAddress';
 import { NearLiquidationShareChart } from './NearLiquidationShareChart';
 import { StablecoinDebtDonut } from './StablecoinDebtDonut';

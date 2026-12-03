@@ -1,6 +1,7 @@
 import { theme } from '@venusprotocol/ui';
 import { useGetRiskDashboardMarketSnapshots } from 'clients/api';
 import { Card } from 'components';
+import { ChartContent } from 'containers/ChartContent';
 import { useTranslation } from 'libs/translations';
 import { useMemo, useState } from 'react';
 import {
@@ -13,7 +14,6 @@ import {
   YAxis,
 } from 'recharts';
 import { CardHeader } from '../CardHeader';
-import { ChartContent } from '../ChartContent';
 import { HistoryPeriodButtonGroup } from '../HistoryPeriodButtonGroup';
 import { DEFAULT_HISTORY_PERIOD_DAYS } from '../HistoryPeriodButtonGroup/constants';
 import { convertCentsToDollars } from '../convertCentsToDollars';
