@@ -1,41 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <script>
-      (function () {
-        var preference = 'system';
-        try {
-          var storedTheme = JSON.parse(localStorage.getItem('venus-theme') || 'null');
-          var storedPreference = storedTheme && storedTheme.state && storedTheme.state.theme;
-          if (storedPreference === 'dark' || storedPreference === 'light' || storedPreference === 'system') {
-            preference = storedPreference;
-          }
-        } catch (error) {}
-        var isDark =
-          preference === 'dark' ||
-          (preference === 'system' &&
-            !!window.matchMedia &&
-            window.matchMedia('(prefers-color-scheme: dark)').matches);
-        document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
-      })();
-    </script>
+    <script src="/theme-init.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <script>
-      try {
-        var isIos =
-          /iPad|iPhone|iPod/.test(navigator.userAgent) ||
-          (navigator.userAgent.indexOf('Macintosh') !== -1 && navigator.maxTouchPoints > 1);
-        if (isIos) {
-          document
-            .querySelector('meta[name="viewport"]')
-            .setAttribute('content', 'width=device-width, initial-scale=1, maximum-scale=1');
-        }
-      } catch (error) {}
-    </script>
+    <script src="/ios-viewport.js"></script>
     <meta name="theme-color" content="#3A78FF" />
     <meta
       name="description"

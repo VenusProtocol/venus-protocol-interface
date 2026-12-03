@@ -1,5 +1,4 @@
 .venus-mode-label {
-  display: inline-block;
   background: var(--background-image-pearl-text) 0 0 / 100% 200%;
   background-clip: text;
   -webkit-background-clip: text;

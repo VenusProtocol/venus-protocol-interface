@@ -2358,13 +2358,17 @@
         },
         "borrowed": "Đã vay",
         "collateral": {
-          "selectOptionLabel": "Tài sản thế chấp",
           "title": "Tài sản thế chấp <InfoIcon/>",
           "tooltip": "Các tài sản nhóm này chấp nhận làm thế chấp, kèm LTV tối đa."
         },
         "liquidity": "Thanh khoản",
         "loanAsset": "Tài sản vay",
-        "totalBorrow": "Tổng vay"
+        "totalBorrow": "Tổng vay",
+        "utilizationRate": {
+          "selectOptionLabel": "Tỷ lệ sử dụng",
+          "title": "Tỷ lệ sử dụng <InfoIcon/>",
+          "tooltip": "Tỷ lệ tài sản được cung cấp vào thị trường này đang được vay. Khi đạt hoặc vượt điểm kink của mô hình lãi suất, thanh sẽ chuyển sang màu vàng và APY vay tăng nhanh hơn."
+        }
       }
     }
   },
@@ -2794,6 +2798,12 @@
     }
   },
   "vault": {
+    "borrowerForm": {
+      "button": "Yêu cầu tạo kho",
+      "fallback": "Biểu mẫu không tải được? <Link>Mở trong thẻ mới</Link>",
+      "iframeTitle": "Biểu mẫu đăng ký người vay",
+      "modalTitle": "Đăng ký người vay"
+    },
     "card": {
       "apr": "APR",
       "blockingPendingWithdrawalsWarning": "Bạn phải hoàn thành các lệnh rút tiền đang chờ xử lý để tương tác với kho này.",

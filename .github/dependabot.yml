@@ -10,3 +10,18 @@ updates:
       # Ignore all major updates
       - dependency-name: "*"
         update-types: ["version-update:semver-major"]
+      # Wallet packages are pinned and upgraded on purpose
+      - dependency-name: "@rainbow-me/rainbowkit"
+        update-types: ["version-update:semver-minor", "version-update:semver-patch"]
+      - dependency-name: "wagmi"
+        update-types: ["version-update:semver-minor", "version-update:semver-patch"]
+      - dependency-name: "@wagmi/*"
+        update-types: ["version-update:semver-minor", "version-update:semver-patch"]
+      - dependency-name: "viem"
+        update-types: ["version-update:semver-minor", "version-update:semver-patch"]
+      - dependency-name: "@binance/w3w-*"
+        update-types: ["version-update:semver-minor", "version-update:semver-patch"]
+      - dependency-name: "@metamask/*"
+        update-types: ["version-update:semver-minor", "version-update:semver-patch"]
+      - dependency-name: "@biconomy/*"
+        update-types: ["version-update:semver-minor", "version-update:semver-patch"]

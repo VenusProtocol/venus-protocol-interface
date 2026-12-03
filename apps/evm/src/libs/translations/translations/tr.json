@@ -2364,13 +2364,17 @@
         },
         "borrowed": "Borç alınan",
         "collateral": {
-          "selectOptionLabel": "Teminat",
           "title": "Teminat <InfoIcon/>",
           "tooltip": "Bu havuzun teminat olarak kabul ettiği varlıklar ve azami LTV değerleri."
         },
         "liquidity": "Likidite",
         "loanAsset": "Borç varlığı",
-        "totalBorrow": "Toplam borç"
+        "totalBorrow": "Toplam borç",
+        "utilizationRate": {
+          "selectOptionLabel": "Kullanım oranı",
+          "title": "Kullanım oranı <InfoIcon/>",
+          "tooltip": "Bu piyasaya sağlanan varlıkların borç alınan payı. Faiz oranı modelinin kink noktasında veya üzerinde çubuk sarıya döner ve borç APY'si daha hızlı yükselir."
+        }
       }
     }
   },
@@ -2800,6 +2804,12 @@
     }
   },
   "vault": {
+    "borrowerForm": {
+      "button": "Kasa talep et",
+      "fallback": "Form yüklenmiyor mu? <Link>Yeni sekmede açın</Link>",
+      "iframeTitle": "Borçlu başvuru formu",
+      "modalTitle": "Borçlu başvurusu"
+    },
     "card": {
       "apr": "APR",
       "blockingPendingWithdrawalsWarning": "Bu kasayla etkileşime geçmek için bekleyen çekimleri tamamlamanız gerekmektedir.",

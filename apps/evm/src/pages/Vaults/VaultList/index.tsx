@@ -1,4 +1,5 @@
 import {
+  Icon,
   InfoIcon,
   MultiSelect,
   NoResults,
@@ -7,8 +8,10 @@ import {
   type TextFieldProps,
   Toggle,
   cn,
+  pointerLightClassNames,
 } from 'components';
 import { VaultCard } from 'containers/VaultCard';
+import { VaultFormModal } from 'containers/VaultFormModal';
 import { useBreakpointUp } from 'hooks/responsive';
 import { useCardGridPagination } from 'hooks/useCardGridPagination';
 import { useUserChainSettings } from 'hooks/useUserChainSettings';
@@ -52,6 +55,7 @@ export const VaultList: FC<VaultListProps> = ({
   const archivedVaultsToggleLabelId = useId();
 
   const [search, setSearch] = useState('');
+  const [isFormOpen, setIsFormOpen] = useState(false);
   const onChange: TextFieldProps['onChange'] = e => {
     setSearch(e.currentTarget?.value);
     goToFirstPage();
@@ -90,10 +94,34 @@ export const VaultList: FC<VaultListProps> = ({
   return (
     <div className="flex flex-col">
       <div className="pb-6">
-        <div className="mb-6 sm:mb-12">
-          <h1 className="venus-page-title">{t('vault.header')}</h1>
-          <p className="venus-page-subtitle">{t('vault.description')}</p>
+        <div className="mb-6 flex flex-col gap-4 sm:mb-12 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <h1 className="venus-page-title">{t('vault.header')}</h1>
+            <p className="venus-page-subtitle">{t('vault.description')}</p>
+          </div>
+
+          <button
+            type="button"
+            aria-haspopup="dialog"
+            data-pointer-light=""
+            onClick={() => setIsFormOpen(true)}
+            className={cn(
+              pointerLightClassNames,
+              'group inline-flex h-10 w-full shrink-0 cursor-pointer items-center justify-center gap-3 rounded-full border border-mode-switch bg-mode-switch py-0 pl-5 pr-2 text-sm font-semibold text-primary shadow-mode-switch backdrop-blur-raised backdrop-saturate-[1.3] transition-[background,border-color,box-shadow,color] duration-300 ease-out active:before:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand sm:w-auto',
+            )}
+          >
+            {t('vault.borrowerForm.button')}
+
+            <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-action shadow-action">
+              <Icon
+                name="plus"
+                className="size-4 text-on-color transition-transform duration-300 group-hover:rotate-90"
+              />
+            </span>
+          </button>
         </div>
+
+        <VaultFormModal isOpen={isFormOpen} handleClose={() => setIsFormOpen(false)} />
 
         <div className="flex flex-col xl:flex-row xl:items-center gap-3">
           <TextField

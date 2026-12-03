@@ -38,11 +38,6 @@ export const getVaultStatus = ({
   const hasOutstandingDebt = new BigNumber(outstandingDebtMantissa).gt(0);
   const userCanRedeem = !!userRedeemLimitMantissa?.gt(0);
 
-  // Vault has not been opened for fundraising yet, so no user action is available
-  if (!openEndMs) {
-    return VaultStatus.Pending;
-  }
-
   // Vault has been liquidated, so users can only withdraw the recovered assets
   if (vaultState === 9) {
     return VaultStatus.Liquidated;
@@ -61,6 +56,11 @@ export const getVaultStatus = ({
   // Vault has fully matured onchain, so users can redeem their position immediately
   if (vaultState === 7) {
     return VaultStatus.Claim;
+  }
+
+  // Vault has not been opened for fundraising yet, so no user action is available
+  if (!openEndMs) {
+    return VaultStatus.Pending;
   }
 
   // Vault missed the settlement deadline: users can claim if debt is cleared, otherwise repayment

@@ -88,6 +88,19 @@ describe('Vaults', () => {
     expect(getByText('XVS', { selector: titleSelector })).toBeInTheDocument();
   });
 
+  it('opens the borrower application from the request a vault button', () => {
+    renderComponent(<VaultsPage />, {
+      routerInitialEntries: ['/?category=governance&venue=institution'],
+    });
+
+    expect(screen.queryByText(en.vault.borrowerForm.modalTitle)).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: en.vault.borrowerForm.button }));
+
+    expect(screen.getByText(en.vault.borrowerForm.modalTitle)).toBeInTheDocument();
+    expect(screen.getByTitle(en.vault.borrowerForm.iframeTitle)).toBeInTheDocument();
+  });
+
   it('renders vaults in priority order', () => {
     const [vaiVault, xvsVault] = venusVaults;
 

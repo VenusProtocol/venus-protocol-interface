@@ -2364,13 +2364,17 @@
         },
         "borrowed": "Borrowed",
         "collateral": {
-          "selectOptionLabel": "Collateral",
           "title": "Collateral <InfoIcon/>",
           "tooltip": "The assets this pool accepts as collateral, with their maximum LTV."
         },
         "liquidity": "Liquidity",
         "loanAsset": "Loan asset",
-        "totalBorrow": "Total borrow"
+        "totalBorrow": "Total borrow",
+        "utilizationRate": {
+          "selectOptionLabel": "Utilization rate",
+          "title": "Utilization rate <InfoIcon/>",
+          "tooltip": "The share of the assets supplied to this market that is borrowed. At or above the interest rate model’s kink, the bar turns yellow and the borrow APY rises faster."
+        }
       }
     }
   },
@@ -2800,6 +2804,12 @@
     }
   },
   "vault": {
+    "borrowerForm": {
+      "button": "Request a vault",
+      "fallback": "Form not loading? <Link>Open it in a new tab</Link>",
+      "iframeTitle": "Borrower application form",
+      "modalTitle": "Borrower application"
+    },
     "card": {
       "apr": "APR",
       "blockingPendingWithdrawalsWarning": "You must complete pending withdrawals to interact with this vault.",
