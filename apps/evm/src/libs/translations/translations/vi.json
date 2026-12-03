@@ -2555,6 +2555,12 @@
     }
   },
   "vault": {
+    "borrowerForm": {
+      "button": "Yêu cầu tạo kho",
+      "fallback": "Biểu mẫu không tải được? <Link>Mở trong thẻ mới</Link>",
+      "iframeTitle": "Biểu mẫu đăng ký người vay",
+      "modalTitle": "Đăng ký người vay"
+    },
     "card": {
       "apr": "APR",
       "blockingPendingWithdrawalsWarning": "Bạn phải hoàn thành các lệnh rút tiền đang chờ xử lý để tương tác với kho này.",

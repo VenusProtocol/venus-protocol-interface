@@ -2557,6 +2557,12 @@
     }
   },
   "vault": {
+    "borrowerForm": {
+      "button": "Request a vault",
+      "fallback": "Form not loading? <Link>Open it in a new tab</Link>",
+      "iframeTitle": "Borrower application form",
+      "modalTitle": "Borrower application"
+    },
     "card": {
       "apr": "APR",
       "blockingPendingWithdrawalsWarning": "You must complete pending withdrawals to interact with this vault.",
