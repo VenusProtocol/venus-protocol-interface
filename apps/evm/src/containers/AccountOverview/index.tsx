@@ -8,6 +8,7 @@ import {
   useGetAccountPerformanceHistory,
   useGetLiquidityHubs,
   useGetPool,
+  useGetSmartDcaPlans,
   useGetSpokePools,
   useGetVaults,
 } from 'clients/api';
@@ -156,7 +157,22 @@ export const AccountOverview: React.FC<AccountOverviewProps> = ({
     new BigNumber(0),
   );
 
-  const areBalancesLoading = isGetPoolLoading || isGetVaultsLoading || isGetLiquidityHubsLoading;
+  const isSmartDcaFeatureEnabled = useIsFeatureEnabled({ name: 'smartDca' });
+  const {
+    data: getSmartDcaPlansData,
+    isLoading: isGetSmartDcaPlansLoading,
+    isLoadingError: isGetSmartDcaPlansLoadingError,
+  } = useGetSmartDcaPlans({ accountAddress }, { enabled: isSmartDcaFeatureEnabled });
+  const isSmartDcaLoadingError = isSmartDcaFeatureEnabled && isGetSmartDcaPlansLoadingError;
+  const userSmartDcaBalanceCents = new BigNumber(
+    getSmartDcaPlansData?.summary.holdingsCents ?? 0,
+  ).plus(getSmartDcaPlansData?.summary.waitingCents ?? 0);
+
+  const areBalancesLoading =
+    isGetPoolLoading ||
+    isGetVaultsLoading ||
+    isGetLiquidityHubsLoading ||
+    (isSmartDcaFeatureEnabled && isGetSmartDcaPlansLoading);
 
   const isTradeFeatureEnabled = useIsFeatureEnabled({ name: 'trade' });
   const { data: getTradePositionsData, isLoading: isGetTradePositionsLoading } =
@@ -169,7 +185,9 @@ export const AccountOverview: React.FC<AccountOverviewProps> = ({
     isAccountDataAvailable &&
     !isGetLiquidityHubsLoading &&
     !isGetLiquidityHubsLoadingError &&
-    (!isTradeFeatureEnabled || !isGetTradePositionsLoading);
+    (!isTradeFeatureEnabled || !isGetTradePositionsLoading) &&
+    (!isSmartDcaFeatureEnabled || !isGetSmartDcaPlansLoading) &&
+    !isSmartDcaLoadingError;
 
   const {
     data: getAccountPerformanceHistoryData,
@@ -194,15 +212,20 @@ export const AccountOverview: React.FC<AccountOverviewProps> = ({
       spokePools,
       liquidityHubs: getLiquidityHubsData.liquidityHubs,
       tradePositions,
+      smartDcaPlans: isSmartDcaFeatureEnabled ? getSmartDcaPlansData?.plans : undefined,
     },
   );
 
   // Partial balances would understate the total
   const netWorthCents =
-    isAccountDataAvailable && !areBalancesLoading && !isGetLiquidityHubsLoadingError
+    isAccountDataAvailable &&
+    !areBalancesLoading &&
+    !isGetLiquidityHubsLoadingError &&
+    !isSmartDcaLoadingError
       ? totalSupplyCents
           .plus(userTotalVaultStakeCents || 0)
           .plus(userLiquidityHubSupplyBalanceCents)
+          .plus(userSmartDcaBalanceCents)
           .minus(totalBorrowCents)
           .minus(pool?.vai?.userBorrowBalanceCents || 0)
           .toNumber()

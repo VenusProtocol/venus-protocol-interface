@@ -1,0 +1,87 @@
+import { fireEvent, screen, waitFor } from '@testing-library/react';
+import type { Mock } from 'vitest';
+
+import fakeAccountAddress from '__mocks__/models/address';
+import { useGetSmartDcaPairs, useGetSmartDcaPlans } from 'clients/api';
+import { useAuthModal } from 'libs/wallet';
+import { getSmartDcaMockData } from 'testUtils/getSmartDcaMockData';
+import { renderComponent } from 'testUtils/render';
+
+import SmartDca from '..';
+
+describe('SmartDca page', () => {
+  beforeEach(async () => {
+    const { pairsData, plansData } = await getSmartDcaMockData();
+
+    (useGetSmartDcaPairs as Mock).mockImplementation(() => ({ data: pairsData, isLoading: false }));
+    (useGetSmartDcaPlans as Mock).mockImplementation(() => ({
+      data: { ...plansData, plans: [] },
+      isLoading: false,
+    }));
+  });
+
+  it('shows the landing preview when the account has no plans', () => {
+    renderComponent(<SmartDca />);
+
+    expect(screen.getByText('Grow Your Crypto Month by Month')).toBeInTheDocument();
+    expect(screen.getByText('Plan preview')).toBeInTheDocument();
+    expect(screen.getByText('How it works')).toBeInTheDocument();
+    expect(screen.getByText('Start a new plan')).toBeInTheDocument();
+  });
+
+  it('flags a deposit below the minimum', async () => {
+    const { container } = renderComponent(<SmartDca />);
+    const input = container.querySelector('#smart-dca-preview-amount') as HTMLInputElement;
+
+    fireEvent.change(input, { target: { value: '5' } });
+
+    await waitFor(() =>
+      expect(screen.getByText(/Amount is below the minimum of/)).toBeInTheDocument(),
+    );
+  });
+
+  it('shows an error instead of the preview when plans fail to load', () => {
+    const refetch = vi.fn();
+
+    (useGetSmartDcaPlans as Mock).mockImplementation(() => ({
+      data: undefined,
+      error: new Error('Request failed'),
+      isLoading: false,
+      refetch,
+    }));
+
+    renderComponent(<SmartDca />, { accountAddress: fakeAccountAddress });
+
+    expect(screen.queryByText('Plan preview')).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Retry' }));
+    expect(refetch).toHaveBeenCalled();
+  });
+
+  it('shows the plans when the account has plans', async () => {
+    const { plansData } = await getSmartDcaMockData();
+
+    (useGetSmartDcaPlans as Mock).mockImplementation(() => ({ data: plansData, isLoading: false }));
+
+    renderComponent(<SmartDca />, { accountAddress: fakeAccountAddress });
+
+    expect(screen.getByRole('heading', { name: 'Your plans' })).toBeInTheDocument();
+    expect(screen.getByText('Total deposited')).toBeInTheDocument();
+    expect(screen.getAllByRole('button', { name: 'Add plan' }).length).toBeGreaterThan(0);
+  });
+
+  it('asks a disconnected user to connect before starting a plan', () => {
+    const openAuthModalMock = vi.fn();
+
+    (useAuthModal as Mock).mockImplementation(() => ({
+      isAuthModalOpen: false,
+      openAuthModal: openAuthModalMock,
+      closeAuthModal: vi.fn(),
+    }));
+
+    renderComponent(<SmartDca />);
+    fireEvent.click(screen.getAllByRole('button', { name: 'Start plan' })[0]);
+
+    expect(openAuthModalMock).toHaveBeenCalledTimes(1);
+    expect(screen.queryByText(/New .* plan/)).not.toBeInTheDocument();
+  });
+});

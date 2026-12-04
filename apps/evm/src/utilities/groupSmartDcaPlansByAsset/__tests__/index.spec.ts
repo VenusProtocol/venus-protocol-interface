@@ -1,0 +1,61 @@
+import BigNumber from 'bignumber.js';
+
+import type { SmartDcaPlan } from 'types';
+
+import { groupSmartDcaPlansByAsset } from '..';
+
+const btcb = { address: '0xb', symbol: 'BTCB' };
+const usdt = { address: '0x1', symbol: 'USDT' };
+const usdc = { address: '0x2', symbol: 'USDC' };
+
+const makePlan = (overrides: Partial<SmartDcaPlan>): SmartDcaPlan =>
+  ({
+    status: 'active',
+    isInCurrentRound: true,
+    holdingTokens: new BigNumber(1),
+    holdingCents: new BigNumber(100),
+    waitingCents: new BigNumber(1000),
+    earnedCents: new BigNumber(10),
+    nextBuyCents: new BigNumber(50),
+    nextBuyDate: new Date(2000),
+    totalSpentTokens: new BigNumber(10),
+    totalBoughtTokens: new BigNumber(1),
+    pair: {
+      assetToken: btcb,
+      stableToken: usdt,
+      isLocked: false,
+      stablePriceCents: new BigNumber(100),
+      stableApyPercentage: new BigNumber(4),
+    },
+    ...overrides,
+  }) as SmartDcaPlan;
+
+describe('groupSmartDcaPlansByAsset', () => {
+  it('sums the plans of one asset and weights the waiting APY', () => {
+    const [group] = groupSmartDcaPlansByAsset([
+      makePlan({}),
+      makePlan({
+        waitingCents: new BigNumber(3000),
+        pair: {
+          ...makePlan({}).pair,
+          stableToken: usdc,
+          stableApyPercentage: new BigNumber(8),
+        } as SmartDcaPlan['pair'],
+      }),
+    ]);
+
+    expect(group.plans).toHaveLength(2);
+    expect(group.stableTokens).toHaveLength(2);
+    expect(group.waitingCents.toFixed()).toBe('4000');
+    expect(group.waitingApyPercentage?.toFixed()).toBe('7');
+    expect(group.avgCostCents?.toFixed()).toBe('1000');
+    expect(group.nextBuyCents.toFixed()).toBe('100');
+  });
+
+  it('marks a group completed when every plan matured', () => {
+    const [group] = groupSmartDcaPlansByAsset([makePlan({ status: 'matured' })]);
+
+    expect(group.isCompleted).toBe(true);
+    expect(group.nextBuyDate).toBe(undefined);
+  });
+});

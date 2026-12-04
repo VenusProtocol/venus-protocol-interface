@@ -4,6 +4,7 @@ import type {
   LiquidityHub,
   Pool,
   SpokePool,
+  Token,
   TransactionPoolType,
   Tx,
   TxType,
@@ -29,7 +30,12 @@ export type ApiTxType =
   | 'exit_market'
   | 'hub_supply'
   | 'hub_withdraw'
-  | 'hub_migration';
+  | 'hub_migration'
+  | 'smart_dca_create'
+  | 'smart_dca_top_up'
+  | 'smart_dca_withdraw'
+  | 'smart_dca_claim'
+  | 'smart_dca_cancel';
 
 export interface ApiAccountHistoricalTransaction {
   id: string;
@@ -67,6 +73,18 @@ export interface ApiAccountHistoricalTransaction {
   yieldPlusDsaProfitAmountMantissa: string | null;
   migrationVTokenAddress: Address | null;
   migrationVTokenAmountMantissa: string | null;
+  smartDcaPlanId?: string | null;
+  smartDcaPairId?: number | null;
+  smartDcaToCore?: boolean | null;
+  smartDcaStableAddress?: Address | null;
+  smartDcaStableAmountMantissa?: string | null;
+  smartDcaAssetAddress?: Address | null;
+  smartDcaAssetAmountMantissa?: string | null;
+  smartDcaStableTokenPriceMantissa?: string | null;
+  smartDcaAssetTokenPriceMantissa?: string | null;
+  smartDcaPlanDepositedMantissa?: string | null;
+  smartDcaTotalBuys?: number | null;
+  smartDcaCompletedBuys?: number | null;
 }
 
 export interface AccountTransactionHistoryApiResponse {
@@ -82,6 +100,8 @@ export interface GetAccountTransactionHistoryInput {
   liquidityHubs: LiquidityHub[];
   positionAccountAddress?: Address;
   contractAddress?: Address;
+  smartDcaPairId?: number;
+  tokens?: Token[];
   types: readonly TxType[];
   poolType?: TransactionPoolType;
   page?: number;

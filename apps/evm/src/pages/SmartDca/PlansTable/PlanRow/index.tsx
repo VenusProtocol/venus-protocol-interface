@@ -1,0 +1,235 @@
+import { TertiaryButton, cn } from '@venusprotocol/ui';
+
+import { Icon } from 'components';
+import { PLACEHOLDER_KEY } from 'constants/placeholders';
+import { ApyPill } from 'containers/SmartDca/ApyPill';
+import { BuyBricks } from 'containers/SmartDca/BuyBricks';
+import { EarnedValue } from 'containers/SmartDca/EarnedValue';
+import { PeriodChip } from 'containers/SmartDca/PeriodChip';
+import { useTranslation } from 'libs/translations';
+import type { SmartDcaPlan } from 'types';
+import {
+  formatOrdinalDay,
+  formatSmartDcaCents,
+  formatSmartDcaDate,
+  formatSmartDcaTokens,
+  getSmartDcaNextBuyState,
+  getSmartDcaPlanActions,
+} from 'utilities';
+
+import { NextBuyCell } from '../NextBuyCell';
+import { PLAN_ROW_GRID_CLASS_NAME } from '../columnWidths';
+
+export interface PlanRowProps {
+  plan: SmartDcaPlan;
+  isPaused: boolean;
+  onManage: (planId: string) => void;
+}
+
+export const PlanRow: React.FC<PlanRowProps> = ({ plan, isPaused, onManage }) => {
+  const { t } = useTranslation();
+  const { pair } = plan;
+  const isMatured = plan.status === 'matured';
+  const { isNotInThisBuy } = getSmartDcaPlanActions({ plan, isPaused });
+  const scheduleDate = plan.nextBuyDate ?? plan.lastBuyDate ?? pair.nextBuyDate;
+
+  const nextBuyState = getSmartDcaNextBuyState({
+    isPaused,
+    isCompleted: isMatured,
+    isBuying: pair.isLocked && plan.isInCurrentRound,
+  });
+
+  const nextBuySubs = {
+    scheduled: t('smartDca.approximately', {
+      value: formatSmartDcaTokens({
+        value: plan.nextBuyTokens,
+        token: pair.stableToken,
+        isStable: true,
+      }),
+    }),
+    buying: t('smartDca.approximately', {
+      value: formatSmartDcaTokens({
+        value: plan.nextBuyTokens,
+        token: pair.stableToken,
+        isStable: true,
+      }),
+    }),
+    completed: plan.lastBuyDate
+      ? t('smartDca.nextBuy.lastBuy', { date: formatSmartDcaDate(plan.lastBuyDate, 'fullDate') })
+      : undefined,
+    paused: t('smartDca.nextBuy.noBuysWhilePaused'),
+  };
+
+  const amount = (
+    <div className="flex flex-wrap items-baseline gap-x-1.5 gap-y-1">
+      <span className="text-base font-semibold">
+        {formatSmartDcaTokens({
+          value: plan.depositedTokens,
+          token: pair.stableToken,
+          isStable: true,
+          decimalPlaces: plan.depositedTokens.isInteger() ? 0 : 2,
+          addSymbol: false,
+        })}
+      </span>
+      <span className="text-xs font-semibold text-secondary">{pair.stableToken.symbol}</span>
+      {isNotInThisBuy && (
+        <PeriodChip variant="neutral">{t('smartDca.plan.notInThisBuy')}</PeriodChip>
+      )}
+    </div>
+  );
+
+  const progress = (
+    <div className="flex flex-col gap-1.5">
+      {!!scheduleDate && (
+        <span className="inline-flex items-start gap-1.5 text-xs text-secondary">
+          <Icon name="countdown" className="mt-0.5 size-3 shrink-0 text-secondary" />
+          {t('smartDca.plan.rule', {
+            day: formatOrdinalDay(scheduleDate),
+            time: formatSmartDcaDate(scheduleDate, 'time'),
+          })}
+        </span>
+      )}
+
+      <div className="flex items-center gap-2">
+        <BuyBricks plan={plan} className="min-w-12 max-w-30 flex-1" />
+        <span className="text-xs text-secondary">
+          <span className="font-semibold text-primary">{plan.completedBuys}</span>
+          {` / ${t('smartDca.plan.buys', { count: plan.totalBuys })}`}
+        </span>
+      </div>
+    </div>
+  );
+
+  const holding = (
+    <div className="flex flex-col gap-0.5">
+      <span className="text-sm">
+        {formatSmartDcaTokens({ value: plan.holdingTokens, token: pair.assetToken })}
+      </span>
+      <span className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-xs text-secondary">
+        {formatSmartDcaCents({ value: plan.holdingCents })}
+        <ApyPill apyPercentage={pair.assetApyPercentage} />
+      </span>
+    </div>
+  );
+
+  const waiting = (
+    <div className="flex flex-col gap-0.5">
+      <span className="text-sm">
+        {formatSmartDcaTokens({
+          value: plan.waitingTokens,
+          token: pair.stableToken,
+          isStable: true,
+        })}
+      </span>
+      <span className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-xs text-secondary">
+        {formatSmartDcaCents({ value: plan.waitingCents })}
+        <ApyPill apyPercentage={pair.stableApyPercentage} />
+      </span>
+    </div>
+  );
+
+  const avgCost = (
+    <div className="flex flex-col gap-0.5">
+      <span className="text-sm">
+        {plan.avgCostTokens
+          ? formatSmartDcaTokens({
+              value: plan.avgCostTokens,
+              token: pair.stableToken,
+              isStable: true,
+            })
+          : PLACEHOLDER_KEY}
+      </span>
+      <span className="text-xs text-secondary">
+        {plan.avgCostCents
+          ? formatSmartDcaCents({ value: plan.avgCostCents })
+          : t('smartDca.plan.noBuysYet')}
+      </span>
+    </div>
+  );
+
+  const earned = (
+    <EarnedValue
+      totalCents={plan.earnedCents}
+      rows={[
+        { token: pair.assetToken, tokens: plan.earnedAssetTokens, cents: plan.earnedAssetCents },
+        {
+          token: pair.stableToken,
+          tokens: plan.earnedStableTokens,
+          cents: plan.earnedStableCents,
+          isStable: true,
+        },
+      ]}
+      className="text-sm"
+    />
+  );
+
+  const nextBuy = (
+    <NextBuyCell state={nextBuyState} date={plan.nextBuyDate} sub={nextBuySubs[nextBuyState]} />
+  );
+
+  const isClaim = isMatured && plan.holdingTokens.isGreaterThan(0);
+
+  const action = (
+    <TertiaryButton
+      size="sm"
+      className="min-w-30 max-xl:w-full"
+      onClick={() => onManage(plan.planId)}
+    >
+      {isClaim ? t('smartDca.plan.claim') : t('smartDca.plan.manage')}
+    </TertiaryButton>
+  );
+
+  return (
+    <>
+      <div
+        className={cn(
+          'hidden items-center rounded-lg bg-surface-4 px-2 py-3 xl:grid',
+          PLAN_ROW_GRID_CLASS_NAME,
+        )}
+      >
+        <div className="flex flex-col gap-1.5 pl-9">
+          {amount}
+          {progress}
+        </div>
+        <div className="px-2">{holding}</div>
+        <div className="px-2">{waiting}</div>
+        <div className="px-2">{avgCost}</div>
+        <div className="px-2">{earned}</div>
+        <div className="px-2">{nextBuy}</div>
+        <div className="flex justify-end pr-[63px]">{action}</div>
+      </div>
+
+      <div className="flex flex-col gap-3 rounded-lg bg-surface-4 p-3 xl:hidden">
+        <div className="flex flex-col gap-1.5">
+          {amount}
+          {progress}
+        </div>
+
+        <dl className="grid grid-cols-2 gap-3 text-sm">
+          <div className="flex flex-col gap-1">
+            <dt className="text-xs text-secondary">{t('smartDca.columns.holding')}</dt>
+            <dd>{holding}</dd>
+          </div>
+          <div className="flex flex-col gap-1">
+            <dt className="text-xs text-secondary">{t('smartDca.columns.waiting')}</dt>
+            <dd>{waiting}</dd>
+          </div>
+          <div className="flex flex-col gap-1">
+            <dt className="text-xs text-secondary">{t('smartDca.columns.avgCost')}</dt>
+            <dd>{avgCost}</dd>
+          </div>
+          <div className="flex flex-col gap-1">
+            <dt className="text-xs text-secondary">{t('smartDca.columns.earned')}</dt>
+            <dd>{earned}</dd>
+          </div>
+          <div className="col-span-2 flex flex-col gap-1">
+            <dt className="text-xs text-secondary">{t('smartDca.columns.nextBuy')}</dt>
+            <dd>{nextBuy}</dd>
+          </div>
+        </dl>
+
+        {action}
+      </div>
+    </>
+  );
+};

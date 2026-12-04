@@ -1,0 +1,65 @@
+import { Button, TertiaryButton } from '@venusprotocol/ui';
+import { useState } from 'react';
+
+import { type WithdrawSmartDcaPlanInput, useWithdrawSmartDcaPlan } from 'clients/api';
+import { useTranslation } from 'libs/translations';
+import type { SmartDcaPlan } from 'types';
+import { formatSmartDcaTokens, getSmartDcaPlanActions } from 'utilities';
+
+import { FooterNote } from '../FooterNote';
+
+export interface WithdrawStepProps {
+  plan: SmartDcaPlan;
+  isPaused: boolean;
+  onBack: () => void;
+}
+
+export const WithdrawStep: React.FC<WithdrawStepProps> = ({ plan, isPaused, onBack }) => {
+  const { t } = useTranslation();
+  const [destination, setDestination] = useState<WithdrawSmartDcaPlanInput['destination']>();
+  const { mutate: withdraw, isPending } = useWithdrawSmartDcaPlan();
+  const { canWithdraw } = getSmartDcaPlanActions({ plan, isPaused });
+
+  const handleWithdraw = (newDestination: WithdrawSmartDcaPlanInput['destination']) => {
+    setDestination(newDestination);
+    withdraw(
+      { planId: plan.planId, destination: newDestination },
+      { onSuccess: onBack, onSettled: () => setDestination(undefined) },
+    );
+  };
+
+  return (
+    <>
+      <FooterNote
+        label={t('smartDca.manage.withdraw')}
+        value={formatSmartDcaTokens({ value: plan.holdingTokens, token: plan.pair.assetToken })}
+      />
+
+      <div className="flex flex-col-reverse gap-3 sm:flex-row sm:flex-nowrap sm:items-center sm:justify-end">
+        <TertiaryButton className="min-w-34 px-6" disabled={isPending} onClick={onBack}>
+          {t('smartDca.manage.back')}
+        </TertiaryButton>
+
+        <TertiaryButton
+          className="min-w-34 px-6"
+          loading={destination === 'wallet'}
+          disabled={!canWithdraw || isPending}
+          onClick={() => handleWithdraw('wallet')}
+        >
+          {destination === 'wallet'
+            ? t('smartDca.manage.withdrawing')
+            : t('smartDca.manage.toWallet')}
+        </TertiaryButton>
+
+        <Button
+          className="min-w-34 px-6"
+          loading={destination === 'core'}
+          disabled={!canWithdraw || isPending}
+          onClick={() => handleWithdraw('core')}
+        >
+          {destination === 'core' ? t('smartDca.manage.supplying') : t('smartDca.manage.toCore')}
+        </Button>
+      </div>
+    </>
+  );
+};

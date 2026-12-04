@@ -44,6 +44,13 @@ export const getTransactionName = ({
     case 'positionReducedWithProfit':
       suffix = t('account.transactions.txSource.trade');
       break;
+    case 'smartDcaCreate':
+    case 'smartDcaTopUp':
+    case 'smartDcaWithdraw':
+    case 'smartDcaClaim':
+    case 'smartDcaCancel':
+      suffix = t('account.transactions.txSource.smartDca');
+      break;
   }
 
   switch (type) {
@@ -100,6 +107,21 @@ export const getTransactionName = ({
       break;
     case 'positionReducedWithProfit':
       name = t('account.transactions.txType.positionReducedWithProfit');
+      break;
+    case 'smartDcaCreate':
+      name = t('account.transactions.txType.smartDcaCreate');
+      break;
+    case 'smartDcaTopUp':
+      name = t('account.transactions.txType.smartDcaTopUp');
+      break;
+    case 'smartDcaWithdraw':
+      name = t('account.transactions.txType.smartDcaWithdraw');
+      break;
+    case 'smartDcaClaim':
+      name = t('account.transactions.txType.smartDcaClaim');
+      break;
+    case 'smartDcaCancel':
+      name = t('account.transactions.txType.smartDcaCancel');
       break;
   }
 

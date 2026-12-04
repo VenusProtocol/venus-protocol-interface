@@ -111,6 +111,7 @@
     "tabs": {
       "hubs": "流動性中心",
       "settings": "設定",
+      "smartDca": "Smart DCA",
       "transactions": "交易",
       "vaults": "金庫"
     },
@@ -125,15 +126,25 @@
       },
       "selects": {
         "source": {
-          "all": "所有來源"
+          "all": "所有來源",
+          "smartDcaPair": "{{stableSymbol}} → {{assetSymbol}} - DCA"
         },
         "txType": {
           "all": "所有交易"
         }
       },
+      "smartDca": {
+        "buys": "已買入 {{completed}} / {{total}} 次",
+        "cancelledAt": "已取消，已買入 {{completed}} / {{total}} 次",
+        "monthlyBuys_other": "按月買入，共 {{count}} 次",
+        "planTitle": "{{assetSymbol}} 計劃 · {{amount}}",
+        "toCore": "轉入 Core 池",
+        "toWallet": "轉入錢包"
+      },
       "today": "今天",
       "txSource": {
         "liquidityHub": "流動性中心",
+        "smartDca": "Smart DCA",
         "trade": "Trade",
         "venusCore": "Venus Core",
         "venusSpoke": "Venus Spoke"
@@ -162,7 +173,12 @@
         "principalWithdrawn": "提取",
         "realizedPnl": "已實現盈虧",
         "redeem": "提取",
-        "repay": "還款"
+        "repay": "還款",
+        "smartDcaCancel": "取消計劃",
+        "smartDcaClaim": "領取",
+        "smartDcaCreate": "建立計劃",
+        "smartDcaTopUp": "追加投入",
+        "smartDcaWithdraw": "提取"
       },
       "yesterday": "昨天"
     },
@@ -493,6 +509,7 @@
   "contractErrors": {
     "actionPaused": "該市場暫時禁用此操作。",
     "borrowCapExceeded": "該市場已達到借款上限。",
+    "depositTooSmall": "金額低於此計劃的最低要求。",
     "hubCapacityExceeded": "該流動性中心已滿。在有用戶提取或存款上限提高之前，您無法繼續供應。",
     "insufficientCollateral": "抵押品不足以完成此操作。",
     "insufficientLiquidity": "可用流動性不足以完成此操作。",
@@ -503,6 +520,10 @@
       "hideRawError": "隱藏原始錯誤",
       "showRawError": "顯示原始錯誤"
     },
+    "pairUnavailable": "該 Smart DCA 交易對目前暫不接受存款。",
+    "planInRunningRound": "本月買入已開始。結算後將重新開放追加投入和取消。",
+    "planMatured": "此計劃已完成所有買入，請直接領取。",
+    "planNotActive": "此計劃已不再有效。請重新整理以查看最新狀態。",
     "slippageExceeded": "價格變動超出了您的滑點容忍度，請重試。",
     "supplyCapExceeded": "該市場已達到存款上限。",
     "supplyNotAllowed": "該市場只接受白名單地址存入。",
@@ -887,6 +908,9 @@
           "light": "淺色",
           "system": "跟隨系統"
         }
+      },
+      "smartDca": {
+        "label": "Smart DCA"
       },
       "vaults": {
         "label": "金庫"
@@ -1987,6 +2011,221 @@
       },
       "title": "Venus-agent.md"
     }
+  },
+  "smartDca": {
+    "approximately": "≈ {{value}}",
+    "apy": "{{apy}} APY",
+    "bricks": {
+      "bought": "已買入",
+      "buyTitle": "第 {{index}} 次買入",
+      "price": "價格",
+      "running": "買入中",
+      "scheduled": "已安排",
+      "spent": "已花費"
+    },
+    "chart": {
+      "bought": "已買入",
+      "month": "第 {{index}} / {{total}} 個月",
+      "waiting": "待投資"
+    },
+    "columns": {
+      "actions": "操作",
+      "asset": "資產",
+      "assetApy": "資產 APY",
+      "avgCost": "平均成本",
+      "blended": "綜合",
+      "earned": "收益",
+      "holding": "持有",
+      "nextBuy": "下次買入",
+      "payWith": "支付幣種",
+      "price": "價格",
+      "waiting": "待投資",
+      "waitingApy": "待投資 APY",
+      "yourPlans": "我的計劃"
+    },
+    "cta": {
+      "approve": "授權 {{tokenSymbol}}",
+      "approving": "正在授權 {{tokenSymbol}}…",
+      "deposit": "存入 {{amount}}",
+      "depositing": "存款中…",
+      "enterValidAmount": "請輸入有效金額",
+      "toppingUp": "追加投入中…",
+      "topUp": "追加投入 {{amount}}",
+      "unavailable": "暫時無法使用",
+      "viewMyPlans": "查看我的計劃"
+    },
+    "dashboard": {
+      "dailyEarnings": "每日收益",
+      "dailyEarningsTooltip": "所有 DCA 計劃的預估每日收益，待投資穩定幣按 Liquidity Hub APY 計算，已買入資產按 Core 池 APY 計算。實際收益可能有所不同。",
+      "inProgress": "進行中",
+      "lastBuy": "上次買入",
+      "nextBuy": "下次買入",
+      "placeholder": "你還沒有 Smart DCA 計劃",
+      "totalSuppliedValue": "總供應價值"
+    },
+    "dialog": {
+      "price": "價格"
+    },
+    "earned": {
+      "total": "總計"
+    },
+    "error": {
+      "belowMinimum": "金額低於最低限額 {{minAmount}}",
+      "insufficientBalance": "{{tokenSymbol}} 餘額不足",
+      "monthsOutOfRange": "請選擇 {{min}} 至 {{max}} 個月"
+    },
+    "form": {
+      "assumption": "預測假設 {{assetSymbol}} 的當前價格（{{price}}）和 APY（{{stableSymbol}} {{stableApy}}，{{assetSymbol}} {{assetApy}}）在最後一次買入前保持不變。實際結果會有所不同。",
+      "balance": "餘額",
+      "buy": "買入",
+      "every": "每",
+      "firstBuy": "首次買入",
+      "max": "最大",
+      "minimumHint": "每月最低 {{perBuy}}，合計 {{total}}",
+      "months_other": "個月",
+      "oneMonthLess": "減少一個月",
+      "oneMonthMore": "增加一個月",
+      "payWith": "支付幣種",
+      "spreadOver": "分攤週期",
+      "whileWaiting": "待投資期間",
+      "youBuy": "你將買入",
+      "youDeposit": "你將存入"
+    },
+    "history": {
+      "bought": "已買入",
+      "date": "日期",
+      "empty": "尚無買入記錄 · 首次買入 {{date}}",
+      "fee": "費用",
+      "price": "價格",
+      "spent": "已花費",
+      "title": "歷史記錄"
+    },
+    "howItWorks": {
+      "buyDescription": "每月 {{time}}，使用部分餘額買入資產。",
+      "buyMonthlyDescription": "每月使用部分餘額買入資產。",
+      "buyMonthlyTitle": "每月買入",
+      "buyTitle": "在{{day}}買入",
+      "depositDescription": "一次存入即可涵蓋所有買入。兩次買入之間可追加投入或取消。",
+      "depositTitle": "一次存入",
+      "earnDescription": "穩定幣在投資前最高可賺取 {{apy}} APY，已買入的資產也會繼續賺取收益。",
+      "earnTitle": "等待期間也有收益",
+      "title": "運作方式"
+    },
+    "manage": {
+      "active": "進行中",
+      "allBuysDone": "全部買入已完成",
+      "back": "返回",
+      "backToPlans": "返回我的計劃",
+      "cancelConfirm": "取消並取回資金",
+      "cancelled": "計劃已取消 · 資金已轉入你的錢包。",
+      "cancelling": "取消中…",
+      "cancelPlan": "取消計劃",
+      "claimable": "可領取",
+      "claimedToCore": "已領取 · {{amount}} 已存入 Core 池。",
+      "claimedToWallet": "已領取 · {{amount}} 已轉入你的錢包。",
+      "claimToCore": "領取至 Core 池",
+      "claimToWallet": "領取至錢包",
+      "keepPlan": "保留計劃",
+      "lockedTooltip": "{{date}} 的買入執行期間已鎖定。預計結算時間 {{settlementDate}}，約 {{time}}。",
+      "matured": "已到期",
+      "notInBuy": "未參與 {{date}} 的買入",
+      "pnl": "盈虧",
+      "spent": "已花費 {{value}}",
+      "supplying": "存入中…",
+      "title": "{{tokenSymbol}} 計劃 · {{amount}}",
+      "toCore": "轉入 Core 池",
+      "topUp": "追加投入",
+      "totalBought": "累計買入",
+      "toWallet": "轉入錢包",
+      "withdraw": "提取",
+      "withdrawable": "可提取",
+      "withdrawing": "提取中…"
+    },
+    "newPlan": {
+      "title": "新建 {{tokenSymbol}} 計劃"
+    },
+    "nextBuy": {
+      "buying": "買入中",
+      "completed": "已完成",
+      "lastBuy": "上次買入 {{date}}",
+      "noBuysWhilePaused": "暫停期間不會買入"
+    },
+    "page": {
+      "subtitle": "一次投入，自動運行。按你的計劃自動買入，剩餘餘額期間持續賺取利息，進一步增加你的持倉。",
+      "title": "按月累積你的加密資產"
+    },
+    "pairs": {
+      "activePlans_other": "{{count}} 個進行中",
+      "bStock": "bStock",
+      "categoryLabel": "資產類別",
+      "crypto": "加密貨幣",
+      "empty": "此類別尚無資產",
+      "rwa": "RWA",
+      "startPlan": "開始計劃",
+      "subtitle": "選擇要定期買入的資產，等待期間穩定幣持續賺取收益。",
+      "title": "開始新計劃"
+    },
+    "period": {
+      "allActionsPaused": "所有操作已暫停",
+      "buyInProgress": "{{date}} 的買入進行中",
+      "lockedHint": "參與本次買入的計劃已暫停追加投入和取消",
+      "nextBuy": "下次買入",
+      "paused": "已暫停"
+    },
+    "plan": {
+      "addPlan": "新增計劃",
+      "buys_other": "買入 {{count}} 次",
+      "claim": "領取",
+      "hidePlans": "隱藏 {{tokenSymbol}} 計劃",
+      "manage": "管理",
+      "noBuysYet": "尚無買入記錄",
+      "notInThisBuy": "未參與本次買入",
+      "rule": "每月{{day}} · {{time}}",
+      "showPlans": "顯示 {{tokenSymbol}} 計劃"
+    },
+    "plans": {
+      "title": "我的計劃"
+    },
+    "preview": {
+      "connectToStart": "連接錢包開始",
+      "startThisPlan": "開始此計劃",
+      "title": "計劃預覽",
+      "tooltip": "輸入你自己的數值試試看。開始之前不會存入任何資金。"
+    },
+    "projection": {
+      "bought": "已買入",
+      "enterAmount": "輸入金額以查看你的計劃。",
+      "extra": "額外獲得的 {{tokenSymbol}}",
+      "fixField": "修正標示的欄位以查看你的計劃。",
+      "monthlyBuys": "次按月買入",
+      "projectedEarnings": "預計收益",
+      "totalBought": "預計累計買入",
+      "waiting": "待投資"
+    },
+    "summary": {
+      "deposited": "累計存入",
+      "earned": "已賺取 {{value}}",
+      "earnedTab": "收益",
+      "earnedTooltip": "待投資穩定幣和已買入資產（含已提取部分）賺取的利息，不含價格變動。",
+      "holdings": "持倉價值",
+      "pnlTab": "盈虧",
+      "pnlTooltip": "持倉 + 待投資 + 已提取 − 累計存入。包含價格變動。",
+      "total": "總計",
+      "waiting": "待投資金額"
+    },
+    "terms": {
+      "betweenBuys": "兩次買入之間",
+      "executionFee": "執行費",
+      "maxSlippage": "最大滑點",
+      "topUpAndCancel": "追加投入和取消"
+    },
+    "topUp": {
+      "label": "追加投入",
+      "minimumHint": "每次剩餘買入最低 {{perBuy}}，合計 {{total}}",
+      "nextBuy": "下次買入 · {{date}}",
+      "remaining": "剩餘"
+    },
+    "upTo": "最高 {{apy}}"
   },
   "spendingLimit": {
     "label": "支出限額",

@@ -2,6 +2,7 @@ import {
   useGetAccountTransactionHistory,
   useGetLiquidityHubs,
   useGetPools,
+  useGetSmartDcaPairs,
   useGetSpokePools,
 } from 'clients/api';
 import {
@@ -12,7 +13,7 @@ import {
   TransactionsList,
 } from 'components';
 import { NULL_ADDRESS } from 'constants/address';
-import { MARKET_TX_TYPES, TX_TYPES } from 'constants/marketTxTypes';
+import { MARKET_TX_TYPES, SMART_DCA_TX_TYPES, TX_TYPES } from 'constants/marketTxTypes';
 import { useIsFeatureEnabled } from 'hooks/useIsFeatureEnabled';
 import { useTranslation } from 'libs/translations';
 import { useAccountAddress, useChainId } from 'libs/wallet';
@@ -29,6 +30,7 @@ const PAGE_PARAM_KEY = 'page';
 const TX_TYPE_PARAM_KEY = 'txType';
 const CONTRACT_ADDRESS_PARAM_KEY = 'contractAddress';
 const SPOKE_TX_TYPE_PREFIX = 'spoke-';
+const SMART_DCA_SOURCE_PREFIX = 'smart-dca-';
 
 export const Transactions: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -62,6 +64,9 @@ export const Transactions: React.FC = () => {
   const selectedContractAddress = searchParams.get(CONTRACT_ADDRESS_PARAM_KEY)
     ? (searchParams.get(CONTRACT_ADDRESS_PARAM_KEY) as Address)
     : ALL_OPTION_VALUE;
+  const selectedSmartDcaPairId = selectedContractAddress.startsWith(SMART_DCA_SOURCE_PREFIX)
+    ? Number(selectedContractAddress.slice(SMART_DCA_SOURCE_PREFIX.length))
+    : undefined;
 
   const setTxType = (newTxType: string) =>
     setSearchParams(currentSearchParams => ({
@@ -125,6 +130,8 @@ export const Transactions: React.FC = () => {
   const isLiquidityHubFeatureEnabled = useIsFeatureEnabled({
     name: 'liquidityHub',
   });
+  const isSmartDcaFeatureEnabled = useIsFeatureEnabled({ name: 'smartDca' });
+  const { data: getSmartDcaPairsData, isLoading: areSmartDcaPairsLoading } = useGetSmartDcaPairs();
 
   const {
     data: getLiquidityHubsData = {
@@ -146,6 +153,7 @@ export const Transactions: React.FC = () => {
         accountAddress: accountAddress || NULL_ADDRESS,
         page,
         contractAddress: isAddress(selectedContractAddress) ? selectedContractAddress : undefined,
+        smartDcaPairId: selectedSmartDcaPairId,
         types: selectedTransactionTypes,
         poolType,
       },
@@ -169,12 +177,14 @@ export const Transactions: React.FC = () => {
           value: `${SPOKE_TX_TYPE_PREFIX}${type}`,
         }))
       : []),
-    ...TX_TYPES.filter(type => !MARKET_TX_TYPES.some(marketType => marketType === type)).map(
-      type => ({
-        label: getTransactionName({ type, t }),
-        value: type,
-      }),
-    ),
+    ...TX_TYPES.filter(
+      type =>
+        !MARKET_TX_TYPES.some(marketType => marketType === type) &&
+        (isSmartDcaFeatureEnabled || !SMART_DCA_TX_TYPES.some(dcaType => dcaType === type)),
+    ).map(type => ({
+      label: getTransactionName({ type, t }),
+      value: type,
+    })),
   ];
 
   const sourceSelectOptions = useMemo(() => {
@@ -222,6 +232,23 @@ export const Transactions: React.FC = () => {
       tokenOptions.sort((a, b) => a.symbol.localeCompare(b.symbol));
     }
 
+    if (isSmartDcaFeatureEnabled) {
+      (getSmartDcaPairsData?.pairs ?? []).forEach(pair => {
+        tokenOptions.push({
+          symbol: t('account.transactions.selects.source.smartDcaPair', {
+            stableSymbol: pair.stableToken.symbol,
+            assetSymbol: pair.assetToken.symbol,
+          }),
+          iconSrc: pair.assetToken.iconSrc,
+          address: `${SMART_DCA_SOURCE_PREFIX}${pair.pairId}` as Address,
+          decimals: pair.assetToken.decimals,
+          chainId: pair.assetToken.chainId,
+        });
+      });
+
+      tokenOptions.sort((a, b) => a.symbol.localeCompare(b.symbol));
+    }
+
     for (const tokenOption of tokenOptions) {
       otherOptions.push({
         label: (
@@ -235,12 +262,21 @@ export const Transactions: React.FC = () => {
     }
 
     return [allOption, ...otherOptions];
-  }, [t, poolData, getSpokePoolsData, liquidityHubs, isLiquidityHubFeatureEnabled]);
+  }, [
+    t,
+    poolData,
+    getSpokePoolsData,
+    liquidityHubs,
+    isLiquidityHubFeatureEnabled,
+    isSmartDcaFeatureEnabled,
+    getSmartDcaPairsData,
+  ]);
 
   const areSourceSelectOptionsLoading =
     arePoolsLoading ||
     areSpokePoolsLoading ||
-    (isLiquidityHubFeatureEnabled && areLiquidityHubsLoading);
+    (isLiquidityHubFeatureEnabled && areLiquidityHubsLoading) ||
+    (isSmartDcaFeatureEnabled && areSmartDcaPairsLoading);
 
   // Reset contract address filter if the value in the URL is incorrect
   useEffect(() => {
