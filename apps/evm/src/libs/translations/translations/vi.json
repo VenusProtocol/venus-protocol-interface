@@ -111,7 +111,7 @@
     "tabs": {
       "hubs": "Trung tâm thanh khoản",
       "settings": "Cài đặt",
-      "smartDca": "TRANSLATION NEEDED",
+      "smartDca": "Smart DCA",
       "transactions": "Giao dịch",
       "vaults": "Kho"
     },
@@ -127,24 +127,24 @@
       "selects": {
         "source": {
           "all": "Tất cả nguồn",
-          "smartDcaPair": "TRANSLATION NEEDED"
+          "smartDcaPair": "{{stableSymbol}} → {{assetSymbol}} - DCA"
         },
         "txType": {
           "all": "Tất cả giao dịch"
         }
       },
       "smartDca": {
-        "buys": "TRANSLATION NEEDED",
-        "cancelledAt": "TRANSLATION NEEDED",
-        "monthlyBuys_other": "TRANSLATION NEEDED",
-        "planTitle": "TRANSLATION NEEDED",
-        "toCore": "TRANSLATION NEEDED",
-        "toWallet": "TRANSLATION NEEDED"
+        "buys": "{{completed}} / {{total}} lần mua",
+        "cancelledAt": "Đã hủy sau {{completed}} / {{total}} lần mua",
+        "monthlyBuys_other": "{{count}} lần mua hằng tháng",
+        "planTitle": "Kế hoạch {{assetSymbol}} · {{amount}}",
+        "toCore": "Đến Core pool",
+        "toWallet": "Đến ví"
       },
       "today": "Hôm nay",
       "txSource": {
         "liquidityHub": "Trung tâm thanh khoản",
-        "smartDca": "TRANSLATION NEEDED",
+        "smartDca": "Smart DCA",
         "trade": "Trade",
         "venusCore": "Venus Core",
         "venusSpoke": "Venus Spoke"
@@ -174,11 +174,11 @@
         "realizedPnl": "Lãi/lỗ đã thực hiện",
         "redeem": "Rút",
         "repay": "Hoàn trả",
-        "smartDcaCancel": "TRANSLATION NEEDED",
-        "smartDcaClaim": "TRANSLATION NEEDED",
-        "smartDcaCreate": "TRANSLATION NEEDED",
-        "smartDcaTopUp": "TRANSLATION NEEDED",
-        "smartDcaWithdraw": "TRANSLATION NEEDED"
+        "smartDcaCancel": "Hủy kế hoạch",
+        "smartDcaClaim": "Nhận",
+        "smartDcaCreate": "Tạo kế hoạch",
+        "smartDcaTopUp": "Nạp thêm",
+        "smartDcaWithdraw": "Rút"
       },
       "yesterday": "Hôm qua"
     },
@@ -509,7 +509,7 @@
   "contractErrors": {
     "actionPaused": "Thao tác này hiện đang bị tạm dừng trên thị trường này.",
     "borrowCapExceeded": "Đã đạt giới hạn vay cho thị trường này.",
-    "depositTooSmall": "TRANSLATION NEEDED",
+    "depositTooSmall": "Số tiền thấp hơn mức tối thiểu của kế hoạch này.",
     "hubCapacityExceeded": "Liquidity Hub này đã đầy. Bạn không thể cung cấp thêm cho đến khi có người rút hoặc giới hạn cung cấp được nâng lên.",
     "insufficientCollateral": "Không đủ tài sản thế chấp cho thao tác này.",
     "insufficientLiquidity": "Không đủ thanh khoản cho thao tác này.",
@@ -520,10 +520,10 @@
       "hideRawError": "Ẩn lỗi thô",
       "showRawError": "Hiện lỗi thô"
     },
-    "pairUnavailable": "TRANSLATION NEEDED",
-    "planInRunningRound": "TRANSLATION NEEDED",
-    "planMatured": "TRANSLATION NEEDED",
-    "planNotActive": "TRANSLATION NEEDED",
+    "pairUnavailable": "Cặp Smart DCA này hiện không nhận tiền gửi.",
+    "planInRunningRound": "Lần mua của tháng này đã bắt đầu. Nạp thêm và hủy sẽ mở lại sau khi quyết toán.",
+    "planMatured": "Kế hoạch này đã hoàn tất mọi lần mua. Hãy nhận tiền thay vào đó.",
+    "planNotActive": "Kế hoạch này không còn hoạt động. Hãy làm mới để xem trạng thái mới nhất.",
     "slippageExceeded": "Giá đã biến động vượt quá độ trượt giá bạn cho phép. Vui lòng thử lại.",
     "supplyCapExceeded": "Đã đạt giới hạn cung cấp cho thị trường này.",
     "supplyNotAllowed": "Thị trường này chỉ nhận tiền gửi từ các địa chỉ được phê duyệt.",
@@ -910,7 +910,7 @@
         }
       },
       "smartDca": {
-        "label": "TRANSLATION NEEDED"
+        "label": "Smart DCA"
       },
       "vaults": {
         "label": "Kho"
@@ -2013,219 +2013,219 @@
     }
   },
   "smartDca": {
-    "approximately": "TRANSLATION NEEDED",
-    "apy": "TRANSLATION NEEDED",
+    "approximately": "≈ {{value}}",
+    "apy": "{{apy}} APY",
     "bricks": {
-      "bought": "TRANSLATION NEEDED",
-      "buyTitle": "TRANSLATION NEEDED",
-      "price": "TRANSLATION NEEDED",
-      "running": "TRANSLATION NEEDED",
-      "scheduled": "TRANSLATION NEEDED",
-      "spent": "TRANSLATION NEEDED"
+      "bought": "Đã mua",
+      "buyTitle": "Lần mua {{index}}",
+      "price": "Giá",
+      "running": "Đang mua",
+      "scheduled": "Đã lên lịch",
+      "spent": "Đã chi"
     },
     "chart": {
-      "bought": "TRANSLATION NEEDED",
-      "month": "TRANSLATION NEEDED",
-      "waiting": "TRANSLATION NEEDED"
+      "bought": "Đã mua",
+      "month": "Tháng {{index}} / {{total}}",
+      "waiting": "Đang chờ"
     },
     "columns": {
-      "actions": "TRANSLATION NEEDED",
-      "asset": "TRANSLATION NEEDED",
-      "assetApy": "TRANSLATION NEEDED",
-      "avgCost": "TRANSLATION NEEDED",
-      "blended": "TRANSLATION NEEDED",
-      "earned": "TRANSLATION NEEDED",
-      "holding": "TRANSLATION NEEDED",
-      "nextBuy": "TRANSLATION NEEDED",
-      "payWith": "TRANSLATION NEEDED",
-      "price": "TRANSLATION NEEDED",
-      "waiting": "TRANSLATION NEEDED",
-      "waitingApy": "TRANSLATION NEEDED",
-      "yourPlans": "TRANSLATION NEEDED"
+      "actions": "Hành động",
+      "asset": "Tài sản",
+      "assetApy": "APY tài sản",
+      "avgCost": "Giá vốn TB",
+      "blended": "Tổng hợp",
+      "earned": "Đã kiếm",
+      "holding": "Đang nắm giữ",
+      "nextBuy": "Lần mua tiếp theo",
+      "payWith": "Thanh toán bằng",
+      "price": "Giá",
+      "waiting": "Đang chờ",
+      "waitingApy": "APY khi chờ",
+      "yourPlans": "Kế hoạch của bạn"
     },
     "cta": {
-      "approve": "TRANSLATION NEEDED",
-      "approving": "TRANSLATION NEEDED",
-      "deposit": "TRANSLATION NEEDED",
-      "depositing": "TRANSLATION NEEDED",
-      "enterValidAmount": "TRANSLATION NEEDED",
-      "toppingUp": "TRANSLATION NEEDED",
-      "topUp": "TRANSLATION NEEDED",
-      "unavailable": "TRANSLATION NEEDED",
-      "viewMyPlans": "TRANSLATION NEEDED"
+      "approve": "Phê duyệt {{tokenSymbol}}",
+      "approving": "Đang phê duyệt {{tokenSymbol}}…",
+      "deposit": "Gửi {{amount}}",
+      "depositing": "Đang gửi…",
+      "enterValidAmount": "Nhập số tiền hợp lệ",
+      "toppingUp": "Đang nạp thêm…",
+      "topUp": "Nạp thêm {{amount}}",
+      "unavailable": "Tạm thời không khả dụng",
+      "viewMyPlans": "Xem kế hoạch của tôi"
     },
     "dashboard": {
-      "dailyEarnings": "TRANSLATION NEEDED",
-      "dailyEarningsTooltip": "TRANSLATION NEEDED",
-      "inProgress": "TRANSLATION NEEDED",
-      "lastBuy": "TRANSLATION NEEDED",
-      "nextBuy": "TRANSLATION NEEDED",
-      "placeholder": "TRANSLATION NEEDED",
-      "totalSuppliedValue": "TRANSLATION NEEDED"
+      "dailyEarnings": "Thu nhập hằng ngày",
+      "dailyEarningsTooltip": "Thu nhập hằng ngày ước tính của bạn trên tất cả kế hoạch DCA, dựa trên APY của Liquidity Hub cho stablecoin đang chờ và APY của Core pool cho tài sản đã mua. Thu nhập thực tế có thể khác nhau.",
+      "inProgress": "Đang thực hiện",
+      "lastBuy": "Lần mua gần nhất",
+      "nextBuy": "Lần mua tiếp theo",
+      "placeholder": "Bạn chưa có kế hoạch Smart DCA nào",
+      "totalSuppliedValue": "Tổng giá trị đã gửi"
     },
     "dialog": {
-      "price": "TRANSLATION NEEDED"
+      "price": "Giá"
     },
     "earned": {
-      "total": "TRANSLATION NEEDED"
+      "total": "Tổng"
     },
     "error": {
-      "belowMinimum": "TRANSLATION NEEDED",
-      "insufficientBalance": "TRANSLATION NEEDED",
-      "monthsOutOfRange": "TRANSLATION NEEDED"
+      "belowMinimum": "Số tiền thấp hơn mức tối thiểu {{minAmount}}",
+      "insufficientBalance": "Số dư {{tokenSymbol}} không đủ",
+      "monthsOutOfRange": "Chọn từ {{min}} đến {{max}} tháng"
     },
     "form": {
-      "assumption": "TRANSLATION NEEDED",
-      "balance": "TRANSLATION NEEDED",
-      "buy": "TRANSLATION NEEDED",
-      "every": "TRANSLATION NEEDED",
-      "firstBuy": "TRANSLATION NEEDED",
-      "max": "TRANSLATION NEEDED",
-      "minimumHint": "TRANSLATION NEEDED",
-      "months_other": "TRANSLATION NEEDED",
-      "oneMonthLess": "TRANSLATION NEEDED",
-      "oneMonthMore": "TRANSLATION NEEDED",
-      "payWith": "TRANSLATION NEEDED",
-      "spreadOver": "TRANSLATION NEEDED",
-      "whileWaiting": "TRANSLATION NEEDED",
-      "youBuy": "TRANSLATION NEEDED",
-      "youDeposit": "TRANSLATION NEEDED"
+      "assumption": "Dự phóng giả định giá {{assetSymbol}} hôm nay ({{price}}) và các APY ({{stableSymbol}} {{stableApy}}, {{assetSymbol}} {{assetApy}}) giữ nguyên đến lần mua cuối cùng. Kết quả thực tế có thể khác.",
+      "balance": "Số dư",
+      "buy": "Mua",
+      "every": "Mỗi",
+      "firstBuy": "Lần mua đầu tiên",
+      "max": "MAX",
+      "minimumHint": "Tối thiểu {{perBuy}} mỗi tháng, tổng cộng {{total}}",
+      "months_other": "tháng",
+      "oneMonthLess": "Giảm một tháng",
+      "oneMonthMore": "Tăng một tháng",
+      "payWith": "Thanh toán bằng",
+      "spreadOver": "Chia đều trong",
+      "whileWaiting": "trong khi chờ",
+      "youBuy": "Bạn mua",
+      "youDeposit": "Bạn gửi"
     },
     "history": {
-      "bought": "TRANSLATION NEEDED",
-      "date": "TRANSLATION NEEDED",
-      "empty": "TRANSLATION NEEDED",
-      "fee": "TRANSLATION NEEDED",
-      "price": "TRANSLATION NEEDED",
-      "spent": "TRANSLATION NEEDED",
-      "title": "TRANSLATION NEEDED"
+      "bought": "Đã mua",
+      "date": "Ngày",
+      "empty": "Chưa có lần mua nào · lần mua đầu tiên {{date}}",
+      "fee": "Phí",
+      "price": "Giá",
+      "spent": "Đã chi",
+      "title": "Lịch sử"
     },
     "howItWorks": {
-      "buyDescription": "TRANSLATION NEEDED",
-      "buyMonthlyDescription": "TRANSLATION NEEDED",
-      "buyMonthlyTitle": "TRANSLATION NEEDED",
-      "buyTitle": "TRANSLATION NEEDED",
-      "depositDescription": "TRANSLATION NEEDED",
-      "depositTitle": "TRANSLATION NEEDED",
-      "earnDescription": "TRANSLATION NEEDED",
-      "earnTitle": "TRANSLATION NEEDED",
-      "title": "TRANSLATION NEEDED"
+      "buyDescription": "Mỗi tháng vào lúc {{time}}, một phần số dư của bạn sẽ mua tài sản.",
+      "buyMonthlyDescription": "Mỗi tháng, một phần số dư của bạn sẽ mua tài sản.",
+      "buyMonthlyTitle": "Mua hằng tháng",
+      "buyTitle": "Mua vào ngày {{day}}",
+      "depositDescription": "Một lần gửi tài trợ cho mọi lần mua. Nạp thêm hoặc hủy giữa các lần mua.",
+      "depositTitle": "Gửi một lần",
+      "earnDescription": "Stablecoin kiếm tới {{apy}} APY cho đến khi được đầu tư. Tài sản đã mua tiếp tục sinh lời.",
+      "earnTitle": "Sinh lời khi chờ",
+      "title": "Cách hoạt động"
     },
     "manage": {
-      "active": "TRANSLATION NEEDED",
-      "allBuysDone": "TRANSLATION NEEDED",
-      "back": "TRANSLATION NEEDED",
-      "backToPlans": "TRANSLATION NEEDED",
-      "cancelConfirm": "TRANSLATION NEEDED",
-      "cancelled": "TRANSLATION NEEDED",
-      "cancelling": "TRANSLATION NEEDED",
-      "cancelPlan": "TRANSLATION NEEDED",
-      "claimable": "TRANSLATION NEEDED",
-      "claimedToCore": "TRANSLATION NEEDED",
-      "claimedToWallet": "TRANSLATION NEEDED",
-      "claimToCore": "TRANSLATION NEEDED",
-      "claimToWallet": "TRANSLATION NEEDED",
-      "keepPlan": "TRANSLATION NEEDED",
-      "lockedTooltip": "TRANSLATION NEEDED",
-      "matured": "TRANSLATION NEEDED",
-      "notInBuy": "TRANSLATION NEEDED",
-      "pnl": "TRANSLATION NEEDED",
-      "spent": "TRANSLATION NEEDED",
-      "supplying": "TRANSLATION NEEDED",
-      "title": "TRANSLATION NEEDED",
-      "toCore": "TRANSLATION NEEDED",
-      "topUp": "TRANSLATION NEEDED",
-      "totalBought": "TRANSLATION NEEDED",
-      "toWallet": "TRANSLATION NEEDED",
-      "withdraw": "TRANSLATION NEEDED",
-      "withdrawable": "TRANSLATION NEEDED",
-      "withdrawing": "TRANSLATION NEEDED"
+      "active": "Đang hoạt động",
+      "allBuysDone": "Đã hoàn tất mọi lần mua",
+      "back": "Quay lại",
+      "backToPlans": "Quay lại kế hoạch của tôi",
+      "cancelConfirm": "Hủy và nhận lại tiền",
+      "cancelled": "Đã hủy kế hoạch · tiền đã được gửi về ví của bạn.",
+      "cancelling": "Đang hủy…",
+      "cancelPlan": "Hủy kế hoạch",
+      "claimable": "Có thể nhận",
+      "claimedToCore": "Đã nhận · {{amount}} đã được cung cấp vào Core pool.",
+      "claimedToWallet": "Đã nhận · {{amount}} đã được gửi về ví của bạn.",
+      "claimToCore": "Nhận vào Core pool",
+      "claimToWallet": "Nhận về ví",
+      "keepPlan": "Giữ kế hoạch",
+      "lockedTooltip": "Bị khóa trong khi lần mua ngày {{date}} đang chạy. Dự kiến quyết toán {{settlementDate}}, khoảng {{time}}.",
+      "matured": "Đã đáo hạn",
+      "notInBuy": "Không thuộc lần mua ngày {{date}}",
+      "pnl": "PnL",
+      "spent": "Đã chi {{value}}",
+      "supplying": "Đang cung cấp…",
+      "title": "Kế hoạch {{tokenSymbol}} · {{amount}}",
+      "toCore": "Đến Core pool",
+      "topUp": "Nạp thêm",
+      "totalBought": "Tổng đã mua",
+      "toWallet": "Đến ví",
+      "withdraw": "Rút",
+      "withdrawable": "Có thể rút",
+      "withdrawing": "Đang rút…"
     },
     "newPlan": {
-      "title": "TRANSLATION NEEDED"
+      "title": "Kế hoạch {{tokenSymbol}} mới"
     },
     "nextBuy": {
-      "buying": "TRANSLATION NEEDED",
-      "completed": "TRANSLATION NEEDED",
-      "lastBuy": "TRANSLATION NEEDED",
-      "noBuysWhilePaused": "TRANSLATION NEEDED"
+      "buying": "Đang mua",
+      "completed": "Đã hoàn tất",
+      "lastBuy": "Lần mua gần nhất {{date}}",
+      "noBuysWhilePaused": "Không mua khi đang tạm dừng"
     },
     "page": {
-      "subtitle": "TRANSLATION NEEDED",
-      "title": "TRANSLATION NEEDED"
+      "subtitle": "Chỉ cần nạp một lần rồi để kế hoạch tự chạy. Các lần mua diễn ra tự động theo lịch của bạn, trong khi số dư còn lại sinh lãi trong thời gian chờ, giúp tăng thêm tài sản bạn nắm giữ.",
+      "title": "Tích lũy crypto từng tháng"
     },
     "pairs": {
-      "activePlans_other": "TRANSLATION NEEDED",
-      "bStock": "TRANSLATION NEEDED",
-      "categoryLabel": "TRANSLATION NEEDED",
-      "crypto": "TRANSLATION NEEDED",
-      "empty": "TRANSLATION NEEDED",
-      "rwa": "TRANSLATION NEEDED",
-      "startPlan": "TRANSLATION NEEDED",
-      "subtitle": "TRANSLATION NEEDED",
-      "title": "TRANSLATION NEEDED"
+      "activePlans_other": "{{count}} đang hoạt động",
+      "bStock": "bStock",
+      "categoryLabel": "Danh mục tài sản",
+      "crypto": "Crypto",
+      "empty": "Chưa có tài sản nào trong danh mục này",
+      "rwa": "RWA",
+      "startPlan": "Bắt đầu kế hoạch",
+      "subtitle": "Chọn một tài sản để mua theo lịch. Stablecoin của bạn sinh lời trong khi chờ.",
+      "title": "Bắt đầu kế hoạch mới"
     },
     "period": {
-      "allActionsPaused": "TRANSLATION NEEDED",
-      "buyInProgress": "TRANSLATION NEEDED",
-      "lockedHint": "TRANSLATION NEEDED",
-      "nextBuy": "TRANSLATION NEEDED",
-      "paused": "TRANSLATION NEEDED"
+      "allActionsPaused": "Tạm dừng mọi hành động",
+      "buyInProgress": "Lần mua ngày {{date}} đang thực hiện",
+      "lockedHint": "Nạp thêm và hủy bị tạm dừng đối với các kế hoạch trong lần mua này",
+      "nextBuy": "Lần mua tiếp theo",
+      "paused": "Đã tạm dừng"
     },
     "plan": {
-      "addPlan": "TRANSLATION NEEDED",
-      "buys_other": "TRANSLATION NEEDED",
-      "claim": "TRANSLATION NEEDED",
-      "hidePlans": "TRANSLATION NEEDED",
-      "manage": "TRANSLATION NEEDED",
-      "noBuysYet": "TRANSLATION NEEDED",
-      "notInThisBuy": "TRANSLATION NEEDED",
-      "rule": "TRANSLATION NEEDED",
-      "showPlans": "TRANSLATION NEEDED"
+      "addPlan": "Thêm kế hoạch",
+      "buys_other": "{{count}} lần mua",
+      "claim": "Nhận",
+      "hidePlans": "Ẩn kế hoạch {{tokenSymbol}}",
+      "manage": "Quản lý",
+      "noBuysYet": "Chưa có lần mua nào",
+      "notInThisBuy": "Không thuộc lần mua này",
+      "rule": "Ngày {{day}} hằng tháng · {{time}}",
+      "showPlans": "Hiện kế hoạch {{tokenSymbol}}"
     },
     "plans": {
-      "title": "TRANSLATION NEEDED"
+      "title": "Kế hoạch của bạn"
     },
     "preview": {
-      "connectToStart": "TRANSLATION NEEDED",
-      "startThisPlan": "TRANSLATION NEEDED",
-      "title": "TRANSLATION NEEDED",
-      "tooltip": "TRANSLATION NEEDED"
+      "connectToStart": "Kết nối để bắt đầu",
+      "startThisPlan": "Bắt đầu kế hoạch này",
+      "title": "Xem trước kế hoạch",
+      "tooltip": "Hãy thử với số liệu của riêng bạn. Sẽ không có khoản nào được gửi cho đến khi bạn bắt đầu."
     },
     "projection": {
-      "bought": "TRANSLATION NEEDED",
-      "enterAmount": "TRANSLATION NEEDED",
-      "extra": "TRANSLATION NEEDED",
-      "fixField": "TRANSLATION NEEDED",
-      "monthlyBuys": "TRANSLATION NEEDED",
-      "projectedEarnings": "TRANSLATION NEEDED",
-      "totalBought": "TRANSLATION NEEDED",
-      "waiting": "TRANSLATION NEEDED"
+      "bought": "Đã mua",
+      "enterAmount": "Nhập số tiền để xem kế hoạch của bạn.",
+      "extra": "Nhận thêm {{tokenSymbol}}",
+      "fixField": "Hãy sửa trường được đánh dấu để xem kế hoạch của bạn.",
+      "monthlyBuys": "lần mua hằng tháng",
+      "projectedEarnings": "Thu nhập dự kiến",
+      "totalBought": "Ước tính tổng đã mua",
+      "waiting": "Đang chờ"
     },
     "summary": {
-      "deposited": "TRANSLATION NEEDED",
-      "earned": "TRANSLATION NEEDED",
-      "earnedTab": "TRANSLATION NEEDED",
-      "earnedTooltip": "TRANSLATION NEEDED",
-      "holdings": "TRANSLATION NEEDED",
-      "pnlTab": "TRANSLATION NEEDED",
-      "pnlTooltip": "TRANSLATION NEEDED",
-      "total": "TRANSLATION NEEDED",
-      "waiting": "TRANSLATION NEEDED"
+      "deposited": "Tổng đã gửi",
+      "earned": "Đã kiếm {{value}}",
+      "earnedTab": "Đã kiếm",
+      "earnedTooltip": "Lãi kiếm được từ stablecoin đang chờ và tài sản đã mua, bao gồm cả phần đã rút. Không tính biến động giá.",
+      "holdings": "Giá trị nắm giữ",
+      "pnlTab": "PnL",
+      "pnlTooltip": "Nắm giữ + đang chờ + đã rút − tổng đã gửi. Bao gồm biến động giá.",
+      "total": "Tổng",
+      "waiting": "Đang chờ đầu tư"
     },
     "terms": {
-      "betweenBuys": "TRANSLATION NEEDED",
-      "executionFee": "TRANSLATION NEEDED",
-      "maxSlippage": "TRANSLATION NEEDED",
-      "topUpAndCancel": "TRANSLATION NEEDED"
+      "betweenBuys": "Giữa các lần mua",
+      "executionFee": "Phí thực thi",
+      "maxSlippage": "Trượt giá tối đa",
+      "topUpAndCancel": "Nạp thêm & Hủy"
     },
     "topUp": {
-      "label": "TRANSLATION NEEDED",
-      "minimumHint": "TRANSLATION NEEDED",
-      "nextBuy": "TRANSLATION NEEDED",
-      "remaining": "TRANSLATION NEEDED"
+      "label": "Nạp thêm",
+      "minimumHint": "Tối thiểu {{perBuy}} cho mỗi lần mua còn lại, tổng cộng {{total}}",
+      "nextBuy": "Lần mua tiếp theo · {{date}}",
+      "remaining": "Còn lại"
     },
-    "upTo": "TRANSLATION NEEDED"
+    "upTo": "Tối đa {{apy}}"
   },
   "spendingLimit": {
     "label": "Hạn mức chi tiêu",
