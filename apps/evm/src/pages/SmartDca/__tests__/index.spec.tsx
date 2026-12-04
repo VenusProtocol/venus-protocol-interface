@@ -40,6 +40,23 @@ describe('SmartDca page', () => {
     );
   });
 
+  it('shows an error instead of the preview when plans fail to load', () => {
+    const refetch = vi.fn();
+
+    (useGetSmartDcaPlans as Mock).mockImplementation(() => ({
+      data: undefined,
+      error: new Error('Request failed'),
+      isLoading: false,
+      refetch,
+    }));
+
+    renderComponent(<SmartDca />, { accountAddress: fakeAccountAddress });
+
+    expect(screen.queryByText('Plan preview')).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Retry' }));
+    expect(refetch).toHaveBeenCalled();
+  });
+
   it('shows the plans when the account has plans', async () => {
     const { plansData } = await getSmartDcaMockData();
 

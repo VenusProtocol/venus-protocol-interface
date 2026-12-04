@@ -73,6 +73,7 @@ const SmartDca: React.FC = () => {
 
   const hasPlansData = !!plansQuery.data;
   const isPlansLoading = !!accountAddress && plansQuery.isLoading;
+  const isPlansError = !!plansQuery.error && !hasPlansData;
 
   useEffect(
     () => () => {
@@ -156,6 +157,12 @@ const SmartDca: React.FC = () => {
 
       {isPlansLoading && <Spinner />}
 
+      {isPlansError && (
+        <ErrorState
+          button={{ label: t('errorState.buttonLabel'), onClick: () => plansQuery.refetch() }}
+        />
+      )}
+
       {!isPlansLoading && hasPlans && plansQuery.data && (
         <YourPlans
           summary={plansQuery.data.summary}
@@ -170,7 +177,7 @@ const SmartDca: React.FC = () => {
         />
       )}
 
-      {!isPlansLoading && !hasPlans && (
+      {!isPlansLoading && !isPlansError && !hasPlans && (
         <>
           <PlanPreview pairs={pairs} config={config} onStart={setNewPlanValues} />
           <HowItWorks

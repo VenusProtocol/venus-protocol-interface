@@ -158,10 +158,12 @@ export const AccountOverview: React.FC<AccountOverviewProps> = ({
   );
 
   const isSmartDcaFeatureEnabled = useIsFeatureEnabled({ name: 'smartDca' });
-  const { data: getSmartDcaPlansData, isLoading: isGetSmartDcaPlansLoading } = useGetSmartDcaPlans(
-    { accountAddress },
-    { enabled: isSmartDcaFeatureEnabled },
-  );
+  const {
+    data: getSmartDcaPlansData,
+    isLoading: isGetSmartDcaPlansLoading,
+    isLoadingError: isGetSmartDcaPlansLoadingError,
+  } = useGetSmartDcaPlans({ accountAddress }, { enabled: isSmartDcaFeatureEnabled });
+  const isSmartDcaLoadingError = isSmartDcaFeatureEnabled && isGetSmartDcaPlansLoadingError;
   const userSmartDcaBalanceCents = new BigNumber(
     getSmartDcaPlansData?.summary.holdingsCents ?? 0,
   ).plus(getSmartDcaPlansData?.summary.waitingCents ?? 0);
@@ -184,7 +186,8 @@ export const AccountOverview: React.FC<AccountOverviewProps> = ({
     !isGetLiquidityHubsLoading &&
     !isGetLiquidityHubsLoadingError &&
     (!isTradeFeatureEnabled || !isGetTradePositionsLoading) &&
-    (!isSmartDcaFeatureEnabled || !isGetSmartDcaPlansLoading);
+    (!isSmartDcaFeatureEnabled || !isGetSmartDcaPlansLoading) &&
+    !isSmartDcaLoadingError;
 
   const {
     data: getAccountPerformanceHistoryData,
@@ -215,7 +218,10 @@ export const AccountOverview: React.FC<AccountOverviewProps> = ({
 
   // Partial balances would understate the total
   const netWorthCents =
-    isAccountDataAvailable && !areBalancesLoading && !isGetLiquidityHubsLoadingError
+    isAccountDataAvailable &&
+    !areBalancesLoading &&
+    !isGetLiquidityHubsLoadingError &&
+    !isSmartDcaLoadingError
       ? totalSupplyCents
           .plus(userTotalVaultStakeCents || 0)
           .plus(userLiquidityHubSupplyBalanceCents)
