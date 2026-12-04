@@ -36,7 +36,7 @@ export const NewDcaPlanModal: React.FC<NewDcaPlanModalProps> = ({
   }, [pair, handleClose]);
 
   if (!pair) {
-    return null;
+    return undefined;
   }
 
   return (
