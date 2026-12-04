@@ -136,7 +136,7 @@
       "smartDca": {
         "buys": "已买入 {{completed}} / {{total}} 次",
         "cancelledAt": "已取消，已买入 {{completed}} / {{total}} 次",
-        "monthlyBuys_other": "每月买入 {{count}} 次",
+        "monthlyBuys_other": "按月买入，共 {{count}} 次",
         "planTitle": "{{assetSymbol}} 计划 · {{amount}}",
         "toCore": "转入 Core 池",
         "toWallet": "转入钱包"
@@ -2197,7 +2197,7 @@
       "enterAmount": "输入金额以查看你的计划。",
       "extra": "额外获得的 {{tokenSymbol}}",
       "fixField": "修正高亮字段以查看你的计划。",
-      "monthlyBuys": "每月买入",
+      "monthlyBuys": "次按月买入",
       "projectedEarnings": "预计收益",
       "totalBought": "预计累计买入",
       "waiting": "待投资"

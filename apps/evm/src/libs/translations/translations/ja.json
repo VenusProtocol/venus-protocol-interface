@@ -136,7 +136,7 @@
       "smartDca": {
         "buys": "{{completed}} / {{total}} 回購入",
         "cancelledAt": "{{completed}} / {{total}} 回購入でキャンセル",
-        "monthlyBuys_other": "毎月{{count}}回購入",
+        "monthlyBuys_other": "月次購入 {{count}} 回",
         "planTitle": "{{assetSymbol}}プラン · {{amount}}",
         "toCore": "Coreプールへ",
         "toWallet": "ウォレットへ"
@@ -2197,7 +2197,7 @@
       "enterAmount": "金額を入力するとプランが表示されます。",
       "extra": "追加で受け取る{{tokenSymbol}}",
       "fixField": "ハイライトされた項目を修正するとプランが表示されます。",
-      "monthlyBuys": "毎月の購入",
+      "monthlyBuys": "回の月次購入",
       "projectedEarnings": "予想収益",
       "totalBought": "推定購入総額",
       "waiting": "待機中"
