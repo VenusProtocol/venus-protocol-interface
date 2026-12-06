@@ -152,6 +152,24 @@ describe('SmartDca page', () => {
     ).toBeInTheDocument();
   });
 
+  it('pages a long list of plans in an asset group', async () => {
+    const { plansData } = await getSmartDcaMockData();
+    const [firstPlan] = plansData.plans;
+    const plans = Array.from({ length: 12 }, (_, index) => ({
+      ...firstPlan,
+      planId: `${1000 + index}`,
+    }));
+
+    (useGetSmartDcaPlans as Mock).mockImplementation(() => ({
+      data: { ...plansData, plans },
+      isLoading: false,
+    }));
+
+    renderComponent(<SmartDca />, { accountAddress: fakeAccountAddress });
+
+    expect(screen.getAllByText(/1 - 10 out of 12/).length).toBeGreaterThan(0);
+  });
+
   it('asks a disconnected user to connect before starting a plan', () => {
     const openAuthModalMock = vi.fn();
 
