@@ -1,6 +1,7 @@
 import { Pagination, Table, type TableColumn } from 'components';
 import { PLACEHOLDER_KEY } from 'constants/placeholders';
 import { ChainExplorerLink } from 'containers/ChainExplorerLink';
+import { useBreakpointUp } from 'hooks/responsive';
 import { useGetContractAddress } from 'hooks/useGetContractAddress';
 import { useUrlPagination } from 'hooks/useUrlPagination';
 import { useTranslation } from 'libs/translations';
@@ -23,6 +24,7 @@ export const HistoryTable: React.FC<HistoryTableProps> = ({ plan }) => {
     paramKey: HISTORY_PAGE_PARAM_KEY,
   });
   const { stableToken, assetToken } = plan.pair;
+  const isMdUp = useBreakpointUp('md');
 
   const doneBuys = plan.buys
     .filter(buy => buy.status === 'done')
@@ -121,7 +123,11 @@ export const HistoryTable: React.FC<HistoryTableProps> = ({ plan }) => {
       ) : (
         <>
           <Table
-            columns={columns}
+            columns={
+              isMdUp
+                ? columns
+                : columns.filter(column => column.key !== 'spent' && column.key !== 'fee')
+            }
             data={pageBuys}
             rowKeyExtractor={buy => `${buy.buyIndex}`}
             size="compact"
