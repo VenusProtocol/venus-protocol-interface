@@ -2188,14 +2188,15 @@
     },
     "preview": {
       "connectToStart": "Kết nối để bắt đầu",
+      "intro": "Hãy thử với số liệu của riêng bạn. Sẽ không có khoản nào được gửi cho đến khi bạn bắt đầu.",
       "startThisPlan": "Bắt đầu kế hoạch này",
-      "title": "Xem trước kế hoạch",
-      "tooltip": "Hãy thử với số liệu của riêng bạn. Sẽ không có khoản nào được gửi cho đến khi bạn bắt đầu."
+      "title": "Xem trước kế hoạch"
     },
     "projection": {
       "bought": "Đã mua",
       "enterAmount": "Nhập số tiền để xem kế hoạch của bạn.",
-      "extra": "Nhận thêm {{tokenSymbol}}",
+      "extra": "Ước tính {{tokenSymbol}} nhận thêm",
+      "extraBought": "Ước tính {{tokenSymbol}} mua thêm",
       "fixField": "Hãy sửa trường được đánh dấu để xem kế hoạch của bạn.",
       "monthlyBuys": "lần mua hằng tháng",
       "projectedEarnings": "Thu nhập dự kiến",

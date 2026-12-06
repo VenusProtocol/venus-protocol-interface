@@ -2194,14 +2194,15 @@
     },
     "preview": {
       "connectToStart": "Başlamak için bağlanın",
+      "intro": "Kendi rakamlarınızı deneyin. Başlatana kadar hiçbir şey yatırılmaz.",
       "startThisPlan": "Bu planı başlat",
-      "title": "Plan önizlemesi",
-      "tooltip": "Kendi rakamlarınızı deneyin. Başlatana kadar hiçbir şey yatırılmaz."
+      "title": "Plan önizlemesi"
     },
     "projection": {
       "bought": "Alınan",
       "enterAmount": "Planınızı görmek için bir tutar girin.",
-      "extra": "Ekstra {{tokenSymbol}} kazancı",
+      "extra": "Tahmini ekstra {{tokenSymbol}} kazancı",
+      "extraBought": "Tahmini ekstra {{tokenSymbol}} alımı",
       "fixField": "Planınızı görmek için vurgulanan alanı düzeltin.",
       "monthlyBuys": "aylık alım",
       "projectedEarnings": "Tahmini kazanç",

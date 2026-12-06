@@ -187,6 +187,7 @@ export const NewPlanDialog: React.FC<NewPlanDialogProps> = ({
           firstBuyDate={form.firstBuyDate}
           projection={form.projection}
           fixText={form.fixText}
+          extraLabel={t('smartDca.projection.extra', { tokenSymbol: pair.assetToken.symbol })}
         />
       </div>
 

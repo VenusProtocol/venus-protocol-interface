@@ -2194,14 +2194,15 @@
     },
     "preview": {
       "connectToStart": "Connect to start",
+      "intro": "Try your own numbers. Nothing is deposited until you start.",
       "startThisPlan": "Start this plan",
-      "title": "Plan preview",
-      "tooltip": "Try your own numbers. Nothing is deposited until you start."
+      "title": "Plan preview"
     },
     "projection": {
       "bought": "Bought",
       "enterAmount": "Enter an amount to see your plan.",
-      "extra": "Extra {{tokenSymbol}} receive",
+      "extra": "Est. extra {{tokenSymbol}} receive",
+      "extraBought": "Est. extra {{tokenSymbol}} bought",
       "fixField": "Fix the highlighted field to see your plan.",
       "monthlyBuys": "monthly buys",
       "projectedEarnings": "Projected earnings",

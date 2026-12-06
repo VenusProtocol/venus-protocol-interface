@@ -2188,14 +2188,15 @@
     },
     "preview": {
       "connectToStart": "接続して開始",
+      "intro": "好きな数値で試せます。開始するまで入金されることはありません。",
       "startThisPlan": "このプランを開始",
-      "title": "プランのプレビュー",
-      "tooltip": "好きな数値で試せます。開始するまで入金されることはありません。"
+      "title": "プランのプレビュー"
     },
     "projection": {
       "bought": "購入済み",
       "enterAmount": "金額を入力するとプランが表示されます。",
-      "extra": "追加で受け取る{{tokenSymbol}}",
+      "extra": "推定追加受取{{tokenSymbol}}",
+      "extraBought": "推定追加購入{{tokenSymbol}}",
       "fixField": "ハイライトされた項目を修正するとプランが表示されます。",
       "monthlyBuys": "回の月次購入",
       "projectedEarnings": "予想収益",

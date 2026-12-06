@@ -24,6 +24,7 @@ export interface PlanProjectionProps {
   firstBuyDate: Date;
   projection?: SmartDcaProjection;
   fixText: string;
+  extraLabel: string;
   barsClassName?: string;
   className?: string;
 }
@@ -39,6 +40,7 @@ export const PlanProjection: React.FC<PlanProjectionProps> = ({
   firstBuyDate,
   projection,
   fixText,
+  extraLabel,
   barsClassName,
   className,
 }) => {
@@ -167,7 +169,7 @@ export const PlanProjection: React.FC<PlanProjectionProps> = ({
 
         <PlanStat
           className="max-sm:flex-row max-sm:items-baseline max-sm:justify-between"
-          label={t('smartDca.projection.extra', { tokenSymbol: assetToken.symbol })}
+          label={extraLabel}
           valueClassName="text-success"
           value={
             projection

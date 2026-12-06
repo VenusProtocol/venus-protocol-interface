@@ -112,11 +112,22 @@ export const PlanPreview: React.FC<PlanPreviewProps> = ({ pairs, config, onStart
 
   return (
     <section aria-labelledby="smart-dca-preview-heading" className="flex flex-col gap-6">
-      <div className="flex items-center gap-1.5">
-        <h2 id="smart-dca-preview-heading" className="text-lg font-semibold">
-          {t('smartDca.preview.title')}
-        </h2>
-        <InfoIcon tooltip={t('smartDca.preview.tooltip')} />
+      <div className="flex flex-col gap-1">
+        <div className="flex items-center gap-1.5">
+          <h2 id="smart-dca-preview-heading" className="text-lg font-semibold">
+            {t('smartDca.preview.title')}
+          </h2>
+          <InfoIcon
+            tooltip={t('smartDca.form.assumption', {
+              assetSymbol: pair.assetToken.symbol,
+              price: formatSmartDcaCents({ value: pair.assetPriceCents }),
+              stableSymbol: pair.stableToken.symbol,
+              stableApy: formatPercentageToReadableValue(pair.stableApyPercentage),
+              assetApy: formatPercentageToReadableValue(pair.assetApyPercentage),
+            })}
+          />
+        </div>
+        <p className="text-sm text-secondary">{t('smartDca.preview.intro')}</p>
       </div>
 
       <Card variant="glass" className="p-2">
@@ -159,16 +170,6 @@ export const PlanPreview: React.FC<PlanPreviewProps> = ({ pairs, config, onStart
               }
             />
 
-            <p className="text-xs text-secondary">
-              {t('smartDca.form.assumption', {
-                assetSymbol: pair.assetToken.symbol,
-                price: formatSmartDcaCents({ value: pair.assetPriceCents }),
-                stableSymbol: pair.stableToken.symbol,
-                stableApy: formatPercentageToReadableValue(pair.stableApyPercentage),
-                assetApy: formatPercentageToReadableValue(pair.assetApyPercentage),
-              })}
-            </p>
-
             <div className="mt-auto">{cta}</div>
           </div>
 
@@ -184,6 +185,9 @@ export const PlanPreview: React.FC<PlanPreviewProps> = ({ pairs, config, onStart
             firstBuyDate={form.firstBuyDate}
             projection={form.projection}
             fixText={form.fixText}
+            extraLabel={t('smartDca.projection.extraBought', {
+              tokenSymbol: pair.assetToken.symbol,
+            })}
             barsClassName="h-53"
           />
         </div>

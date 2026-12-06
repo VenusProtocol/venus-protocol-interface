@@ -2188,14 +2188,15 @@
     },
     "preview": {
       "connectToStart": "連接錢包開始",
+      "intro": "輸入你自己的數值試試看。開始之前不會存入任何資金。",
       "startThisPlan": "開始此計劃",
-      "title": "計劃預覽",
-      "tooltip": "輸入你自己的數值試試看。開始之前不會存入任何資金。"
+      "title": "計劃預覽"
     },
     "projection": {
       "bought": "已買入",
       "enterAmount": "輸入金額以查看你的計劃。",
-      "extra": "額外獲得的 {{tokenSymbol}}",
+      "extra": "預計額外獲得的 {{tokenSymbol}}",
+      "extraBought": "預計額外買入的 {{tokenSymbol}}",
       "fixField": "修正標示的欄位以查看你的計劃。",
       "monthlyBuys": "次按月買入",
       "projectedEarnings": "預計收益",
