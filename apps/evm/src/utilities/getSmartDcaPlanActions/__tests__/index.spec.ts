@@ -6,14 +6,16 @@ import { getSmartDcaPlanActions } from '..';
 
 const ROUND_LOCK_DATE = new Date('2026-12-02T04:30:00Z');
 
-const makePlan = (overrides: Partial<SmartDcaPlan> & { isLocked?: boolean }): SmartDcaPlan => {
-  const { isLocked = false, ...planOverrides } = overrides;
+const makePlan = (
+  overrides: Partial<SmartDcaPlan> & { isLocked?: boolean; isEnabled?: boolean },
+): SmartDcaPlan => {
+  const { isLocked = false, isEnabled = true, ...planOverrides } = overrides;
 
   return {
     status: 'active',
     isInCurrentRound: true,
     holdingTokens: new BigNumber(1),
-    pair: { isLocked, nextBuyDate: ROUND_LOCK_DATE },
+    pair: { isEnabled, isLocked, nextBuyDate: ROUND_LOCK_DATE },
     ...planOverrides,
   } as SmartDcaPlan;
 };
@@ -70,5 +72,16 @@ describe('getSmartDcaPlanActions', () => {
     expect(
       getSmartDcaPlanActions({ plan: makePlan({ status: 'matured' }), isPaused: true }),
     ).toMatchObject({ canTopUp: false, canCancel: false, canWithdraw: false, canClaim: false });
+  });
+
+  it('stops top ups on a disabled pair but keeps cancel and withdraw', () => {
+    expect(
+      getSmartDcaPlanActions({ plan: makePlan({ isEnabled: false }), isPaused: false }),
+    ).toMatchObject({
+      canTopUp: false,
+      canCancel: true,
+      canWithdraw: true,
+      isPairDisabled: true,
+    });
   });
 });

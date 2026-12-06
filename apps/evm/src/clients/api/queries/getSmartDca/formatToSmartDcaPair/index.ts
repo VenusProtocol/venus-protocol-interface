@@ -39,6 +39,7 @@ export const formatToSmartDcaPair = ({
       value: new BigNumber(apiPair.minAmountPerBuyMantissa),
       token: stableToken,
     }),
+    isEnabled: apiPair.isEnabled,
     isLocked: apiPair.period !== 'open',
     nextBuyDate: apiPair.nextBuyTimestamp ? new Date(apiPair.nextBuyTimestamp * 1000) : undefined,
     newPlanFirstBuyDate: apiPair.newPlanFirstBuyTimestamp

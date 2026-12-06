@@ -2129,6 +2129,7 @@
       "lockedTooltip": "{{date}} 的買入執行期間已鎖定。預計結算時間 {{settlementDate}}，約 {{time}}。",
       "matured": "已到期",
       "notInBuy": "未參與 {{date}} 的買入",
+      "pairDisabledTooltip": "該交易對已不再接受追加投入，你仍然可以提取或取消。",
       "pnl": "盈虧",
       "spent": "已花費 {{value}}",
       "supplying": "存入中…",

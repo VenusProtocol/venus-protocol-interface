@@ -19,11 +19,7 @@ export const formatToSmartDcaPairsOutput = ({
   response: { config, result },
   tokens,
 }: FormatToSmartDcaPairsOutputInput): SmartDcaPairsOutput => {
-  const formattedPairs = result.flatMap(apiPair => {
-    const pair = formatToSmartDcaPair({ apiPair, tokens });
-
-    return pair ? [{ pair, isEnabled: apiPair.isEnabled }] : [];
-  });
+  const allPairs = result.flatMap(apiPair => formatToSmartDcaPair({ apiPair, tokens }) ?? []);
 
   return {
     config: {
@@ -33,7 +29,7 @@ export const formatToSmartDcaPairsOutput = ({
       minBuys: config.minBuys,
       maxBuys: config.maxBuys,
     },
-    pairs: formattedPairs.filter(({ isEnabled }) => isEnabled).map(({ pair }) => pair),
-    allPairs: formattedPairs.map(({ pair }) => pair),
+    pairs: allPairs.filter(pair => pair.isEnabled),
+    allPairs,
   };
 };

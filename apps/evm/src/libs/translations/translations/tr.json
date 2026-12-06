@@ -2133,6 +2133,7 @@
       "lockedTooltip": "{{date}} alımı çalışırken kilitli. Tahmini uzlaşma {{settlementDate}}, ~{{time}}.",
       "matured": "Tamamlandı",
       "notInBuy": "{{date}} alımında yok",
+      "pairDisabledTooltip": "Bu çift artık bakiye eklemeyi kabul etmiyor. Yine de çekebilir veya iptal edebilirsiniz.",
       "pnl": "PnL",
       "spent": "{{value}} harcandı",
       "supplying": "Sağlanıyor…",

@@ -1213,6 +1213,7 @@ export interface SmartDcaPair {
   stableApyPercentage?: BigNumber;
   assetApyPercentage?: BigNumber;
   minAmountPerBuyTokens: BigNumber;
+  isEnabled: boolean;
   isLocked: boolean;
   nextBuyDate?: Date;
   newPlanFirstBuyDate?: Date;

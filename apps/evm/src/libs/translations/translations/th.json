@@ -2129,6 +2129,7 @@
       "lockedTooltip": "ล็อกอยู่ระหว่างการซื้อวันที่ {{date}} คาดว่าจะชำระราคา {{settlementDate}} ประมาณ {{time}}",
       "matured": "ครบกำหนด",
       "notInBuy": "ไม่รวมในการซื้อวันที่ {{date}}",
+      "pairDisabledTooltip": "คู่นี้ไม่รับการเติมเงินแล้ว คุณยังถอนหรือยกเลิกได้",
       "pnl": "PnL",
       "spent": "ใช้ไป {{value}}",
       "supplying": "กำลังฝาก…",

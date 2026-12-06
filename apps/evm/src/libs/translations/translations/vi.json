@@ -2129,6 +2129,7 @@
       "lockedTooltip": "Bị khóa trong khi lần mua ngày {{date}} đang chạy. Dự kiến quyết toán {{settlementDate}}, khoảng {{time}}.",
       "matured": "Đã đáo hạn",
       "notInBuy": "Không thuộc lần mua ngày {{date}}",
+      "pairDisabledTooltip": "Cặp này không còn nhận nạp thêm. Bạn vẫn có thể rút hoặc hủy.",
       "pnl": "PnL",
       "spent": "Đã chi {{value}}",
       "supplying": "Đang cung cấp…",

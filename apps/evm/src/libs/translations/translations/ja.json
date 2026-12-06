@@ -2129,6 +2129,7 @@
       "lockedTooltip": "{{date}}の購入の実行中はロックされます。決済予定日: {{settlementDate}}、約{{time}}。",
       "matured": "満期",
       "notInBuy": "{{date}}の購入に含まれません",
+      "pairDisabledTooltip": "このペアでは追加入金を受け付けていません。引き出しやキャンセルは引き続き可能です。",
       "pnl": "損益",
       "spent": "{{value}}支出",
       "supplying": "供給中…",
