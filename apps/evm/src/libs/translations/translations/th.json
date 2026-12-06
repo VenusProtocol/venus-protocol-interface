@@ -2184,6 +2184,7 @@
       "showPlans": "แสดงแผน {{tokenSymbol}}"
     },
     "plans": {
+      "newPlan": "แผนใหม่",
       "title": "แผนของคุณ"
     },
     "preview": {

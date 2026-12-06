@@ -2184,6 +2184,7 @@
       "showPlans": "Hiện kế hoạch {{tokenSymbol}}"
     },
     "plans": {
+      "newPlan": "Kế hoạch mới",
       "title": "Kế hoạch của bạn"
     },
     "preview": {

@@ -1,3 +1,5 @@
+import { Button } from '@venusprotocol/ui';
+
 import { useTranslation } from 'libs/translations';
 import type { SmartDcaPair, SmartDcaPlansSummary } from 'types';
 import type { SmartDcaAssetGroup } from 'utilities';
@@ -16,6 +18,7 @@ export interface YourPlansProps {
   onToggle: (assetKey: string) => void;
   onAddPlan: (group: SmartDcaAssetGroup) => void;
   onManage: (planId: string) => void;
+  onNewPlan: () => void;
 }
 
 export const YourPlans: React.FC<YourPlansProps> = ({
@@ -23,6 +26,7 @@ export const YourPlans: React.FC<YourPlansProps> = ({
   groups,
   pairs,
   isPaused,
+  onNewPlan,
   ...tableProps
 }) => {
   const { t } = useTranslation();
@@ -40,12 +44,18 @@ export const YourPlans: React.FC<YourPlansProps> = ({
           {t('smartDca.plans.title')}
         </h2>
 
-        <PeriodMeta
-          isPaused={isPaused}
-          runningBuyDate={lockedPair?.nextBuyDate}
-          nextBuyDate={summary.nextBuyDate}
-          nextBuyTotalCents={summary.nextBuyTotalCents}
-        />
+        <div className="flex flex-wrap items-center gap-4">
+          <PeriodMeta
+            isPaused={isPaused}
+            runningBuyDate={lockedPair?.nextBuyDate}
+            nextBuyDate={summary.nextBuyDate}
+            nextBuyTotalCents={summary.nextBuyTotalCents}
+          />
+
+          <Button className="max-sm:w-full" disabled={isPaused} onClick={onNewPlan}>
+            {t('smartDca.plans.newPlan')}
+          </Button>
+        </div>
       </div>
 
       <PlansSummary summary={summary} />

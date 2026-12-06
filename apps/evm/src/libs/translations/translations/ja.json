@@ -2184,6 +2184,7 @@
       "showPlans": "{{tokenSymbol}}のプランを表示"
     },
     "plans": {
+      "newPlan": "新しいプラン",
       "title": "あなたのプラン"
     },
     "preview": {
