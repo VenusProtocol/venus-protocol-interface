@@ -12,4 +12,8 @@ describe('sanitizeSmartDcaAmount', () => {
   it('removes anything that is not a number', () => {
     expect(sanitizeSmartDcaAmount('1,000a', 6)).toBe('1000');
   });
+
+  it('caps the whole part at twelve digits', () => {
+    expect(sanitizeSmartDcaAmount('123456789012345678.5', 2)).toBe('123456789012.5');
+  });
 });
