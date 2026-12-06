@@ -8,6 +8,7 @@ import { SMART_DCA_AMOUNT_DECIMAL_PLACES } from 'constants/smartDca';
 import { AmountField } from 'containers/SmartDca/AmountField';
 import { useSmartDcaTransactionCta } from 'containers/SmartDca/useSmartDcaTransactionCta';
 import { useWalletBalance } from 'containers/SmartDca/useWalletBalance';
+import { handleError } from 'libs/errors';
 import { useTranslation } from 'libs/translations';
 import type { SmartDcaPlan } from 'types';
 import {
@@ -31,7 +32,9 @@ export const TopUpPanel: React.FC<TopUpPanelProps> = ({ plan, isPaused, onBack, 
   const [amount, setAmount] = useState('');
   const { pair } = plan;
   const balanceTokens = useWalletBalance({ token: pair.stableToken });
-  const { mutate: topUp, isPending } = useTopUpSmartDcaPlan();
+  const { mutate: topUp, isPending } = useTopUpSmartDcaPlan({
+    onError: error => handleError({ error }),
+  });
   const amountTokens = new BigNumber(amount || 0);
   const minAmountTokens = pair.minAmountPerBuyTokens.multipliedBy(plan.buysLeft);
   const errorType = getSmartDcaAmountError({ amountTokens, minAmountTokens, balanceTokens });

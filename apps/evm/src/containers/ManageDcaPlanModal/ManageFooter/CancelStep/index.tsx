@@ -1,6 +1,7 @@
 import { Button, TertiaryButton } from '@venusprotocol/ui';
 
 import { useCancelSmartDcaPlan } from 'clients/api';
+import { handleError } from 'libs/errors';
 import { useTranslation } from 'libs/translations';
 import type { SmartDcaPlan } from 'types';
 import { formatSmartDcaTokens, getSmartDcaPlanActions } from 'utilities';
@@ -14,7 +15,9 @@ export interface CancelStepProps {
 
 export const CancelStep: React.FC<CancelStepProps> = ({ plan, isPaused, onBack, onCancelled }) => {
   const { t } = useTranslation();
-  const { mutate: cancelPlan, isPending } = useCancelSmartDcaPlan();
+  const { mutate: cancelPlan, isPending } = useCancelSmartDcaPlan({
+    onError: error => handleError({ error }),
+  });
   const { canCancel } = getSmartDcaPlanActions({ plan, isPaused });
   const waitingText = formatSmartDcaTokens({
     value: plan.waitingTokens,

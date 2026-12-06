@@ -14,6 +14,7 @@ import { ScheduleLine } from 'containers/SmartDca/ScheduleLine';
 import { useSmartDcaPlanForm } from 'containers/SmartDca/useSmartDcaPlanForm';
 import { useSmartDcaTransactionCta } from 'containers/SmartDca/useSmartDcaTransactionCta';
 import { useWalletBalance } from 'containers/SmartDca/useWalletBalance';
+import { handleError } from 'libs/errors';
 import { useTranslation } from 'libs/translations';
 import { useAccountAddress, useAuthModal } from 'libs/wallet';
 import type { SmartDcaConfig, SmartDcaPair } from 'types';
@@ -52,7 +53,9 @@ export const NewPlanDialog: React.FC<NewPlanDialogProps> = ({
   const [amount, setAmount] = useState(initialAmount ?? '');
   const [months, setMonths] = useState(initialMonths ?? String(SMART_DCA_DEFAULT_MONTHS));
   const [isDone, setIsDone] = useState(false);
-  const { mutate: createPlan, isPending: isCreating } = useCreateSmartDcaPlan();
+  const { mutate: createPlan, isPending: isCreating } = useCreateSmartDcaPlan({
+    onError: error => handleError({ error }),
+  });
 
   const stablePairs = pairs.filter(item => item.assetToken.address === pair.assetToken.address);
   const balanceTokens = useWalletBalance({ token: pair.stableToken });

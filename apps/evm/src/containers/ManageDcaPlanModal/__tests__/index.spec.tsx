@@ -4,7 +4,7 @@ import type { Mock } from 'vitest';
 
 import fakeAccountAddress from '__mocks__/models/address';
 import { smartDcaPlanDetails } from '__mocks__/models/smartDca';
-import { useGetSmartDcaPlan } from 'clients/api';
+import { useCancelSmartDcaPlan, useGetSmartDcaPlan } from 'clients/api';
 import { formatToSmartDcaPlan } from 'clients/api/queries/getSmartDca/formatToSmartDcaPlan';
 import { getSmartDcaMockData } from 'testUtils/getSmartDcaMockData';
 import { renderComponent } from 'testUtils/render';
@@ -64,6 +64,19 @@ describe('ManageDcaPlanModal', () => {
     expect(screen.getByRole('button', { name: /Cancel plan/ })).toBeDisabled();
     expect(screen.getByRole('button', { name: /Top up/ })).toBeDisabled();
     expect(screen.getByRole('button', { name: /^Withdraw$/ })).toBeEnabled();
+  });
+
+  it('reports a refused cancel instead of failing silently', () => {
+    renderComponent(
+      <ManageDcaPlanModal isOpen planId={plan.planId} config={config} handleClose={vi.fn()} />,
+      { accountAddress: fakeAccountAddress },
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: 'Cancel plan' }));
+
+    expect(useCancelSmartDcaPlan).toHaveBeenCalledWith(
+      expect.objectContaining({ onError: expect.any(Function) }),
+    );
   });
 
   it('shows the same next buy amount in the top up summary', () => {
