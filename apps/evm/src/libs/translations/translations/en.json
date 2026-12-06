@@ -2021,8 +2021,10 @@
     "bricks": {
       "bought": "Bought",
       "buyTitle": "Buy {{index}}",
+      "estBought": "Est. bought",
+      "estSpend": "Est. spend",
+      "next": "Next",
       "price": "Price",
-      "running": "Buy in progress",
       "scheduled": "Scheduled",
       "spent": "Spent"
     },

@@ -97,6 +97,7 @@ export * from './formatSmartDcaDate';
 export * from './getApyGrowthRatio';
 export * from './getSmartDcaAmountError';
 export * from './getSmartDcaBuyDates';
+export * from './getSmartDcaEstimatedBuys';
 export * from './getSmartDcaPlanActions';
 export * from './getSmartDcaProjection';
 export * from './groupSmartDcaPlansByAsset';

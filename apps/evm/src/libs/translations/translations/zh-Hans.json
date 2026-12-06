@@ -2018,8 +2018,10 @@
     "bricks": {
       "bought": "已买入",
       "buyTitle": "第 {{index}} 次买入",
+      "estBought": "预计买入",
+      "estSpend": "预计花费",
+      "next": "下一次",
       "price": "价格",
-      "running": "买入中",
       "scheduled": "已安排",
       "spent": "已花费"
     },

@@ -49,8 +49,8 @@ describe('formatSmartDcaTokens', () => {
         sign: true,
       }),
     ).toBe('0.00 USDT');
-    expect(
-      formatSmartDcaTokens({ value: new BigNumber(0.0000001), token: btcb, sign: true }),
-    ).toBe('< 0.000001 BTCB');
+    expect(formatSmartDcaTokens({ value: new BigNumber(0.0000001), token: btcb, sign: true })).toBe(
+      '< 0.000001 BTCB',
+    );
   });
 });

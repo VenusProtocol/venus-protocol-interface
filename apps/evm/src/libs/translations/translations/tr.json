@@ -2021,8 +2021,10 @@
     "bricks": {
       "bought": "Alındı",
       "buyTitle": "Alım {{index}}",
+      "estBought": "Tahmini alım",
+      "estSpend": "Tahmini harcama",
+      "next": "Sıradaki",
       "price": "Fiyat",
-      "running": "Alım sürüyor",
       "scheduled": "Planlandı",
       "spent": "Harcanan"
     },

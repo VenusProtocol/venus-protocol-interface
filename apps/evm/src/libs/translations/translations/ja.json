@@ -2018,8 +2018,10 @@
     "bricks": {
       "bought": "購入済み",
       "buyTitle": "{{index}}回目の購入",
+      "estBought": "推定購入",
+      "estSpend": "推定支出",
+      "next": "次回",
       "price": "価格",
-      "running": "購入中",
       "scheduled": "予定",
       "spent": "支出額"
     },

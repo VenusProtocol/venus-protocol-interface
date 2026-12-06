@@ -103,7 +103,13 @@ export const ManageDcaPlanModal: React.FC<ManageDcaPlanModalProps> = ({
       <div className="flex flex-col gap-6 px-4 pb-6 sm:px-6">
         <div className="flex flex-col gap-2.5">
           <ProgressLine plan={plan} isPaused={config.isPaused} />
-          <BuyBricks plan={plan} variant="detailed" className="-my-2" />
+          <BuyBricks
+            plan={plan}
+            variant="detailed"
+            feeRatePercentage={config.feeRatePercentage}
+            isPaused={config.isPaused}
+            className="-my-2"
+          />
         </div>
 
         <PlanStats plan={plan} />

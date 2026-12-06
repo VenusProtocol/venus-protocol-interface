@@ -2018,8 +2018,10 @@
     "bricks": {
       "bought": "Đã mua",
       "buyTitle": "Lần mua {{index}}",
+      "estBought": "Ước tính mua",
+      "estSpend": "Ước tính chi",
+      "next": "Tiếp theo",
       "price": "Giá",
-      "running": "Đang mua",
       "scheduled": "Đã lên lịch",
       "spent": "Đã chi"
     },

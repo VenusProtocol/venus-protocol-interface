@@ -1,19 +1,50 @@
 import { cn } from '@venusprotocol/ui';
+import type BigNumber from 'bignumber.js';
 
 import { Tooltip } from 'components';
 import { useTranslation } from 'libs/translations';
+
 import type { SmartDcaPlan } from 'types';
-import { formatSmartDcaDate, formatSmartDcaTokens } from 'utilities';
+import { formatSmartDcaDate, formatSmartDcaTokens, getSmartDcaEstimatedBuys } from 'utilities';
+import { EstimatedBuyRows } from './EstimatedBuyRows';
 
 export interface BuyBricksProps {
   plan: SmartDcaPlan;
   variant?: 'compact' | 'detailed';
+  feeRatePercentage?: BigNumber;
+  isPaused?: boolean;
   className?: string;
 }
 
-export const BuyBricks: React.FC<BuyBricksProps> = ({ plan, variant = 'compact', className }) => {
+export const BuyBricks: React.FC<BuyBricksProps> = ({
+  plan,
+  variant = 'compact',
+  feeRatePercentage,
+  isPaused = false,
+  className,
+}) => {
   const { t } = useTranslation();
   const isDetailed = variant === 'detailed';
+  const { stableToken, assetToken, stableApyPercentage, stablePriceCents, assetPriceCents } =
+    plan.pair;
+  const estimatedBuys =
+    isDetailed && stableApyPercentage && feeRatePercentage
+      ? getSmartDcaEstimatedBuys({
+          buys: plan.buys,
+          waitingTokens: plan.waitingTokens,
+          nextBuyTokens: plan.nextBuyTokens,
+          stableApyPercentage,
+          feeRatePercentage,
+          stablePriceCents,
+          assetPriceCents,
+          nowDate: new Date(),
+        })
+      : [];
+  const nextBuyIndex = estimatedBuys[0]?.buyIndex;
+  const runningBoughtTokens =
+    stablePriceCents && assetPriceCents && !assetPriceCents.isZero()
+      ? plan.nextBuyTokens.multipliedBy(stablePriceCents).dividedBy(assetPriceCents)
+      : undefined;
 
   const bricks = Array.from({ length: plan.totalBuys }, (_, index) => {
     const buy = plan.buys.find(item => item.buyIndex === index + 1);
@@ -39,6 +70,21 @@ export const BuyBricks: React.FC<BuyBricksProps> = ({ plan, variant = 'compact',
   return (
     <div className={cn('flex gap-[3px]', className)}>
       {bricks.map(({ index, buy, isDone, isRunning }) => {
+        const estimate = estimatedBuys.find(item => item.buyIndex === index + 1);
+        const getStatus = () => {
+          if (isRunning) {
+            return t('smartDca.nextBuy.buying');
+          }
+
+          if (isPaused) {
+            return t('smartDca.period.paused');
+          }
+
+          return index + 1 === nextBuyIndex
+            ? t('smartDca.bricks.next')
+            : t('smartDca.bricks.scheduled');
+        };
+
         const brick = (
           <div className="flex h-5 items-center">
             <div
@@ -65,7 +111,7 @@ export const BuyBricks: React.FC<BuyBricksProps> = ({ plan, variant = 'compact',
                   <b className="font-semibold text-primary">
                     {formatSmartDcaTokens({
                       value: buy.spentTokens,
-                      token: plan.pair.stableToken,
+                      token: stableToken,
                       isStable: true,
                     })}
                   </b>
@@ -76,7 +122,7 @@ export const BuyBricks: React.FC<BuyBricksProps> = ({ plan, variant = 'compact',
                   <b className="font-semibold text-brand">
                     {formatSmartDcaTokens({
                       value: buy.boughtTokens,
-                      token: plan.pair.assetToken,
+                      token: assetToken,
                     })}
                   </b>
                 </span>
@@ -86,16 +132,20 @@ export const BuyBricks: React.FC<BuyBricksProps> = ({ plan, variant = 'compact',
                   <b className="font-semibold text-primary">
                     {formatSmartDcaTokens({
                       value: buy.priceTokens,
-                      token: plan.pair.stableToken,
+                      token: stableToken,
                       isStable: true,
                     })}
                   </b>
                 </span>
               </>
             ) : (
-              <span className="text-secondary">
-                {isRunning ? t('smartDca.bricks.running') : t('smartDca.bricks.scheduled')}
-              </span>
+              <EstimatedBuyRows
+                status={getStatus()}
+                spendTokens={isRunning ? plan.nextBuyTokens : estimate?.spendTokens}
+                boughtTokens={isRunning ? runningBoughtTokens : estimate?.boughtTokens}
+                stableToken={stableToken}
+                assetToken={assetToken}
+              />
             )}
           </div>
         );
