@@ -3,6 +3,9 @@ import { NULL_ADDRESS } from 'constants/address';
 import { useAccountAddress } from 'libs/wallet';
 import type { Token } from 'types';
 import { convertMantissaToTokens } from 'utilities';
+import { generatePseudoRandomRefetchInterval } from 'utilities/generatePseudoRandomRefetchInterval';
+
+const refetchInterval = generatePseudoRandomRefetchInterval();
 
 export const useWalletBalance = ({ token }: { token: Token }) => {
   const { accountAddress } = useAccountAddress();
@@ -12,7 +15,7 @@ export const useWalletBalance = ({ token }: { token: Token }) => {
       accountAddress: accountAddress || NULL_ADDRESS,
       token,
     },
-    { enabled: !!accountAddress },
+    { enabled: !!accountAddress, refetchInterval },
   );
 
   return data?.balanceMantissa
