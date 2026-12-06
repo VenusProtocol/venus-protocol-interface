@@ -2216,6 +2216,9 @@
       "total": "合計",
       "waiting": "投資待ち"
     },
+    "switchChain": {
+      "description": "Smart DCA を使うには、ウォレットを {{chainName}} に切り替えてください。"
+    },
     "terms": {
       "betweenBuys": "購入の合間",
       "executionFee": "実行手数料",

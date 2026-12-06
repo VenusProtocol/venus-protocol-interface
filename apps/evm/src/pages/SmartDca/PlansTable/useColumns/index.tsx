@@ -4,6 +4,7 @@ import { Icon, type TableColumn, TokenIconWithSymbol } from 'components';
 import { PLACEHOLDER_KEY } from 'constants/placeholders';
 import { ApyPill } from 'containers/SmartDca/ApyPill';
 import { EarnedValue } from 'containers/SmartDca/EarnedValue';
+import { useIsWrongChain } from 'containers/SmartDca/useIsWrongChain';
 import { useTranslation } from 'libs/translations';
 import {
   type SmartDcaAssetGroup,
@@ -26,6 +27,7 @@ export interface UseColumnsInput {
 
 export const useColumns = ({ isPaused, openAssetKeys, onToggle, onAddPlan }: UseColumnsInput) => {
   const { t } = useTranslation();
+  const isWrongChain = useIsWrongChain();
 
   const columns: TableColumn<SmartDcaAssetGroup>[] = [
     {
@@ -152,7 +154,7 @@ export const useColumns = ({ isPaused, openAssetKeys, onToggle, onAddPlan }: Use
             <TertiaryButton
               size="sm"
               className="min-w-30"
-              disabled={isPaused}
+              disabled={isPaused || isWrongChain}
               onClick={() => onAddPlan(group)}
             >
               {t('smartDca.plan.addPlan')}

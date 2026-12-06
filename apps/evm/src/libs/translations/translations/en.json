@@ -2222,6 +2222,9 @@
       "total": "Total",
       "waiting": "Waiting to invest"
     },
+    "switchChain": {
+      "description": "Switch your wallet to {{chainName}} to use Smart DCA."
+    },
     "terms": {
       "betweenBuys": "Between buys",
       "executionFee": "Execution fee",

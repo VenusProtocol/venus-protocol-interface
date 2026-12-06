@@ -1,3 +1,4 @@
+import { chains } from '@venusprotocol/chains';
 import { Spinner } from '@venusprotocol/ui';
 import BigNumber from 'bignumber.js';
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -7,8 +8,9 @@ import { useGetSmartDcaPairs, useGetSmartDcaPlans } from 'clients/api';
 import { ErrorState } from 'components';
 import { ManageDcaPlanModal } from 'containers/ManageDcaPlanModal';
 import { NewDcaPlanModal, type NewDcaPlanModalValues } from 'containers/NewDcaPlanModal';
+import { SwitchChainNotice } from 'containers/SwitchChainNotice';
 import { useTranslation } from 'libs/translations';
-import { useAccountAddress, useAuthModal } from 'libs/wallet';
+import { useAccountAddress, useAuthModal, useChainId } from 'libs/wallet';
 import {
   type SmartDcaAssetGroup,
   type SmartDcaPairGroup,
@@ -29,6 +31,7 @@ const GROUP_EXPAND_DURATION_MS = 300;
 const SmartDca: React.FC = () => {
   const { t } = useTranslation();
   const { accountAddress } = useAccountAddress();
+  const { chainId } = useChainId();
   const { openAuthModal } = useAuthModal();
   const pairsQuery = useGetSmartDcaPairs();
   const plansQuery = useGetSmartDcaPlans({ accountAddress });
@@ -154,6 +157,10 @@ const SmartDca: React.FC = () => {
   return (
     <div className="space-y-5 sm:space-y-12">
       <PageHero />
+
+      <SwitchChainNotice
+        title={t('smartDca.switchChain.description', { chainName: chains[chainId].name })}
+      />
 
       {isPlansLoading && <Spinner />}
 

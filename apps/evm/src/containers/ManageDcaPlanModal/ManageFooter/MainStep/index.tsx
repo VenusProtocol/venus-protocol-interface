@@ -2,6 +2,7 @@ import { Button } from '@venusprotocol/ui';
 
 import { SMART_DCA_SETTLEMENT_ESTIMATE_MS } from 'constants/smartDca';
 import { PausedNotice } from 'containers/SmartDca/PausedNotice';
+import { useIsWrongChain } from 'containers/SmartDca/useIsWrongChain';
 import { useTranslation } from 'libs/translations';
 import type { SmartDcaPlan } from 'types';
 import { formatSmartDcaDate, formatSmartDcaTokens, getSmartDcaPlanActions } from 'utilities';
@@ -25,7 +26,8 @@ export const MainStep: React.FC<MainStepProps> = ({
   onWithdraw,
 }) => {
   const { t } = useTranslation();
-  const actions = getSmartDcaPlanActions({ plan, isPaused });
+  const isWrongChain = useIsWrongChain();
+  const actions = getSmartDcaPlanActions({ plan, isPaused: isPaused || isWrongChain });
   const settlementDate =
     plan.nextBuyDate && new Date(plan.nextBuyDate.getTime() + SMART_DCA_SETTLEMENT_ESTIMATE_MS);
   const lockedTooltip =

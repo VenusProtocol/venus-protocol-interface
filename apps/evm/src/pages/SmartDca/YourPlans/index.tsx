@@ -1,5 +1,6 @@
 import { Button } from '@venusprotocol/ui';
 
+import { useIsWrongChain } from 'containers/SmartDca/useIsWrongChain';
 import { useTranslation } from 'libs/translations';
 import type { SmartDcaPair, SmartDcaPlansSummary } from 'types';
 import type { SmartDcaAssetGroup } from 'utilities';
@@ -30,6 +31,7 @@ export const YourPlans: React.FC<YourPlansProps> = ({
   ...tableProps
 }) => {
   const { t } = useTranslation();
+  const isWrongChain = useIsWrongChain();
   const userPairIds = new Set(
     groups.flatMap(group =>
       group.plans.filter(plan => plan.status === 'active').map(plan => plan.pair.pairId),
@@ -52,7 +54,7 @@ export const YourPlans: React.FC<YourPlansProps> = ({
             nextBuyTotalCents={summary.nextBuyTotalCents}
           />
 
-          <Button className="max-sm:w-full" disabled={isPaused} onClick={onNewPlan}>
+          <Button className="max-sm:w-full" disabled={isPaused || isWrongChain} onClick={onNewPlan}>
             {t('smartDca.plans.newPlan')}
           </Button>
         </div>

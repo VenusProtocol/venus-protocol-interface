@@ -2216,6 +2216,9 @@
       "total": "รวม",
       "waiting": "รอลงทุน"
     },
+    "switchChain": {
+      "description": "สลับวอลเล็ตของคุณไปที่ {{chainName}} เพื่อใช้ Smart DCA"
+    },
     "terms": {
       "betweenBuys": "ระหว่างการซื้อ",
       "executionFee": "ค่าธรรมเนียมดำเนินการ",

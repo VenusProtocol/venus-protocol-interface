@@ -2,6 +2,7 @@ import type BigNumber from 'bignumber.js';
 
 import { useApproveToken, useGetAllowance } from 'clients/api';
 import { NULL_ADDRESS } from 'constants/address';
+import { useIsWrongChain } from 'containers/SmartDca/useIsWrongChain';
 import { useGetContractAddress } from 'hooks/useGetContractAddress';
 import { useTranslation } from 'libs/translations';
 import { useAccountAddress } from 'libs/wallet';
@@ -28,6 +29,7 @@ export const useSmartDcaTransactionCta = ({
   onSubmit,
 }: UseSmartDcaTransactionCtaInput) => {
   const { t } = useTranslation();
+  const isWrongChain = useIsWrongChain();
   const { accountAddress } = useAccountAddress();
   const { address: smartDcaAddress } = useGetContractAddress({ name: 'SmartDca' });
   const { mutate: approveToken, isPending: isApproving } = useApproveToken({
@@ -103,7 +105,8 @@ export const useSmartDcaTransactionCta = ({
   return {
     label: getLabel(),
     isLoading: isApproving || isSubmitting,
-    isDisabled: isPaused || !isValid || isApproving || isSubmitting || isAllowanceLoading,
+    isDisabled:
+      isPaused || isWrongChain || !isValid || isApproving || isSubmitting || isAllowanceLoading,
     onClick: handleClick,
   };
 };

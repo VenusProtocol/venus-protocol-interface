@@ -2216,6 +2216,9 @@
       "total": "Tổng",
       "waiting": "Đang chờ đầu tư"
     },
+    "switchChain": {
+      "description": "Hãy chuyển ví của bạn sang {{chainName}} để dùng Smart DCA."
+    },
     "terms": {
       "betweenBuys": "Giữa các lần mua",
       "executionFee": "Phí thực thi",

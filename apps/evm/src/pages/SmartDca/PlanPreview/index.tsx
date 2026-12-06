@@ -8,6 +8,7 @@ import { MonthsField } from 'containers/SmartDca/MonthsField';
 import { PausedNotice } from 'containers/SmartDca/PausedNotice';
 import { PlanProjection } from 'containers/SmartDca/PlanProjection';
 import { ScheduleLine } from 'containers/SmartDca/ScheduleLine';
+import { useIsWrongChain } from 'containers/SmartDca/useIsWrongChain';
 import { useSmartDcaPlanForm } from 'containers/SmartDca/useSmartDcaPlanForm';
 import { useTranslation } from 'libs/translations';
 import { useAccountAddress, useAuthModal } from 'libs/wallet';
@@ -31,6 +32,7 @@ export interface PlanPreviewProps {
 }
 
 export const PlanPreview: React.FC<PlanPreviewProps> = ({ pairs, config, onStart }) => {
+  const isWrongChain = useIsWrongChain();
   const { t } = useTranslation();
   const { accountAddress } = useAccountAddress();
   const { openAuthModal } = useAuthModal();
@@ -102,7 +104,7 @@ export const PlanPreview: React.FC<PlanPreviewProps> = ({ pairs, config, onStart
     cta = (
       <Button
         className="w-full"
-        disabled={!form.isValid}
+        disabled={!form.isValid || isWrongChain}
         onClick={() => onStart({ pairId: pair.pairId, amount, months })}
       >
         {form.isValid ? t('smartDca.preview.startThisPlan') : t('smartDca.cta.enterValidAmount')}

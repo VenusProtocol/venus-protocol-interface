@@ -6,6 +6,7 @@ import { useTopUpSmartDcaPlan } from 'clients/api';
 import { PLACEHOLDER_KEY } from 'constants/placeholders';
 import { SMART_DCA_AMOUNT_DECIMAL_PLACES } from 'constants/smartDca';
 import { AmountField } from 'containers/SmartDca/AmountField';
+import { useIsWrongChain } from 'containers/SmartDca/useIsWrongChain';
 import { useSmartDcaTransactionCta } from 'containers/SmartDca/useSmartDcaTransactionCta';
 import { useWalletBalance } from 'containers/SmartDca/useWalletBalance';
 import { handleError } from 'libs/errors';
@@ -29,6 +30,7 @@ export interface TopUpPanelProps {
 
 export const TopUpPanel: React.FC<TopUpPanelProps> = ({ plan, isPaused, onBack, onDone }) => {
   const { t } = useTranslation();
+  const isWrongChain = useIsWrongChain();
   const [amount, setAmount] = useState('');
   const { pair } = plan;
   const balanceTokens = useWalletBalance({ token: pair.stableToken });
@@ -38,7 +40,7 @@ export const TopUpPanel: React.FC<TopUpPanelProps> = ({ plan, isPaused, onBack, 
   const amountTokens = new BigNumber(amount || 0);
   const minAmountTokens = pair.minAmountPerBuyTokens.multipliedBy(plan.buysLeft);
   const errorType = getSmartDcaAmountError({ amountTokens, minAmountTokens, balanceTokens });
-  const { canTopUp } = getSmartDcaPlanActions({ plan, isPaused });
+  const { canTopUp } = getSmartDcaPlanActions({ plan, isPaused: isPaused || isWrongChain });
   const isValid = canTopUp && amountTokens.isGreaterThan(0) && !errorType;
   const nextWaitingTokens = plan.waitingTokens.plus(isValid ? amountTokens : 0);
 

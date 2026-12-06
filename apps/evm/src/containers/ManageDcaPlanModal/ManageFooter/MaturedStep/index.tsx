@@ -3,6 +3,7 @@ import { useState } from 'react';
 
 import { type ClaimSmartDcaPlanInput, useClaimSmartDcaPlan } from 'clients/api';
 import { PausedNotice } from 'containers/SmartDca/PausedNotice';
+import { useIsWrongChain } from 'containers/SmartDca/useIsWrongChain';
 import { handleError } from 'libs/errors';
 import { useTranslation } from 'libs/translations';
 import type { SmartDcaPlan } from 'types';
@@ -18,11 +19,12 @@ export interface MaturedStepProps {
 
 export const MaturedStep: React.FC<MaturedStepProps> = ({ plan, isPaused, onClaimed }) => {
   const { t } = useTranslation();
+  const isWrongChain = useIsWrongChain();
   const [destination, setDestination] = useState<ClaimSmartDcaPlanInput['destination']>();
   const { mutate: claim, isPending } = useClaimSmartDcaPlan({
     onError: error => handleError({ error }),
   });
-  const actions = getSmartDcaPlanActions({ plan, isPaused });
+  const actions = getSmartDcaPlanActions({ plan, isPaused: isPaused || isWrongChain });
   const holdingText = formatSmartDcaTokens({
     value: plan.holdingTokens,
     token: plan.pair.assetToken,

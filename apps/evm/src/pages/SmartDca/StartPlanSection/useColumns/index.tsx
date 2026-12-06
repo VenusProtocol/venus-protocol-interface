@@ -2,6 +2,7 @@ import { TertiaryButton, cn } from '@venusprotocol/ui';
 
 import { Icon, type TableColumn, TokenIconWithSymbol } from 'components';
 import { PLACEHOLDER_KEY } from 'constants/placeholders';
+import { useIsWrongChain } from 'containers/SmartDca/useIsWrongChain';
 import { useTranslation } from 'libs/translations';
 import {
   type SmartDcaPairGroup,
@@ -25,6 +26,7 @@ export const useColumns = ({
   onStartPlan,
 }: UseColumnsInput) => {
   const { t } = useTranslation();
+  const isWrongChain = useIsWrongChain();
 
   const columns: TableColumn<SmartDcaPairGroup>[] = [
     {
@@ -104,7 +106,7 @@ export const useColumns = ({
         <TertiaryButton
           size="sm"
           className="min-w-30 max-md:w-full"
-          disabled={isPaused}
+          disabled={isPaused || isWrongChain}
           onClick={() => onStartPlan(group)}
         >
           {t('smartDca.pairs.startPlan')}

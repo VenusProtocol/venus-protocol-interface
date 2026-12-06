@@ -2216,6 +2216,9 @@
       "total": "总计",
       "waiting": "待投资金额"
     },
+    "switchChain": {
+      "description": "请将钱包切换到 {{chainName}} 以使用 Smart DCA。"
+    },
     "terms": {
       "betweenBuys": "两次买入之间",
       "executionFee": "执行费",

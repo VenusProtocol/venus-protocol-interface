@@ -2222,6 +2222,9 @@
       "total": "Toplam",
       "waiting": "Yatırım bekleyen"
     },
+    "switchChain": {
+      "description": "Smart DCA'yı kullanmak için cüzdanınızı {{chainName}} ağına geçirin."
+    },
     "terms": {
       "betweenBuys": "Alımlar arasında",
       "executionFee": "İşlem ücreti",
