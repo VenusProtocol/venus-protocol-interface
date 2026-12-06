@@ -97,6 +97,47 @@ describe('SmartDca page', () => {
     expect(document.body.textContent).not.toContain(`each month · ${settledTime}`);
   });
 
+  it('says a buy is in progress only while one of the user pairs is locked', async () => {
+    const { pairsData, plansData } = await getSmartDcaMockData();
+    const [activePlan] = plansData.plans;
+    const userPair = { ...activePlan.pair, isLocked: false };
+    const otherPairs = pairsData.pairs
+      .filter(pair => pair.pairId !== userPair.pairId)
+      .map(pair => ({ ...pair, isLocked: true }));
+
+    (useGetSmartDcaPairs as Mock).mockImplementation(() => ({
+      data: { ...pairsData, pairs: [userPair, ...otherPairs] },
+      isLoading: false,
+    }));
+    (useGetSmartDcaPlans as Mock).mockImplementation(() => ({
+      data: {
+        ...plansData,
+        plans: [{ ...activePlan, status: 'active' as const, pair: userPair }],
+      },
+      isLoading: false,
+    }));
+
+    const { rerender } = renderComponent(<SmartDca />, { accountAddress: fakeAccountAddress });
+
+    expect(screen.queryByText(/buy in progress/)).not.toBeInTheDocument();
+
+    const lockedUserPair = { ...userPair, isLocked: true };
+    (useGetSmartDcaPairs as Mock).mockImplementation(() => ({
+      data: { ...pairsData, pairs: [lockedUserPair, ...otherPairs] },
+      isLoading: false,
+    }));
+    (useGetSmartDcaPlans as Mock).mockImplementation(() => ({
+      data: {
+        ...plansData,
+        plans: [{ ...activePlan, status: 'active' as const, pair: lockedUserPair }],
+      },
+      isLoading: false,
+    }));
+    rerender(<SmartDca />);
+
+    expect(screen.getAllByText(/buy in progress/).length).toBeGreaterThan(0);
+  });
+
   it('asks a disconnected user to connect before starting a plan', () => {
     const openAuthModalMock = vi.fn();
 

@@ -26,7 +26,12 @@ export const YourPlans: React.FC<YourPlansProps> = ({
   ...tableProps
 }) => {
   const { t } = useTranslation();
-  const lockedPair = pairs.find(pair => pair.isLocked);
+  const userPairIds = new Set(
+    groups.flatMap(group =>
+      group.plans.filter(plan => plan.status === 'active').map(plan => plan.pair.pairId),
+    ),
+  );
+  const lockedPair = pairs.find(pair => pair.isLocked && userPairIds.has(pair.pairId));
 
   return (
     <section aria-labelledby="smart-dca-plans-heading" className="flex flex-col gap-6">
