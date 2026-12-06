@@ -56,10 +56,10 @@ export const StartPlanSection: React.FC<StartPlanSectionProps> = ({
       {groups.length > 0 ? (
         <Card
           variant="glass"
-          className="p-0 max-md:border-0 max-md:bg-transparent max-md:p-0 max-md:shadow-none max-md:before:hidden"
+          className="p-0 max-xl:border-0 max-xl:bg-transparent max-xl:p-0 max-xl:shadow-none max-xl:before:hidden"
         >
           <Table
-            breakpoint="md"
+            breakpoint="xl"
             columns={columns}
             columnWidths={COLUMN_WIDTHS}
             data={groups}
