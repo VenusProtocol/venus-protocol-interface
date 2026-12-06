@@ -140,7 +140,7 @@ export const PlanChart: React.FC<PlanChartProps> = ({
 
       <div className="mt-3 flex justify-between text-xs text-secondary">
         <span>{formatSmartDcaDate(dates[0], 'shortDate')}</span>
-        <span>{formatSmartDcaDate(midDate, 'shortDate')}</span>
+        {columnCount > 2 && <span>{formatSmartDcaDate(midDate, 'shortDate')}</span>}
         <span>{formatSmartDcaDate(lastDate, 'fullDate')}</span>
       </div>
     </div>
