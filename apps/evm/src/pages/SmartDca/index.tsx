@@ -11,6 +11,7 @@ import { NewDcaPlanModal, type NewDcaPlanModalValues } from 'containers/NewDcaPl
 import { SwitchChainNotice } from 'containers/SwitchChainNotice';
 import { useTranslation } from 'libs/translations';
 import { useAccountAddress, useAuthModal, useChainId } from 'libs/wallet';
+import type { SmartDcaPair } from 'types';
 import {
   type SmartDcaAssetGroup,
   type SmartDcaPairGroup,
@@ -129,8 +130,8 @@ const SmartDca: React.FC = () => {
   const handleShowPlans = (group: SmartDcaPairGroup) =>
     showAsset(group.assetToken.address.toLowerCase());
 
-  const handleStartPlan = (assetAddress: string) => {
-    const pair = pairs.find(item => item.assetToken.address === assetAddress);
+  const handleStartPlan = (assetAddress: string, selectedPair?: SmartDcaPair) => {
+    const pair = selectedPair ?? pairs.find(item => item.assetToken.address === assetAddress);
 
     if (!accountAddress) {
       openAuthModal({});
@@ -200,7 +201,7 @@ const SmartDca: React.FC = () => {
         isPaused={isPaused}
         getActivePlanCount={getActivePlanCount}
         onShowPlans={handleShowPlans}
-        onStartPlan={group => handleStartPlan(group.assetToken.address)}
+        onStartPlan={(group, pair) => handleStartPlan(group.assetToken.address, pair)}
       />
 
       {!!newPlanValues && (

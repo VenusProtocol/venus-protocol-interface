@@ -1,22 +1,21 @@
 import { TertiaryButton, cn } from '@venusprotocol/ui';
 
-import { Icon, type TableColumn, TokenIconWithSymbol } from 'components';
+import { Icon, type TableColumn, TokenIcon, TokenIconWithSymbol } from 'components';
 import { PLACEHOLDER_KEY } from 'constants/placeholders';
 import { useIsWrongChain } from 'containers/SmartDca/useIsWrongChain';
 import { useTranslation } from 'libs/translations';
+import type { SmartDcaPair } from 'types';
 import {
   type SmartDcaPairGroup,
   formatPercentageToReadableValue,
   formatSmartDcaCents,
 } from 'utilities';
 
-import { StableIcons } from '../../PlansTable/StableIcons';
-
 export interface UseColumnsInput {
   isPaused: boolean;
   getActivePlanCount: (group: SmartDcaPairGroup) => number;
   onShowPlans: (group: SmartDcaPairGroup) => void;
-  onStartPlan: (group: SmartDcaPairGroup) => void;
+  onStartPlan: (group: SmartDcaPairGroup, pair?: SmartDcaPair) => void;
 }
 
 export const useColumns = ({
@@ -68,10 +67,21 @@ export const useColumns = ({
       label: t('smartDca.columns.payWith'),
       selectOptionLabel: t('smartDca.columns.payWith'),
       renderCell: group => (
-        <StableIcons
-          className="[&_img]:size-5"
-          tokens={group.pairs.map(pair => pair.stableToken)}
-        />
+        <div className="flex items-center gap-1">
+          {group.pairs.map(pair => (
+            <button
+              key={pair.pairId}
+              type="button"
+              aria-label={pair.stableToken.symbol}
+              title={pair.stableToken.symbol}
+              className="flex cursor-pointer rounded-full transition-opacity hover:opacity-80 disabled:cursor-not-allowed disabled:opacity-50"
+              disabled={isPaused || isWrongChain}
+              onClick={() => onStartPlan(group, pair)}
+            >
+              <TokenIcon token={pair.stableToken} className="size-5" />
+            </button>
+          ))}
+        </div>
       ),
     },
     {

@@ -6,7 +6,7 @@ import { useGetSmartDcaPairs, useGetSmartDcaPlans } from 'clients/api';
 import { useAuthModal } from 'libs/wallet';
 import { getSmartDcaMockData } from 'testUtils/getSmartDcaMockData';
 import { renderComponent } from 'testUtils/render';
-import { formatSmartDcaDate } from 'utilities';
+import { formatSmartDcaDate, groupSmartDcaPairsByAsset } from 'utilities';
 
 import SmartDca from '..';
 
@@ -168,6 +168,19 @@ describe('SmartDca page', () => {
     renderComponent(<SmartDca />, { accountAddress: fakeAccountAddress });
 
     expect(screen.getAllByText(/1 - 10 out of 12/).length).toBeGreaterThan(0);
+  });
+
+  it('opens a new plan paying with the clicked stablecoin', async () => {
+    const { pairsData } = await getSmartDcaMockData();
+    const [firstGroup] = groupSmartDcaPairsByAsset(pairsData.pairs.filter(pair => pair.isEnabled));
+    const pair = firstGroup.pairs[firstGroup.pairs.length - 1];
+
+    renderComponent(<SmartDca />, { accountAddress: fakeAccountAddress });
+    fireEvent.click(screen.getAllByRole('button', { name: pair.stableToken.symbol })[0]);
+
+    await waitFor(() =>
+      expect(document.body.textContent).toContain(`APYs (${pair.stableToken.symbol} `),
+    );
   });
 
   it('asks a disconnected user to connect before starting a plan', () => {

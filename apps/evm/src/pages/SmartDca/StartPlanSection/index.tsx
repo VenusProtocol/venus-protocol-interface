@@ -13,7 +13,7 @@ export interface StartPlanSectionProps {
   isPaused: boolean;
   getActivePlanCount: (group: SmartDcaPairGroup) => number;
   onShowPlans: (group: SmartDcaPairGroup) => void;
-  onStartPlan: (group: SmartDcaPairGroup) => void;
+  onStartPlan: (group: SmartDcaPairGroup, pair?: SmartDcaPair) => void;
 }
 
 export const StartPlanSection: React.FC<StartPlanSectionProps> = ({
