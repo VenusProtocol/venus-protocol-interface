@@ -1,6 +1,9 @@
+import { fireEvent, screen, waitFor } from '@testing-library/react';
 import BigNumber from 'bignumber.js';
+import type { Mock } from 'vitest';
 
 import fakeAccountAddress from '__mocks__/models/address';
+import { getBalanceOf } from 'clients/api';
 import { getSmartDcaMockData } from 'testUtils/getSmartDcaMockData';
 import { renderComponent } from 'testUtils/render';
 
@@ -44,5 +47,33 @@ describe('NewDcaPlanModal', () => {
     );
 
     expect(handleClose).toHaveBeenCalled();
+  });
+
+  it('keeps the deposit to two decimals, also when Max fills the balance', async () => {
+    const { pairsData } = await getSmartDcaMockData();
+    const [pair] = pairsData.pairs;
+    (getBalanceOf as Mock).mockImplementation(async () => ({
+      balanceMantissa: new BigNumber('10235493.973957').shiftedBy(pair.stableToken.decimals),
+    }));
+
+    renderComponent(
+      <NewDcaPlanModal
+        isOpen
+        pairs={pairsData.pairs}
+        config={config}
+        initialValues={{ pairId: pair.pairId }}
+        handleClose={vi.fn()}
+      />,
+      { accountAddress: fakeAccountAddress },
+    );
+    const input = document.querySelector('#smart-dca-new-amount') as HTMLInputElement;
+
+    fireEvent.change(input, { target: { value: '20.125' } });
+    expect(input.value).toBe('20.12');
+
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Max' })).toBeEnabled());
+    fireEvent.click(screen.getByRole('button', { name: 'Max' }));
+
+    await waitFor(() => expect(input.value).toBe('10235493.97'));
   });
 });

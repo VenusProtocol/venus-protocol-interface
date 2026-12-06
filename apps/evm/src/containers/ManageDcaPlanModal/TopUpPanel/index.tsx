@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 
 import { useTopUpSmartDcaPlan } from 'clients/api';
 import { PLACEHOLDER_KEY } from 'constants/placeholders';
+import { SMART_DCA_AMOUNT_DECIMAL_PLACES } from 'constants/smartDca';
 import { AmountField } from 'containers/SmartDca/AmountField';
 import { useSmartDcaTransactionCta } from 'containers/SmartDca/useSmartDcaTransactionCta';
 import { useWalletBalance } from 'containers/SmartDca/useWalletBalance';
@@ -132,7 +133,14 @@ export const TopUpPanel: React.FC<TopUpPanelProps> = ({ plan, isPaused, onBack, 
         })}
         error={errorType && errors[errorType]}
         balanceTokens={balanceTokens}
-        onMaxClick={() => balanceTokens && setAmount(balanceTokens.toFixed())}
+        onMaxClick={() =>
+          balanceTokens &&
+          setAmount(
+            balanceTokens
+              .decimalPlaces(SMART_DCA_AMOUNT_DECIMAL_PLACES, BigNumber.ROUND_DOWN)
+              .toFixed(),
+          )
+        }
       />
 
       <dl className="flex flex-col gap-2 text-sm">

@@ -2,6 +2,7 @@ import { cn } from '@venusprotocol/ui';
 import type BigNumber from 'bignumber.js';
 
 import { Select, type SelectOption, TextField, TokenIcon } from 'components';
+import { SMART_DCA_AMOUNT_DECIMAL_PLACES } from 'constants/smartDca';
 import { useTranslation } from 'libs/translations';
 import type { SmartDcaPair } from 'types';
 import {
@@ -79,7 +80,7 @@ export const AmountField: React.FC<AmountFieldProps> = ({
       hasError={hasError}
       inputClassName="text-xl"
       onChange={event =>
-        onChange(sanitizeSmartDcaAmount(event.currentTarget.value, pair.stableToken.decimals))
+        onChange(sanitizeSmartDcaAmount(event.currentTarget.value, SMART_DCA_AMOUNT_DECIMAL_PLACES))
       }
       topRightAdornment={
         balanceTokens ? (

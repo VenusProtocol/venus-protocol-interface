@@ -1,9 +1,10 @@
 import { Button } from '@venusprotocol/ui';
+import BigNumber from 'bignumber.js';
 import { useState } from 'react';
 
 import { useCreateSmartDcaPlan } from 'clients/api';
 import { Modal } from 'components';
-import { SMART_DCA_DEFAULT_MONTHS } from 'constants/smartDca';
+import { SMART_DCA_AMOUNT_DECIMAL_PLACES, SMART_DCA_DEFAULT_MONTHS } from 'constants/smartDca';
 import { AmountField } from 'containers/SmartDca/AmountField';
 import { DialogTitle } from 'containers/SmartDca/DialogTitle';
 import { MonthsField } from 'containers/SmartDca/MonthsField';
@@ -134,7 +135,14 @@ export const NewPlanDialog: React.FC<NewPlanDialogProps> = ({
             hint={form.amountHint}
             error={form.amountError}
             balanceTokens={balanceTokens}
-            onMaxClick={() => balanceTokens && setAmount(balanceTokens.toFixed())}
+            onMaxClick={() =>
+              balanceTokens &&
+              setAmount(
+                balanceTokens
+                  .decimalPlaces(SMART_DCA_AMOUNT_DECIMAL_PLACES, BigNumber.ROUND_DOWN)
+                  .toFixed(),
+              )
+            }
             disabled={isDone}
           />
 
