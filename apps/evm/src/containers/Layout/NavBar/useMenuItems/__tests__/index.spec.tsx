@@ -93,12 +93,19 @@ describe('useMenuItems', () => {
     ]);
   });
 
-  it('places Flux as an external link right before Others', () => {
+  it('lists Flux as an external link in Others, right after Trade', () => {
+    (useIsFeatureEnabled as Mock).mockImplementation(
+      ({ name }) => name === 'liquidityHub' || name === 'trade',
+    );
     const { result } = renderHook(() => useMenuItems());
-    const labels = result.current.map(item => item.label);
-    const flux = result.current.find(item => item.label === en.layout.menu.flux.label);
+    const othersMenu = findSubMenu(result.current, en.layout.menu.others.label);
+    const othersLabels = othersMenu.items.map(item => item.label);
 
-    expect(labels.slice(-2)).toEqual([en.layout.menu.flux.label, en.layout.menu.others.label]);
-    expect(flux).toMatchObject({ href: VENUS_FLUX_URL });
+    expect(result.current.map(item => item.label)).not.toContain(en.layout.menu.flux.label);
+    expect(othersLabels.slice(-2)).toEqual([
+      en.layout.menu.others.trade.label,
+      en.layout.menu.flux.label,
+    ]);
+    expect(othersMenu.items.at(-1)).toMatchObject({ href: VENUS_FLUX_URL });
   });
 });

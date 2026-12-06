@@ -177,16 +177,16 @@ export const useMenuItems = () => {
     });
   }
 
-  menu.push(
-    {
-      href: VENUS_FLUX_URL,
-      label: t('layout.menu.flux.label'),
-    },
-    {
-      label: t('layout.menu.others.label'),
-      items: othersSubMenuItems,
-    },
-  );
+  othersSubMenuItems.push({
+    href: VENUS_FLUX_URL,
+    iconName: 'externalLink',
+    label: t('layout.menu.flux.label'),
+  });
+
+  menu.push({
+    label: t('layout.menu.others.label'),
+    items: othersSubMenuItems,
+  });
 
   return menu;
 };
