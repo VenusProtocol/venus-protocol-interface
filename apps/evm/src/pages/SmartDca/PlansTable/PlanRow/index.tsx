@@ -31,7 +31,7 @@ export const PlanRow: React.FC<PlanRowProps> = ({ plan, isPaused, onManage }) =>
   const { pair } = plan;
   const isMatured = plan.status === 'matured';
   const { isNotInThisBuy } = getSmartDcaPlanActions({ plan, isPaused });
-  const scheduleDate = plan.nextBuyDate ?? plan.lastBuyDate ?? pair.nextBuyDate;
+  const scheduleDate = plan.nextBuyDate ?? pair.nextBuyDate;
 
   const nextBuyState = getSmartDcaNextBuyState({
     isPaused,

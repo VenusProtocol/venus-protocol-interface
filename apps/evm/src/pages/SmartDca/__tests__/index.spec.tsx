@@ -6,6 +6,7 @@ import { useGetSmartDcaPairs, useGetSmartDcaPlans } from 'clients/api';
 import { useAuthModal } from 'libs/wallet';
 import { getSmartDcaMockData } from 'testUtils/getSmartDcaMockData';
 import { renderComponent } from 'testUtils/render';
+import { formatSmartDcaDate } from 'utilities';
 
 import SmartDca from '..';
 
@@ -67,6 +68,33 @@ describe('SmartDca page', () => {
     expect(screen.getByRole('heading', { name: 'Your plans' })).toBeInTheDocument();
     expect(screen.getByText('Total deposited')).toBeInTheDocument();
     expect(screen.getAllByRole('button', { name: 'Add plan' }).length).toBeGreaterThan(0);
+  });
+
+  it('shows the buy time, not the settlement time, for a completed plan', async () => {
+    const { plansData } = await getSmartDcaMockData();
+    const [firstPlan] = plansData.plans;
+    const buyDate = new Date('2026-12-15T16:00:00Z');
+    const settledDate = new Date('2026-12-15T21:15:26Z');
+    const completedPlan = {
+      ...firstPlan,
+      status: 'matured' as const,
+      nextBuyDate: undefined,
+      lastBuyDate: settledDate,
+      pair: { ...firstPlan.pair, nextBuyDate: buyDate },
+    };
+
+    (useGetSmartDcaPlans as Mock).mockImplementation(() => ({
+      data: { ...plansData, plans: [completedPlan] },
+      isLoading: false,
+    }));
+
+    renderComponent(<SmartDca />, { accountAddress: fakeAccountAddress });
+
+    const buyTime = formatSmartDcaDate(buyDate, 'time');
+    const settledTime = formatSmartDcaDate(settledDate, 'time');
+
+    expect(document.body.textContent).toContain(`each month · ${buyTime}`);
+    expect(document.body.textContent).not.toContain(`each month · ${settledTime}`);
   });
 
   it('asks a disconnected user to connect before starting a plan', () => {
