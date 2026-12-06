@@ -171,10 +171,11 @@ export const PlanProjection: React.FC<PlanProjectionProps> = ({
           valueClassName="text-success"
           value={
             projection
-              ? `+${formatSmartDcaTokens({
+              ? formatSmartDcaTokens({
                   value: projection.extraAssetTokens,
                   token: assetToken,
-                })}`
+                  sign: true,
+                })
               : PLACEHOLDER_KEY
           }
         />

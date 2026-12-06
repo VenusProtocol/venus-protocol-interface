@@ -33,4 +33,24 @@ describe('formatSmartDcaTokens', () => {
       }),
     ).toBe('10,000.00');
   });
+
+  it('signs earned amounts and shows tiny ones as below the smallest unit', () => {
+    expect(
+      formatSmartDcaTokens({ value: new BigNumber(1.5), token: usdt, isStable: true, sign: true }),
+    ).toBe('+1.50 USDT');
+    expect(
+      formatSmartDcaTokens({ value: new BigNumber(-1.5), token: usdt, isStable: true, sign: true }),
+    ).toBe('−1.50 USDT');
+    expect(
+      formatSmartDcaTokens({
+        value: new BigNumber(-0.000002),
+        token: usdt,
+        isStable: true,
+        sign: true,
+      }),
+    ).toBe('0.00 USDT');
+    expect(
+      formatSmartDcaTokens({ value: new BigNumber(0.0000001), token: btcb, sign: true }),
+    ).toBe('< 0.000001 BTCB');
+  });
 });

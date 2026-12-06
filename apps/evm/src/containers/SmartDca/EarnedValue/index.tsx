@@ -28,11 +28,12 @@ export const EarnedValue: React.FC<EarnedValueProps> = ({ totalCents, rows, clas
         <span key={row.token.address} className="flex items-center justify-between gap-3">
           <span className="inline-flex items-center gap-1.5 text-primary">
             <TokenIcon token={row.token} className="size-3.5" />
-            {`+${formatSmartDcaTokens({
+            {formatSmartDcaTokens({
               value: row.tokens,
               token: row.token,
               isStable: row.isStable,
-            })}`}
+              sign: true,
+            })}
           </span>
 
           <span className="text-secondary">{formatSmartDcaCents({ value: row.cents })}</span>
