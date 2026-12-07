@@ -11,4 +11,15 @@ describe('formatOrdinalDay', () => {
   ])('formats day %s', (day, expected) => {
     expect(formatOrdinalDay(new Date(2026, 0, day))).toBe(expected);
   });
+
+  it.each([
+    ['zh-Hans', '6日'],
+    ['zh-Hant', '6日'],
+    ['ja', '6日'],
+    ['tr', '6.'],
+    ['vi', '6'],
+    ['th', '6'],
+  ])('formats the day in %s', (locale, expected) => {
+    expect(formatOrdinalDay(new Date(2026, 0, 6), locale)).toBe(expected);
+  });
 });

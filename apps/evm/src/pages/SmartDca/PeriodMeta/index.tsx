@@ -19,7 +19,7 @@ export const PeriodMeta: React.FC<PeriodMetaProps> = ({
   nextBuyDate,
   nextBuyTotalCents,
 }) => {
-  const { t } = useTranslation();
+  const { t, language } = useTranslation();
 
   if (isPaused) {
     return <PausedNotice />;
@@ -30,7 +30,7 @@ export const PeriodMeta: React.FC<PeriodMetaProps> = ({
       <p role="status" className="flex flex-wrap items-center gap-3 text-sm text-secondary">
         <PeriodChip hasSpinner>
           {t('smartDca.period.buyInProgress', {
-            date: formatSmartDcaDate(runningBuyDate, 'shortDate'),
+            date: formatSmartDcaDate(runningBuyDate, 'shortDate', language.bcp47Tag),
           })}
         </PeriodChip>
         <span aria-hidden className="h-3.5 border-l border-default" />
@@ -49,7 +49,7 @@ export const PeriodMeta: React.FC<PeriodMetaProps> = ({
         <Icon name="countdown" className="size-3.5 text-brand" />
         {t('smartDca.period.nextBuy')}
         <b className="font-semibold text-primary">
-          {formatSmartDcaDate(nextBuyDate, 'weekdayDateTime')}
+          {formatSmartDcaDate(nextBuyDate, 'weekdayDateTime', language.bcp47Tag)}
         </b>
       </span>
 

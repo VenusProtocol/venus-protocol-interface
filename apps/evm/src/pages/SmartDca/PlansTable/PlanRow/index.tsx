@@ -27,7 +27,7 @@ export interface PlanRowProps {
 }
 
 export const PlanRow: React.FC<PlanRowProps> = ({ plan, isPaused, onManage }) => {
-  const { t } = useTranslation();
+  const { t, language } = useTranslation();
   const { pair } = plan;
   const isMatured = plan.status === 'matured';
   const { isNotInThisBuy } = getSmartDcaPlanActions({ plan, isPaused });
@@ -55,7 +55,9 @@ export const PlanRow: React.FC<PlanRowProps> = ({ plan, isPaused, onManage }) =>
       }),
     }),
     completed: plan.lastBuyDate
-      ? t('smartDca.nextBuy.lastBuy', { date: formatSmartDcaDate(plan.lastBuyDate, 'fullDate') })
+      ? t('smartDca.nextBuy.lastBuy', {
+          date: formatSmartDcaDate(plan.lastBuyDate, 'fullDate', language.bcp47Tag),
+        })
       : undefined,
     paused: t('smartDca.nextBuy.noBuysWhilePaused'),
   };
@@ -84,8 +86,8 @@ export const PlanRow: React.FC<PlanRowProps> = ({ plan, isPaused, onManage }) =>
         <span className="inline-flex items-start gap-1.5 text-xs text-secondary">
           <Icon name="countdown" className="mt-0.5 size-3 shrink-0 text-secondary" />
           {t('smartDca.plan.rule', {
-            day: formatOrdinalDay(scheduleDate),
-            time: formatSmartDcaDate(scheduleDate, 'time'),
+            day: formatOrdinalDay(scheduleDate, language.bcp47Tag),
+            time: formatSmartDcaDate(scheduleDate, 'time', language.bcp47Tag),
           })}
         </span>
       )}

@@ -29,7 +29,7 @@ export interface TopUpPanelProps {
 }
 
 export const TopUpPanel: React.FC<TopUpPanelProps> = ({ plan, isPaused, onBack, onDone }) => {
-  const { t } = useTranslation();
+  const { t, language } = useTranslation();
   const isWrongChain = useIsWrongChain();
   const [amount, setAmount] = useState('');
   const { pair } = plan;
@@ -94,7 +94,7 @@ export const TopUpPanel: React.FC<TopUpPanelProps> = ({ plan, isPaused, onBack, 
     {
       label: t('smartDca.topUp.nextBuy', {
         date: plan.nextBuyDate
-          ? formatSmartDcaDate(plan.nextBuyDate, 'shortDate')
+          ? formatSmartDcaDate(plan.nextBuyDate, 'shortDate', language.bcp47Tag)
           : PLACEHOLDER_KEY,
       }),
       value: t('smartDca.approximately', {

@@ -23,7 +23,7 @@ export const BuyBricks: React.FC<BuyBricksProps> = ({
   isPaused = false,
   className,
 }) => {
-  const { t } = useTranslation();
+  const { t, language } = useTranslation();
   const isDetailed = variant === 'detailed';
   const { stableToken, assetToken, stableApyPercentage, stablePriceCents, assetPriceCents } =
     plan.pair;
@@ -101,7 +101,7 @@ export const BuyBricks: React.FC<BuyBricksProps> = ({
           <div className="flex w-56 flex-col gap-1.5 text-sm">
             <span className="font-semibold text-primary">
               {t('smartDca.bricks.buyTitle', { index: index + 1 })}
-              {buy && ` · ${formatSmartDcaDate(buy.date, 'fullDate')}`}
+              {buy && ` · ${formatSmartDcaDate(buy.date, 'fullDate', language.bcp47Tag)}`}
             </span>
 
             {buy?.spentTokens ? (

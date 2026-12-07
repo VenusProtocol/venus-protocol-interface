@@ -10,7 +10,7 @@ export interface ScheduleLineProps {
 }
 
 export const ScheduleLine: React.FC<ScheduleLineProps> = ({ firstBuyDate, runningBuyDate }) => {
-  const { t } = useTranslation();
+  const { t, language } = useTranslation();
 
   return (
     <>
@@ -21,7 +21,7 @@ export const ScheduleLine: React.FC<ScheduleLineProps> = ({ firstBuyDate, runnin
         >
           <Icon name="countdown" className="size-3.5 text-brand" />
           <b className="font-semibold text-primary">
-            {formatSmartDcaDate(firstBuyDate, 'fullDateTime')}
+            {formatSmartDcaDate(firstBuyDate, 'fullDateTime', language.bcp47Tag)}
           </b>
         </span>
 
@@ -30,14 +30,16 @@ export const ScheduleLine: React.FC<ScheduleLineProps> = ({ firstBuyDate, runnin
         <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
           <Icon name="convert" className="size-3.5 text-brand" />
           {t('smartDca.form.every')}
-          <b className="font-semibold text-primary">{formatOrdinalDay(firstBuyDate)}</b>
+          <b className="font-semibold text-primary">
+            {formatOrdinalDay(firstBuyDate, language.bcp47Tag)}
+          </b>
         </span>
       </div>
 
       {!!runningBuyDate && (
         <PeriodChip hasSpinner>
           {t('smartDca.period.buyInProgress', {
-            date: formatSmartDcaDate(runningBuyDate, 'shortDate'),
+            date: formatSmartDcaDate(runningBuyDate, 'shortDate', language.bcp47Tag),
           })}
         </PeriodChip>
       )}

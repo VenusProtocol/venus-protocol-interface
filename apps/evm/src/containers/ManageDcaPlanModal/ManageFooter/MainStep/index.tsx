@@ -25,7 +25,7 @@ export const MainStep: React.FC<MainStepProps> = ({
   onTopUp,
   onWithdraw,
 }) => {
-  const { t } = useTranslation();
+  const { t, language } = useTranslation();
   const isWrongChain = useIsWrongChain();
   const actions = getSmartDcaPlanActions({ plan, isPaused: isPaused || isWrongChain });
   const settlementDate =
@@ -33,9 +33,9 @@ export const MainStep: React.FC<MainStepProps> = ({
   const lockedTooltip =
     actions.isInThisBuy && plan.nextBuyDate && settlementDate
       ? t('smartDca.manage.lockedTooltip', {
-          date: formatSmartDcaDate(plan.nextBuyDate, 'shortDate'),
-          settlementDate: formatSmartDcaDate(settlementDate, 'shortDate'),
-          time: formatSmartDcaDate(settlementDate, 'time'),
+          date: formatSmartDcaDate(plan.nextBuyDate, 'shortDate', language.bcp47Tag),
+          settlementDate: formatSmartDcaDate(settlementDate, 'shortDate', language.bcp47Tag),
+          time: formatSmartDcaDate(settlementDate, 'time', language.bcp47Tag),
         })
       : undefined;
 

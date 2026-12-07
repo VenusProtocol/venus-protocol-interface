@@ -20,7 +20,7 @@ export interface DcaCardProps {
 }
 
 export const DcaCard: React.FC<DcaCardProps> = ({ group, isPaused }) => {
-  const { t } = useTranslation();
+  const { t, language } = useTranslation();
   const state = getSmartDcaNextBuyState({
     isPaused,
     isCompleted: group.isCompleted,
@@ -31,7 +31,7 @@ export const DcaCard: React.FC<DcaCardProps> = ({ group, isPaused }) => {
     scheduled: {
       label: t('smartDca.dashboard.nextBuy'),
       value: group.nextBuyDate
-        ? formatSmartDcaDate(group.nextBuyDate, 'shortDate')
+        ? formatSmartDcaDate(group.nextBuyDate, 'shortDate', language.bcp47Tag)
         : PLACEHOLDER_KEY,
       sub: t('smartDca.approximately', {
         value: formatSmartDcaCents({ value: group.nextBuyCents }),
@@ -47,7 +47,7 @@ export const DcaCard: React.FC<DcaCardProps> = ({ group, isPaused }) => {
     completed: {
       label: t('smartDca.dashboard.lastBuy'),
       value: group.lastBuyDate
-        ? formatSmartDcaDate(group.lastBuyDate, 'fullDate')
+        ? formatSmartDcaDate(group.lastBuyDate, 'fullDate', language.bcp47Tag)
         : PLACEHOLDER_KEY,
       sub: undefined,
     },

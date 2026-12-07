@@ -29,7 +29,7 @@ export const ManageDcaPlanModal: React.FC<ManageDcaPlanModalProps> = ({
   config,
   handleClose,
 }) => {
-  const { t } = useTranslation();
+  const { t, language } = useTranslation();
   const { accountAddress } = useAccountAddress();
   const { data, error, refetch } = useGetSmartDcaPlan({ accountAddress, planId });
   const lastPlanRef = useRef<{ accountAddress?: string; plan?: SmartDcaPlan }>({});
@@ -91,7 +91,7 @@ export const ManageDcaPlanModal: React.FC<ManageDcaPlanModalProps> = ({
               {isNotInThisBuy && !!pair.nextBuyDate && (
                 <PeriodChip variant="neutral">
                   {t('smartDca.manage.notInBuy', {
-                    date: formatSmartDcaDate(pair.nextBuyDate, 'shortDate'),
+                    date: formatSmartDcaDate(pair.nextBuyDate, 'shortDate', language.bcp47Tag),
                   })}
                 </PeriodChip>
               )}

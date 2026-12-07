@@ -38,5 +38,5 @@ const OPTIONS: Record<SmartDcaDateFormat, Intl.DateTimeFormatOptions> = {
   time: { hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZoneName: 'shortOffset' },
 };
 
-export const formatSmartDcaDate = (date: Date, format: SmartDcaDateFormat) =>
-  new Intl.DateTimeFormat('en-US', OPTIONS[format]).format(date);
+export const formatSmartDcaDate = (date: Date, format: SmartDcaDateFormat, locale = 'en-US') =>
+  new Intl.DateTimeFormat(locale, { ...OPTIONS[format], calendar: 'gregory' }).format(date);

@@ -17,7 +17,7 @@ const ITEMS_PER_PAGE = 4;
 const HISTORY_PAGE_PARAM_KEY = 'dcaHistoryPage';
 
 export const HistoryTable: React.FC<HistoryTableProps> = ({ plan }) => {
-  const { t } = useTranslation();
+  const { t, language } = useTranslation();
   const { chainId } = useChainId();
   const { address: smartDcaAddress } = useGetContractAddress({ name: 'SmartDca' });
   const { currentPage: pageIndex, setCurrentPage } = useUrlPagination({
@@ -45,10 +45,12 @@ export const HistoryTable: React.FC<HistoryTableProps> = ({ plan }) => {
             onClick={event => event.stopPropagation()}
             className="whitespace-nowrap text-primary hover:text-brand"
           >
-            {formatSmartDcaDate(buy.date, 'fullDate')}
+            {formatSmartDcaDate(buy.date, 'fullDate', language.bcp47Tag)}
           </a>
         ) : (
-          <span className="whitespace-nowrap">{formatSmartDcaDate(buy.date, 'fullDate')}</span>
+          <span className="whitespace-nowrap">
+            {formatSmartDcaDate(buy.date, 'fullDate', language.bcp47Tag)}
+          </span>
         ),
     },
     {
@@ -116,7 +118,7 @@ export const HistoryTable: React.FC<HistoryTableProps> = ({ plan }) => {
         <p className="py-3 text-sm text-secondary">
           {t('smartDca.history.empty', {
             date: plan.nextBuyDate
-              ? formatSmartDcaDate(plan.nextBuyDate, 'shortDate')
+              ? formatSmartDcaDate(plan.nextBuyDate, 'shortDate', language.bcp47Tag)
               : PLACEHOLDER_KEY,
           })}
         </p>

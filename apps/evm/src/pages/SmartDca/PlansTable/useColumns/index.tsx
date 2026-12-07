@@ -34,7 +34,7 @@ export const useColumns = ({
   onToggle,
   onAddPlan,
 }: UseColumnsInput) => {
-  const { t } = useTranslation();
+  const { t, language } = useTranslation();
   const isWrongChain = useIsWrongChain();
 
   const columns: TableColumn<SmartDcaAssetGroup>[] = [
@@ -135,7 +135,7 @@ export const useColumns = ({
           }),
           completed: group.lastBuyDate
             ? t('smartDca.nextBuy.lastBuy', {
-                date: formatSmartDcaDate(group.lastBuyDate, 'fullDate'),
+                date: formatSmartDcaDate(group.lastBuyDate, 'fullDate', language.bcp47Tag),
               })
             : undefined,
           paused: t('smartDca.nextBuy.noBuysWhilePaused'),

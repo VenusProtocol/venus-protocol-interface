@@ -10,7 +10,7 @@ export interface ProgressLineProps {
 }
 
 export const ProgressLine: React.FC<ProgressLineProps> = ({ plan, isPaused }) => {
-  const { t } = useTranslation();
+  const { t, language } = useTranslation();
   const isMatured = plan.status === 'matured';
   const state = getSmartDcaNextBuyState({
     isPaused,
@@ -51,7 +51,7 @@ export const ProgressLine: React.FC<ProgressLineProps> = ({ plan, isPaused }) =>
               <Icon name="countdown" className="size-3.5 text-brand" />
               {t('smartDca.period.nextBuy')}
               <b className="font-semibold text-primary">
-                {formatSmartDcaDate(plan.nextBuyDate, 'dateTime')}
+                {formatSmartDcaDate(plan.nextBuyDate, 'dateTime', language.bcp47Tag)}
               </b>
             </span>
             {separator}
@@ -63,7 +63,9 @@ export const ProgressLine: React.FC<ProgressLineProps> = ({ plan, isPaused }) =>
           <>
             <PeriodChip hasSpinner>
               {t('smartDca.period.buyInProgress', {
-                date: plan.nextBuyDate ? formatSmartDcaDate(plan.nextBuyDate, 'shortDate') : '',
+                date: plan.nextBuyDate
+                  ? formatSmartDcaDate(plan.nextBuyDate, 'shortDate', language.bcp47Tag)
+                  : '',
               })}
             </PeriodChip>
             {separator}
@@ -86,7 +88,7 @@ export const ProgressLine: React.FC<ProgressLineProps> = ({ plan, isPaused }) =>
             {!!plan.lastBuyDate && (
               <span className="whitespace-nowrap">
                 {t('smartDca.nextBuy.lastBuy', {
-                  date: formatSmartDcaDate(plan.lastBuyDate, 'fullDate'),
+                  date: formatSmartDcaDate(plan.lastBuyDate, 'fullDate', language.bcp47Tag),
                 })}
               </span>
             )}

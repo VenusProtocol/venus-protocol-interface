@@ -32,7 +32,7 @@ export const PlanChart: React.FC<PlanChartProps> = ({
   className,
   barsClassName = 'h-45',
 }) => {
-  const { t } = useTranslation();
+  const { t, language } = useTranslation();
   const columnCount = months >= 2 ? months : SMART_DCA_DEFAULT_MONTHS;
   const rowCount = Math.min(columnCount, MAX_BRICK_ROWS);
   const isSolid = columnCount > MAX_BRICK_ROWS;
@@ -139,9 +139,11 @@ export const PlanChart: React.FC<PlanChartProps> = ({
       </div>
 
       <div className="mt-3 flex justify-between text-xs text-secondary">
-        <span>{formatSmartDcaDate(dates[0], 'shortDate')}</span>
-        {columnCount > 2 && <span>{formatSmartDcaDate(midDate, 'shortDate')}</span>}
-        <span>{formatSmartDcaDate(lastDate, 'fullDate')}</span>
+        <span>{formatSmartDcaDate(dates[0], 'shortDate', language.bcp47Tag)}</span>
+        {columnCount > 2 && (
+          <span>{formatSmartDcaDate(midDate, 'shortDate', language.bcp47Tag)}</span>
+        )}
+        <span>{formatSmartDcaDate(lastDate, 'fullDate', language.bcp47Tag)}</span>
       </div>
     </div>
   );

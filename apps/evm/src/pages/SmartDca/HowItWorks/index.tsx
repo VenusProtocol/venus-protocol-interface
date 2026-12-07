@@ -9,7 +9,7 @@ export interface HowItWorksProps {
 }
 
 export const HowItWorks: React.FC<HowItWorksProps> = ({ buyDate, maxStableApyPercentage }) => {
-  const { t } = useTranslation();
+  const { t, language } = useTranslation();
 
   const steps = [
     {
@@ -18,9 +18,11 @@ export const HowItWorks: React.FC<HowItWorksProps> = ({ buyDate, maxStableApyPer
     },
     buyDate
       ? {
-          title: t('smartDca.howItWorks.buyTitle', { day: formatOrdinalDay(buyDate) }),
+          title: t('smartDca.howItWorks.buyTitle', {
+            day: formatOrdinalDay(buyDate, language.bcp47Tag),
+          }),
           description: t('smartDca.howItWorks.buyDescription', {
-            time: formatSmartDcaDate(buyDate, 'time'),
+            time: formatSmartDcaDate(buyDate, 'time', language.bcp47Tag),
           }),
         }
       : {

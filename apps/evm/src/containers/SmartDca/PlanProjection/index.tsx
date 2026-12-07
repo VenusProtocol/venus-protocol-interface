@@ -44,7 +44,7 @@ export const PlanProjection: React.FC<PlanProjectionProps> = ({
   barsClassName,
   className,
 }) => {
-  const { t } = useTranslation();
+  const { t, language } = useTranslation();
   const lastBuyDate = projection?.buyDates[projection.buyDates.length - 1];
 
   return (
@@ -76,11 +76,11 @@ export const PlanProjection: React.FC<PlanProjectionProps> = ({
             <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
               <Icon name="countdown" className="size-3.5 text-brand" />
               <b className="font-semibold text-primary">
-                {formatSmartDcaDate(projection.buyDates[0], 'fullDate')}
+                {formatSmartDcaDate(projection.buyDates[0], 'fullDate', language.bcp47Tag)}
               </b>
               <span aria-hidden>→</span>
               <b className="font-semibold text-primary">
-                {formatSmartDcaDate(lastBuyDate, 'fullDate')}
+                {formatSmartDcaDate(lastBuyDate, 'fullDate', language.bcp47Tag)}
               </b>
             </span>
 
