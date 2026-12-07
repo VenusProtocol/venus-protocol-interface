@@ -65,9 +65,12 @@ export const groupSmartDcaPlansByAsset = (plans: SmartDcaPlan[]): SmartDcaAssetG
       holdingCents: sum(plan => plan.holdingCents),
       waitingCents,
       assetApyPercentage: firstPlan.pair.assetApyPercentage,
-      waitingApyPercentage: waitingCents.isZero()
-        ? undefined
-        : weightedWaitingApy.dividedBy(waitingCents),
+      waitingApyPercentage:
+        stableTokens.length === 1
+          ? firstPlan.pair.stableApyPercentage
+          : waitingCents.isZero()
+            ? undefined
+            : weightedWaitingApy.dividedBy(waitingCents),
       avgCostCents: boughtTokens.isZero() ? undefined : spentCents.dividedBy(boughtTokens),
       earnedCents: sum(plan => plan.earnedCents),
       earnedAssetTokens: sum(plan => plan.earnedAssetTokens),

@@ -52,6 +52,27 @@ describe('groupSmartDcaPlansByAsset', () => {
     expect(group.nextBuyCents.toFixed()).toBe('100');
   });
 
+  it('shows the stablecoin APY when the group uses one stablecoin and nothing is waiting', () => {
+    const [group] = groupSmartDcaPlansByAsset([
+      makePlan({ status: 'matured', waitingCents: new BigNumber(0) }),
+      makePlan({ status: 'matured', waitingCents: new BigNumber(0) }),
+    ]);
+
+    expect(group.waitingApyPercentage?.toFixed()).toBe('4');
+  });
+
+  it('shows no waiting APY when a mixed group has nothing waiting', () => {
+    const [group] = groupSmartDcaPlansByAsset([
+      makePlan({ waitingCents: new BigNumber(0) }),
+      makePlan({
+        waitingCents: new BigNumber(0),
+        pair: { ...makePlan({}).pair, stableToken: usdc } as SmartDcaPlan['pair'],
+      }),
+    ]);
+
+    expect(group.waitingApyPercentage).toBeUndefined();
+  });
+
   it('marks a group completed when every plan matured', () => {
     const [group] = groupSmartDcaPlansByAsset([makePlan({ status: 'matured' })]);
 
