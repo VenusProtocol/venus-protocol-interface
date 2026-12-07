@@ -6,6 +6,8 @@ import type { ApiRiskDashboardAsOf } from '../getRiskDashboardMarketAggregates';
 
 export type ApiRiskDashboardAffectedWalletBucket = 'eligible' | 'near_miss';
 
+export type ApiRiskDashboardPositionKind = 'same_asset' | 'correlated' | 'uncorrelated';
+
 export interface ApiRiskDashboardAffectedWallet {
   address: Address;
   comptrollerAddress?: Address;
@@ -16,6 +18,9 @@ export interface ApiRiskDashboardAffectedWallet {
   healthFactorAtDrawdownMantissa: string;
   criticalDrawdownRatio: number | null;
   badDebtUsdCents: string;
+  positionKind?: ApiRiskDashboardPositionKind | null;
+  badDebtAboveSupplyUsdCents?: string | null;
+  isEligibleAboveOneDollar?: boolean | null;
 }
 
 export interface GetRiskDashboardAffectedWalletsInput {
