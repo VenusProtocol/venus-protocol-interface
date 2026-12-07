@@ -4,7 +4,7 @@ import type BigNumber from 'bignumber.js';
 import { TokenIcon, Tooltip } from 'components';
 import { useTranslation } from 'libs/translations';
 import type { Token } from 'types';
-import { formatSmartDcaCents, formatSmartDcaTokens } from 'utilities';
+import { formatSmartDcaCents, formatSmartDcaTokens, getSmartDcaSignClassName } from 'utilities';
 
 export interface EarnedValueRow {
   token: Token;
@@ -42,7 +42,7 @@ export const EarnedValue: React.FC<EarnedValueProps> = ({ totalCents, rows, clas
 
       <span className="flex justify-between gap-3 border-t border-default pt-1.5">
         <span className="text-secondary">{t('smartDca.earned.total')}</span>
-        <span className="font-semibold text-success">
+        <span className={cn('font-semibold', getSmartDcaSignClassName(totalCents))}>
           {formatSmartDcaCents({ value: totalCents, sign: true })}
         </span>
       </span>
@@ -53,7 +53,10 @@ export const EarnedValue: React.FC<EarnedValueProps> = ({ totalCents, rows, clas
     <Tooltip className={cn('w-fit', className)} content={content}>
       <button
         type="button"
-        className="cursor-help border-0 bg-transparent p-0 whitespace-nowrap font-semibold text-success underline decoration-dotted underline-offset-4"
+        className={cn(
+          'cursor-help border-0 bg-transparent p-0 whitespace-nowrap font-semibold underline decoration-dotted underline-offset-4',
+          getSmartDcaSignClassName(totalCents),
+        )}
       >
         {formatSmartDcaCents({ value: totalCents, sign: true })}
       </button>

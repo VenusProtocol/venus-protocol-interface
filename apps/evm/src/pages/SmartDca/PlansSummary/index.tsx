@@ -1,12 +1,10 @@
-import { cn } from '@venusprotocol/ui';
-import BigNumber from 'bignumber.js';
 import { useState } from 'react';
 
 import { ButtonGroup, InfoIcon } from 'components';
 import { ApyPill } from 'containers/SmartDca/ApyPill';
 import { useTranslation } from 'libs/translations';
 import type { SmartDcaPlansSummary } from 'types';
-import { formatSmartDcaCents } from 'utilities';
+import { formatSmartDcaCents, getSmartDcaSignClassName } from 'utilities';
 
 import { SummaryTile } from './SummaryTile';
 
@@ -19,7 +17,6 @@ export const PlansSummary: React.FC<PlansSummaryProps> = ({ summary }) => {
   const [totalViewIndex, setTotalViewIndex] = useState(0);
   const isPnlView = totalViewIndex === 1;
   const totalCents = isPnlView ? summary.pnlCents : summary.earnedCents;
-  const isNegative = !!totalCents?.integerValue(BigNumber.ROUND_HALF_UP).isLessThan(0);
 
   const label = (text: string) => (
     <span className="whitespace-nowrap text-xs text-secondary xl:text-sm">{text}</span>
@@ -40,6 +37,7 @@ export const PlansSummary: React.FC<PlansSummaryProps> = ({ summary }) => {
           </>
         }
         value={formatSmartDcaCents({ value: summary.holdingsCents })}
+        subClassName={getSmartDcaSignClassName(summary.holdingsEarnedCents)}
         sub={t('smartDca.summary.earned', {
           value: formatSmartDcaCents({ value: summary.holdingsEarnedCents, sign: true }),
         })}
@@ -53,6 +51,7 @@ export const PlansSummary: React.FC<PlansSummaryProps> = ({ summary }) => {
           </>
         }
         value={formatSmartDcaCents({ value: summary.waitingCents })}
+        subClassName={getSmartDcaSignClassName(summary.waitingEarnedCents)}
         sub={t('smartDca.summary.earned', {
           value: formatSmartDcaCents({ value: summary.waitingEarnedCents, sign: true }),
         })}
@@ -71,10 +70,7 @@ export const PlansSummary: React.FC<PlansSummaryProps> = ({ summary }) => {
             />
           </>
         }
-        valueClassName={cn(
-          isNegative && 'text-danger',
-          !isNegative && !!totalCents && 'text-success',
-        )}
+        valueClassName={getSmartDcaSignClassName(totalCents)}
         value={
           <span className="inline-flex items-center gap-1.5">
             {formatSmartDcaCents({ value: totalCents, sign: true })}

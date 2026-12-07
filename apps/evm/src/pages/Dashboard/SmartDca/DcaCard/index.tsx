@@ -11,6 +11,7 @@ import {
   formatSmartDcaDate,
   formatSmartDcaTokens,
   getSmartDcaNextBuyState,
+  getSmartDcaSignClassName,
 } from 'utilities';
 
 export interface DcaCardProps {
@@ -101,7 +102,7 @@ export const DcaCard: React.FC<DcaCardProps> = ({ group, isPaused }) => {
             className="items-end text-right"
             label={t('smartDca.columns.earned')}
             value={
-              <span className="text-success">
+              <span className={getSmartDcaSignClassName(group.earnedCents)}>
                 {formatSmartDcaCents({ value: group.earnedCents, sign: true })}
               </span>
             }
