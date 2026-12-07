@@ -2369,10 +2369,12 @@
         "borrowCap": "借款上限",
         "borrowCapFilled": "借款上限 %",
         "borrowers": "借款人数",
+        "borrowersTooltip": "借入该资产的所有钱包，包括债务低于 $0.01 的钱包。",
         "liquidity": "流动性",
         "otherDebt": "其他债务",
         "stablecoinDebt": "稳定币债务",
         "suppliers": "存款人数",
+        "suppliersTooltip": "存入该资产的所有钱包，包括余额低于 $0.01 的钱包。",
         "supplyApy": "存款 APY",
         "supplyCap": "存款上限",
         "supplyCapFilled": "存款上限 %",
@@ -2550,7 +2552,7 @@
     },
     "subtitle": "Venus Protocol 市场的最新风险参数",
     "supplyBorrows": {
-      "currentBreakdown": "当前构成",
+      "currentBreakdown": "{{date, textualWithTime}} 的构成",
       "title": "存款与借款",
       "views": {
         "byAsset": "按资产",
@@ -2628,6 +2630,7 @@
         "eModeGroup": "eMode 组",
         "healthFactor": "健康系数",
         "liquidity": "流动性",
+        "pool": "资金池",
         "shortfall": "缺口",
         "suppliedAssets": "存款资产",
         "supply": "存款",
@@ -2636,12 +2639,14 @@
       },
       "filters": {
         "borrowedAssets": "借入资产",
+        "fullAddressRequired": "请输入完整的钱包地址（0x 加 40 个字符）。",
         "market": "市场",
         "riskStatus": "风险状态",
         "searchPlaceholder": "按钱包地址搜索",
         "suppliedAssets": "存款资产"
       },
       "noData": "没有符合所选筛选条件的钱包。",
+      "oneRowPerWalletAndPool": "每个钱包和资金池一行",
       "riskStatus": {
         "all": "全部",
         "atRisk": "有风险",

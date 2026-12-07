@@ -8,7 +8,8 @@ import {
 } from '__mocks__/models/riskDashboardMarkets';
 import { xvs } from '__mocks__/models/tokens';
 import { vXvs } from '__mocks__/models/vTokens';
-import { getRiskDashboardMarkets, useGetPool } from 'clients/api';
+import { getRiskDashboardMarkets, useGetPool, useGetSpokePools } from 'clients/api';
+import { PLACEHOLDER_KEY } from 'constants/placeholders';
 import { t } from 'libs/translations';
 import en from 'libs/translations/translations/en.json';
 import { renderComponent } from 'testUtils/render';
@@ -16,7 +17,9 @@ import { MarketsTable } from '..';
 
 vi.mock('../../useGetTokenByMarketAddress', () => ({
   useGetTokenByMarketAddress: () => (marketAddress: string) =>
-    marketAddress === vXvs.address ? xvs : undefined,
+    [vXvs.address, riskDashboardSpokeMarket.marketAddress].includes(marketAddress)
+      ? xvs
+      : undefined,
 }));
 
 const renderTable = async () => {
@@ -33,14 +36,14 @@ const renderTable = async () => {
   );
 };
 
-const getCellByColumnLabel = (columnLabel: string) => {
+const getCellByColumnLabel = (columnLabel: string, row?: HTMLElement) => {
   const table = screen.getAllByRole('table')[0];
   const columnIndex = within(table)
     .getAllByRole('columnheader')
     .findIndex(header => header.textContent?.includes(columnLabel));
   const [, firstRow] = within(table).getAllByRole('row');
 
-  return within(firstRow).getAllByRole('cell')[columnIndex];
+  return within(row ?? firstRow).getAllByRole('cell')[columnIndex];
 };
 
 describe('MarketsTable', () => {
@@ -70,10 +73,86 @@ describe('MarketsTable', () => {
     expect(within(activeMarketsCell).getByText('1')).toBeInTheDocument();
   });
 
-  it('hides the spoke markets', async () => {
+  it('leaves the spoke markets out of the active market count', async () => {
+    (useGetSpokePools as Mock).mockImplementation(() => ({
+      isLoading: false,
+      data: {
+        spokePools: [
+          {
+            name: 'Spoke Pool',
+            assets: [
+              {
+                ...legacyCorePool.assets[0],
+                vToken: { address: riskDashboardSpokeMarket.marketAddress, underlyingToken: xvs },
+              },
+            ],
+          },
+        ],
+      },
+    }));
+
     await renderTable();
 
-    expect(screen.queryByText(riskDashboardSpokeMarket.marketAddress)).not.toBeInTheDocument();
+    const activeMarketsCell = screen
+      .getByText(en.statsPage.marketsTable.activeMarkets)
+      .closest('div')?.parentElement as HTMLElement;
+    expect(within(activeMarketsCell).getByText('1')).toBeInTheDocument();
+  });
+
+  it('shows a spoke market with its token and pool name, and its pool counts', async () => {
+    (useGetSpokePools as Mock).mockImplementation(() => ({
+      isLoading: false,
+      data: {
+        spokePools: [
+          {
+            name: 'Spoke Pool',
+            assets: [
+              {
+                ...legacyCorePool.assets[0],
+                vToken: { address: riskDashboardSpokeMarket.marketAddress, underlyingToken: xvs },
+                supplierCount: 1234,
+                borrowerCount: 56,
+              },
+            ],
+          },
+        ],
+      },
+    }));
+
+    await renderTable();
+
+    const spokeRow = screen.getAllByText('XVS (Spoke Pool)')[0].closest('tr') as HTMLElement;
+    expect(within(spokeRow).getByText('1,234')).toBeInTheDocument();
+    expect(within(spokeRow).getByText('56')).toBeInTheDocument();
+  });
+
+  it('shows a dash when the spoke pool counts are unavailable', async () => {
+    (useGetSpokePools as Mock).mockImplementation(() => ({
+      isLoading: false,
+      data: {
+        spokePools: [
+          {
+            name: 'Spoke Pool',
+            assets: [
+              {
+                ...legacyCorePool.assets[0],
+                vToken: { address: riskDashboardSpokeMarket.marketAddress, underlyingToken: xvs },
+                supplierCount: 0,
+                borrowerCount: 0,
+                isParticipantCountUnavailable: true,
+              },
+            ],
+          },
+        ],
+      },
+    }));
+
+    await renderTable();
+
+    const spokeRow = screen.getAllByText('XVS (Spoke Pool)')[0].closest('tr') as HTMLElement;
+    const { columns } = en.statsPage.marketsTable;
+    expect(getCellByColumnLabel(columns.suppliers, spokeRow).textContent).toBe(PLACEHOLDER_KEY);
+    expect(getCellByColumnLabel(columns.borrowers, spokeRow).textContent).toBe(PLACEHOLDER_KEY);
   });
 
   it('shows the supplier and borrower counts of the core pool with thousands separators', async () => {
@@ -127,6 +206,14 @@ describe('MarketsTable', () => {
     });
 
     expect(screen.getByText(en.statsPage.marketsTable.noMatch)).toBeInTheDocument();
+
+    fireEvent.click(screen.getByText(en.noResults.resetFilters));
+
+    expect(screen.queryByText(en.statsPage.marketsTable.noMatch)).not.toBeInTheDocument();
+    expect(
+      (screen.getByPlaceholderText(en.statsPage.marketsTable.searchPlaceholder) as HTMLInputElement)
+        .value,
+    ).toBe('');
   });
 
   it('keeps the markets whose symbol matches the search, ignoring case and spaces', async () => {

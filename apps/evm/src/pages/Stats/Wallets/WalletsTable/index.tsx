@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 
 import {
   type ApiRiskDashboardWallet,
@@ -10,6 +10,7 @@ import {
   HealthFactorPill,
   ImgGroup,
   InfoIcon,
+  NoResults,
   type Order,
   Pagination,
   Table,
@@ -17,10 +18,10 @@ import {
 } from 'components';
 import { PLACEHOLDER_KEY } from 'constants/placeholders';
 import { useGetToken } from 'libs/tokens';
-import { useGetVTokens } from 'libs/tokens/hooks/useGetVTokens';
 import { useTranslation } from 'libs/translations';
 import type { Token } from 'types';
 import { getAddress } from 'viem';
+import { useGetPoolLabel } from '../../Risk/useGetPoolLabel';
 import { UpdatedAtLabel } from '../../UpdatedAtLabel';
 import { WalletAddressLink } from '../../WalletAddressLink';
 import { convertHealthFactorMantissaToNumber } from '../../convertHealthFactorMantissaToNumber';
@@ -28,6 +29,7 @@ import { formatNullableUsdCents } from '../../formatNullableFigure';
 import { formatRoundedUsdCents } from '../../formatRoundedUsdCents';
 import { hasDebt } from '../../hasDebt';
 import { NO_EMODE_GROUP_ID, useGetEModeGroupLabels } from '../../useGetEModeGroupLabels';
+import { useGetTokenByMarketAddress } from '../../useGetTokenByMarketAddress';
 import { formatBadDebtDuration } from './formatBadDebtDuration';
 import { formatUsdCents } from './formatUsdCents';
 import { hasVaiDebt } from './hasVaiDebt';
@@ -57,6 +59,7 @@ export interface WalletsTableProps {
   borrowedMarketAddresses: string[];
   currentPage: number;
   onPageChange: (page: number) => void;
+  onResetFilters?: () => void;
 }
 
 export const WalletsTable: React.FC<WalletsTableProps> = ({
@@ -67,6 +70,7 @@ export const WalletsTable: React.FC<WalletsTableProps> = ({
   borrowedMarketAddresses,
   currentPage,
   onPageChange,
+  onResetFilters,
 }) => {
   const { t } = useTranslation();
   const containerRef = useRef<HTMLDivElement>(null);
@@ -89,14 +93,7 @@ export const WalletsTable: React.FC<WalletsTableProps> = ({
   });
   const wallets = data?.wallets ?? [];
 
-  const vTokens = useGetVTokens();
-  const marketUnderlyingTokenByAddress = useMemo(() => {
-    const map: Record<string, Token | undefined> = {};
-    for (const vToken of vTokens) {
-      map[getAddress(vToken.address)] = vToken.underlyingToken;
-    }
-    return map;
-  }, [vTokens]);
+  const getTokenByMarketAddress = useGetTokenByMarketAddress();
   const vai = useGetToken({ symbol: 'VAI' });
 
   const getPositionTokens = (
@@ -105,9 +102,10 @@ export const WalletsTable: React.FC<WalletsTableProps> = ({
   ) =>
     wallet.positions
       .filter(position => Number(position[usdCentsKey]) > 0)
-      .map(position => marketUnderlyingTokenByAddress[getAddress(position.marketAddress)]);
+      .map(position => getTokenByMarketAddress(position.marketAddress));
 
   const eModeGroupLabelById = useGetEModeGroupLabels();
+  const getPoolLabel = useGetPoolLabel();
 
   const columns: TableColumn<ApiRiskDashboardWallet>[] = [
     {
@@ -115,6 +113,16 @@ export const WalletsTable: React.FC<WalletsTableProps> = ({
       label: t('statsPage.walletsTable.columns.wallet'),
       selectOptionLabel: t('statsPage.walletsTable.columns.wallet'),
       renderCell: wallet => <WalletAddressLink address={getAddress(wallet.address)} />,
+    },
+    {
+      key: 'pool',
+      label: t('statsPage.walletsTable.columns.pool'),
+      selectOptionLabel: t('statsPage.walletsTable.columns.pool'),
+      renderCell: ({ comptrollerAddress }) => (
+        <span className="whitespace-nowrap">
+          {comptrollerAddress ? getPoolLabel(comptrollerAddress) : PLACEHOLDER_KEY}
+        </span>
+      ),
     },
     {
       key: 'eModeGroup',
@@ -251,11 +259,17 @@ export const WalletsTable: React.FC<WalletsTableProps> = ({
     onPageChange(0);
   };
 
-  let placeholder: string | undefined;
+  let placeholder: React.ReactNode;
   if (isError) {
     placeholder = t('statsPage.walletsTable.unavailable');
   } else if (!isLoading && wallets.length === 0) {
-    placeholder = t('statsPage.walletsTable.noData');
+    placeholder = (
+      <NoResults
+        iconName="wallet"
+        title={t('statsPage.walletsTable.noData')}
+        onReset={onResetFilters}
+      />
+    );
   }
 
   return (
@@ -264,11 +278,20 @@ export const WalletsTable: React.FC<WalletsTableProps> = ({
         variant="primary"
         minWidth="1200px"
         tableLayout="auto"
-        header={data?.asOf && <UpdatedAtLabel asOf={data.asOf} className="px-4 pt-4" />}
+        header={
+          <div className="flex flex-wrap items-center justify-between gap-x-4 px-4 pt-4">
+            {data?.asOf && <UpdatedAtLabel asOf={data.asOf} />}
+            <p className="text-b2r text-secondary">
+              {t('statsPage.walletsTable.oneRowPerWalletAndPool')}
+            </p>
+          </div>
+        }
         columns={columns}
         data={wallets}
         isFetching={isLoading}
-        rowKeyExtractor={wallet => `wallets-table-row-${wallet.address}`}
+        rowKeyExtractor={wallet =>
+          `wallets-table-row-${wallet.address}-${wallet.comptrollerAddress ?? ''}`
+        }
         order={tableOrder}
         onOrderChange={handleOrderChange}
         placeholder={placeholder}

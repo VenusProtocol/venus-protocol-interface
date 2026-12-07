@@ -4,7 +4,7 @@ import { ChartContent } from 'containers/ChartContent';
 import { useTranslation } from 'libs/translations';
 import { useMemo } from 'react';
 import { UpdatedAtLabel } from '../../UpdatedAtLabel';
-import { useGetTokenByMarketAddress } from '../../useGetTokenByMarketAddress';
+import { useGetMarketLabel } from '../../useGetMarketLabel';
 import { NearLiquidationShareChart } from './NearLiquidationShareChart';
 import { StablecoinDebtDonut } from './StablecoinDebtDonut';
 import { buildStablecoinDebtRows } from './buildStablecoinDebtRows';
@@ -12,15 +12,15 @@ import { buildStablecoinDebtRows } from './buildStablecoinDebtRows';
 export const StablecoinDebtRisk: React.FC = () => {
   const { t } = useTranslation();
   const { data, isLoading, isError } = useGetRiskDashboardCollateralAttribution();
-  const getTokenByMarketAddress = useGetTokenByMarketAddress();
+  const getMarketLabel = useGetMarketLabel();
 
   const rows = useMemo(
     () =>
       buildStablecoinDebtRows({
         collateralMarkets: data?.collateralMarkets ?? [],
-        getTokenByMarketAddress,
+        getMarketLabel,
       }),
-    [data, getTokenByMarketAddress],
+    [data, getMarketLabel],
   );
 
   return (

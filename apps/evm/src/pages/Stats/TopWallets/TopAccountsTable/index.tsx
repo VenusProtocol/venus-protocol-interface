@@ -1,8 +1,10 @@
 import { type RiskDashboardTopWalletsKind, useGetRiskDashboardTopWallets } from 'clients/api';
 import { HealthFactorPill, Table, type TableColumn, TokenIconWithSymbol } from 'components';
+import { PLACEHOLDER_KEY } from 'constants/placeholders';
 import { useTranslation } from 'libs/translations';
 import { useMemo } from 'react';
 import { formatCentsToReadableValue } from 'utilities';
+import { useGetPoolLabel } from '../../Risk/useGetPoolLabel';
 import { WalletAddressLink } from '../../WalletAddressLink';
 import { formatRoundedUsdCents } from '../../formatRoundedUsdCents';
 import { useGetTokenByMarketAddress } from '../../useGetTokenByMarketAddress';
@@ -18,6 +20,7 @@ export const TopAccountsTable: React.FC<TopAccountsTableProps> = ({ kind, limit 
   const { t } = useTranslation();
   const { data } = useGetRiskDashboardTopWallets({ kind, limit });
   const getTokenByMarketAddress = useGetTokenByMarketAddress();
+  const getPoolLabel = useGetPoolLabel();
 
   const rows = useMemo(() => buildAccountRows(data?.wallets ?? []), [data]);
 
@@ -31,6 +34,13 @@ export const TopAccountsTable: React.FC<TopAccountsTableProps> = ({ kind, limit 
       label: t('statsPage.topAccounts.columns.wallet'),
       selectOptionLabel: t('statsPage.topAccounts.columns.wallet'),
       renderCell: row => <WalletAddressLink address={row.address} />,
+    },
+    {
+      key: 'pool',
+      label: t('statsPage.walletsTable.columns.pool'),
+      selectOptionLabel: t('statsPage.walletsTable.columns.pool'),
+      renderCell: row =>
+        row.comptrollerAddress ? getPoolLabel(row.comptrollerAddress) : PLACEHOLDER_KEY,
     },
     {
       key: 'supply',

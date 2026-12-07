@@ -2369,10 +2369,12 @@
         "borrowCap": "ขีดจำกัดการยืม",
         "borrowCapFilled": "ขีดจำกัดการยืม %",
         "borrowers": "ผู้ยืม",
+        "borrowersTooltip": "วอลเล็ตทั้งหมดที่ยืมสินทรัพย์นี้ รวมหนี้ที่ต่ำกว่า $0.01",
         "liquidity": "สภาพคล่อง",
         "otherDebt": "หนี้อื่นๆ",
         "stablecoinDebt": "หนี้สเตเบิลคอยน์",
         "suppliers": "ผู้ฝาก",
+        "suppliersTooltip": "วอลเล็ตทั้งหมดที่ฝากสินทรัพย์นี้ รวมยอดที่ต่ำกว่า $0.01",
         "supplyApy": "APY การฝาก",
         "supplyCap": "ขีดจำกัดการฝาก",
         "supplyCapFilled": "ขีดจำกัดการฝาก %",
@@ -2550,7 +2552,7 @@
     },
     "subtitle": "พารามิเตอร์ความเสี่ยงล่าสุดสำหรับตลาด Venus Protocol",
     "supplyBorrows": {
-      "currentBreakdown": "รายละเอียดปัจจุบัน",
+      "currentBreakdown": "รายละเอียด ณ {{date, textualWithTime}}",
       "title": "การฝากและการยืม",
       "views": {
         "byAsset": "ตามสินทรัพย์",
@@ -2628,6 +2630,7 @@
         "eModeGroup": "กลุ่ม eMode",
         "healthFactor": "ค่าสุขภาพ",
         "liquidity": "สภาพคล่อง",
+        "pool": "พูล",
         "shortfall": "ส่วนขาด",
         "suppliedAssets": "สินทรัพย์ที่ฝาก",
         "supply": "ฝาก",
@@ -2636,12 +2639,14 @@
       },
       "filters": {
         "borrowedAssets": "สินทรัพย์ที่ยืม",
+        "fullAddressRequired": "ป้อนที่อยู่วอลเล็ตแบบเต็ม (0x ตามด้วย 40 ตัวอักษร)",
         "market": "ตลาด",
         "riskStatus": "สถานะความเสี่ยง",
         "searchPlaceholder": "ค้นหาด้วยที่อยู่วอลเล็ต",
         "suppliedAssets": "สินทรัพย์ที่ฝาก"
       },
       "noData": "ไม่มีวอลเล็ตที่ตรงกับตัวกรองที่เลือก",
+      "oneRowPerWalletAndPool": "หนึ่งแถวต่อวอลเล็ตและพูล",
       "riskStatus": {
         "all": "ทั้งหมด",
         "atRisk": "มีความเสี่ยง",

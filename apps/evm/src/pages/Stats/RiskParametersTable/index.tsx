@@ -1,7 +1,6 @@
 import { type ApiRiskDashboardMarket, useGetRiskDashboardMarkets } from 'clients/api';
-import { Spinner, Table, type TableColumn, TokenIconWithSymbol } from 'components';
+import { Spinner, Table, type TableColumn } from 'components';
 import { PLACEHOLDER_KEY } from 'constants/placeholders';
-import { useGetVTokens } from 'libs/tokens/hooks/useGetVTokens';
 import { useTranslation } from 'libs/translations';
 import { useMemo } from 'react';
 import type { Token } from 'types';
@@ -12,11 +11,13 @@ import {
   formatCentsToReadableValue,
   formatPercentageToReadableValue,
 } from 'utilities';
-import { getAddress } from 'viem';
+import { MarketToken } from '../MarketToken';
 import { UpdatedAtLabel } from '../UpdatedAtLabel';
 import { sortByMantissa } from '../sortByMantissa';
+import { useGetMarketLookups } from '../useGetMarketLabel';
 
 interface RiskRow extends ApiRiskDashboardMarket {
+  label: string;
   underlyingToken: Token | null;
   priceCents: number | null;
   utilization: number;
@@ -24,38 +25,34 @@ interface RiskRow extends ApiRiskDashboardMarket {
 
 export const RiskParametersTable: React.FC = () => {
   const { t } = useTranslation();
-  const vTokens = useGetVTokens();
+  const { getTokenByMarketAddress, getMarketLabel } = useGetMarketLookups();
   const { data, isLoading, isError } = useGetRiskDashboardMarkets();
-
-  const underlyingByVToken = useMemo(() => {
-    const map = new Map<string, Token>();
-    for (const vToken of vTokens) {
-      map.set(getAddress(vToken.address), vToken.underlyingToken);
-    }
-    return map;
-  }, [vTokens]);
 
   const rows = useMemo<RiskRow[]>(
     () =>
-      (data?.markets ?? [])
-        .filter(market => !market.isSpokeMarket)
-        .map(market => {
-          const underlyingToken = underlyingByVToken.get(market.marketAddress) ?? null;
-          const priceCents = underlyingToken
-            ? convertPriceMantissaToDollars({
-                priceMantissa: market.priceMantissa,
-                decimals: underlyingToken.decimals,
-              })
-                .multipliedBy(100)
-                .toNumber()
-            : null;
-          const utilization = calculatePercentage({
-            numerator: Number(market.totalBorrowsUsdCents),
-            denominator: Number(market.totalSupplyUsdCents),
-          });
-          return { ...market, underlyingToken, priceCents, utilization };
-        }),
-    [data, underlyingByVToken],
+      (data?.markets ?? []).map(market => {
+        const underlyingToken = getTokenByMarketAddress(market.marketAddress) ?? null;
+        const priceCents = underlyingToken
+          ? convertPriceMantissaToDollars({
+              priceMantissa: market.priceMantissa,
+              decimals: underlyingToken.decimals,
+            })
+              .multipliedBy(100)
+              .toNumber()
+          : null;
+        const utilization = calculatePercentage({
+          numerator: Number(market.totalBorrowsUsdCents),
+          denominator: Number(market.totalSupplyUsdCents),
+        });
+        return {
+          ...market,
+          label: getMarketLabel(market.marketAddress),
+          underlyingToken,
+          priceCents,
+          utilization,
+        };
+      }),
+    [data, getTokenByMarketAddress, getMarketLabel],
   );
 
   const columns = useMemo<TableColumn<RiskRow>[]>(
@@ -65,12 +62,9 @@ export const RiskParametersTable: React.FC = () => {
         label: t('statsPage.riskParametersTable.columns.asset'),
         selectOptionLabel: t('statsPage.riskParametersTable.columns.asset'),
         align: 'left',
-        renderCell: row =>
-          row.underlyingToken ? (
-            <TokenIconWithSymbol token={row.underlyingToken} />
-          ) : (
-            row.marketAddress
-          ),
+        renderCell: row => (
+          <MarketToken label={row.label} token={row.underlyingToken ?? undefined} />
+        ),
       },
       {
         key: 'price',

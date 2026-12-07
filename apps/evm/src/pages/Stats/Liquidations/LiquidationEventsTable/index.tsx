@@ -1,12 +1,12 @@
 import { type LiquidationEvent, useGetLiquidationEvents } from 'clients/api';
-import { Pagination, Spinner, Table, type TableColumn, TokenIconWithSymbol } from 'components';
+import { Pagination, Spinner, Table, type TableColumn } from 'components';
 import { ChainExplorerLink } from 'containers/ChainExplorerLink';
 import { useTranslation } from 'libs/translations';
 import { useChainId } from 'libs/wallet';
 import { useRef } from 'react';
-import { formatCentsToReadableValue, truncateAddress } from 'utilities';
+import { formatCentsToReadableValue } from 'utilities';
+import { useRenderMarketToken } from '../../MarketToken';
 import { WalletAddressLink } from '../../WalletAddressLink';
-import { useGetTokenByMarketAddress } from '../../useGetTokenByMarketAddress';
 import { formatEventTime } from '../formatEventTime';
 import { EVENTS_PER_PAGE, LIQUIDATION_EVENTS_PAGE_PARAM_KEY } from './constants';
 
@@ -23,7 +23,6 @@ export const LiquidationEventsTable: React.FC<LiquidationEventsTableProps> = ({
 }) => {
   const { t } = useTranslation();
   const { chainId } = useChainId();
-  const getTokenByMarketAddress = useGetTokenByMarketAddress();
   const containerRef = useRef<HTMLDivElement>(null);
   const { data, isLoading, isError } = useGetLiquidationEvents({
     page: currentPage + 1,
@@ -31,10 +30,7 @@ export const LiquidationEventsTable: React.FC<LiquidationEventsTableProps> = ({
     fromMs,
   });
 
-  const renderMarketCell = (marketAddress: string) => {
-    const token = getTokenByMarketAddress(marketAddress);
-    return token ? <TokenIconWithSymbol token={token} /> : truncateAddress(marketAddress);
-  };
+  const renderMarketCell = useRenderMarketToken();
 
   const columns: TableColumn<LiquidationEvent>[] = [
     {

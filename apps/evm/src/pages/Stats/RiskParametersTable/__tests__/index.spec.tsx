@@ -6,7 +6,7 @@ import {
   riskDashboardXvsMarket,
 } from '__mocks__/models/riskDashboardMarkets';
 import { vXvs } from '__mocks__/models/vTokens';
-import { getRiskDashboardMarkets } from 'clients/api';
+import { getRiskDashboardMarkets, useGetSpokePools } from 'clients/api';
 import { t } from 'libs/translations';
 import en from 'libs/translations/translations/en.json';
 import { getTableColumnTexts } from 'testUtils/getTableColumnTexts';
@@ -18,7 +18,25 @@ vi.mock('libs/tokens/hooks/useGetVTokens', () => ({
 }));
 
 describe('RiskParametersTable', () => {
-  it('hides the spoke markets', async () => {
+  it('shows a spoke market with its token and pool name', async () => {
+    (useGetSpokePools as Mock).mockImplementation(() => ({
+      isLoading: false,
+      data: {
+        spokePools: [
+          {
+            name: 'Spoke Pool',
+            assets: [
+              {
+                vToken: {
+                  address: riskDashboardSpokeMarket.marketAddress,
+                  underlyingToken: vXvs.underlyingToken,
+                },
+              },
+            ],
+          },
+        ],
+      },
+    }));
     (getRiskDashboardMarkets as Mock).mockResolvedValue({
       chainId: '97',
       asOf: null,
@@ -30,8 +48,8 @@ describe('RiskParametersTable', () => {
     await waitFor(() =>
       expect(screen.getByText(en.statsPage.riskParametersTable.title)).toBeInTheDocument(),
     );
-    expect(screen.getAllByText(vXvs.underlyingToken.symbol).length).toBeGreaterThan(0);
-    expect(screen.queryByText(riskDashboardSpokeMarket.marketAddress)).not.toBeInTheDocument();
+    const { columns } = en.statsPage.riskParametersTable;
+    expect(getTableColumnTexts(columns.asset)).toEqual(['XVS', 'XVS (Spoke Pool)']);
   });
 
   it('shows the price with up to six decimals and $0 for a cap of 0', async () => {
