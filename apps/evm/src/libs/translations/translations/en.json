@@ -2327,9 +2327,12 @@
           "bonus": "Liquidation Bonus",
           "collateralSeized": "Collateral Seized",
           "debtRepaid": "Debt Repaid",
+          "firstLiquidation": "First Liquidation",
+          "lastLiquidation": "Last Liquidation",
           "liquidations": "Liquidations",
           "liquidator": "Liquidator",
-          "rank": "#"
+          "rank": "#",
+          "uniqueBorrowers": "Unique Borrowers"
         },
         "noData": "No liquidators in the selected period.",
         "title": "Liquidator Leaderboard",
@@ -2425,17 +2428,28 @@
     },
     "risk": {
       "affectedWallets": {
+        "buckets": {
+          "eligible": "Eligible",
+          "nearMiss": "Near miss"
+        },
         "columns": {
           "badDebt": "Bad Debt",
+          "bucket": "Bucket",
           "collateral": "Collateral",
           "criticalDrawdown": "Critical Drawdown",
           "debt": "Debt",
           "healthFactor": "Health Factor",
           "healthFactorAtDrawdown": "Health Factor at Drawdown",
+          "pool": "Pool",
           "wallet": "Wallet"
         },
+        "corePool": "Venus Core",
         "description": "Wallets that are not eligible for liquidation now, but are at a {{drawdownPercentage}}% price drop. Collateral, debt and bad debt are values at that drop.",
+        "descriptionWithNearMiss": "Wallets that are not eligible for liquidation now, but are, or come close (health factor below 1.2), at a {{drawdownPercentage}}% price drop. Collateral, debt and bad debt are values at that drop.",
+        "includeNearMiss": "Include near misses",
+        "includeNearMissTooltip": "Also show wallets whose health factor falls to between 1 and 1.2 at this drop.",
         "noData": "No wallets become eligible for liquidation at this drawdown.",
+        "noDataWithNearMiss": "No wallets become eligible for liquidation, or come close, at this drawdown.",
         "title": "Affected Wallets",
         "unavailable": "Affected wallets unavailable."
       },
@@ -2556,7 +2570,10 @@
         "borrow": "Borrow",
         "borrowTooltip": "Includes VAI debt.",
         "collateral": "Collateral",
+        "eModeGroup": "eMode Group",
         "healthFactor": "Health Factor",
+        "liquidity": "Liquidity",
+        "shortfall": "Shortfall",
         "suppliedAssets": "Supplied Assets",
         "supply": "Supply",
         "vaiDebt": "VAI Debt",
@@ -2566,6 +2583,7 @@
         "borrowedAssets": "Borrowed assets",
         "market": "Market",
         "riskStatus": "Risk status",
+        "searchPlaceholder": "Search by wallet address",
         "suppliedAssets": "Supplied assets"
       },
       "noData": "No wallets match the selected filters.",
@@ -2573,8 +2591,10 @@
         "all": "All",
         "atRisk": "At risk",
         "badDebt": "Bad debt",
-        "eligibleForLiquidation": "Eligible for liquidation"
-      }
+        "eligibleForLiquidation": "Eligible for liquidation",
+        "noRisk": "No risk"
+      },
+      "unavailable": "Wallets unavailable."
     }
   },
   "swap": {

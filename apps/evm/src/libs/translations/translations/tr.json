@@ -2327,9 +2327,12 @@
           "bonus": "Likidasyon bonusu",
           "collateralSeized": "El konulan teminat",
           "debtRepaid": "Geri ödenen borç",
+          "firstLiquidation": "İlk likidasyon",
+          "lastLiquidation": "Son likidasyon",
           "liquidations": "Likidasyonlar",
           "liquidator": "Likidatör",
-          "rank": "#"
+          "rank": "#",
+          "uniqueBorrowers": "Farklı borçlular"
         },
         "noData": "Seçilen dönemde likidatör yok.",
         "title": "Likidatör sıralaması",
@@ -2425,17 +2428,28 @@
     },
     "risk": {
       "affectedWallets": {
+        "buckets": {
+          "eligible": "Likidasyona uygun",
+          "nearMiss": "Sınırda"
+        },
         "columns": {
           "badDebt": "Kötü borç",
+          "bucket": "Grup",
           "collateral": "Teminat",
           "criticalDrawdown": "Kritik düşüş",
           "debt": "Borç",
           "healthFactor": "Sağlık faktörü",
           "healthFactorAtDrawdown": "Düşüşteki sağlık faktörü",
+          "pool": "Havuz",
           "wallet": "Cüzdan"
         },
+        "corePool": "Venus Core",
         "description": "Şu anda likidasyona uygun olmayan, ancak %{{drawdownPercentage}} fiyat düşüşünde uygun hale gelen cüzdanlar. Teminat, borç ve kötü borç bu düşüşteki değerlerdir.",
+        "descriptionWithNearMiss": "Şu anda likidasyona uygun olmayan, ancak %{{drawdownPercentage}} fiyat düşüşünde uygun hale gelen veya buna yaklaşan (sağlık faktörü 1,2'nin altında) cüzdanlar. Teminat, borç ve kötü borç bu düşüşteki değerlerdir.",
+        "includeNearMiss": "Sınırdakileri dahil et",
+        "includeNearMissTooltip": "Bu düşüşte sağlık faktörü 1 ile 1,2 arasına inen cüzdanları da göster.",
         "noData": "Bu düşüşte likidasyona uygun hale gelen cüzdan yok.",
+        "noDataWithNearMiss": "Bu düşüşte likidasyona uygun hale gelen veya buna yaklaşan cüzdan yok.",
         "title": "Etkilenen cüzdanlar",
         "unavailable": "Etkilenen cüzdanlar alınamıyor."
       },
@@ -2556,7 +2570,10 @@
         "borrow": "Borç",
         "borrowTooltip": "VAI borcunu içerir.",
         "collateral": "Teminat",
+        "eModeGroup": "eMode grubu",
         "healthFactor": "Sağlık faktörü",
+        "liquidity": "Likidite",
+        "shortfall": "Teminat açığı",
         "suppliedAssets": "Sağlanan varlıklar",
         "supply": "Arz",
         "vaiDebt": "VAI borcu",
@@ -2566,6 +2583,7 @@
         "borrowedAssets": "Borç alınan varlıklar",
         "market": "Piyasa",
         "riskStatus": "Risk durumu",
+        "searchPlaceholder": "Cüzdan adresine göre ara",
         "suppliedAssets": "Sağlanan varlıklar"
       },
       "noData": "Seçilen filtrelerle eşleşen cüzdan yok.",
@@ -2573,8 +2591,10 @@
         "all": "Tümü",
         "atRisk": "Risk altında",
         "badDebt": "Kötü borç",
-        "eligibleForLiquidation": "Likidasyona uygun"
-      }
+        "eligibleForLiquidation": "Likidasyona uygun",
+        "noRisk": "Risk yok"
+      },
+      "unavailable": "Cüzdanlar alınamıyor."
     }
   },
   "swap": {

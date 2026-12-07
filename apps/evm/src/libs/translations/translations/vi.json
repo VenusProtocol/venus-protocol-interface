@@ -2325,9 +2325,12 @@
           "bonus": "Thưởng thanh lý",
           "collateralSeized": "Tài sản thế chấp bị tịch thu",
           "debtRepaid": "Nợ đã hoàn trả",
+          "firstLiquidation": "Lần thanh lý đầu tiên",
+          "lastLiquidation": "Lần thanh lý gần nhất",
           "liquidations": "Thanh lý",
           "liquidator": "Người thanh lý",
-          "rank": "#"
+          "rank": "#",
+          "uniqueBorrowers": "Người vay riêng biệt"
         },
         "noData": "Không có người thanh lý trong khoảng thời gian đã chọn.",
         "title": "Bảng xếp hạng người thanh lý",
@@ -2423,17 +2426,28 @@
     },
     "risk": {
       "affectedWallets": {
+        "buckets": {
+          "eligible": "Đủ điều kiện thanh lý",
+          "nearMiss": "Suýt đủ điều kiện"
+        },
         "columns": {
           "badDebt": "Nợ xấu",
+          "bucket": "Phân loại",
           "collateral": "Tài sản thế chấp",
           "criticalDrawdown": "Mức giảm tới hạn",
           "debt": "Nợ",
           "healthFactor": "Chỉ số sức khỏe",
           "healthFactorAtDrawdown": "Chỉ số sức khỏe khi giảm giá",
+          "pool": "Nhóm",
           "wallet": "Ví"
         },
+        "corePool": "Venus Core",
         "description": "Các ví hiện chưa đủ điều kiện thanh lý nhưng sẽ đủ điều kiện khi giá giảm {{drawdownPercentage}}%. Tài sản thế chấp, nợ và nợ xấu là giá trị tại mức giảm đó.",
+        "descriptionWithNearMiss": "Các ví hiện chưa đủ điều kiện thanh lý nhưng sẽ đủ điều kiện hoặc gần đủ điều kiện (chỉ số sức khỏe dưới 1,2) khi giá giảm {{drawdownPercentage}}%. Tài sản thế chấp, nợ và nợ xấu là giá trị tại mức giảm đó.",
+        "includeNearMiss": "Bao gồm ví suýt đủ điều kiện",
+        "includeNearMissTooltip": "Hiển thị thêm các ví có chỉ số sức khỏe giảm xuống trong khoảng 1 đến 1,2 ở mức giảm này.",
         "noData": "Không có ví nào đủ điều kiện thanh lý ở mức giảm này.",
+        "noDataWithNearMiss": "Không có ví nào đủ điều kiện hoặc gần đủ điều kiện thanh lý ở mức giảm này.",
         "title": "Ví bị ảnh hưởng",
         "unavailable": "Không tải được ví bị ảnh hưởng."
       },
@@ -2554,7 +2568,10 @@
         "borrow": "Vay",
         "borrowTooltip": "Bao gồm nợ VAI.",
         "collateral": "Tài sản thế chấp",
+        "eModeGroup": "Nhóm eMode",
         "healthFactor": "Chỉ số sức khỏe",
+        "liquidity": "Thanh khoản",
+        "shortfall": "Thiếu hụt",
         "suppliedAssets": "Tài sản đã cung cấp",
         "supply": "Cung cấp",
         "vaiDebt": "Nợ VAI",
@@ -2564,6 +2581,7 @@
         "borrowedAssets": "Tài sản đã vay",
         "market": "Thị trường",
         "riskStatus": "Trạng thái rủi ro",
+        "searchPlaceholder": "Tìm theo địa chỉ ví",
         "suppliedAssets": "Tài sản đã cung cấp"
       },
       "noData": "Không có ví nào khớp với bộ lọc đã chọn.",
@@ -2571,8 +2589,10 @@
         "all": "Tất cả",
         "atRisk": "Có rủi ro",
         "badDebt": "Nợ xấu",
-        "eligibleForLiquidation": "Đủ điều kiện thanh lý"
-      }
+        "eligibleForLiquidation": "Đủ điều kiện thanh lý",
+        "noRisk": "Không rủi ro"
+      },
+      "unavailable": "Không tải được ví."
     }
   },
   "swap": {

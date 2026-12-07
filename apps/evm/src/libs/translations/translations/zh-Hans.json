@@ -2325,9 +2325,12 @@
           "bonus": "清算奖励",
           "collateralSeized": "被扣押抵押品",
           "debtRepaid": "已偿还债务",
+          "firstLiquidation": "首次清算",
+          "lastLiquidation": "最近清算",
           "liquidations": "清算",
           "liquidator": "清算人",
-          "rank": "#"
+          "rank": "#",
+          "uniqueBorrowers": "独立借款人"
         },
         "noData": "所选时间段内没有清算人。",
         "title": "清算人排行榜",
@@ -2423,17 +2426,28 @@
     },
     "risk": {
       "affectedWallets": {
+        "buckets": {
+          "eligible": "可清算",
+          "nearMiss": "接近清算"
+        },
         "columns": {
           "badDebt": "坏账",
+          "bucket": "类别",
           "collateral": "抵押品",
           "criticalDrawdown": "临界跌幅",
           "debt": "债务",
           "healthFactor": "健康系数",
           "healthFactorAtDrawdown": "下跌时的健康系数",
+          "pool": "资金池",
           "wallet": "钱包"
         },
+        "corePool": "Venus Core",
         "description": "当前不可被清算、但价格下跌 {{drawdownPercentage}}% 时将可被清算的钱包。抵押品、债务和坏账为该跌幅下的数值。",
+        "descriptionWithNearMiss": "当前不可被清算、但价格下跌 {{drawdownPercentage}}% 时将可被清算或接近清算（健康系数低于 1.2）的钱包。抵押品、债务和坏账为该跌幅下的数值。",
+        "includeNearMiss": "包含接近清算的钱包",
+        "includeNearMissTooltip": "同时显示在此跌幅下健康系数降至 1 到 1.2 之间的钱包。",
         "noData": "在此跌幅下没有钱包变为可被清算。",
+        "noDataWithNearMiss": "在此跌幅下没有钱包变为可被清算或接近清算。",
         "title": "受影响的钱包",
         "unavailable": "受影响的钱包暂不可用。"
       },
@@ -2554,7 +2568,10 @@
         "borrow": "借款",
         "borrowTooltip": "包含 VAI 债务。",
         "collateral": "抵押品",
+        "eModeGroup": "eMode 组",
         "healthFactor": "健康系数",
+        "liquidity": "流动性",
+        "shortfall": "缺口",
         "suppliedAssets": "存款资产",
         "supply": "存款",
         "vaiDebt": "VAI 债务",
@@ -2564,6 +2581,7 @@
         "borrowedAssets": "借入资产",
         "market": "市场",
         "riskStatus": "风险状态",
+        "searchPlaceholder": "按钱包地址搜索",
         "suppliedAssets": "存款资产"
       },
       "noData": "没有符合所选筛选条件的钱包。",
@@ -2571,8 +2589,10 @@
         "all": "全部",
         "atRisk": "有风险",
         "badDebt": "坏账",
-        "eligibleForLiquidation": "可被清算"
-      }
+        "eligibleForLiquidation": "可被清算",
+        "noRisk": "无风险"
+      },
+      "unavailable": "钱包暂不可用。"
     }
   },
   "swap": {
