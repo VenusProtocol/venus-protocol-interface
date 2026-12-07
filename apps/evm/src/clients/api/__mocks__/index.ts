@@ -72,6 +72,14 @@ export const useGetRiskDashboardMarkets = vi.fn(() =>
   }),
 );
 
+export const getRiskDashboardEModePools = vi.fn(async () => ({ chainId: '56', settings: [] }));
+export const useGetRiskDashboardEModePools = vi.fn(() =>
+  useQuery({
+    queryKey: [FunctionKey.GET_RISK_DASHBOARD_EMODE_POOLS],
+    queryFn: getRiskDashboardEModePools,
+  }),
+);
+
 export const getRiskDashboardDrawdownCurve = vi.fn();
 export const useGetRiskDashboardDrawdownCurve = vi.fn((input: unknown) =>
   useQuery({
