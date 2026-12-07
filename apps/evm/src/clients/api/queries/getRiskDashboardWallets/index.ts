@@ -12,7 +12,11 @@ export type RiskDashboardWalletsOrderBy =
   | 'badDebt'
   | 'badDebtDuration';
 
-export type RiskDashboardWalletsRiskStatus = 'at_risk' | 'eligible_for_liquidation' | 'bad_debt';
+export type RiskDashboardWalletsRiskStatus =
+  | 'no_risk'
+  | 'at_risk'
+  | 'eligible_for_liquidation'
+  | 'bad_debt';
 
 export interface ApiRiskDashboardWallet {
   address: string;
@@ -20,6 +24,9 @@ export interface ApiRiskDashboardWallet {
   totalCollateralUsdCents: string;
   totalBorrowUsdCents: string;
   vaiDebtUsdCents?: string;
+  emodeGroupId?: string | null;
+  liquidityUsdCents?: string | null;
+  shortfallUsdCents?: string | null;
   healthFactorMantissa: string;
   badDebtUsdCents: string;
   badDebtStartedAt: string | null;
@@ -35,6 +42,7 @@ export interface GetRiskDashboardWalletsInput {
   order: 'asc' | 'desc';
   riskStatus?: RiskDashboardWalletsRiskStatus;
   minPositionUsdCents?: number;
+  accountAddresses?: string[];
   marketAddresses?: string[];
   suppliedMarketAddresses?: string[];
   borrowedMarketAddresses?: string[];
@@ -57,6 +65,7 @@ export const getRiskDashboardWallets = ({
   order,
   riskStatus,
   minPositionUsdCents,
+  accountAddresses,
   marketAddresses,
   suppliedMarketAddresses,
   borrowedMarketAddresses,
@@ -71,6 +80,7 @@ export const getRiskDashboardWallets = ({
       order,
       riskStatus,
       minPositionUsdCents,
+      accountAddresses: serializeAddresses(accountAddresses),
       marketAddresses: serializeAddresses(marketAddresses),
       suppliedMarketAddresses: serializeAddresses(suppliedMarketAddresses),
       borrowedMarketAddresses: serializeAddresses(borrowedMarketAddresses),
