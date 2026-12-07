@@ -2,6 +2,7 @@ import { useState } from 'react';
 
 import { ButtonGroup, InfoIcon } from 'components';
 import { ApyPill } from 'containers/SmartDca/ApyPill';
+import { useBreakpointUp } from 'hooks/responsive';
 import { useTranslation } from 'libs/translations';
 import type { SmartDcaPlansSummary } from 'types';
 import {
@@ -18,6 +19,7 @@ export interface PlansSummaryProps {
 
 export const PlansSummary: React.FC<PlansSummaryProps> = ({ summary }) => {
   const { t } = useTranslation();
+  const shorten = !useBreakpointUp('lg');
   const [totalViewIndex, setTotalViewIndex] = useState(0);
   const isPnlView = totalViewIndex === 1;
   const totalCents = isPnlView ? summary.pnlCents : summary.earnedCents;
@@ -30,7 +32,7 @@ export const PlansSummary: React.FC<PlansSummaryProps> = ({ summary }) => {
     <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-6">
       <SummaryTile
         label={label(t('smartDca.summary.deposited'))}
-        value={formatSmartDcaCents({ value: summary.depositedCents })}
+        value={formatSmartDcaCents({ value: summary.depositedCents, shorten })}
       />
 
       <SummaryTile
@@ -40,10 +42,10 @@ export const PlansSummary: React.FC<PlansSummaryProps> = ({ summary }) => {
             <ApyPill apyPercentage={summary.holdingsApyPercentage} />
           </>
         }
-        value={formatSmartDcaCents({ value: summary.holdingsCents })}
+        value={formatSmartDcaCents({ value: summary.holdingsCents, shorten })}
         subClassName={getSmartDcaSignClassName(summary.holdingsEarnedCents)}
         sub={t('smartDca.summary.earned', {
-          value: formatSmartDcaCents({ value: summary.holdingsEarnedCents, sign: true }),
+          value: formatSmartDcaCents({ value: summary.holdingsEarnedCents, sign: true, shorten }),
         })}
       />
 
@@ -54,10 +56,10 @@ export const PlansSummary: React.FC<PlansSummaryProps> = ({ summary }) => {
             <ApyPill apyPercentage={summary.waitingApyPercentage} />
           </>
         }
-        value={formatSmartDcaCents({ value: summary.waitingCents })}
+        value={formatSmartDcaCents({ value: summary.waitingCents, shorten })}
         subClassName={getSmartDcaSignClassName(summary.waitingEarnedCents)}
         sub={t('smartDca.summary.earned', {
-          value: formatSmartDcaCents({ value: summary.waitingEarnedCents, sign: true }),
+          value: formatSmartDcaCents({ value: summary.waitingEarnedCents, sign: true, shorten }),
         })}
       />
 
@@ -85,7 +87,7 @@ export const PlansSummary: React.FC<PlansSummaryProps> = ({ summary }) => {
         }
         value={
           <span className="inline-flex items-center gap-1.5">
-            {formatSmartDcaCents({ value: totalCents, sign: true })}
+            {formatSmartDcaCents({ value: totalCents, sign: true, shorten })}
             <InfoIcon
               className="text-secondary"
               tooltip={

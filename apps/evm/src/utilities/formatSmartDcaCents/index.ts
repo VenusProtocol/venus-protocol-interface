@@ -1,19 +1,30 @@
 import BigNumber from 'bignumber.js';
 
+import { ONE_THOUSAND } from 'constants/numbers';
 import { PLACEHOLDER_KEY } from 'constants/placeholders';
+import shortenValueWithSuffix from 'utilities/shortenValueWithSuffix';
 
 export interface FormatSmartDcaCentsInput {
   value?: BigNumber;
   sign?: boolean;
+  shorten?: boolean;
 }
 
-export const formatSmartDcaCents = ({ value, sign = false }: FormatSmartDcaCentsInput) => {
+export const formatSmartDcaCents = ({
+  value,
+  sign = false,
+  shorten = false,
+}: FormatSmartDcaCentsInput) => {
   if (!value || value.isNaN()) {
     return PLACEHOLDER_KEY;
   }
 
   const roundedDollars = value.dividedBy(100).decimalPlaces(2, BigNumber.ROUND_HALF_UP);
-  const dollars = roundedDollars.absoluteValue().toFormat(2);
+  const absoluteDollars = roundedDollars.absoluteValue();
+  const dollars =
+    shorten && absoluteDollars.isGreaterThanOrEqualTo(ONE_THOUSAND)
+      ? shortenValueWithSuffix({ value: absoluteDollars, maxDecimalPlaces: 2 })
+      : absoluteDollars.toFormat(2);
   const isNegative = roundedDollars.isLessThan(0);
 
   if (sign) {
