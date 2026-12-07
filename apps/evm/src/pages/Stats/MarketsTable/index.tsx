@@ -1,21 +1,27 @@
 import { getBlockTimeByChainId } from '@venusprotocol/chains';
-import { type ApiRiskDashboardMarket, useGetPool, useGetRiskDashboardMarkets } from 'clients/api';
-import { Cell, Spinner, Table, type TableColumn, TextField, TokenIconWithSymbol } from 'components';
+import {
+  type ApiRiskDashboardMarket,
+  useGetPool,
+  useGetRiskDashboardMarkets,
+  useGetSpokePools,
+} from 'clients/api';
+import { Cell, NoResults, Spinner, Table, type TableColumn, TextField } from 'components';
 import { PLACEHOLDER_KEY } from 'constants/placeholders';
 import { useChain } from 'hooks/useChain';
 import { useTranslation } from 'libs/translations';
 import { useChainId } from 'libs/wallet';
 import { useMemo, useState } from 'react';
-import type { Asset, Token } from 'types';
+import type { Token } from 'types';
 import { formatPercentageToReadableValue } from 'utilities';
 import { getAddress } from 'viem';
+import { MarketToken } from '../MarketToken';
 import { UpdatedAtLabel } from '../UpdatedAtLabel';
 import { calculateRatio } from '../calculateRatio';
 import { compareNullable } from '../compareNullable';
 import { convertNullableCentsToNumber } from '../convertNullableCentsToNumber';
 import { formatInteger } from '../formatInteger';
 import { getOldestAsOf } from '../getOldestAsOf';
-import { useGetTokenByMarketAddress } from '../useGetTokenByMarketAddress';
+import { useGetMarketLookups } from '../useGetMarketLabel';
 import { calculateApyPercentage } from './calculateApyPercentage';
 import {
   CAP_FILLED_DANGER_FRACTION,
@@ -28,7 +34,13 @@ import { renderPercentageCell } from './renderPercentageCell';
 import { renderRiskLevelPercentageCell } from './renderRiskLevelPercentageCell';
 import { renderUsdCell } from './renderUsdCell';
 
+interface ParticipantCounts {
+  supplierCount: number | null;
+  borrowerCount: number | null;
+}
+
 interface MarketRow extends ApiRiskDashboardMarket {
+  label: string;
   underlyingToken: Token | null;
   utilization: number | null;
   supplyApyPercentage: number | null;
@@ -45,43 +57,61 @@ export const MarketsTable: React.FC = () => {
   const { t } = useTranslation();
   const { chainId } = useChainId();
   const { corePoolComptrollerContractAddress } = useChain();
-  const getTokenByMarketAddress = useGetTokenByMarketAddress();
+  const { getTokenByMarketAddress, getMarketLabel } = useGetMarketLookups();
   const { data, isLoading, isError } = useGetRiskDashboardMarkets();
   const { data: corePoolData } = useGetPool({
     poolComptrollerAddress: corePoolComptrollerContractAddress,
   });
+  const { data: spokePoolsData } = useGetSpokePools();
   const [searchValue, setSearchValue] = useState('');
 
   const blocksPerDay = getBlockTimeByChainId({ chainId })?.blocksPerDay;
 
-  const assetByVToken = useMemo(() => {
-    const map = new Map<string, Asset>();
+  const participantCountsByMarketAddress = useMemo(() => {
+    const map = new Map<string, ParticipantCounts>();
+    for (const asset of (spokePoolsData?.spokePools ?? []).flatMap(pool => pool.assets)) {
+      map.set(
+        getAddress(asset.vToken.address),
+        asset.isParticipantCountUnavailable
+          ? { supplierCount: null, borrowerCount: null }
+          : { supplierCount: asset.supplierCount, borrowerCount: asset.borrowerCount },
+      );
+    }
+    // A market that is also in the core pool keeps its core pool counts
     for (const asset of corePoolData?.pool?.assets ?? []) {
-      map.set(getAddress(asset.vToken.address), asset);
+      map.set(getAddress(asset.vToken.address), {
+        supplierCount: asset.supplierCount,
+        borrowerCount: asset.borrowerCount,
+      });
     }
     return map;
-  }, [corePoolData]);
+  }, [corePoolData, spokePoolsData]);
 
-  const coreMarkets = useMemo(
-    () => (data?.markets ?? []).filter(market => !market.isSpokeMarket),
-    [data],
-  );
+  const markets = data?.markets;
 
   const activeMarketCount = useMemo(
-    () => countActiveMarkets({ markets: coreMarkets, getTokenByMarketAddress }),
-    [coreMarkets, getTokenByMarketAddress],
+    () =>
+      countActiveMarkets({
+        // Active Markets counts the Core Pool markets only
+        markets: (markets ?? []).filter(market => !market.isSpokeMarket),
+        getMarketLabel,
+      }),
+    [markets, getMarketLabel],
   );
 
   const rows = useMemo<MarketRow[]>(
     () =>
-      coreMarkets.map(market => {
-        const asset = assetByVToken.get(getAddress(market.marketAddress));
+      (markets ?? []).map(market => {
+        const participantCounts = participantCountsByMarketAddress.get(
+          getAddress(market.marketAddress),
+        );
 
         return {
           ...market,
+          label: getMarketLabel(market.marketAddress),
           underlyingToken: getTokenByMarketAddress(market.marketAddress) ?? null,
-          supplierCount: asset?.supplierCount ?? null,
-          borrowerCount: asset?.borrowerCount ?? null,
+          supplierCount: participantCounts?.supplierCount ?? null,
+          borrowerCount: participantCounts?.borrowerCount ?? null,
           utilization: calculateRatio(market.totalBorrowsUsdCents, market.totalSupplyUsdCents),
           supplyApyPercentage: calculateApyPercentage(
             market.supplyRatePerBlockMantissa,
@@ -109,14 +139,18 @@ export const MarketsTable: React.FC = () => {
           ),
         };
       }),
-    [coreMarkets, getTokenByMarketAddress, assetByVToken, blocksPerDay],
+    [
+      markets,
+      getMarketLabel,
+      getTokenByMarketAddress,
+      participantCountsByMarketAddress,
+      blocksPerDay,
+    ],
   );
 
   const filteredRows = useMemo(() => {
     const searchText = searchValue.trim().toLowerCase();
-    return rows.filter(row =>
-      (row.underlyingToken?.symbol ?? row.marketAddress).toLowerCase().includes(searchText),
-    );
+    return rows.filter(row => row.label.toLowerCase().includes(searchText));
   }, [rows, searchValue]);
 
   const columns = useMemo<TableColumn<MarketRow>[]>(
@@ -126,19 +160,11 @@ export const MarketsTable: React.FC = () => {
         label: t('statsPage.marketsTable.columns.asset'),
         selectOptionLabel: t('statsPage.marketsTable.columns.asset'),
         align: 'left',
-        renderCell: row =>
-          row.underlyingToken ? (
-            <TokenIconWithSymbol token={row.underlyingToken} />
-          ) : (
-            row.marketAddress
-          ),
-        sortRows: (a, b, direction) => {
-          const symbolA = a.underlyingToken?.symbol ?? a.marketAddress;
-          const symbolB = b.underlyingToken?.symbol ?? b.marketAddress;
-          return direction === 'asc'
-            ? symbolA.localeCompare(symbolB)
-            : symbolB.localeCompare(symbolA);
-        },
+        renderCell: row => (
+          <MarketToken label={row.label} token={row.underlyingToken ?? undefined} />
+        ),
+        sortRows: (a, b, direction) =>
+          direction === 'asc' ? a.label.localeCompare(b.label) : b.label.localeCompare(a.label),
       },
       {
         key: 'totalSupplyUsdCents',
@@ -371,7 +397,11 @@ export const MarketsTable: React.FC = () => {
         </div>
       }
       placeholder={
-        <p className="px-4 pb-4 text-secondary">{t('statsPage.marketsTable.noMatch')}</p>
+        <NoResults
+          iconName="market"
+          title={t('statsPage.marketsTable.noMatch')}
+          onReset={() => setSearchValue('')}
+        />
       }
       data={filteredRows}
       columns={columns}

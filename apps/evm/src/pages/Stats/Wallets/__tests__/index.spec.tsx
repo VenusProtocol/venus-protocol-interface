@@ -1,7 +1,11 @@
 import { fireEvent, screen } from '@testing-library/react';
 
+import type { Mock } from 'vitest';
+
 import { legacyCorePool } from '__mocks__/models/pools';
+import { spokePools } from '__mocks__/models/spokePools';
 import { vXvs } from '__mocks__/models/vTokens';
+import { useGetSpokePools } from 'clients/api';
 import en from 'libs/translations/translations/en.json';
 import { renderComponent } from 'testUtils/render';
 import { getAddress } from 'viem';
@@ -19,6 +23,7 @@ vi.mock('../WalletsTable', async () => {
       suppliedMarketAddresses,
       borrowedMarketAddresses,
       currentPage,
+      onResetFilters,
     }: {
       riskStatus?: string;
       accountAddresses: string[];
@@ -26,12 +31,15 @@ vi.mock('../WalletsTable', async () => {
       suppliedMarketAddresses: string[];
       borrowedMarketAddresses: string[];
       currentPage: number;
+      onResetFilters?: () => void;
     }) => {
       const [mountRiskStatus] = useState(riskStatus);
 
       return (
         <div
           data-testid="wallets-table"
+          data-has-reset={String(!!onResetFilters)}
+          onClick={onResetFilters}
           data-props={JSON.stringify({
             riskStatus,
             mountRiskStatus,
@@ -112,6 +120,44 @@ describe('pages/Stats/Wallets', () => {
     expect(searchField.closest('.border-danger')).not.toBeNull();
   });
 
+  it('shows a full-address hint only for text that is not a full address', () => {
+    renderComponent(<Wallets />);
+    const searchField = screen.getByPlaceholderText(
+      en.statsPage.walletsTable.filters.searchPlaceholder,
+    );
+    const hint = en.statsPage.walletsTable.filters.fullAddressRequired;
+
+    expect(screen.queryByText(hint)).not.toBeInTheDocument();
+    fireEvent.change(searchField, { target: { value: '0xA317' } });
+    expect(screen.getByText(hint)).toBeInTheDocument();
+    fireEvent.change(searchField, { target: { value: badChecksumAddress } });
+    expect(screen.queryByText(hint)).not.toBeInTheDocument();
+  });
+
+  it('offers a reset only when a filter is active, and the reset clears every filter and the page', () => {
+    renderComponent(<Wallets />, { routerInitialEntries: ['/?walletsPage=3'] });
+    const getTable = () => screen.getByTestId('wallets-table');
+
+    fireEvent.click(screen.getByText('All'));
+    fireEvent.click(screen.getAllByText('At risk')[0]);
+    fireEvent.change(
+      screen.getByPlaceholderText(en.statsPage.walletsTable.filters.searchPlaceholder),
+      { target: { value: badChecksumAddress } },
+    );
+    expect(getTable().getAttribute('data-has-reset')).toBe('true');
+
+    fireEvent.click(getTable());
+
+    expect(getWalletsTableProps()).toEqual({
+      accountAddresses: [],
+      marketAddresses: [],
+      suppliedMarketAddresses: [],
+      borrowedMarketAddresses: [],
+      currentPage: 0,
+    });
+    expect(getTable().getAttribute('data-has-reset')).toBe('false');
+  });
+
   it('remounts the table when the risk status changes, so the sort resets', () => {
     renderComponent(<Wallets />);
 
@@ -136,6 +182,44 @@ describe('pages/Stats/Wallets', () => {
       expect(getOpenFilterOptionLabels()).toEqual(corePoolSymbols);
     },
   );
+
+  it.each(['Market', 'Supplied assets', 'Borrowed assets'])(
+    'shows the spoke markets with their pool name in the %s filter',
+    filterLabel => {
+      (useGetSpokePools as Mock).mockReturnValue({ isLoading: false, data: { spokePools } });
+      renderComponent(<Wallets />);
+
+      fireEvent.click(screen.getByText(filterLabel));
+
+      const spokeMarketLabels = spokePools.flatMap(pool =>
+        pool.assets.map(asset => `${asset.vToken.underlyingToken.symbol} (${pool.name})`),
+      );
+      expect(spokeMarketLabels.length).toBeGreaterThan(0);
+      expect(getOpenFilterOptionLabels()).toEqual(
+        [
+          ...legacyCorePool.assets.map(asset => asset.vToken.underlyingToken.symbol),
+          ...spokeMarketLabels,
+        ].sort((a, b) => a.localeCompare(b)),
+      );
+    },
+  );
+
+  it('passes a selected spoke market to the table', () => {
+    (useGetSpokePools as Mock).mockReturnValue({ isLoading: false, data: { spokePools } });
+    renderComponent(<Wallets />);
+    const [pool] = spokePools;
+    const [asset] = pool.assets;
+
+    fireEvent.click(screen.getByText('Borrowed assets'));
+    const spokeOption = screen
+      .getAllByText(`${asset.vToken.underlyingToken.symbol} (${pool.name})`)[0]
+      .closest('label');
+    fireEvent.click(spokeOption?.querySelector('input') as HTMLInputElement);
+
+    expect(getWalletsTableProps().borrowedMarketAddresses).toEqual([
+      getAddress(asset.vToken.address),
+    ]);
+  });
 
   it.each([
     ['Market', 'marketAddresses'],

@@ -10,7 +10,9 @@ import {
   YAxis,
 } from 'recharts';
 import { formatPercentageToReadableValue } from 'utilities';
+import { MarketLabelAxisTick } from '../../MarketLabelAxisTick';
 import { BAR_ROW_HEIGHT_PX, X_AXIS_HEIGHT_PX } from '../../constants';
+import { useMarketLabelAxisWidth } from '../../useMarketLabelAxisWidth';
 import type { BreakdownRow } from '../types';
 import { BreakdownTooltip } from './BreakdownTooltip';
 import { ShareLabel } from './ShareLabel';
@@ -20,6 +22,7 @@ export interface BreakdownChartProps {
 }
 
 export const BreakdownChart: React.FC<BreakdownChartProps> = ({ rows }) => {
+  const marketLabelAxisWidthPx = useMarketLabelAxisWidth();
   const chartHeightPx = rows.length * BAR_ROW_HEIGHT_PX + X_AXIS_HEIGHT_PX;
 
   return (
@@ -50,7 +53,8 @@ export const BreakdownChart: React.FC<BreakdownChartProps> = ({ rows }) => {
             axisLine={false}
             tickLine={false}
             tickMargin={8}
-            width={88}
+            width={marketLabelAxisWidthPx}
+            tick={<MarketLabelAxisTick />}
             interval={0}
             stroke={theme.colors.grey}
             className="text-xs"

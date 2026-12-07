@@ -2548,7 +2548,7 @@
     },
     "subtitle": "Venus Protocol 市場的最新風險參數",
     "supplyBorrows": {
-      "currentBreakdown": "目前構成",
+      "currentBreakdown": "{{date, textualWithTime}} 的構成",
       "title": "供應與借款",
       "views": {
         "byAsset": "按資產",
@@ -2625,6 +2625,7 @@
         "eModeGroup": "eMode 組",
         "healthFactor": "健康係數",
         "liquidity": "流動性",
+        "pool": "資金池",
         "shortfall": "缺口",
         "suppliedAssets": "供應資產",
         "supply": "供應",
@@ -2633,6 +2634,7 @@
       },
       "filters": {
         "borrowedAssets": "借入資產",
+        "fullAddressRequired": "請輸入完整的錢包地址（0x 加 40 個字元）。",
         "market": "市場",
         "riskStatus": "風險狀態",
         "searchPlaceholder": "依錢包地址搜尋",

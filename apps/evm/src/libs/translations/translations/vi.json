@@ -2548,7 +2548,7 @@
     },
     "subtitle": "Thông số rủi ro cập nhật cho thị trường Venus Protocol",
     "supplyBorrows": {
-      "currentBreakdown": "Cơ cấu hiện tại",
+      "currentBreakdown": "Cơ cấu lúc {{date, textualWithTime}}",
       "title": "Cung cấp và Vay",
       "views": {
         "byAsset": "Theo tài sản",
@@ -2625,6 +2625,7 @@
         "eModeGroup": "Nhóm eMode",
         "healthFactor": "Chỉ số sức khỏe",
         "liquidity": "Thanh khoản",
+        "pool": "Nhóm",
         "shortfall": "Thiếu hụt",
         "suppliedAssets": "Tài sản đã cung cấp",
         "supply": "Cung cấp",
@@ -2633,6 +2634,7 @@
       },
       "filters": {
         "borrowedAssets": "Tài sản đã vay",
+        "fullAddressRequired": "Nhập đầy đủ địa chỉ ví (0x và 40 ký tự).",
         "market": "Thị trường",
         "riskStatus": "Trạng thái rủi ro",
         "searchPlaceholder": "Tìm theo địa chỉ ví",

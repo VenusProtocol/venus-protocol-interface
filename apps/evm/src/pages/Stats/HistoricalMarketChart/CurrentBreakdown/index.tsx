@@ -10,23 +10,28 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
+import { MarketLabelAxisTick } from '../../MarketLabelAxisTick';
 import { formatAbsoluteDollarsToReadableValue } from '../../formatAbsoluteDollarsToReadableValue';
+import { useMarketLabelAxisWidth } from '../../useMarketLabelAxisWidth';
 import type { BreakdownDatum } from '../types';
 import { BreakdownTooltip } from './BreakdownTooltip';
 import { BREAKDOWN_ROW_HEIGHT_PX, BREAKDOWN_X_AXIS_HEIGHT_PX } from './constants';
 
 export interface CurrentBreakdownProps {
   data: BreakdownDatum[];
+  // Time of the daily point that gives the breakdown
+  blockTimestamp: string;
 }
 
-export const CurrentBreakdown: React.FC<CurrentBreakdownProps> = ({ data }) => {
+export const CurrentBreakdown: React.FC<CurrentBreakdownProps> = ({ data, blockTimestamp }) => {
+  const marketLabelAxisWidthPx = useMarketLabelAxisWidth();
   const { t } = useTranslation();
   const chartHeightPx = data.length * BREAKDOWN_ROW_HEIGHT_PX + BREAKDOWN_X_AXIS_HEIGHT_PX;
 
   return (
     <div className="mt-4">
       <p className="text-b2r text-secondary mb-2">
-        {t('statsPage.supplyBorrows.currentBreakdown')}
+        {t('statsPage.supplyBorrows.currentBreakdown', { date: new Date(blockTimestamp) })}
       </p>
 
       <div className="w-full" style={{ height: `${chartHeightPx}px` }}>
@@ -54,7 +59,8 @@ export const CurrentBreakdown: React.FC<CurrentBreakdownProps> = ({ data }) => {
               axisLine={false}
               tickLine={false}
               tickMargin={8}
-              width={136}
+              width={marketLabelAxisWidthPx}
+              tick={<MarketLabelAxisTick />}
               interval={0}
               stroke={theme.colors.grey}
               className="text-xs"

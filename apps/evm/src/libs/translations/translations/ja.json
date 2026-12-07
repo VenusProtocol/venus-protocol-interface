@@ -2548,7 +2548,7 @@
     },
     "subtitle": "Venus Protocol マーケットの最新のリスクパラメータ",
     "supplyBorrows": {
-      "currentBreakdown": "現在の内訳",
+      "currentBreakdown": "{{date, textualWithTime}}時点の内訳",
       "title": "供給と借入",
       "views": {
         "byAsset": "資産別",
@@ -2625,6 +2625,7 @@
         "eModeGroup": "eModeグループ",
         "healthFactor": "ヘルスファクター",
         "liquidity": "流動性",
+        "pool": "プール",
         "shortfall": "不足額",
         "suppliedAssets": "供給資産",
         "supply": "供給",
@@ -2633,6 +2634,7 @@
       },
       "filters": {
         "borrowedAssets": "借入資産",
+        "fullAddressRequired": "完全なウォレットアドレス（0xに続く40文字）を入力してください。",
         "market": "マーケット",
         "riskStatus": "リスク状態",
         "searchPlaceholder": "ウォレットアドレスで検索",

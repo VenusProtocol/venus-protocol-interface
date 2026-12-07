@@ -1,4 +1,3 @@
-import type { Token } from 'types';
 import { countActiveMarkets } from '..';
 
 const symbolByMarketAddress: Record<string, string> = {
@@ -10,10 +9,8 @@ const symbolByMarketAddress: Record<string, string> = {
   '0xUSDT': 'USDT',
 };
 
-const getTokenByMarketAddress = (marketAddress: string) =>
-  symbolByMarketAddress[marketAddress]
-    ? ({ symbol: symbolByMarketAddress[marketAddress] } as Token)
-    : undefined;
+const getMarketLabel = (marketAddress: string) =>
+  symbolByMarketAddress[marketAddress] ?? marketAddress;
 
 describe('countActiveMarkets', () => {
   it('counts each asset once with its deprecated market, when its total supply is at least $1K', () => {
@@ -26,7 +23,7 @@ describe('countActiveMarkets', () => {
           { marketAddress: '0xTUSDOLD', totalSupplyUsdCents: '60000' },
           { marketAddress: '0xUSDT', totalSupplyUsdCents: '100000' },
         ],
-        getTokenByMarketAddress,
+        getMarketLabel,
       }),
     ).toBe(3);
   });
@@ -35,17 +32,8 @@ describe('countActiveMarkets', () => {
     expect(
       countActiveMarkets({
         markets: [{ marketAddress: '0xSXP', totalSupplyUsdCents: '99999' }],
-        getTokenByMarketAddress,
+        getMarketLabel,
       }),
     ).toBe(0);
-  });
-
-  it('uses the market address for an unknown market', () => {
-    expect(
-      countActiveMarkets({
-        markets: [{ marketAddress: '0xUNKNOWN', totalSupplyUsdCents: '100000' }],
-        getTokenByMarketAddress,
-      }),
-    ).toBe(1);
   });
 });
