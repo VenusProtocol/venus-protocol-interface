@@ -12,6 +12,7 @@ import { getAddress } from 'viem';
 import { UpdatedAtLabel } from '../UpdatedAtLabel';
 import { calculateRatio } from '../calculateRatio';
 import { compareNullable } from '../compareNullable';
+import { convertNullableCentsToNumber } from '../convertNullableCentsToNumber';
 import { formatInteger } from '../formatInteger';
 import { getOldestAsOf } from '../getOldestAsOf';
 import { useGetTokenByMarketAddress } from '../useGetTokenByMarketAddress';
@@ -22,7 +23,6 @@ import {
   UTILIZATION_DANGER_FRACTION,
   UTILIZATION_WARNING_FRACTION,
 } from './constants';
-import { convertNullableCentsToNumber } from './convertNullableCentsToNumber';
 import { countActiveMarkets } from './countActiveMarkets';
 import { renderPercentageCell } from './renderPercentageCell';
 import { renderRiskLevelPercentageCell } from './renderRiskLevelPercentageCell';

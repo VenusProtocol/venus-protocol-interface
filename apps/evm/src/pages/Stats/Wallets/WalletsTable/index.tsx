@@ -24,6 +24,7 @@ import { getAddress } from 'viem';
 import { UpdatedAtLabel } from '../../UpdatedAtLabel';
 import { WalletAddressLink } from '../../WalletAddressLink';
 import { convertHealthFactorMantissaToNumber } from '../../convertHealthFactorMantissaToNumber';
+import { formatNullableUsdCents } from '../../formatNullableFigure';
 import { NO_EMODE_GROUP_ID, useGetEModeGroupLabels } from '../../useGetEModeGroupLabels';
 import { formatBadDebtDuration } from './formatBadDebtDuration';
 import { formatUsdCents } from './formatUsdCents';
@@ -32,9 +33,6 @@ import { isOrderByKey } from './isOrderByKey';
 
 export const WALLETS_PAGE_PARAM_KEY = 'walletsPage';
 const ITEMS_PER_PAGE = 50;
-
-const formatNullableUsdCents = (usdCents?: string | null) =>
-  usdCents === undefined || usdCents === null ? PLACEHOLDER_KEY : formatUsdCents(usdCents);
 
 const renderTokenIcons = (tokens: (Token | undefined)[]) => {
   const tokenImgs = tokens
