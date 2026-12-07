@@ -11,10 +11,12 @@ import { useTranslation } from 'libs/translations';
 import { formatCentsToReadableValue, formatPercentageToReadableValue } from 'utilities';
 import { convertHealthFactorMantissaToNumber } from '../../../convertHealthFactorMantissaToNumber';
 import { AFFECTED_WALLETS_PAGE_PARAM_KEY, AFFECTED_WALLETS_PER_PAGE } from '../../constants';
+import { useGetPoolLabel } from './useGetPoolLabel';
 
 export interface AffectedWalletsTableProps {
   scenario: ApiRiskDashboardScenario;
   drawdownRatio: number;
+  includeNearMiss: boolean;
   currentPage: number;
   onPageChange: (page: number) => void;
 }
@@ -22,6 +24,7 @@ export interface AffectedWalletsTableProps {
 export const AffectedWalletsTable: React.FC<AffectedWalletsTableProps> = ({
   scenario,
   drawdownRatio,
+  includeNearMiss,
   currentPage,
   onPageChange,
 }) => {
@@ -31,10 +34,12 @@ export const AffectedWalletsTable: React.FC<AffectedWalletsTableProps> = ({
   const { data, isLoading, isError } = useGetRiskDashboardAffectedWallets({
     scenario,
     drawdownRatio,
+    includeNearMiss,
     page: currentPage + 1,
     limit: AFFECTED_WALLETS_PER_PAGE,
   });
   const wallets = data?.wallets ?? [];
+  const getPoolLabel = useGetPoolLabel();
 
   const columns: TableColumn<ApiRiskDashboardAffectedWallet>[] = [
     {
@@ -43,6 +48,31 @@ export const AffectedWalletsTable: React.FC<AffectedWalletsTableProps> = ({
       selectOptionLabel: t('statsPage.risk.affectedWallets.columns.wallet'),
       renderCell: wallet => <Username address={wallet.address} className="text-b1r text-primary" />,
     },
+    {
+      key: 'pool',
+      label: t('statsPage.risk.affectedWallets.columns.pool'),
+      selectOptionLabel: t('statsPage.risk.affectedWallets.columns.pool'),
+      renderCell: wallet =>
+        wallet.comptrollerAddress ? getPoolLabel(wallet.comptrollerAddress) : PLACEHOLDER_KEY,
+    },
+    ...(includeNearMiss
+      ? [
+          {
+            key: 'bucket',
+            label: t('statsPage.risk.affectedWallets.columns.bucket'),
+            selectOptionLabel: t('statsPage.risk.affectedWallets.columns.bucket'),
+            renderCell: (wallet: ApiRiskDashboardAffectedWallet) => {
+              if (!wallet.bucket) {
+                return PLACEHOLDER_KEY;
+              }
+
+              return wallet.bucket === 'near_miss'
+                ? t('statsPage.risk.affectedWallets.buckets.nearMiss')
+                : t('statsPage.risk.affectedWallets.buckets.eligible');
+            },
+          },
+        ]
+      : []),
     {
       key: 'collateral',
       label: t('statsPage.risk.affectedWallets.columns.collateral'),
@@ -102,13 +132,17 @@ export const AffectedWalletsTable: React.FC<AffectedWalletsTableProps> = ({
   if (isError) {
     placeholder = t('statsPage.risk.affectedWallets.unavailable');
   } else if (!isLoading && wallets.length === 0) {
-    placeholder = t('statsPage.risk.affectedWallets.noData');
+    placeholder = includeNearMiss
+      ? t('statsPage.risk.affectedWallets.noDataWithNearMiss')
+      : t('statsPage.risk.affectedWallets.noData');
   }
 
   return (
     <div ref={containerRef} className="flex flex-col">
       <Table
         variant="primary"
+        minWidth="1200px"
+        tableLayout="auto"
         columns={columns}
         data={wallets}
         isFetching={isLoading}
