@@ -57,7 +57,11 @@ export const NewPlanDialog: React.FC<NewPlanDialogProps> = ({
     onError: error => handleError({ error }),
   });
 
-  const stablePairs = pairs.filter(item => item.assetToken.address === pair.assetToken.address);
+  const stablePairs = pairs.filter(
+    item =>
+      item.assetToken.address === pair.assetToken.address &&
+      (!item.isPaused || item.pairId === pair.pairId),
+  );
   const balanceTokens = useWalletBalance({ token: pair.stableToken });
   const form = useSmartDcaPlanForm({ pair, config, amount, months, balanceTokens });
   const runningBuyDate = pair.isLocked ? pair.nextBuyDate : undefined;
@@ -66,7 +70,7 @@ export const NewPlanDialog: React.FC<NewPlanDialogProps> = ({
     pair,
     amountTokens: form.amountTokens,
     isValid: form.isValid,
-    isPaused: config.isPaused,
+    isPaused: config.isPaused || pair.isPaused,
     submitLabelKey: 'deposit',
     isSubmitting: isCreating,
     onSubmit: () =>

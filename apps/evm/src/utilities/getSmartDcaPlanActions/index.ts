@@ -8,6 +8,7 @@ export interface SmartDcaPlanActions {
   isInThisBuy: boolean;
   isNotInThisBuy: boolean;
   isPairDisabled: boolean;
+  isPairPaused: boolean;
 }
 
 export interface GetSmartDcaPlanActionsInput {
@@ -21,6 +22,7 @@ export const getSmartDcaPlanActions = ({
 }: GetSmartDcaPlanActionsInput): SmartDcaPlanActions => {
   const hasHolding = plan.holdingTokens.isGreaterThan(0);
   const isPairDisabled = !plan.pair.isEnabled;
+  const isPairPaused = plan.pair.isPaused;
   const isInThisBuy = plan.pair.isLocked && plan.isInCurrentRound;
   // The pair period can lag behind a settled buy
   const hasBoughtInThisBuy =
@@ -42,6 +44,7 @@ export const getSmartDcaPlanActions = ({
       isInThisBuy,
       isNotInThisBuy,
       isPairDisabled,
+      isPairPaused,
     };
   }
 
@@ -54,16 +57,18 @@ export const getSmartDcaPlanActions = ({
       isInThisBuy: false,
       isNotInThisBuy: false,
       isPairDisabled,
+      isPairPaused,
     };
   }
 
   return {
-    canTopUp: !isInThisBuy && !isPairDisabled,
+    canTopUp: !isInThisBuy && !isPairDisabled && !isPairPaused,
     canCancel: !isInThisBuy,
     canWithdraw: hasHolding,
     canClaim: false,
     isInThisBuy,
     isNotInThisBuy,
     isPairDisabled,
+    isPairPaused,
   };
 };

@@ -183,6 +183,35 @@ describe('SmartDca page', () => {
     );
   });
 
+  it('blocks new plans on a paused pair', async () => {
+    const { pairsData } = await getSmartDcaMockData();
+    const [firstGroup] = groupSmartDcaPairsByAsset(pairsData.pairs);
+    const pausedPair = firstGroup.pairs[0];
+
+    (useGetSmartDcaPairs as Mock).mockImplementation(() => ({
+      data: {
+        ...pairsData,
+        pairs: pairsData.pairs.map(pair =>
+          pair.assetToken.address === firstGroup.assetToken.address
+            ? { ...pair, isPaused: pair.pairId === pausedPair.pairId }
+            : pair,
+        ),
+      },
+      isLoading: false,
+    }));
+
+    renderComponent(<SmartDca />, { accountAddress: fakeAccountAddress });
+
+    expect(
+      screen.getAllByRole('button', { name: pausedPair.stableToken.symbol })[0],
+    ).toBeDisabled();
+
+    fireEvent.click(screen.getAllByRole('button', { name: 'Start plan' })[0]);
+
+    await waitFor(() => expect(document.body.textContent).toMatch(/APYs \(/));
+    expect(document.body.textContent).not.toContain(`APYs (${pausedPair.stableToken.symbol} `);
+  });
+
   it('asks a disconnected user to connect before starting a plan', () => {
     const openAuthModalMock = vi.fn();
 

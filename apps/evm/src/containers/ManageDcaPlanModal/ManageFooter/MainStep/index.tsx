@@ -65,7 +65,11 @@ export const MainStep: React.FC<MainStepProps> = ({
           disabled={!actions.canTopUp}
           lockedTooltip={
             lockedTooltip ??
-            (actions.isPairDisabled ? t('smartDca.manage.pairDisabledTooltip') : undefined)
+            (actions.isPairDisabled
+              ? t('smartDca.manage.pairDisabledTooltip')
+              : actions.isPairPaused
+                ? t('smartDca.manage.pairPausedTooltip')
+                : undefined)
           }
           onClick={onTopUp}
         >

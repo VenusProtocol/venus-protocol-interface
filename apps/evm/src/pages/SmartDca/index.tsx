@@ -132,7 +132,9 @@ const SmartDca: React.FC = () => {
     showAsset(group.assetToken.address.toLowerCase());
 
   const handleStartPlan = (assetAddress: string, selectedPair?: SmartDcaPair) => {
-    const pair = selectedPair ?? pairs.find(item => item.assetToken.address === assetAddress);
+    const pair =
+      selectedPair ??
+      pairs.find(item => item.assetToken.address === assetAddress && !item.isPaused);
 
     if (!accountAddress) {
       openAuthModal({});

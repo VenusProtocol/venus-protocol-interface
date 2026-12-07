@@ -10,6 +10,7 @@ export const smartDcaPairs: ApiSmartDcaPair[] = [
   {
     pairId: 1,
     isEnabled: true,
+    isPaused: false,
     stableToken: {
       address: '0xA11c8D9DC9b66E209Ef60F0C8D969D3CD988782c',
       symbol: 'USDT',
@@ -33,6 +34,7 @@ export const smartDcaPairs: ApiSmartDcaPair[] = [
   {
     pairId: 2,
     isEnabled: true,
+    isPaused: false,
     stableToken: {
       address: '0x16227D60f7a0e586C66B005219dfc887D13C9531',
       symbol: 'USDC',
@@ -56,6 +58,7 @@ export const smartDcaPairs: ApiSmartDcaPair[] = [
   {
     pairId: 3,
     isEnabled: true,
+    isPaused: false,
     stableToken: {
       address: '0x180Bc1a9843A65D4116e44886FD3558515a56A49',
       symbol: 'U',
@@ -79,6 +82,7 @@ export const smartDcaPairs: ApiSmartDcaPair[] = [
   {
     pairId: 4,
     isEnabled: true,
+    isPaused: false,
     stableToken: {
       address: '0xA11c8D9DC9b66E209Ef60F0C8D969D3CD988782c',
       symbol: 'USDT',
@@ -102,6 +106,7 @@ export const smartDcaPairs: ApiSmartDcaPair[] = [
   {
     pairId: 5,
     isEnabled: true,
+    isPaused: false,
     stableToken: {
       address: '0x16227D60f7a0e586C66B005219dfc887D13C9531',
       symbol: 'USDC',
@@ -125,6 +130,7 @@ export const smartDcaPairs: ApiSmartDcaPair[] = [
   {
     pairId: 6,
     isEnabled: true,
+    isPaused: false,
     stableToken: {
       address: '0x180Bc1a9843A65D4116e44886FD3558515a56A49',
       symbol: 'U',
@@ -148,6 +154,7 @@ export const smartDcaPairs: ApiSmartDcaPair[] = [
   {
     pairId: 7,
     isEnabled: true,
+    isPaused: false,
     stableToken: {
       address: '0xA11c8D9DC9b66E209Ef60F0C8D969D3CD988782c',
       symbol: 'USDT',
@@ -171,6 +178,7 @@ export const smartDcaPairs: ApiSmartDcaPair[] = [
   {
     pairId: 8,
     isEnabled: true,
+    isPaused: false,
     stableToken: {
       address: '0x16227D60f7a0e586C66B005219dfc887D13C9531',
       symbol: 'USDC',
@@ -194,6 +202,7 @@ export const smartDcaPairs: ApiSmartDcaPair[] = [
   {
     pairId: 9,
     isEnabled: true,
+    isPaused: false,
     stableToken: {
       address: '0x180Bc1a9843A65D4116e44886FD3558515a56A49',
       symbol: 'U',

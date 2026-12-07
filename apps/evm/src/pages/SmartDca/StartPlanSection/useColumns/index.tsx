@@ -73,9 +73,13 @@ export const useColumns = ({
               key={pair.pairId}
               type="button"
               aria-label={pair.stableToken.symbol}
-              title={pair.stableToken.symbol}
+              title={
+                pair.isPaused
+                  ? t('smartDca.pairs.payWithPaused', { tokenSymbol: pair.stableToken.symbol })
+                  : pair.stableToken.symbol
+              }
               className="flex cursor-pointer rounded-full transition-opacity hover:opacity-80 disabled:cursor-not-allowed disabled:opacity-50"
-              disabled={isPaused || isWrongChain}
+              disabled={isPaused || isWrongChain || pair.isPaused}
               onClick={() => onStartPlan(group, pair)}
             >
               <TokenIcon token={pair.stableToken} className="size-5" />
@@ -116,7 +120,7 @@ export const useColumns = ({
         <TertiaryButton
           size="sm"
           className="min-w-30 max-md:w-full"
-          disabled={isPaused || isWrongChain}
+          disabled={isPaused || isWrongChain || group.pairs.every(pair => pair.isPaused)}
           onClick={() => onStartPlan(group)}
         >
           {t('smartDca.pairs.startPlan')}

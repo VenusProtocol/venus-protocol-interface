@@ -40,6 +40,7 @@ export const formatToSmartDcaPair = ({
       token: stableToken,
     }),
     isEnabled: apiPair.isEnabled,
+    isPaused: apiPair.isPaused,
     isLocked: apiPair.period !== 'open',
     nextBuyDate: apiPair.nextBuyTimestamp ? new Date(apiPair.nextBuyTimestamp * 1000) : undefined,
     newPlanFirstBuyDate: apiPair.newPlanFirstBuyTimestamp

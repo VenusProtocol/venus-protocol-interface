@@ -6,6 +6,7 @@ import { ApyPill } from 'containers/SmartDca/ApyPill';
 import { EarnedValue } from 'containers/SmartDca/EarnedValue';
 import { useIsWrongChain } from 'containers/SmartDca/useIsWrongChain';
 import { useTranslation } from 'libs/translations';
+import type { SmartDcaPair } from 'types';
 import {
   type SmartDcaAssetGroup,
   formatSmartDcaCents,
@@ -19,13 +20,20 @@ import { StableIcons } from '../StableIcons';
 import { getAssetKey } from '../getAssetKey';
 
 export interface UseColumnsInput {
+  pairs: SmartDcaPair[];
   isPaused: boolean;
   openAssetKeys: string[];
   onToggle: (assetKey: string) => void;
   onAddPlan: (group: SmartDcaAssetGroup) => void;
 }
 
-export const useColumns = ({ isPaused, openAssetKeys, onToggle, onAddPlan }: UseColumnsInput) => {
+export const useColumns = ({
+  pairs,
+  isPaused,
+  openAssetKeys,
+  onToggle,
+  onAddPlan,
+}: UseColumnsInput) => {
   const { t } = useTranslation();
   const isWrongChain = useIsWrongChain();
 
@@ -154,7 +162,13 @@ export const useColumns = ({ isPaused, openAssetKeys, onToggle, onAddPlan }: Use
             <TertiaryButton
               size="sm"
               className="min-w-30"
-              disabled={isPaused || isWrongChain}
+              disabled={
+                isPaused ||
+                isWrongChain ||
+                pairs
+                  .filter(pair => pair.assetToken.address === group.assetToken.address)
+                  .every(pair => pair.isPaused)
+              }
               onClick={() => onAddPlan(group)}
             >
               {t('smartDca.plan.addPlan')}

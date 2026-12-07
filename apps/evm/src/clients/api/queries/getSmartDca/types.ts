@@ -11,6 +11,7 @@ export type ApiSmartDcaPairPeriod = 'open' | 'locked' | 'executing';
 export interface ApiSmartDcaPair {
   pairId: number;
   isEnabled: boolean;
+  isPaused: boolean;
   stableToken: ApiSmartDcaToken;
   assetToken: ApiSmartDcaToken;
   stablePriceUsdMantissa: string | null;

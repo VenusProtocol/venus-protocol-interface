@@ -62,7 +62,7 @@ export const YourPlans: React.FC<YourPlansProps> = ({
 
       <PlansSummary summary={summary} />
 
-      <PlansTable groups={groups} isPaused={isPaused} {...tableProps} />
+      <PlansTable groups={groups} pairs={pairs} isPaused={isPaused} {...tableProps} />
     </section>
   );
 };

@@ -1214,6 +1214,7 @@ export interface SmartDcaPair {
   assetApyPercentage?: BigNumber;
   minAmountPerBuyTokens: BigNumber;
   isEnabled: boolean;
+  isPaused: boolean;
   isLocked: boolean;
   nextBuyDate?: Date;
   newPlanFirstBuyDate?: Date;

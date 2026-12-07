@@ -1,6 +1,7 @@
 import { cn } from '@venusprotocol/ui';
 
 import { Card, Table } from 'components';
+import type { SmartDcaPair } from 'types';
 import type { SmartDcaAssetGroup } from 'utilities';
 
 import { PlanGroupFooter } from './PlanGroupFooter';
@@ -10,6 +11,7 @@ import { useColumns } from './useColumns';
 
 export interface PlansTableProps {
   groups: SmartDcaAssetGroup[];
+  pairs: SmartDcaPair[];
   isPaused: boolean;
   openAssetKeys: string[];
   highlightedAssetKey?: string;
@@ -20,6 +22,7 @@ export interface PlansTableProps {
 
 export const PlansTable: React.FC<PlansTableProps> = ({
   groups,
+  pairs,
   isPaused,
   openAssetKeys,
   highlightedAssetKey,
@@ -27,7 +30,7 @@ export const PlansTable: React.FC<PlansTableProps> = ({
   onAddPlan,
   onManage,
 }) => {
-  const columns = useColumns({ isPaused, openAssetKeys, onToggle, onAddPlan });
+  const columns = useColumns({ pairs, isPaused, openAssetKeys, onToggle, onAddPlan });
 
   return (
     <Card variant="glass" className="p-2">
