@@ -1,13 +1,11 @@
 import type { ApiRiskDashboardAttributedDebtMarket } from 'clients/api';
-import type { Token } from 'types';
 import { OTHERS_KEY } from '../../HistoricalMarketChart/constants';
 import { convertCentsToDollars } from '../../convertCentsToDollars';
-import { formatMarketLabel } from '../../formatMarketLabel';
 import type { DebtByAssetDatum } from '../types';
 
 export interface BuildChartDataInput {
   markets: ApiRiskDashboardAttributedDebtMarket[];
-  getTokenByMarketAddress: (marketAddress: string) => Token | undefined;
+  getMarketLabel: (marketAddress: string) => string;
   othersLabel: string;
   topCount?: number;
 }
@@ -22,17 +20,14 @@ const toDatum = (marketAddress: string, label: string, attributedDebtUsdCents: s
 // The API sorts the markets by attributed debt, largest first
 export const buildChartData = ({
   markets,
-  getTokenByMarketAddress,
+  getMarketLabel,
   othersLabel,
   topCount,
 }: BuildChartDataInput): DebtByAssetDatum[] => {
   const chartData = markets.map(market =>
     toDatum(
       market.marketAddress,
-      formatMarketLabel({
-        marketAddress: market.marketAddress,
-        token: getTokenByMarketAddress(market.marketAddress),
-      }),
+      getMarketLabel(market.marketAddress),
       market.attributedDebtUsdCents,
     ),
   );

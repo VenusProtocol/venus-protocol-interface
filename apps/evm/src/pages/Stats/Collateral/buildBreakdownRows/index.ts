@@ -1,24 +1,19 @@
-import type { Token } from 'types';
 import { calculateRatio } from '../../calculateRatio';
-import { formatMarketLabel } from '../../formatMarketLabel';
 import type { BreakdownEntry, BreakdownRow } from '../types';
 
 export interface BuildBreakdownRowsInput {
   entries: BreakdownEntry[];
   totalUsdCents: string;
-  getTokenByMarketAddress: (marketAddress: string) => Token | undefined;
+  getMarketLabel: (marketAddress: string) => string;
 }
 
 export const buildBreakdownRows = ({
   entries,
   totalUsdCents,
-  getTokenByMarketAddress,
+  getMarketLabel,
 }: BuildBreakdownRowsInput): BreakdownRow[] =>
   entries.map(entry => ({
     ...entry,
-    label: formatMarketLabel({
-      marketAddress: entry.marketAddress,
-      token: getTokenByMarketAddress(entry.marketAddress),
-    }),
+    label: getMarketLabel(entry.marketAddress),
     share: calculateRatio(entry.attributedDebtUsdCents, totalUsdCents) ?? 0,
   }));

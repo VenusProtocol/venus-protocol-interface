@@ -19,6 +19,7 @@ import { formatDollarsToReadableValue } from '../../formatDollarsToReadableValue
 import { roundUpToScale } from '../../roundUpToScale';
 import { useGetMarketLabel } from '../../useGetMarketLabel';
 import { useMarketColors } from '../../useMarketColors';
+import { useMarketLabelAxisWidth } from '../../useMarketLabelAxisWidth';
 import { DistributionTooltip } from './DistributionTooltip';
 import { buildChartData } from './buildChartData';
 
@@ -31,6 +32,7 @@ export const LiquidationsDistributionChart: React.FC<LiquidationsDistributionCha
   by,
   fromMs,
 }) => {
+  const marketLabelAxisWidthPx = useMarketLabelAxisWidth();
   const { t } = useTranslation();
   const { data, isLoading, isError } = useGetLiquidationsDistribution({ by, fromMs });
   const { colorByMarket } = useMarketColors();
@@ -90,7 +92,7 @@ export const LiquidationsDistributionChart: React.FC<LiquidationsDistributionCha
                 axisLine={false}
                 tickLine={false}
                 tickMargin={8}
-                width={136}
+                width={marketLabelAxisWidthPx}
                 stroke={theme.colors.grey}
                 tick={{ fill: theme.colors.white, fontSize: 12 }}
               />

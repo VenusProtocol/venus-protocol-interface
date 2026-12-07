@@ -5,6 +5,7 @@ import { getRiskDashboardCollateralAttribution } from 'clients/api';
 import { PLACEHOLDER_KEY } from 'constants/placeholders';
 import en from 'libs/translations/translations/en.json';
 import { renderComponent } from 'testUtils/render';
+import { truncateAddress } from 'utilities';
 import { DebtSpotlight } from '..';
 import {
   USDT_MARKET_ADDRESS,
@@ -33,8 +34,10 @@ describe('DebtSpotlight', () => {
     renderComponent(<DebtSpotlight />);
     await waitFor(() => expect(screen.getByText('$90')).toBeInTheDocument());
 
-    fireEvent.click(screen.getByText(USDT_MARKET_ADDRESS));
-    fireEvent.click(screen.getAllByText(VAI_CONTROLLER_ADDRESS).at(-1) as HTMLElement);
+    fireEvent.click(screen.getByText(truncateAddress(USDT_MARKET_ADDRESS)));
+    fireEvent.click(
+      screen.getAllByText(truncateAddress(VAI_CONTROLLER_ADDRESS)).at(-1) as HTMLElement,
+    );
 
     await waitFor(() => expect(screen.getByText('$10')).toBeInTheDocument());
     expect(screen.getByText('1')).toBeInTheDocument();

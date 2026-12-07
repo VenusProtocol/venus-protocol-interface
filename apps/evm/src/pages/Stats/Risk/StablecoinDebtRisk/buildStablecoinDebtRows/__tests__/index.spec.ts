@@ -1,15 +1,16 @@
 import { usdt, xvs } from '__mocks__/models/tokens';
+import { truncateAddress } from 'utilities';
 import { buildStablecoinDebtRows } from '..';
 
 const XVS_MARKET_ADDRESS = '0x6d6F697e34145Bb95c54E77482d97cc261Dc237E';
 const USDT_MARKET_ADDRESS = '0xb7526572FFE56AB9D7489838Bf2E18e3323b441A';
 const UNKNOWN_MARKET_ADDRESS = '0x1111111111111111111111111111111111111111';
 
-const getTokenByMarketAddress = (marketAddress: string) =>
+const getMarketLabel = (marketAddress: string) =>
   new Map([
-    [XVS_MARKET_ADDRESS, xvs],
-    [USDT_MARKET_ADDRESS, usdt],
-  ]).get(marketAddress);
+    [XVS_MARKET_ADDRESS, xvs.symbol],
+    [USDT_MARKET_ADDRESS, usdt.symbol],
+  ]).get(marketAddress) ?? truncateAddress(marketAddress);
 
 describe('buildStablecoinDebtRows', () => {
   it('builds one row per collateral with stablecoin debt', () => {
@@ -29,7 +30,7 @@ describe('buildStablecoinDebtRows', () => {
           stablecoinDebtNearLiquidationUsdCents: '0',
         },
       ],
-      getTokenByMarketAddress,
+      getMarketLabel,
     });
 
     expect(rows).toEqual([
@@ -64,7 +65,7 @@ describe('buildStablecoinDebtRows', () => {
           stablecoinDebtNearLiquidationUsdCents: '0',
         },
       ],
-      getTokenByMarketAddress,
+      getMarketLabel,
     });
 
     expect(row.marketAddress).toBe(XVS_MARKET_ADDRESS);
@@ -80,7 +81,7 @@ describe('buildStablecoinDebtRows', () => {
           stablecoinDebtNearLiquidationUsdCents: '0',
         },
       ],
-      getTokenByMarketAddress,
+      getMarketLabel,
     });
 
     expect(rows).toEqual([]);
@@ -89,7 +90,7 @@ describe('buildStablecoinDebtRows', () => {
   it('skips collaterals without the stablecoin fields', () => {
     const rows = buildStablecoinDebtRows({
       collateralMarkets: [{ marketAddress: XVS_MARKET_ADDRESS, attributedDebtUsdCents: '5000' }],
-      getTokenByMarketAddress,
+      getMarketLabel,
     });
 
     expect(rows).toEqual([]);

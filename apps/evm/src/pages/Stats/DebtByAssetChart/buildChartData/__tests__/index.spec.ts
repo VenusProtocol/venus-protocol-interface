@@ -1,4 +1,5 @@
 import { usdt, vai } from '__mocks__/models/tokens';
+import { truncateAddress } from 'utilities';
 import { buildChartData } from '..';
 import { OTHERS_KEY } from '../../../HistoricalMarketChart/constants';
 
@@ -14,11 +15,11 @@ describe('buildChartData', () => {
         { marketAddress: VAI_CONTROLLER_ADDRESS, attributedDebtUsdCents: '150' },
         { marketAddress: UNKNOWN_MARKET_ADDRESS, attributedDebtUsdCents: '0' },
       ],
-      getTokenByMarketAddress: marketAddress =>
+      getMarketLabel: marketAddress =>
         new Map([
-          [USDT_MARKET_ADDRESS, usdt],
-          [VAI_CONTROLLER_ADDRESS, vai],
-        ]).get(marketAddress),
+          [USDT_MARKET_ADDRESS, usdt.symbol],
+          [VAI_CONTROLLER_ADDRESS, vai.symbol],
+        ]).get(marketAddress) ?? truncateAddress(marketAddress),
       othersLabel: 'Others',
     });
 
@@ -51,7 +52,7 @@ describe('buildChartData', () => {
         { marketAddress: VAI_CONTROLLER_ADDRESS, attributedDebtUsdCents: '200' },
         { marketAddress: UNKNOWN_MARKET_ADDRESS, attributedDebtUsdCents: '100' },
       ],
-      getTokenByMarketAddress: () => undefined,
+      getMarketLabel: truncateAddress,
       othersLabel: 'Others',
       topCount: 1,
     });
@@ -71,7 +72,7 @@ describe('buildChartData', () => {
     expect(
       buildChartData({
         markets: [{ marketAddress: USDT_MARKET_ADDRESS, attributedDebtUsdCents: '300' }],
-        getTokenByMarketAddress: () => undefined,
+        getMarketLabel: truncateAddress,
         othersLabel: 'Others',
         topCount: 1,
       }),

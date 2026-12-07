@@ -11,6 +11,7 @@ import {
   YAxis,
 } from 'recharts';
 import { formatAbsoluteDollarsToReadableValue } from '../../formatAbsoluteDollarsToReadableValue';
+import { useMarketLabelAxisWidth } from '../../useMarketLabelAxisWidth';
 import type { BreakdownDatum } from '../types';
 import { BreakdownTooltip } from './BreakdownTooltip';
 import { BREAKDOWN_ROW_HEIGHT_PX, BREAKDOWN_X_AXIS_HEIGHT_PX } from './constants';
@@ -20,6 +21,7 @@ export interface CurrentBreakdownProps {
 }
 
 export const CurrentBreakdown: React.FC<CurrentBreakdownProps> = ({ data }) => {
+  const marketLabelAxisWidthPx = useMarketLabelAxisWidth();
   const { t } = useTranslation();
   const chartHeightPx = data.length * BREAKDOWN_ROW_HEIGHT_PX + BREAKDOWN_X_AXIS_HEIGHT_PX;
 
@@ -54,7 +56,7 @@ export const CurrentBreakdown: React.FC<CurrentBreakdownProps> = ({ data }) => {
               axisLine={false}
               tickLine={false}
               tickMargin={8}
-              width={136}
+              width={marketLabelAxisWidthPx}
               interval={0}
               stroke={theme.colors.grey}
               className="text-xs"
