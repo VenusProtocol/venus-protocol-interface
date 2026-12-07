@@ -142,7 +142,7 @@ export const PlanRow: React.FC<PlanRowProps> = ({ plan, isPaused, onManage }) =>
           : PLACEHOLDER_KEY}
       </span>
       <span className="text-xs text-secondary">
-        {plan.avgCostCents
+        {plan.avgCostTokens
           ? formatSmartDcaCents({ value: plan.avgCostCents })
           : t('smartDca.plan.noBuysYet')}
       </span>

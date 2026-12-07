@@ -46,10 +46,10 @@ describe('groupSmartDcaPlansByAsset', () => {
 
     expect(group.plans).toHaveLength(2);
     expect(group.stableTokens).toHaveLength(2);
-    expect(group.waitingCents.toFixed()).toBe('4000');
+    expect(group.waitingCents?.toFixed()).toBe('4000');
     expect(group.waitingApyPercentage?.toFixed()).toBe('7');
     expect(group.avgCostCents?.toFixed()).toBe('1000');
-    expect(group.nextBuyCents.toFixed()).toBe('100');
+    expect(group.nextBuyCents?.toFixed()).toBe('100');
   });
 
   it('shows the stablecoin APY when the group uses one stablecoin and nothing is waiting', () => {
@@ -71,6 +71,26 @@ describe('groupSmartDcaPlansByAsset', () => {
     ]);
 
     expect(group.waitingApyPercentage).toBeUndefined();
+  });
+
+  it('leaves the dollar values unknown when a plan has no price', () => {
+    const [group] = groupSmartDcaPlansByAsset([
+      makePlan({}),
+      makePlan({
+        holdingCents: undefined,
+        waitingCents: undefined,
+        earnedCents: undefined,
+        nextBuyCents: undefined,
+        pair: { ...makePlan({}).pair, stablePriceCents: undefined } as SmartDcaPlan['pair'],
+      }),
+    ]);
+
+    expect(group.holdingCents).toBeUndefined();
+    expect(group.waitingCents).toBeUndefined();
+    expect(group.earnedCents).toBeUndefined();
+    expect(group.nextBuyCents).toBeUndefined();
+    expect(group.avgCostCents).toBeUndefined();
+    expect(group.holdingTokens.toFixed()).toBe('2');
   });
 
   it('marks a group completed when every plan matured', () => {

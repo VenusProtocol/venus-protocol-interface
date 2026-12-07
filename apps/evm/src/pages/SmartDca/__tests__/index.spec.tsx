@@ -82,6 +82,23 @@ describe('SmartDca page', () => {
     expect(screen.getByText('+2.28% · interest + price change')).toBeInTheDocument();
   });
 
+  it('does not say no buys yet for a plan with buys when prices are missing', async () => {
+    const { plansData } = await getSmartDcaMockData();
+    const plans = plansData.plans
+      .filter(plan => !!plan.avgCostTokens)
+      .slice(0, 1)
+      .map(plan => ({ ...plan, avgCostCents: undefined }));
+
+    (useGetSmartDcaPlans as Mock).mockImplementation(() => ({
+      data: { ...plansData, plans },
+      isLoading: false,
+    }));
+
+    renderComponent(<SmartDca />, { accountAddress: fakeAccountAddress });
+
+    expect(screen.queryByText('No buys yet')).not.toBeInTheDocument();
+  });
+
   it('shows the buy time, not the settlement time, for a completed plan', async () => {
     const { plansData } = await getSmartDcaMockData();
     const [firstPlan] = plansData.plans;

@@ -8,21 +8,27 @@ export interface SmartDcaAssetGroup {
   plans: SmartDcaPlan[];
   stableTokens: Token[];
   holdingTokens: BigNumber;
-  holdingCents: BigNumber;
-  waitingCents: BigNumber;
+  holdingCents?: BigNumber;
+  waitingCents?: BigNumber;
   assetApyPercentage?: BigNumber;
   waitingApyPercentage?: BigNumber;
   avgCostCents?: BigNumber;
-  earnedCents: BigNumber;
+  earnedCents?: BigNumber;
   earnedAssetTokens: BigNumber;
-  earnedAssetCents: BigNumber;
-  stableEarnings: { token: Token; tokens: BigNumber; cents: BigNumber; isStable: true }[];
+  earnedAssetCents?: BigNumber;
+  stableEarnings: { token: Token; tokens: BigNumber; cents?: BigNumber; isStable: true }[];
   nextBuyDate?: Date;
-  nextBuyCents: BigNumber;
+  nextBuyCents?: BigNumber;
   lastBuyDate?: Date;
   isBuying: boolean;
   isCompleted: boolean;
 }
+
+const sumKnown = (values: (BigNumber | undefined)[]) =>
+  values.reduce<BigNumber | undefined>(
+    (total, value) => (total && value ? total.plus(value) : undefined),
+    new BigNumber(0),
+  );
 
 export const groupSmartDcaPlansByAsset = (plans: SmartDcaPlan[]): SmartDcaAssetGroup[] => {
   const groups = new Map<string, SmartDcaPlan[]>();
@@ -37,12 +43,16 @@ export const groupSmartDcaPlansByAsset = (plans: SmartDcaPlan[]): SmartDcaAssetG
     const sum = (getValue: (plan: SmartDcaPlan) => BigNumber | undefined) =>
       groupPlans.reduce((total, plan) => total.plus(getValue(plan) ?? 0), new BigNumber(0));
 
-    const waitingCents = sum(plan => plan.waitingCents);
+    const waitingCents = sumKnown(groupPlans.map(plan => plan.waitingCents));
     const weightedWaitingApy = sum(plan =>
       plan.waitingCents?.multipliedBy(plan.pair.stableApyPercentage ?? 0),
     );
-    const spentCents = sum(plan =>
-      plan.totalSpentTokens.multipliedBy(plan.pair.stablePriceCents ?? 0),
+    const spentCents = sumKnown(
+      groupPlans.map(
+        plan =>
+          plan.pair.stablePriceCents &&
+          plan.totalSpentTokens.multipliedBy(plan.pair.stablePriceCents),
+      ),
     );
     const boughtTokens = sum(plan => plan.totalBoughtTokens);
     const activePlans = groupPlans.filter(plan => plan.status === 'active');
@@ -62,19 +72,20 @@ export const groupSmartDcaPlansByAsset = (plans: SmartDcaPlan[]): SmartDcaAssetG
       plans: groupPlans,
       stableTokens,
       holdingTokens: sum(plan => plan.holdingTokens),
-      holdingCents: sum(plan => plan.holdingCents),
+      holdingCents: sumKnown(groupPlans.map(plan => plan.holdingCents)),
       waitingCents,
       assetApyPercentage: firstPlan.pair.assetApyPercentage,
       waitingApyPercentage:
         stableTokens.length === 1
           ? firstPlan.pair.stableApyPercentage
-          : waitingCents.isZero()
+          : !waitingCents || waitingCents.isZero()
             ? undefined
             : weightedWaitingApy.dividedBy(waitingCents),
-      avgCostCents: boughtTokens.isZero() ? undefined : spentCents.dividedBy(boughtTokens),
-      earnedCents: sum(plan => plan.earnedCents),
+      avgCostCents:
+        !spentCents || boughtTokens.isZero() ? undefined : spentCents.dividedBy(boughtTokens),
+      earnedCents: sumKnown(groupPlans.map(plan => plan.earnedCents)),
       earnedAssetTokens: sum(plan => plan.earnedAssetTokens),
-      earnedAssetCents: sum(plan => plan.earnedAssetCents),
+      earnedAssetCents: sumKnown(groupPlans.map(plan => plan.earnedAssetCents)),
       stableEarnings: stableTokens.map(token => {
         const stablePlans = groupPlans.filter(plan =>
           areAddressesEqual(plan.pair.stableToken.address, token.address),
@@ -87,16 +98,15 @@ export const groupSmartDcaPlansByAsset = (plans: SmartDcaPlan[]): SmartDcaAssetG
             (total, plan) => total.plus(plan.earnedStableTokens),
             new BigNumber(0),
           ),
-          cents: stablePlans.reduce(
-            (total, plan) => total.plus(plan.earnedStableCents ?? 0),
-            new BigNumber(0),
-          ),
+          cents: sumKnown(stablePlans.map(plan => plan.earnedStableCents)),
         };
       }),
       nextBuyDate: nextBuyTime === undefined ? undefined : new Date(nextBuyTime),
-      nextBuyCents: activePlans
-        .filter(plan => plan.nextBuyDate?.getTime() === nextBuyTime)
-        .reduce((total, plan) => total.plus(plan.nextBuyCents ?? 0), new BigNumber(0)),
+      nextBuyCents: sumKnown(
+        activePlans
+          .filter(plan => plan.nextBuyDate?.getTime() === nextBuyTime)
+          .map(plan => plan.nextBuyCents),
+      ),
       lastBuyDate: lastBuyTimes.length > 0 ? new Date(Math.max(...lastBuyTimes)) : undefined,
       isBuying: activePlans.some(plan => plan.pair.isLocked && plan.isInCurrentRound),
       isCompleted: activePlans.length === 0,
