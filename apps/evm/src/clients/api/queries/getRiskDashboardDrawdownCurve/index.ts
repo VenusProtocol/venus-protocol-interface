@@ -12,6 +12,13 @@ export interface ApiRiskDashboardDrawdownPoint {
   collateralAtRiskUsdCents: string;
   eligibleDebtUsdCents: string;
   estimatedBadDebtUsdCents: string;
+  // Calibrated figures; null on slots without the calibrated inputs
+  calibratedAtRiskWalletCount?: number | null;
+  calibratedCollateralAtRiskUsdCents?: string | null;
+  eligibleAboveOneDollarWalletCount?: number | null;
+  eligibleAboveOneDollarDebtUsdCents?: string | null;
+  badDebtAboveSupplyUsdCents?: string | null;
+  deprecatedBadDebtAboveSupplyUsdCents?: string | null;
 }
 
 export interface GetRiskDashboardDrawdownCurveInput {
