@@ -8,6 +8,7 @@ import { useMemo } from 'react';
 import { formatCentsToReadableValue } from 'utilities';
 import { MarketToken } from '../MarketToken';
 import { formatInteger } from '../formatInteger';
+import { formatNullableUsdCents } from '../formatNullableFigure';
 import { useGetTokenByMarketAddress } from '../useGetTokenByMarketAddress';
 import { TOP_PAIRS_COUNT } from './constants';
 
@@ -58,6 +59,13 @@ export const CollateralDebtPairsTable: React.FC = () => {
         selectOptionLabel: t('statsPage.collateralDebtPairs.columns.attributedDebt'),
         align: 'right',
         renderCell: pair => formatCentsToReadableValue({ value: pair.attributedDebtUsdCents }),
+      },
+      {
+        key: 'withinTenPercentOfLiquidation',
+        label: t('statsPage.collateralDebtPairs.columns.withinTenPercentOfLiquidation'),
+        selectOptionLabel: t('statsPage.collateralDebtPairs.columns.withinTenPercentOfLiquidation'),
+        align: 'right',
+        renderCell: pair => formatNullableUsdCents(pair.attributedDebtWithinTenPercentDropUsdCents),
       },
     ],
     [t, getTokenByMarketAddress],

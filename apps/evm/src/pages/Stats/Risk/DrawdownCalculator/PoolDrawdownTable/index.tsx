@@ -1,34 +1,37 @@
 import { useMemo } from 'react';
 
-import {
-  type ApiRiskDashboardDrawdownPoint,
-  type ApiRiskDashboardScenario,
-  useGetRiskDashboardPoolDrawdownCurve,
-} from 'clients/api';
+import { type ApiRiskDashboardScenario, useGetRiskDashboardPoolDrawdownCurve } from 'clients/api';
 import { Table, type TableColumn } from 'components';
 import { useTranslation } from 'libs/translations';
-import { formatCentsToReadableValue } from 'utilities';
 import { compareNullable } from '../../../compareNullable';
-import { formatInteger } from '../../../formatInteger';
+import { convertNullableCentsToNumber } from '../../../convertNullableCentsToNumber';
+import { formatNullableCount, formatNullableUsdCents } from '../../../formatNullableFigure';
+import {
+  type DrawdownFigures,
+  type RiskDefinition,
+  getDrawdownFigures,
+} from '../../getDrawdownFigures';
 import { useGetPoolLabel } from '../../useGetPoolLabel';
 
 interface PoolDrawdownRow {
   key: string;
   poolLabel: string;
-  point: ApiRiskDashboardDrawdownPoint;
+  figures: DrawdownFigures;
 }
 
-type CentsField = 'collateralAtRiskUsdCents' | 'eligibleDebtUsdCents' | 'estimatedBadDebtUsdCents';
+type CentsField = 'collateralAtRiskUsdCents' | 'eligibleDebtUsdCents' | 'badDebtUsdCents';
 type CountField = 'eligibleWalletCount' | 'atRiskWalletCount';
 
 export interface PoolDrawdownTableProps {
   scenario: ApiRiskDashboardScenario;
   drawdownPercentage: number;
+  definition: RiskDefinition;
 }
 
 export const PoolDrawdownTable: React.FC<PoolDrawdownTableProps> = ({
   scenario,
   drawdownPercentage,
+  definition,
 }) => {
   const { t } = useTranslation();
   const getPoolLabel = useGetPoolLabel();
@@ -44,12 +47,12 @@ export const PoolDrawdownTable: React.FC<PoolDrawdownTableProps> = ({
               {
                 key: `${pool.comptrollerAddress}-${pool.emodePoolId}`,
                 poolLabel: getPoolLabel(pool.comptrollerAddress, pool.emodePoolId),
-                point,
+                figures: getDrawdownFigures(point, definition),
               },
             ]
           : [];
       }),
-    [data, drawdownPercentage, getPoolLabel],
+    [data, drawdownPercentage, definition, getPoolLabel],
   );
 
   const makeCountColumn = (field: CountField, label: string): TableColumn<PoolDrawdownRow> => ({
@@ -57,8 +60,8 @@ export const PoolDrawdownTable: React.FC<PoolDrawdownTableProps> = ({
     label,
     selectOptionLabel: label,
     align: 'right',
-    renderCell: row => formatInteger(String(row.point[field])),
-    sortRows: (a, b, direction) => compareNullable(a.point[field], b.point[field], direction),
+    renderCell: row => formatNullableCount(row.figures[field]),
+    sortRows: (a, b, direction) => compareNullable(a.figures[field], b.figures[field], direction),
   });
 
   const makeCentsColumn = (field: CentsField, label: string): TableColumn<PoolDrawdownRow> => ({
@@ -66,9 +69,13 @@ export const PoolDrawdownTable: React.FC<PoolDrawdownTableProps> = ({
     label,
     selectOptionLabel: label,
     align: 'right',
-    renderCell: row => formatCentsToReadableValue({ value: row.point[field] }),
+    renderCell: row => formatNullableUsdCents(row.figures[field]),
     sortRows: (a, b, direction) =>
-      compareNullable(Number(a.point[field]), Number(b.point[field]), direction),
+      compareNullable(
+        convertNullableCentsToNumber(a.figures[field]),
+        convertNullableCentsToNumber(b.figures[field]),
+        direction,
+      ),
   });
 
   const collateralAtRiskColumn = makeCentsColumn(
@@ -91,7 +98,12 @@ export const PoolDrawdownTable: React.FC<PoolDrawdownTableProps> = ({
     makeCountColumn('atRiskWalletCount', t('statsPage.risk.calculator.atRiskWallets')),
     collateralAtRiskColumn,
     makeCentsColumn('eligibleDebtUsdCents', t('statsPage.risk.poolDrawdown.columns.eligibleDebt')),
-    makeCentsColumn('estimatedBadDebtUsdCents', t('statsPage.risk.calculator.estimatedBadDebt')),
+    makeCentsColumn(
+      'badDebtUsdCents',
+      definition === 'calibrated'
+        ? t('statsPage.risk.calculator.badDebt')
+        : t('statsPage.risk.calculator.estimatedBadDebt'),
+    ),
   ];
 
   let placeholder: string | undefined;

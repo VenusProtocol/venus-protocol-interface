@@ -1,18 +1,18 @@
 import { useState } from 'react';
 
 import { type ApiRiskDashboardScenario, useGetRiskDashboardDrawdownCurve } from 'clients/api';
-import { Card, Cell, Toggle } from 'components';
-import { PLACEHOLDER_KEY } from 'constants/placeholders';
+import { ButtonGroup, Card, Cell, InfoIcon, Toggle } from 'components';
 import { ChartContent } from 'containers/ChartContent';
 import { DrawdownControls } from 'containers/DrawdownControls';
 import { DEFAULT_DRAWDOWN_PERCENTAGE } from 'containers/DrawdownControls/constants';
 import useDebounceValue from 'hooks/useDebounceValue';
 import { useTranslation } from 'libs/translations';
 import { formatCentsToReadableValue } from 'utilities';
-import { formatInteger } from '../../formatInteger';
+import { formatNullableCount, formatNullableUsdCents } from '../../formatNullableFigure';
 import { CollateralAtRiskCurve } from '../CollateralAtRiskCurve';
 import { AFFECTED_WALLETS_PAGE_PARAM_KEY } from '../constants';
 import { convertDrawdownPercentageToRatio } from '../convertDrawdownPercentageToRatio';
+import { RISK_DEFINITIONS, type RiskDefinition, getDrawdownFigures } from '../getDrawdownFigures';
 import { useRiskWalletsPagination } from '../useRiskWalletsPagination';
 import { AffectedWalletsTable } from './AffectedWalletsTable';
 import { PoolDrawdownTable } from './PoolDrawdownTable';
@@ -22,6 +22,7 @@ export const DrawdownCalculator: React.FC = () => {
   const [scenario, setScenario] = useState<ApiRiskDashboardScenario>('all');
   const [drawdownPercentage, setDrawdownPercentage] = useState(DEFAULT_DRAWDOWN_PERCENTAGE);
   const [includeNearMiss, setIncludeNearMiss] = useState(false);
+  const [definition, setDefinition] = useState<RiskDefinition>('venus');
   // Send one wallets request when the slider stops
   const debouncedDrawdownPercentage = useDebounceValue(drawdownPercentage);
   const { currentPage, setCurrentPage, resetToFirstPage } = useRiskWalletsPagination(
@@ -32,30 +33,42 @@ export const DrawdownCalculator: React.FC = () => {
   // points[N] is the point at N% drawdown
   const point = data?.points[drawdownPercentage];
 
+  const figures = point && getDrawdownFigures(point, definition);
+  const isCalibrated = definition === 'calibrated';
+  const deprecatedBadDebtUsdCents = figures?.deprecatedBadDebtUsdCents;
+  const hasDeprecatedBadDebt = !!deprecatedBadDebtUsdCents && Number(deprecatedBadDebtUsdCents) > 0;
+  // Old slots have no calibrated figures
+  const hasCurveFigures = (data?.points ?? []).some(
+    curvePoint => getDrawdownFigures(curvePoint, definition).collateralAtRiskUsdCents !== null,
+  );
+
   const cells = [
     {
-      id: 'estimatedBadDebt',
-      label: t('statsPage.risk.calculator.estimatedBadDebt'),
-      value: point
-        ? formatCentsToReadableValue({ value: point.estimatedBadDebtUsdCents })
-        : PLACEHOLDER_KEY,
+      id: 'badDebt',
+      label: isCalibrated
+        ? t('statsPage.risk.calculator.badDebt')
+        : t('statsPage.risk.calculator.estimatedBadDebt'),
+      tooltip: hasDeprecatedBadDebt
+        ? t('statsPage.risk.calculator.deprecatedBadDebtTooltip', {
+            amount: formatCentsToReadableValue({ value: deprecatedBadDebtUsdCents }),
+          })
+        : undefined,
+      value: formatNullableUsdCents(figures?.badDebtUsdCents),
     },
     {
       id: 'collateralAtRisk',
       label: t('statsPage.risk.collateralAtRisk'),
-      value: point
-        ? formatCentsToReadableValue({ value: point.collateralAtRiskUsdCents })
-        : PLACEHOLDER_KEY,
+      value: formatNullableUsdCents(figures?.collateralAtRiskUsdCents),
     },
     {
       id: 'eligibleWallets',
       label: t('statsPage.risk.calculator.eligibleWallets'),
-      value: point ? formatInteger(String(point.eligibleWalletCount)) : PLACEHOLDER_KEY,
+      value: formatNullableCount(figures?.eligibleWalletCount),
     },
     {
       id: 'atRiskWallets',
       label: t('statsPage.risk.calculator.atRiskWallets'),
-      value: point ? formatInteger(String(point.atRiskWalletCount)) : PLACEHOLDER_KEY,
+      value: formatNullableCount(figures?.atRiskWalletCount),
     },
   ];
 
@@ -76,9 +89,24 @@ export const DrawdownCalculator: React.FC = () => {
 
   return (
     <Card className="p-4 sm:p-6 flex flex-col gap-6">
-      <div>
-        <h2 className="text-lg">{t('statsPage.risk.calculator.title')}</h2>
-        <p className="text-b1r text-secondary">{t('statsPage.risk.calculator.description')}</p>
+      <div className="flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <h2 className="text-lg">{t('statsPage.risk.calculator.title')}</h2>
+          <p className="text-b1r text-secondary">{t('statsPage.risk.calculator.description')}</p>
+        </div>
+
+        <div className="flex items-center gap-2">
+          <InfoIcon tooltip={t('statsPage.risk.definitions.tooltip')} />
+          <ButtonGroup
+            buttonLabels={[
+              t('statsPage.risk.definitions.venus'),
+              t('statsPage.risk.definitions.calibrated'),
+            ]}
+            activeButtonIndex={RISK_DEFINITIONS.indexOf(definition)}
+            onButtonClick={index => setDefinition(RISK_DEFINITIONS[index])}
+            ariaLabel={t('statsPage.risk.definitions.label')}
+          />
+        </div>
       </div>
 
       <DrawdownControls
@@ -99,12 +127,13 @@ export const DrawdownCalculator: React.FC = () => {
           isLoading={isLoading}
           isUnavailable={isError || !data}
           unavailableMessage={t('statsPage.risk.unavailable')}
-          isEmpty={data?.points.length === 0}
+          isEmpty={!hasCurveFigures}
           noDataMessage={t('statsPage.risk.noData')}
         >
           <CollateralAtRiskCurve
             points={data?.points ?? []}
             markerDrawdownPercentage={drawdownPercentage}
+            definition={definition}
           />
         </ChartContent>
       </div>
@@ -115,7 +144,11 @@ export const DrawdownCalculator: React.FC = () => {
           {t('statsPage.risk.poolDrawdown.description', { drawdownPercentage })}
         </p>
 
-        <PoolDrawdownTable scenario={scenario} drawdownPercentage={drawdownPercentage} />
+        <PoolDrawdownTable
+          scenario={scenario}
+          drawdownPercentage={drawdownPercentage}
+          definition={definition}
+        />
       </div>
 
       <div className="flex flex-col gap-2">
@@ -144,6 +177,7 @@ export const DrawdownCalculator: React.FC = () => {
           scenario={scenario}
           drawdownRatio={convertDrawdownPercentageToRatio(debouncedDrawdownPercentage)}
           includeNearMiss={includeNearMiss}
+          definition={definition}
           currentPage={currentPage}
           onPageChange={setCurrentPage}
         />

@@ -20,6 +20,7 @@ describe('buildStablecoinDebtRows', () => {
           attributedDebtUsdCents: '5000',
           stablecoinDebtUsdCents: '1000',
           stablecoinDebtNearLiquidationUsdCents: '250',
+          stablecoinDebtWithinTenPercentDropUsdCents: '400',
         },
         {
           marketAddress: UNKNOWN_MARKET_ADDRESS,
@@ -39,6 +40,7 @@ describe('buildStablecoinDebtRows', () => {
         stablecoinDebtDollars: 10,
         nearLiquidationUsdCents: '250',
         nearLiquidationShare: 0.25,
+        withinTenPercentDropUsdCents: '400',
       },
       {
         marketAddress: UNKNOWN_MARKET_ADDRESS,
@@ -47,6 +49,7 @@ describe('buildStablecoinDebtRows', () => {
         stablecoinDebtDollars: 2,
         nearLiquidationUsdCents: '0',
         nearLiquidationShare: 0,
+        withinTenPercentDropUsdCents: null,
       },
     ]);
   });

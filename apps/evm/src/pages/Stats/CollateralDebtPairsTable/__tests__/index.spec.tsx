@@ -7,7 +7,9 @@ import {
   type GetRiskDashboardCollateralAttributionResponse,
   getRiskDashboardCollateralAttribution,
 } from 'clients/api';
+import { PLACEHOLDER_KEY } from 'constants/placeholders';
 import en from 'libs/translations/translations/en.json';
+import { getTableColumnTexts } from 'testUtils/getTableColumnTexts';
 import { renderComponent } from 'testUtils/render';
 import { CollateralDebtPairsTable } from '..';
 import { TOP_PAIRS_COUNT } from '../constants';
@@ -47,6 +49,23 @@ const makeResponse = (
 });
 
 describe('CollateralDebtPairsTable', () => {
+  it('shows the debt within a 10% drop of each pair', async () => {
+    (getRiskDashboardCollateralAttribution as Mock).mockResolvedValue(
+      makeResponse([
+        { ...makePair(1), attributedDebtWithinTenPercentDropUsdCents: '12345' },
+        { ...makePair(2), attributedDebtWithinTenPercentDropUsdCents: null },
+      ]),
+    );
+
+    renderComponent(<CollateralDebtPairsTable />);
+
+    await waitFor(() =>
+      expect(
+        getTableColumnTexts(en.statsPage.collateralDebtPairs.columns.withinTenPercentOfLiquidation),
+      ).toEqual(['$123.45', PLACEHOLDER_KEY]),
+    );
+  });
+
   it('renders only the first pairs, in the API order', async () => {
     // Pair N has N accounts, so the last pair shows a unique count
     const pairs = Array.from({ length: TOP_PAIRS_COUNT + 1 }, (_, index) => makePair(index + 1));

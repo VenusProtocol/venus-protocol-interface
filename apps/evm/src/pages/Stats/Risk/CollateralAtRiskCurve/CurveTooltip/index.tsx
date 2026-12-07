@@ -1,6 +1,7 @@
 import { ChartTooltipContent } from 'components';
 import { useTranslation } from 'libs/translations';
-import { formatCentsToReadableValue, formatPercentageToReadableValue } from 'utilities';
+import { formatPercentageToReadableValue } from 'utilities';
+import { formatNullableUsdCents } from '../../../formatNullableFigure';
 import type { CurveDatum } from '../types';
 
 export interface CurveTooltipProps {
@@ -25,7 +26,7 @@ export const CurveTooltip: React.FC<CurveTooltipProps> = ({ active, payload }) =
         },
         {
           label: t('statsPage.risk.collateralAtRisk'),
-          value: formatCentsToReadableValue({ value: datum.collateralAtRiskUsdCents }),
+          value: formatNullableUsdCents(datum.collateralAtRiskUsdCents),
         },
       ]}
     />

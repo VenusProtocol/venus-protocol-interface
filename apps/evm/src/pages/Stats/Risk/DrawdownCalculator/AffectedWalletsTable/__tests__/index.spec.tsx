@@ -18,6 +18,7 @@ const props = {
   scenario: 'all' as const,
   drawdownRatio: 0.3,
   includeNearMiss: false,
+  definition: 'venus' as const,
   currentPage: 0,
   onPageChange: vi.fn(),
 };
@@ -42,6 +43,7 @@ describe('AffectedWalletsTable', () => {
           healthFactorAtDrawdownMantissa: '964000000000000000',
           criticalDrawdownRatio: 0.2734,
           badDebtUsdCents: '0',
+          positionKind: 'uncorrelated',
         },
       ],
     });
@@ -53,6 +55,12 @@ describe('AffectedWalletsTable', () => {
     expect(screen.getAllByText('0.96').length).toBeGreaterThan(0);
     expect(screen.getAllByText('27.34%').length).toBeGreaterThan(0);
     expect(screen.queryByText(PLACEHOLDER_KEY)).not.toBeInTheDocument();
+    expect(getTableColumnTexts(en.statsPage.risk.affectedWallets.columns.positionKind)).toEqual([
+      en.statsPage.risk.affectedWallets.positionKinds.uncorrelated,
+    ]);
+    expect(
+      screen.queryByText(en.statsPage.risk.affectedWallets.columns.eligibleAboveOneDollar),
+    ).not.toBeInTheDocument();
   });
 
   it('shows one row per pool and a placeholder when the critical drawdown is unknown', async () => {
@@ -63,6 +71,7 @@ describe('AffectedWalletsTable', () => {
       healthFactorMantissa: '1372000000000000000',
       healthFactorAtDrawdownMantissa: '964000000000000000',
       badDebtUsdCents: '0',
+      positionKind: 'uncorrelated',
     };
     (getRiskDashboardAffectedWallets as Mock).mockResolvedValue({
       chainId: '56',
@@ -202,6 +211,61 @@ describe('AffectedWalletsTable', () => {
         screen.getByText(en.statsPage.risk.affectedWallets.noDataWithNearMiss),
       ).toBeInTheDocument(),
     );
+  });
+
+  it('shows the position kind, and the calibrated columns with the calibrated definition', async () => {
+    (getRiskDashboardAffectedWallets as Mock).mockResolvedValue({
+      chainId: '97',
+      scenario: 'all',
+      drawdownRatio: 0.3,
+      asOf: null,
+      page: 1,
+      limit: 50,
+      total: 2,
+      wallets: [
+        {
+          address: '0x7546966122E636A601a3eA4497d3509F160771d8',
+          comptrollerAddress: chains[ChainId.BSC_TESTNET].corePoolComptrollerContractAddress,
+          collateralUsdCents: '1019405101',
+          debtUsdCents: '839870952',
+          healthFactorMantissa: '1372000000000000000',
+          healthFactorAtDrawdownMantissa: '964000000000000000',
+          criticalDrawdownRatio: 0.2734,
+          badDebtUsdCents: '500',
+          positionKind: 'correlated',
+          badDebtAboveSupplyUsdCents: '12345',
+          isEligibleAboveOneDollar: false,
+        },
+        {
+          address: '0x2A6CB4C9d2fA4d4cB4f05f37a0d6C6D3E5F8a1b2',
+          comptrollerAddress: chains[ChainId.BSC_TESTNET].corePoolComptrollerContractAddress,
+          collateralUsdCents: '1019405101',
+          debtUsdCents: '839870952',
+          healthFactorMantissa: '1372000000000000000',
+          healthFactorAtDrawdownMantissa: '964000000000000000',
+          criticalDrawdownRatio: 0.2734,
+          badDebtUsdCents: '500',
+          positionKind: null,
+          badDebtAboveSupplyUsdCents: null,
+          isEligibleAboveOneDollar: null,
+        },
+      ],
+    });
+
+    renderComponent(<AffectedWalletsTable {...props} definition="calibrated" />);
+
+    const { columns, positionKinds } = en.statsPage.risk.affectedWallets;
+    await waitFor(() =>
+      expect(getTableColumnTexts(columns.positionKind)).toEqual([
+        positionKinds.correlated,
+        PLACEHOLDER_KEY,
+      ]),
+    );
+    expect(getTableColumnTexts(columns.eligibleAboveOneDollar)).toEqual([
+      en.statsPage.risk.affectedWallets.no,
+      PLACEHOLDER_KEY,
+    ]);
+    expect(getTableColumnTexts(columns.badDebt)).toEqual(['$123.45', PLACEHOLDER_KEY]);
   });
 
   it('shows the unavailable state when the request fails', async () => {
