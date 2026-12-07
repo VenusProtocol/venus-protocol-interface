@@ -4,9 +4,12 @@ import { fetchRiskDashboard } from '../fetchRiskDashboard';
 import type { ApiRiskDashboardScenario } from '../getRiskDashboardDrawdownCurve';
 import type { ApiRiskDashboardAsOf } from '../getRiskDashboardMarketAggregates';
 
+export type ApiRiskDashboardAffectedWalletBucket = 'eligible' | 'near_miss';
+
 export interface ApiRiskDashboardAffectedWallet {
   address: Address;
-  comptrollerAddress: Address;
+  comptrollerAddress?: Address;
+  bucket?: ApiRiskDashboardAffectedWalletBucket;
   collateralUsdCents: string;
   debtUsdCents: string;
   healthFactorMantissa: string;
@@ -19,6 +22,7 @@ export interface GetRiskDashboardAffectedWalletsInput {
   chainId: ChainId;
   scenario: ApiRiskDashboardScenario;
   drawdownRatio: number;
+  includeNearMiss: boolean;
   page: number;
   limit: number;
 }
@@ -38,11 +42,12 @@ export const getRiskDashboardAffectedWallets = ({
   chainId,
   scenario,
   drawdownRatio,
+  includeNearMiss,
   page,
   limit,
 }: GetRiskDashboardAffectedWalletsInput) =>
   fetchRiskDashboard<GetRiskDashboardAffectedWalletsResponse>({
     endpoint: '/risk-dashboard/affected-wallets',
     chainId,
-    params: { scenario, drawdownRatio, page, limit },
+    params: { scenario, drawdownRatio, includeNearMiss: includeNearMiss || undefined, page, limit },
   });
