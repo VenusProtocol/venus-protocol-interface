@@ -20,4 +20,5 @@ export const customErrorPhrases: Record<string, string> = {
   DepositTooSmall: t('contractErrors.depositTooSmall'),
   PairDisabled: t('contractErrors.pairUnavailable'),
   PairLocked: t('contractErrors.pairUnavailable'),
+  PairPaused: t('contractErrors.pairUnavailable'),
 };
