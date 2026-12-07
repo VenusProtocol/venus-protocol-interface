@@ -2200,7 +2200,8 @@
         "attributedDebt": "歸屬債務",
         "borrowed": "已借入",
         "collateral": "抵押品",
-        "users": "用戶"
+        "users": "用戶",
+        "withinTenPercentOfLiquidation": "距清算 10% 以內"
       },
       "noData": "暫無抵押品和債務資料。",
       "note": "每個借款人的債務按抵押品價值 × 抵押係數的比例分攤到其抵押品上。",
@@ -2436,22 +2437,33 @@
           "collateral": "抵押品",
           "criticalDrawdown": "臨界跌幅",
           "debt": "債務",
+          "eligibleAboveOneDollar": "超過 1 美元可清算",
           "healthFactor": "健康係數",
           "healthFactorAtDrawdown": "下跌時的健康係數",
           "pool": "資金池",
+          "positionKind": "倉位類型",
           "wallet": "錢包"
         },
         "description": "目前不可被清算、但價格下跌 {{drawdownPercentage}}% 時將可被清算的錢包。抵押品、債務和壞帳為該跌幅下的數值。",
         "descriptionWithNearMiss": "目前不可被清算、但價格下跌 {{drawdownPercentage}}% 時將可被清算或接近清算（健康係數低於 1.2）的錢包。抵押品、債務和壞帳為該跌幅下的數值。",
         "includeNearMiss": "包含接近清算的錢包",
         "includeNearMissTooltip": "同時顯示在此跌幅下健康係數降至 1 到 1.2 之間的錢包。",
+        "no": "否",
         "noData": "在此跌幅下沒有錢包變為可被清算。",
         "noDataWithNearMiss": "在此跌幅下沒有錢包變為可被清算或接近清算。",
+        "positionKinds": {
+          "correlated": "相關",
+          "sameAsset": "同一資產",
+          "uncorrelated": "不相關"
+        },
         "title": "受影響的錢包",
-        "unavailable": "受影響的錢包暫時無法取得。"
+        "unavailable": "受影響的錢包暫時無法取得。",
+        "yes": "是"
       },
       "calculator": {
         "atRiskWallets": "風險錢包",
+        "badDebt": "壞帳",
+        "deprecatedBadDebtTooltip": "不包含已棄用市場中的 {{amount}} 壞帳。",
         "description": "降低一種資產類別的價格，查看對所有倉位的影響。",
         "eligibleWallets": "可被清算的錢包",
         "estimatedBadDebt": "預估壞帳",
@@ -2461,6 +2473,12 @@
       "collateralAtRiskSection": {
         "description": "當除穩定幣外所有資產的價格按相同比例下跌時，健康係數在 1.0 到 1.2 之間的錢包的抵押品。",
         "title": "按跌幅劃分的風險抵押品"
+      },
+      "definitions": {
+        "calibrated": "校準",
+        "label": "定義",
+        "tooltip": "校準定義依倉位類型設定風險閾值（相關 1.02，不相關 1.1，同一資產不計入），只將抵押品超過 1 美元且已棄用市場以外的債務超過 1 美元的錢包計為可被清算，並將每個錢包的壞帳計為超出其全部供應資產的債務。",
+        "venus": "Venus"
       },
       "noData": "暫無風險資料。",
       "poolDrawdown": {
@@ -2500,7 +2518,8 @@
         "noData": "暫無穩定幣債務資料。",
         "shareOfTotal": "佔總額比例",
         "stablecoinDebt": "穩定幣債務",
-        "title": "穩定幣債務風險"
+        "title": "穩定幣債務風險",
+        "withinTenPercentOfLiquidationDebt": "距清算 10% 以內的債務"
       },
       "unavailable": "風險資料暫時無法取得。"
     },
