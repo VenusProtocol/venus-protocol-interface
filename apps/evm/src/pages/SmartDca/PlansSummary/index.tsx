@@ -4,7 +4,11 @@ import { ButtonGroup, InfoIcon } from 'components';
 import { ApyPill } from 'containers/SmartDca/ApyPill';
 import { useTranslation } from 'libs/translations';
 import type { SmartDcaPlansSummary } from 'types';
-import { formatSmartDcaCents, getSmartDcaSignClassName } from 'utilities';
+import {
+  formatSmartDcaCents,
+  formatSmartDcaPercentageChange,
+  getSmartDcaSignClassName,
+} from 'utilities';
 
 import { SummaryTile } from './SummaryTile';
 
@@ -71,6 +75,14 @@ export const PlansSummary: React.FC<PlansSummaryProps> = ({ summary }) => {
           </>
         }
         valueClassName={getSmartDcaSignClassName(totalCents)}
+        subClassName={getSmartDcaSignClassName(summary.pnlCents)}
+        sub={
+          isPnlView && summary.pnlPercentage
+            ? t('smartDca.summary.pnlChange', {
+                value: formatSmartDcaPercentageChange(summary.pnlPercentage),
+              })
+            : undefined
+        }
         value={
           <span className="inline-flex items-center gap-1.5">
             {formatSmartDcaCents({ value: totalCents, sign: true })}

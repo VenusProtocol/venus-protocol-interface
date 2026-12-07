@@ -2215,6 +2215,7 @@
       "earnedTab": "Đã kiếm",
       "earnedTooltip": "Lãi kiếm được từ stablecoin đang chờ và tài sản đã mua, bao gồm cả phần đã rút. Không tính biến động giá.",
       "holdings": "Giá trị nắm giữ",
+      "pnlChange": "{{value}} · lãi + biến động giá",
       "pnlTab": "PnL",
       "pnlTooltip": "Nắm giữ + đang chờ + đã rút − tổng đã gửi. Bao gồm biến động giá.",
       "total": "Tổng",

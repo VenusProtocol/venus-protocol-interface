@@ -2215,6 +2215,7 @@
       "earnedTab": "收益",
       "earnedTooltip": "待投資穩定幣和已買入資產（含已提取部分）賺取的利息，不含價格變動。",
       "holdings": "持倉價值",
+      "pnlChange": "{{value}} · 利息 + 價格變動",
       "pnlTab": "盈虧",
       "pnlTooltip": "持倉 + 待投資 + 已提取 − 累計存入。包含價格變動。",
       "total": "總計",

@@ -70,6 +70,18 @@ describe('SmartDca page', () => {
     expect(screen.getAllByRole('button', { name: 'Add plan' }).length).toBeGreaterThan(0);
   });
 
+  it('shows the PnL as a percentage of the total deposited', async () => {
+    const { plansData } = await getSmartDcaMockData();
+
+    (useGetSmartDcaPlans as Mock).mockImplementation(() => ({ data: plansData, isLoading: false }));
+
+    renderComponent(<SmartDca />, { accountAddress: fakeAccountAddress });
+
+    expect(screen.queryByText(/interest \+ price change/)).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'PnL' }));
+    expect(screen.getByText('+2.28% · interest + price change')).toBeInTheDocument();
+  });
+
   it('shows the buy time, not the settlement time, for a completed plan', async () => {
     const { plansData } = await getSmartDcaMockData();
     const [firstPlan] = plansData.plans;

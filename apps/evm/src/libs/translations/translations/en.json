@@ -2221,6 +2221,7 @@
       "earnedTab": "Earned",
       "earnedTooltip": "Interest earned on waiting stablecoins and bought assets, withdrawn ones included. Excludes price changes.",
       "holdings": "Holdings value",
+      "pnlChange": "{{value}} · interest + price change",
       "pnlTab": "PnL",
       "pnlTooltip": "Holdings + waiting + withdrawn − total deposited. Includes price changes.",
       "total": "Total",

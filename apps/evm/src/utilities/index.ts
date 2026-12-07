@@ -108,3 +108,4 @@ export * from './formatSmartDcaCents';
 export * from './sanitizeSmartDcaAmount';
 export * from './formatSmartDcaTokenChange';
 export * from './getSmartDcaSignClassName';
+export * from './formatSmartDcaPercentageChange';

@@ -2221,6 +2221,7 @@
       "earnedTab": "Kazanılan",
       "earnedTooltip": "Bekleyen stabil coinler ve satın alınan varlıklar üzerinden kazanılan faiz; çekilenler dahil. Fiyat değişimlerini içermez.",
       "holdings": "Varlık değeri",
+      "pnlChange": "{{value}} · faiz + fiyat değişimi",
       "pnlTab": "PnL",
       "pnlTooltip": "Varlıklar + bekleyen + çekilen − toplam yatırılan. Fiyat değişimlerini içerir.",
       "total": "Toplam",
