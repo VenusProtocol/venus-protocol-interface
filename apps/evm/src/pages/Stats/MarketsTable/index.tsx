@@ -11,11 +11,11 @@ import { formatPercentageToReadableValue } from 'utilities';
 import { getAddress } from 'viem';
 import { UpdatedAtLabel } from '../UpdatedAtLabel';
 import { calculateRatio } from '../calculateRatio';
+import { compareNullable } from '../compareNullable';
 import { formatInteger } from '../formatInteger';
 import { getOldestAsOf } from '../getOldestAsOf';
 import { useGetTokenByMarketAddress } from '../useGetTokenByMarketAddress';
 import { calculateApyPercentage } from './calculateApyPercentage';
-import { compareNullable } from './compareNullable';
 import {
   CAP_FILLED_DANGER_FRACTION,
   CAP_FILLED_WARNING_FRACTION,
