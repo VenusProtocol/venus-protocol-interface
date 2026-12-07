@@ -2441,7 +2441,6 @@
           "pool": "资金池",
           "wallet": "钱包"
         },
-        "corePool": "Venus Core",
         "description": "当前不可被清算、但价格下跌 {{drawdownPercentage}}% 时将可被清算的钱包。抵押品、债务和坏账为该跌幅下的数值。",
         "descriptionWithNearMiss": "当前不可被清算、但价格下跌 {{drawdownPercentage}}% 时将可被清算或接近清算（健康系数低于 1.2）的钱包。抵押品、债务和坏账为该跌幅下的数值。",
         "includeNearMiss": "包含接近清算的钱包",
@@ -2464,6 +2463,33 @@
         "title": "按跌幅划分的风险抵押品"
       },
       "noData": "暂无风险数据。",
+      "poolDrawdown": {
+        "columns": {
+          "eligibleDebt": "可清算债务"
+        },
+        "description": "所选资产类别价格下跌 {{drawdownPercentage}}% 时各资金池的数值。",
+        "title": "按资金池",
+        "unavailable": "资金池数值暂不可用。"
+      },
+      "pools": {
+        "coreEModeGroup": "Venus Core · {{eModeGroupName}}",
+        "corePool": "Venus Core"
+      },
+      "priceShock": {
+        "columns": {
+          "healthFactorAfterShocks": "冲击后的健康系数"
+        },
+        "description": "同时调高或调低多个资产类别的价格，查看对所有仓位的影响。",
+        "includeNearMissTooltip": "同时显示在这些价格变动后健康系数降至 1 到 1.2 之间的钱包。",
+        "noData": "这些价格变动后没有钱包变为可被清算。",
+        "noDataWithNearMiss": "这些价格变动后没有钱包变为可被清算或接近清算。",
+        "noShock": "请为至少一个资产类别输入价格变动。",
+        "otherAssets": "其他资产",
+        "title": "价格冲击模拟器",
+        "unavailable": "价格冲击结果暂不可用。",
+        "walletsDescription": "当前不可被清算、但在这些价格变动后将可被清算的钱包。抵押品、债务和坏账为变动后的数值。",
+        "walletsDescriptionWithNearMiss": "当前不可被清算、但在这些价格变动后将可被清算或接近清算（健康系数低于 1.2）的钱包。抵押品、债务和坏账为变动后的数值。"
+      },
       "stablecoinDebtRisk": {
         "collateral": "抵押品",
         "description": "稳定币和 VAI 债务，按每个借款人的抵押品分摊。接近清算指健康系数在 1.0 到 1.2 之间。",

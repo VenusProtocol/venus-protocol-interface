@@ -2443,7 +2443,6 @@
           "pool": "Pool",
           "wallet": "Wallet"
         },
-        "corePool": "Venus Core",
         "description": "Wallets that are not eligible for liquidation now, but are at a {{drawdownPercentage}}% price drop. Collateral, debt and bad debt are values at that drop.",
         "descriptionWithNearMiss": "Wallets that are not eligible for liquidation now, but are, or come close (health factor below 1.2), at a {{drawdownPercentage}}% price drop. Collateral, debt and bad debt are values at that drop.",
         "includeNearMiss": "Include near misses",
@@ -2466,6 +2465,33 @@
         "title": "Collateral at Risk by Drawdown"
       },
       "noData": "No risk data yet.",
+      "poolDrawdown": {
+        "columns": {
+          "eligibleDebt": "Eligible Debt"
+        },
+        "description": "Figures of each pool at a {{drawdownPercentage}}% price drop of the selected asset class.",
+        "title": "By Pool",
+        "unavailable": "Pool figures unavailable."
+      },
+      "pools": {
+        "coreEModeGroup": "Venus Core · {{eModeGroupName}}",
+        "corePool": "Venus Core"
+      },
+      "priceShock": {
+        "columns": {
+          "healthFactorAfterShocks": "Health Factor After Shocks"
+        },
+        "description": "Change the prices of several asset classes at once, down or up, and see the effect on all positions.",
+        "includeNearMissTooltip": "Also show wallets whose health factor falls to between 1 and 1.2 after these price changes.",
+        "noData": "No wallets become eligible for liquidation after these price changes.",
+        "noDataWithNearMiss": "No wallets become eligible for liquidation, or come close, after these price changes.",
+        "noShock": "Enter a price change for at least one asset class.",
+        "otherAssets": "Other assets",
+        "title": "Price Shock Simulator",
+        "unavailable": "Price shock results unavailable.",
+        "walletsDescription": "Wallets that are not eligible for liquidation now, but are after these price changes. Collateral, debt and bad debt are values after the changes.",
+        "walletsDescriptionWithNearMiss": "Wallets that are not eligible for liquidation now, but are, or come close (health factor below 1.2), after these price changes. Collateral, debt and bad debt are values after the changes."
+      },
       "stablecoinDebtRisk": {
         "collateral": "Collateral",
         "description": "Stablecoin and VAI debt, split across each borrower's collateral. Near liquidation means a health factor between 1.0 and 1.2.",

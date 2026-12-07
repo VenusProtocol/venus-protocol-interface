@@ -2441,7 +2441,6 @@
           "pool": "プール",
           "wallet": "ウォレット"
         },
-        "corePool": "Venus Core",
         "description": "現在は清算対象ではないものの、価格が{{drawdownPercentage}}%下落すると清算対象になるウォレット。担保、負債、不良債権はその下落時の値です。",
         "descriptionWithNearMiss": "現在は清算対象ではないものの、価格が{{drawdownPercentage}}%下落すると清算対象になる、またはそれに近づく（ヘルスファクターが1.2未満）ウォレット。担保、負債、不良債権はその下落時の値です。",
         "includeNearMiss": "ニアミスを含める",
@@ -2464,6 +2463,33 @@
         "title": "下落率別のリスクのある担保"
       },
       "noData": "リスクデータはまだありません。",
+      "poolDrawdown": {
+        "columns": {
+          "eligibleDebt": "清算対象の負債"
+        },
+        "description": "選択した資産クラスの価格が{{drawdownPercentage}}%下落したときの各プールの値。",
+        "title": "プール別",
+        "unavailable": "プール別の値を取得できません。"
+      },
+      "pools": {
+        "coreEModeGroup": "Venus Core · {{eModeGroupName}}",
+        "corePool": "Venus Core"
+      },
+      "priceShock": {
+        "columns": {
+          "healthFactorAfterShocks": "ショック後のヘルスファクター"
+        },
+        "description": "複数の資産クラスの価格を同時に上げ下げし、すべてのポジションへの影響を確認します。",
+        "includeNearMissTooltip": "これらの価格変動でヘルスファクターが1から1.2の間になるウォレットも表示します。",
+        "noData": "これらの価格変動で清算対象になるウォレットはありません。",
+        "noDataWithNearMiss": "これらの価格変動で清算対象になる、またはそれに近づくウォレットはありません。",
+        "noShock": "少なくとも1つの資産クラスに価格変動を入力してください。",
+        "otherAssets": "その他の資産",
+        "title": "価格ショックシミュレーター",
+        "unavailable": "価格ショックの結果を取得できません。",
+        "walletsDescription": "現在は清算対象ではないものの、これらの価格変動後に清算対象になるウォレット。担保、負債、不良債権は変動後の値です。",
+        "walletsDescriptionWithNearMiss": "現在は清算対象ではないものの、これらの価格変動後に清算対象になる、またはそれに近づく（ヘルスファクターが1.2未満）ウォレット。担保、負債、不良債権は変動後の値です。"
+      },
       "stablecoinDebtRisk": {
         "collateral": "担保",
         "description": "ステーブルコインとVAIの負債を、各借入者の担保ごとに配分したもの。清算間近とは、ヘルスファクターが1.0〜1.2であることを意味します。",
