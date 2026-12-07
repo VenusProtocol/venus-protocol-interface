@@ -15,6 +15,9 @@ export interface ApiLiquidatorLeaderboardRow {
   debtRepaidUsdCents: string;
   collateralSeizedUsdCents: string;
   bonusUsdCents: string;
+  uniqueBorrowers?: string;
+  firstLiquidationAt?: string | null;
+  lastLiquidationAt?: string | null;
 }
 
 export interface GetLiquidatorsLeaderboardResponse {
