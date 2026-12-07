@@ -5,7 +5,8 @@ export const getTableColumnTexts = (columnLabel: string) => {
   const table = screen.getAllByRole('table')[0];
   const columnIndex = within(table)
     .getAllByRole('columnheader')
-    .findIndex(header => header.textContent === columnLabel);
+    // A sorted header also holds screen reader text
+    .findIndex(header => within(header).queryByText(columnLabel) !== null);
   if (columnIndex === -1) {
     throw new Error(`No column "${columnLabel}"`);
   }

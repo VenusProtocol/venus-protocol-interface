@@ -10,9 +10,9 @@ import type { Asset, Token } from 'types';
 import { formatPercentageToReadableValue } from 'utilities';
 import { getAddress } from 'viem';
 import { calculateRatio } from '../calculateRatio';
+import { compareNullable } from '../compareNullable';
 import { useGetTokenByMarketAddress } from '../useGetTokenByMarketAddress';
 import { calculateApyPercentage } from './calculateApyPercentage';
-import { compareNullable } from './compareNullable';
 import {
   CAP_FILLED_DANGER_FRACTION,
   CAP_FILLED_WARNING_FRACTION,

@@ -7,14 +7,15 @@ import { ChartContent } from 'containers/ChartContent';
 import { DrawdownControls } from 'containers/DrawdownControls';
 import { DEFAULT_DRAWDOWN_PERCENTAGE } from 'containers/DrawdownControls/constants';
 import useDebounceValue from 'hooks/useDebounceValue';
-import { useUrlPagination } from 'hooks/useUrlPagination';
 import { useTranslation } from 'libs/translations';
 import { formatCentsToReadableValue } from 'utilities';
 import { formatInteger } from '../../formatInteger';
 import { CollateralAtRiskCurve } from '../CollateralAtRiskCurve';
 import { AFFECTED_WALLETS_PAGE_PARAM_KEY } from '../constants';
 import { convertDrawdownPercentageToRatio } from '../convertDrawdownPercentageToRatio';
+import { useRiskWalletsPagination } from '../useRiskWalletsPagination';
 import { AffectedWalletsTable } from './AffectedWalletsTable';
+import { PoolDrawdownTable } from './PoolDrawdownTable';
 
 export const DrawdownCalculator: React.FC = () => {
   const { t } = useTranslation();
@@ -23,9 +24,9 @@ export const DrawdownCalculator: React.FC = () => {
   const [includeNearMiss, setIncludeNearMiss] = useState(false);
   // Send one wallets request when the slider stops
   const debouncedDrawdownPercentage = useDebounceValue(drawdownPercentage);
-  const { currentPage, setCurrentPage } = useUrlPagination({
-    paramKey: AFFECTED_WALLETS_PAGE_PARAM_KEY,
-  });
+  const { currentPage, setCurrentPage, resetToFirstPage } = useRiskWalletsPagination(
+    AFFECTED_WALLETS_PAGE_PARAM_KEY,
+  );
 
   const { data, isLoading, isError } = useGetRiskDashboardDrawdownCurve({ scenario });
   // points[N] is the point at N% drawdown
@@ -57,13 +58,6 @@ export const DrawdownCalculator: React.FC = () => {
       value: point ? formatInteger(String(point.atRiskWalletCount)) : PLACEHOLDER_KEY,
     },
   ];
-
-  // Each page change adds a browser history entry
-  const resetToFirstPage = () => {
-    if (currentPage !== 0) {
-      setCurrentPage(0);
-    }
-  };
 
   const handleScenarioChange = (newScenario: ApiRiskDashboardScenario) => {
     setScenario(newScenario);
@@ -113,6 +107,15 @@ export const DrawdownCalculator: React.FC = () => {
             markerDrawdownPercentage={drawdownPercentage}
           />
         </ChartContent>
+      </div>
+
+      <div className="flex flex-col gap-2">
+        <h3 className="text-b1s">{t('statsPage.risk.poolDrawdown.title')}</h3>
+        <p className="text-b1r text-secondary">
+          {t('statsPage.risk.poolDrawdown.description', { drawdownPercentage })}
+        </p>
+
+        <PoolDrawdownTable scenario={scenario} drawdownPercentage={drawdownPercentage} />
       </div>
 
       <div className="flex flex-col gap-2">

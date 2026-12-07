@@ -15,6 +15,10 @@ vi.mock('../DrawdownCalculator', () => ({
   DrawdownCalculator: () => <div data-testid="drawdown-calculator" />,
 }));
 
+vi.mock('../PriceShockSimulator', () => ({
+  PriceShockSimulator: () => <div data-testid="price-shock-simulator" />,
+}));
+
 describe('pages/Stats/Risk', () => {
   it('renders every section', () => {
     renderComponent(<Risk />);
@@ -22,5 +26,6 @@ describe('pages/Stats/Risk', () => {
     expect(screen.getByTestId('collateral-at-risk-section')).toBeInTheDocument();
     expect(screen.getByTestId('stablecoin-debt-risk')).toBeInTheDocument();
     expect(screen.getByTestId('drawdown-calculator')).toBeInTheDocument();
+    expect(screen.getByTestId('price-shock-simulator')).toBeInTheDocument();
   });
 });

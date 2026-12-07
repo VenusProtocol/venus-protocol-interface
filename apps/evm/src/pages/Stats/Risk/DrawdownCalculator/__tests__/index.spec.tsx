@@ -10,6 +10,15 @@ import en from 'libs/translations/translations/en.json';
 import { renderComponent } from 'testUtils/render';
 import { DrawdownCalculator } from '..';
 
+vi.mock('../PoolDrawdownTable', () => ({
+  PoolDrawdownTable: ({
+    scenario,
+    drawdownPercentage,
+  }: { scenario: string; drawdownPercentage: number }) => (
+    <div data-testid="pool-drawdown-table">{`${scenario}-${drawdownPercentage}`}</div>
+  ),
+}));
+
 vi.mock('@radix-ui/react-slider', () => ({
   Root: ({
     value = [0],
@@ -87,6 +96,18 @@ describe('DrawdownCalculator', () => {
       expect(getRiskDashboardAffectedWallets).toHaveBeenLastCalledWith(
         expect.objectContaining({ drawdownRatio: 0.8 }),
       ),
+    );
+  });
+
+  it('passes the selected asset class and drawdown to the pool table', async () => {
+    renderComponent(<DrawdownCalculator />);
+    expect(screen.getByTestId('pool-drawdown-table')).toHaveTextContent('all-30');
+
+    fireEvent.click(screen.getByText(en.drawdownControls.scenarios.btc));
+    fireEvent.change(screen.getByTestId('slider'), { target: { value: '50' } });
+
+    await waitFor(() =>
+      expect(screen.getByTestId('pool-drawdown-table')).toHaveTextContent('btc-50'),
     );
   });
 
