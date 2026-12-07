@@ -24,19 +24,17 @@ import { getAddress } from 'viem';
 import { UpdatedAtLabel } from '../../UpdatedAtLabel';
 import { WalletAddressLink } from '../../WalletAddressLink';
 import { convertHealthFactorMantissaToNumber } from '../../convertHealthFactorMantissaToNumber';
+import { formatNullableUsdCents } from '../../formatNullableFigure';
+import { formatRoundedUsdCents } from '../../formatRoundedUsdCents';
+import { hasDebt } from '../../hasDebt';
 import { NO_EMODE_GROUP_ID, useGetEModeGroupLabels } from '../../useGetEModeGroupLabels';
 import { formatBadDebtDuration } from './formatBadDebtDuration';
-import { formatBorrowUsdCents } from './formatBorrowUsdCents';
 import { formatUsdCents } from './formatUsdCents';
-import { formatVaiDebt } from './formatVaiDebt';
-import { hasDebt } from './hasDebt';
+import { hasVaiDebt } from './hasVaiDebt';
 import { isOrderByKey } from './isOrderByKey';
 
 export const WALLETS_PAGE_PARAM_KEY = 'walletsPage';
 const ITEMS_PER_PAGE = 50;
-
-const formatNullableUsdCents = (usdCents?: string | null) =>
-  usdCents === undefined || usdCents === null ? PLACEHOLDER_KEY : formatUsdCents(usdCents);
 
 const renderTokenIcons = (tokens: (Token | undefined)[]) => {
   const tokenImgs = tokens
@@ -154,14 +152,24 @@ export const WalletsTable: React.FC<WalletsTableProps> = ({
       selectOptionLabel: t('statsPage.walletsTable.columns.borrow'),
       align: 'right',
       sortable: true,
-      renderCell: wallet => formatBorrowUsdCents(wallet),
+      renderCell: wallet =>
+        formatRoundedUsdCents({
+          usdCents: wallet.totalBorrowUsdCents,
+          isAmountPositive: hasDebt(wallet),
+        }),
     },
     {
       key: 'vaiDebt',
       label: t('statsPage.walletsTable.columns.vaiDebt'),
       selectOptionLabel: t('statsPage.walletsTable.columns.vaiDebt'),
       align: 'right',
-      renderCell: wallet => formatVaiDebt(wallet.vaiDebtUsdCents),
+      renderCell: wallet =>
+        hasVaiDebt(wallet)
+          ? formatRoundedUsdCents({
+              usdCents: wallet.vaiDebtUsdCents ?? '0',
+              isAmountPositive: true,
+            })
+          : PLACEHOLDER_KEY,
     },
     {
       key: 'healthFactor',
@@ -223,7 +231,7 @@ export const WalletsTable: React.FC<WalletsTableProps> = ({
       renderCell: wallet =>
         renderTokenIcons([
           ...getPositionTokens(wallet, 'borrowUsdCents'),
-          Number(wallet.vaiDebtUsdCents) > 0 ? vai : undefined,
+          hasVaiDebt(wallet) ? vai : undefined,
         ]),
     },
   ];

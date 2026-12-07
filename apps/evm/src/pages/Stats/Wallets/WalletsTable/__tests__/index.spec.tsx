@@ -66,16 +66,30 @@ describe('WalletsTable', () => {
     );
   });
 
-  it('shows the VAI debt of each wallet', async () => {
+  it('uses the VAI debt mantissa to show VAI debt below 1 cent, and the USD cents when it is missing', async () => {
     (getRiskDashboardWallets as Mock).mockResolvedValue({
       chainId: '56',
       asOf: null,
       page: 1,
       limit: 50,
-      total: 2,
+      total: 4,
       wallets: [
-        makeWallet('0x7546966122E636A601a3eA4497d3509F160771d8', '12345'),
-        makeWallet('0x2A6CB4C9d2fA4d4cB4f05f37a0d6C6D3E5F8a1b2', '0'),
+        {
+          ...makeWallet('0x7546966122E636A601a3eA4497d3509F160771d8', '0'),
+          vaiDebtMantissa: '213289547865432',
+        },
+        {
+          ...makeWallet('0x2A6CB4C9d2fA4d4cB4f05f37a0d6C6D3E5F8a1b2', '0'),
+          vaiDebtMantissa: '0',
+        },
+        {
+          ...makeWallet('0x0870793286aaDa55D39CE7f82fb2766e8004cF43', '12345'),
+          vaiDebtMantissa: null,
+        },
+        {
+          ...makeWallet('0x1111111111111111111111111111111111111111', '0'),
+          vaiDebtMantissa: null,
+        },
       ],
     });
 
@@ -90,12 +104,19 @@ describe('WalletsTable', () => {
       />,
     );
 
-    await waitFor(() =>
-      expect(screen.getAllByText(en.statsPage.walletsTable.columns.vaiDebt).length).toBeGreaterThan(
-        0,
-      ),
-    );
-    expect(screen.getAllByText('$123.45').length).toBeGreaterThan(0);
+    await waitFor(() => expect(screen.getAllByRole('row').length).toBeGreaterThan(4));
+    expect(getTableColumnTexts(en.statsPage.walletsTable.columns.vaiDebt)).toEqual([
+      '< $0.01',
+      PLACEHOLDER_KEY,
+      '$123.45',
+      PLACEHOLDER_KEY,
+    ]);
+    expect(getTableColumnIconAlts(en.statsPage.walletsTable.columns.borrowedAssets)).toEqual([
+      ['VAI'],
+      [],
+      ['VAI'],
+      [],
+    ]);
   });
 
   it('links each wallet to its DeBank profile', async () => {

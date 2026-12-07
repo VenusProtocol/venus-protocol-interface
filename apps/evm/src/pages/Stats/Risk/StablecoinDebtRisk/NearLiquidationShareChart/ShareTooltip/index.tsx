@@ -1,6 +1,7 @@
 import { ChartTooltipContent } from 'components';
 import { useTranslation } from 'libs/translations';
 import { formatCentsToReadableValue, formatPercentageToReadableValue } from 'utilities';
+import { formatNullableUsdCents } from '../../../../formatNullableFigure';
 import type { StablecoinDebtRow } from '../../types';
 
 export interface ShareTooltipProps {
@@ -27,6 +28,10 @@ export const ShareTooltip: React.FC<ShareTooltipProps> = ({ active, payload }) =
         {
           label: t('statsPage.risk.stablecoinDebtRisk.nearLiquidationDebt'),
           value: formatCentsToReadableValue({ value: row.nearLiquidationUsdCents }),
+        },
+        {
+          label: t('statsPage.risk.stablecoinDebtRisk.withinTenPercentOfLiquidationDebt'),
+          value: formatNullableUsdCents(row.withinTenPercentDropUsdCents),
         },
         {
           label: t('statsPage.risk.stablecoinDebtRisk.stablecoinDebt'),
