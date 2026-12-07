@@ -113,6 +113,7 @@ const SmartDca: React.FC = () => {
   if (pairsQuery.error || !config) {
     return (
       <ErrorState
+        className="max-w-none"
         button={{ label: t('errorState.buttonLabel'), onClick: () => pairsQuery.refetch() }}
       />
     );
@@ -167,6 +168,7 @@ const SmartDca: React.FC = () => {
 
       {isPlansError && (
         <ErrorState
+          className="max-w-none"
           button={{ label: t('errorState.buttonLabel'), onClick: () => plansQuery.refetch() }}
         />
       )}
