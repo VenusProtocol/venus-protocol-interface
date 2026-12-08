@@ -2363,6 +2363,58 @@
         "unavailable": "Không tải được tổng số stablecoin."
       }
     },
+    "risk": {
+      "affectedWallets": {
+        "columns": {
+          "badDebt": "Nợ xấu",
+          "collateral": "Tài sản thế chấp",
+          "criticalDrawdown": "Mức giảm tới hạn",
+          "debt": "Nợ",
+          "healthFactor": "Chỉ số sức khỏe",
+          "healthFactorAtDrawdown": "Chỉ số sức khỏe khi giảm giá",
+          "wallet": "Ví"
+        },
+        "description": "Các ví hiện chưa đủ điều kiện thanh lý nhưng sẽ đủ điều kiện khi giá giảm {{drawdownPercentage}}%. Tài sản thế chấp, nợ và nợ xấu là giá trị tại mức giảm đó.",
+        "noData": "Không có ví nào đủ điều kiện thanh lý ở mức giảm này.",
+        "title": "Ví bị ảnh hưởng",
+        "unavailable": "Không tải được ví bị ảnh hưởng."
+      },
+      "calculator": {
+        "assetClass": "Loại tài sản",
+        "atRiskWallets": "Ví có rủi ro",
+        "description": "Giảm giá của một loại tài sản và xem ảnh hưởng đến tất cả các vị thế.",
+        "eligibleWallets": "Ví đủ điều kiện thanh lý",
+        "estimatedBadDebt": "Nợ xấu ước tính",
+        "title": "Công cụ tính mức giảm giá"
+      },
+      "collateralAtRisk": "Tài sản thế chấp có rủi ro",
+      "collateralAtRiskSection": {
+        "description": "Tài sản thế chấp của các ví có chỉ số sức khỏe từ 1.0 đến 1.2 khi giá của tất cả tài sản trừ stablecoin giảm cùng một tỷ lệ.",
+        "title": "Tài sản thế chấp có rủi ro theo mức giảm giá"
+      },
+      "drawdown": "Mức giảm giá",
+      "noData": "Chưa có dữ liệu rủi ro.",
+      "scenarios": {
+        "all": "Tất cả tài sản",
+        "bnb": "BNB",
+        "btc": "BTC",
+        "eth": "ETH",
+        "stablecoin": "Stablecoin"
+      },
+      "stablecoinDebtRisk": {
+        "collateral": "Tài sản thế chấp",
+        "description": "Nợ stablecoin và VAI, được chia theo tài sản thế chấp của từng người vay. Gần thanh lý nghĩa là chỉ số sức khỏe từ 1.0 đến 1.2.",
+        "donutTitle": "Nợ stablecoin theo tài sản thế chấp",
+        "nearLiquidationDebt": "Nợ có HF 1.0–1.2",
+        "nearLiquidationShare": "Tỷ trọng có HF 1.0–1.2",
+        "nearLiquidationShareTitle": "Tỷ trọng nợ stablecoin có HF 1.0–1.2, theo tài sản thế chấp",
+        "noData": "Chưa có dữ liệu nợ stablecoin.",
+        "shareOfTotal": "Tỷ trọng trên tổng",
+        "stablecoinDebt": "Nợ stablecoin",
+        "title": "Rủi ro nợ stablecoin"
+      },
+      "unavailable": "Không tải được dữ liệu rủi ro."
+    },
     "riskParametersTable": {
       "columns": {
         "asset": "Tài sản",
@@ -2393,6 +2445,7 @@
       "markets": "Thị trường",
       "overview": "Tổng quan",
       "rates": "Lãi suất",
+      "risk": "Rủi ro",
       "wallets": "Ví"
     },
     "title": "Thống kê Venus",
