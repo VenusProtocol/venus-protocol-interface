@@ -590,6 +590,17 @@
       "totalStakedValue": "Tổng giá trị đã cung cấp"
     }
   },
+  "drawdownControls": {
+    "assetClass": "Loại tài sản",
+    "drawdown": "Mức giảm giá",
+    "scenarios": {
+      "all": "Tất cả tài sản",
+      "bnb": "BNB",
+      "btc": "BTC",
+      "eth": "ETH",
+      "stablecoin": "Stablecoin"
+    }
+  },
   "eModeBanner": {
     "exploreButtonLabel": "Khám phá",
     "illustrationAltText": "Hình minh họa E-mode",
@@ -1025,6 +1036,21 @@
       "oneYear": "1Y",
       "thirtyDays": "30D",
       "threeMonths": "3M"
+    },
+    "stress": {
+      "chartTitle": "Nợ xấu khi căng thẳng theo mức giảm giá",
+      "columns": {
+        "resource": "Tài nguyên",
+        "stressedBadDebt": "Nợ xấu khi căng thẳng",
+        "stressedEligibleDebt": "Nợ đủ điều kiện thanh lý khi căng thẳng"
+      },
+      "description": "Phần tiền gửi của hub chịu rủi ro từ những người vay đủ điều kiện thanh lý khi giá giảm.",
+      "noData": "Chưa có dữ liệu rủi ro.",
+      "notCovered": "Không bao gồm",
+      "title": "Căng thẳng khi giá giảm",
+      "totalStressedBadDebt": "Tổng nợ xấu khi căng thẳng",
+      "totalStressedEligibleDebt": "Tổng nợ đủ điều kiện thanh lý khi căng thẳng",
+      "unavailable": "Không tải được dữ liệu căng thẳng."
     }
   },
   "liquidityHubForm": {
@@ -2412,7 +2438,6 @@
         "unavailable": "Không tải được ví bị ảnh hưởng."
       },
       "calculator": {
-        "assetClass": "Loại tài sản",
         "atRiskWallets": "Ví có rủi ro",
         "description": "Giảm giá của một loại tài sản và xem ảnh hưởng đến tất cả các vị thế.",
         "eligibleWallets": "Ví đủ điều kiện thanh lý",
@@ -2424,15 +2449,7 @@
         "description": "Tài sản thế chấp của các ví có chỉ số sức khỏe từ 1.0 đến 1.2 khi giá của tất cả tài sản trừ stablecoin giảm cùng một tỷ lệ.",
         "title": "Tài sản thế chấp có rủi ro theo mức giảm giá"
       },
-      "drawdown": "Mức giảm giá",
       "noData": "Chưa có dữ liệu rủi ro.",
-      "scenarios": {
-        "all": "Tất cả tài sản",
-        "bnb": "BNB",
-        "btc": "BTC",
-        "eth": "ETH",
-        "stablecoin": "Stablecoin"
-      },
       "stablecoinDebtRisk": {
         "collateral": "Tài sản thế chấp",
         "description": "Nợ stablecoin và VAI, được chia theo tài sản thế chấp của từng người vay. Gần thanh lý nghĩa là chỉ số sức khỏe từ 1.0 đến 1.2.",

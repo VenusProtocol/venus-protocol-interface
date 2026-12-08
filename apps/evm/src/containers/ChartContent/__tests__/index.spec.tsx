@@ -12,7 +12,7 @@ const baseProps: ChartContentProps = {
   children: <div data-testid="chart" />,
 };
 
-describe('pages/Stats/ChartContent', () => {
+describe('containers/ChartContent', () => {
   it('renders the spinner first when loading', () => {
     renderComponent(<ChartContent {...baseProps} isLoading isUnavailable isEmpty />);
 

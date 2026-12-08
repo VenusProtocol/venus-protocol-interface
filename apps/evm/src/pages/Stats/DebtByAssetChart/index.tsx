@@ -1,6 +1,7 @@
 import { theme } from '@venusprotocol/ui';
 import { useGetRiskDashboardCollateralAttribution } from 'clients/api';
 import { Card } from 'components';
+import { ChartContent } from 'containers/ChartContent';
 import { useTranslation } from 'libs/translations';
 import { useMemo } from 'react';
 import {
@@ -13,7 +14,6 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { ChartContent } from '../ChartContent';
 import { OTHERS_KEY } from '../HistoricalMarketChart/constants';
 import { BAR_ROW_HEIGHT_PX, X_AXIS_HEIGHT_PX } from '../constants';
 import { formatDollarsToReadableValue } from '../formatDollarsToReadableValue';

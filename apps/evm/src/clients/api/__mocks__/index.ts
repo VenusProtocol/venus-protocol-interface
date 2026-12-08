@@ -56,6 +56,14 @@ export const useGetRiskDashboardCollateralAttribution = vi.fn(() =>
   }),
 );
 
+export const getLiquidityHubStress = vi.fn();
+export const useGetLiquidityHubStress = vi.fn((input: unknown) =>
+  useQuery({
+    queryKey: [FunctionKey.GET_LIQUIDITY_HUB_STRESS, input],
+    queryFn: () => getLiquidityHubStress(input),
+  }),
+);
+
 export const getRiskDashboardMarkets = vi.fn();
 export const useGetRiskDashboardMarkets = vi.fn(() =>
   useQuery({
