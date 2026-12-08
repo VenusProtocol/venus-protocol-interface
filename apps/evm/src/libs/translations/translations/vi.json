@@ -2443,6 +2443,31 @@
       "unavailable": "Không tải được dữ liệu ví.",
       "valueEligibleForLiquidation": "Giá trị đủ điều kiện thanh lý",
       "walletsAtRisk": "Ví có rủi ro"
+    },
+    "walletsTable": {
+      "columns": {
+        "badDebt": "Nợ xấu",
+        "badDebtDuration": "Thời gian nợ xấu",
+        "borrow": "Vay",
+        "collateral": "Tài sản thế chấp",
+        "healthFactor": "Chỉ số sức khỏe",
+        "suppliedAssets": "Tài sản đã cung cấp",
+        "supply": "Cung cấp",
+        "wallet": "Ví"
+      },
+      "filters": {
+        "borrowedAssets": "Tài sản đã vay",
+        "market": "Thị trường",
+        "riskStatus": "Trạng thái rủi ro",
+        "suppliedAssets": "Tài sản đã cung cấp"
+      },
+      "noData": "Không có ví nào khớp với bộ lọc đã chọn.",
+      "riskStatus": {
+        "all": "Tất cả",
+        "atRisk": "Có rủi ro",
+        "badDebt": "Nợ xấu",
+        "eligibleForLiquidation": "Đủ điều kiện thanh lý"
+      }
     }
   },
   "swap": {
