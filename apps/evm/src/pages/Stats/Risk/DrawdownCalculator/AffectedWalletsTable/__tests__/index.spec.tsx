@@ -132,12 +132,10 @@ describe('AffectedWalletsTable', () => {
     renderComponent(<AffectedWalletsTable {...props} includeNearMiss />);
 
     await waitFor(() =>
-      expect(
-        screen.getAllByText(en.statsPage.risk.affectedWallets.corePool).length,
-      ).toBeGreaterThan(0),
+      expect(screen.getAllByText(en.statsPage.risk.pools.corePool).length).toBeGreaterThan(0),
     );
     expect(getTableColumnTexts(en.statsPage.risk.affectedWallets.columns.pool)).toEqual([
-      en.statsPage.risk.affectedWallets.corePool,
+      en.statsPage.risk.pools.corePool,
       spokePools[0].name,
       truncateAddress(unknownComptrollerAddress),
       PLACEHOLDER_KEY,

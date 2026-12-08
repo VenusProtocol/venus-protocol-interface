@@ -2443,7 +2443,6 @@
           "pool": "Havuz",
           "wallet": "Cüzdan"
         },
-        "corePool": "Venus Core",
         "description": "Şu anda likidasyona uygun olmayan, ancak %{{drawdownPercentage}} fiyat düşüşünde uygun hale gelen cüzdanlar. Teminat, borç ve kötü borç bu düşüşteki değerlerdir.",
         "descriptionWithNearMiss": "Şu anda likidasyona uygun olmayan, ancak %{{drawdownPercentage}} fiyat düşüşünde uygun hale gelen veya buna yaklaşan (sağlık faktörü 1,2'nin altında) cüzdanlar. Teminat, borç ve kötü borç bu düşüşteki değerlerdir.",
         "includeNearMiss": "Sınırdakileri dahil et",
@@ -2466,6 +2465,33 @@
         "title": "Düşüşe göre risk altındaki teminat"
       },
       "noData": "Henüz risk verisi yok.",
+      "poolDrawdown": {
+        "columns": {
+          "eligibleDebt": "Likidasyona uygun borç"
+        },
+        "description": "Seçilen varlık sınıfında %{{drawdownPercentage}} fiyat düşüşünde her havuzun değerleri.",
+        "title": "Havuza göre",
+        "unavailable": "Havuz değerleri alınamıyor."
+      },
+      "pools": {
+        "coreEModeGroup": "Venus Core · {{eModeGroupName}}",
+        "corePool": "Venus Core"
+      },
+      "priceShock": {
+        "columns": {
+          "healthFactorAfterShocks": "Şok sonrası sağlık faktörü"
+        },
+        "description": "Birden fazla varlık sınıfının fiyatını aynı anda düşürün veya artırın ve tüm pozisyonlar üzerindeki etkisini görün.",
+        "includeNearMissTooltip": "Bu fiyat değişimlerinden sonra sağlık faktörü 1 ile 1,2 arasına inen cüzdanları da göster.",
+        "noData": "Bu fiyat değişimlerinden sonra likidasyona uygun hale gelen cüzdan yok.",
+        "noDataWithNearMiss": "Bu fiyat değişimlerinden sonra likidasyona uygun hale gelen veya buna yaklaşan cüzdan yok.",
+        "noShock": "En az bir varlık sınıfı için bir fiyat değişimi girin.",
+        "otherAssets": "Diğer varlıklar",
+        "title": "Fiyat şoku simülatörü",
+        "unavailable": "Fiyat şoku sonuçları alınamıyor.",
+        "walletsDescription": "Şu anda likidasyona uygun olmayan, ancak bu fiyat değişimlerinden sonra uygun hale gelen cüzdanlar. Teminat, borç ve kötü borç değişimlerden sonraki değerlerdir.",
+        "walletsDescriptionWithNearMiss": "Şu anda likidasyona uygun olmayan, ancak bu fiyat değişimlerinden sonra uygun hale gelen veya buna yaklaşan (sağlık faktörü 1,2'nin altında) cüzdanlar. Teminat, borç ve kötü borç değişimlerden sonraki değerlerdir."
+      },
       "stablecoinDebtRisk": {
         "collateral": "Teminat",
         "description": "Her borçlunun teminatına bölünmüş stablecoin ve VAI borcu. Likidasyona yakın, sağlık faktörünün 1.0 ile 1.2 arasında olması demektir.",

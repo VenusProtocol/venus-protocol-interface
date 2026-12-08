@@ -1,0 +1,94 @@
+import type { ApiRiskDashboardAffectedWallet } from 'clients/api';
+import { HealthFactorPill, type TableColumn, Username } from 'components';
+import { PLACEHOLDER_KEY } from 'constants/placeholders';
+import { useTranslation } from 'libs/translations';
+import { formatCentsToReadableValue } from 'utilities';
+import { convertHealthFactorMantissaToNumber } from '../../convertHealthFactorMantissaToNumber';
+import { useGetPoolLabel } from '../useGetPoolLabel';
+
+export type RiskWallet = Pick<
+  ApiRiskDashboardAffectedWallet,
+  | 'address'
+  | 'comptrollerAddress'
+  | 'bucket'
+  | 'collateralUsdCents'
+  | 'debtUsdCents'
+  | 'healthFactorMantissa'
+  | 'badDebtUsdCents'
+>;
+
+export const useRiskWalletColumns = <TWallet extends RiskWallet>({
+  includeNearMiss,
+}: {
+  includeNearMiss: boolean;
+}) => {
+  const { t } = useTranslation();
+  const getPoolLabel = useGetPoolLabel();
+
+  const bucketColumn: TableColumn<TWallet> = {
+    key: 'bucket',
+    label: t('statsPage.risk.affectedWallets.columns.bucket'),
+    selectOptionLabel: t('statsPage.risk.affectedWallets.columns.bucket'),
+    renderCell: wallet => {
+      if (!wallet.bucket) {
+        return PLACEHOLDER_KEY;
+      }
+
+      return wallet.bucket === 'near_miss'
+        ? t('statsPage.risk.affectedWallets.buckets.nearMiss')
+        : t('statsPage.risk.affectedWallets.buckets.eligible');
+    },
+  };
+
+  const leadingColumns: TableColumn<TWallet>[] = [
+    {
+      key: 'wallet',
+      label: t('statsPage.risk.affectedWallets.columns.wallet'),
+      selectOptionLabel: t('statsPage.risk.affectedWallets.columns.wallet'),
+      renderCell: wallet => <Username address={wallet.address} className="text-b1r text-primary" />,
+    },
+    {
+      key: 'pool',
+      label: t('statsPage.risk.affectedWallets.columns.pool'),
+      selectOptionLabel: t('statsPage.risk.affectedWallets.columns.pool'),
+      renderCell: wallet =>
+        wallet.comptrollerAddress ? getPoolLabel(wallet.comptrollerAddress) : PLACEHOLDER_KEY,
+    },
+    ...(includeNearMiss ? [bucketColumn] : []),
+    {
+      key: 'collateral',
+      label: t('statsPage.risk.affectedWallets.columns.collateral'),
+      selectOptionLabel: t('statsPage.risk.affectedWallets.columns.collateral'),
+      align: 'right',
+      renderCell: wallet => formatCentsToReadableValue({ value: wallet.collateralUsdCents }),
+    },
+    {
+      key: 'debt',
+      label: t('statsPage.risk.affectedWallets.columns.debt'),
+      selectOptionLabel: t('statsPage.risk.affectedWallets.columns.debt'),
+      align: 'right',
+      renderCell: wallet => formatCentsToReadableValue({ value: wallet.debtUsdCents }),
+    },
+    {
+      key: 'healthFactor',
+      label: t('statsPage.risk.affectedWallets.columns.healthFactor'),
+      selectOptionLabel: t('statsPage.risk.affectedWallets.columns.healthFactor'),
+      align: 'right',
+      renderCell: wallet => (
+        <HealthFactorPill
+          factor={convertHealthFactorMantissaToNumber(wallet.healthFactorMantissa)}
+        />
+      ),
+    },
+  ];
+
+  const badDebtColumn: TableColumn<TWallet> = {
+    key: 'badDebt',
+    label: t('statsPage.risk.affectedWallets.columns.badDebt'),
+    selectOptionLabel: t('statsPage.risk.affectedWallets.columns.badDebt'),
+    align: 'right',
+    renderCell: wallet => formatCentsToReadableValue({ value: wallet.badDebtUsdCents }),
+  };
+
+  return { leadingColumns, badDebtColumn };
+};

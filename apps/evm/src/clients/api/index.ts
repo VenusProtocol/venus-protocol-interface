@@ -380,3 +380,7 @@ export * from './queries/getRiskDashboardDrawdownCurve';
 export * from './queries/getRiskDashboardDrawdownCurve/useGetRiskDashboardDrawdownCurve';
 export * from './queries/getRiskDashboardAffectedWallets';
 export * from './queries/getRiskDashboardAffectedWallets/useGetRiskDashboardAffectedWallets';
+export * from './queries/getRiskDashboardPoolDrawdownCurve';
+export * from './queries/getRiskDashboardPoolDrawdownCurve/useGetRiskDashboardPoolDrawdownCurve';
+export * from './queries/getRiskDashboardPriceShockStress';
+export * from './queries/getRiskDashboardPriceShockStress/useGetRiskDashboardPriceShockStress';

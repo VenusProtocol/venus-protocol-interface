@@ -2441,7 +2441,6 @@
           "pool": "Nhóm",
           "wallet": "Ví"
         },
-        "corePool": "Venus Core",
         "description": "Các ví hiện chưa đủ điều kiện thanh lý nhưng sẽ đủ điều kiện khi giá giảm {{drawdownPercentage}}%. Tài sản thế chấp, nợ và nợ xấu là giá trị tại mức giảm đó.",
         "descriptionWithNearMiss": "Các ví hiện chưa đủ điều kiện thanh lý nhưng sẽ đủ điều kiện hoặc gần đủ điều kiện (chỉ số sức khỏe dưới 1,2) khi giá giảm {{drawdownPercentage}}%. Tài sản thế chấp, nợ và nợ xấu là giá trị tại mức giảm đó.",
         "includeNearMiss": "Bao gồm ví suýt đủ điều kiện",
@@ -2464,6 +2463,33 @@
         "title": "Tài sản thế chấp có rủi ro theo mức giảm giá"
       },
       "noData": "Chưa có dữ liệu rủi ro.",
+      "poolDrawdown": {
+        "columns": {
+          "eligibleDebt": "Nợ đủ điều kiện thanh lý"
+        },
+        "description": "Số liệu của từng nhóm khi giá của loại tài sản đã chọn giảm {{drawdownPercentage}}%.",
+        "title": "Theo nhóm",
+        "unavailable": "Không tải được số liệu theo nhóm."
+      },
+      "pools": {
+        "coreEModeGroup": "Venus Core · {{eModeGroupName}}",
+        "corePool": "Venus Core"
+      },
+      "priceShock": {
+        "columns": {
+          "healthFactorAfterShocks": "Chỉ số sức khỏe sau cú sốc"
+        },
+        "description": "Thay đổi giá của nhiều loại tài sản cùng lúc, giảm hoặc tăng, và xem ảnh hưởng đến tất cả các vị thế.",
+        "includeNearMissTooltip": "Hiển thị thêm các ví có chỉ số sức khỏe giảm xuống trong khoảng 1 đến 1,2 sau các thay đổi giá này.",
+        "noData": "Không có ví nào đủ điều kiện thanh lý sau các thay đổi giá này.",
+        "noDataWithNearMiss": "Không có ví nào đủ điều kiện hoặc gần đủ điều kiện thanh lý sau các thay đổi giá này.",
+        "noShock": "Nhập mức thay đổi giá cho ít nhất một loại tài sản.",
+        "otherAssets": "Tài sản khác",
+        "title": "Mô phỏng cú sốc giá",
+        "unavailable": "Không tải được kết quả cú sốc giá.",
+        "walletsDescription": "Các ví hiện chưa đủ điều kiện thanh lý nhưng sẽ đủ điều kiện sau các thay đổi giá này. Tài sản thế chấp, nợ và nợ xấu là giá trị sau các thay đổi.",
+        "walletsDescriptionWithNearMiss": "Các ví hiện chưa đủ điều kiện thanh lý nhưng sẽ đủ điều kiện hoặc gần đủ điều kiện (chỉ số sức khỏe dưới 1,2) sau các thay đổi giá này. Tài sản thế chấp, nợ và nợ xấu là giá trị sau các thay đổi."
+      },
       "stablecoinDebtRisk": {
         "collateral": "Tài sản thế chấp",
         "description": "Nợ stablecoin và VAI, được chia theo tài sản thế chấp của từng người vay. Gần thanh lý nghĩa là chỉ số sức khỏe từ 1.0 đến 1.2.",
