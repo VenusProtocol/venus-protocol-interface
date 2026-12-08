@@ -1,10 +1,15 @@
 import { type LiquidatorLeaderboardRow, useGetLiquidatorsLeaderboard } from 'clients/api';
 import { Card, Spinner, Table, type TableColumn, Username } from 'components';
+import { PLACEHOLDER_KEY } from 'constants/placeholders';
 import { useTranslation } from 'libs/translations';
 import { formatCentsToReadableValue } from 'utilities';
 import { formatInteger } from '../../formatInteger';
+import { formatEventTime } from '../formatEventTime';
 
 const LEADERBOARD_SIZE = 10;
+
+const formatLiquidationTime = (liquidationAt?: string | null) =>
+  liquidationAt ? formatEventTime(liquidationAt) : PLACEHOLDER_KEY;
 
 export interface LiquidatorsLeaderboardProps {
   fromMs?: number;
@@ -40,6 +45,14 @@ export const LiquidatorsLeaderboard: React.FC<LiquidatorsLeaderboardProps> = ({ 
       renderCell: row => formatInteger(row.liquidationCount),
     },
     {
+      key: 'uniqueBorrowers',
+      label: t('statsPage.liquidations.leaderboard.columns.uniqueBorrowers'),
+      selectOptionLabel: t('statsPage.liquidations.leaderboard.columns.uniqueBorrowers'),
+      align: 'right',
+      renderCell: row =>
+        row.uniqueBorrowers === undefined ? PLACEHOLDER_KEY : formatInteger(row.uniqueBorrowers),
+    },
+    {
       key: 'debtRepaid',
       label: t('statsPage.liquidations.leaderboard.columns.debtRepaid'),
       selectOptionLabel: t('statsPage.liquidations.leaderboard.columns.debtRepaid'),
@@ -59,6 +72,20 @@ export const LiquidatorsLeaderboard: React.FC<LiquidatorsLeaderboardProps> = ({ 
       selectOptionLabel: t('statsPage.liquidations.leaderboard.columns.bonus'),
       align: 'right',
       renderCell: row => formatCentsToReadableValue({ value: row.bonusUsdCents }),
+    },
+    {
+      key: 'firstLiquidation',
+      label: t('statsPage.liquidations.leaderboard.columns.firstLiquidation'),
+      selectOptionLabel: t('statsPage.liquidations.leaderboard.columns.firstLiquidation'),
+      align: 'right',
+      renderCell: row => formatLiquidationTime(row.firstLiquidationAt),
+    },
+    {
+      key: 'lastLiquidation',
+      label: t('statsPage.liquidations.leaderboard.columns.lastLiquidation'),
+      selectOptionLabel: t('statsPage.liquidations.leaderboard.columns.lastLiquidation'),
+      align: 'right',
+      renderCell: row => formatLiquidationTime(row.lastLiquidationAt),
     },
   ];
 

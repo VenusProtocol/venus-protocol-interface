@@ -107,6 +107,7 @@ describe('DrawdownCalculator', () => {
       expect(getRiskDashboardAffectedWallets).toHaveBeenCalledWith({
         scenario: 'all',
         drawdownRatio: 0.3,
+        includeNearMiss: false,
         page: 1,
         limit: 50,
       }),
@@ -137,6 +138,39 @@ describe('DrawdownCalculator', () => {
         expect.objectContaining({ scenario: 'btc', page: 1 }),
       ),
     );
+  });
+
+  it('requests the near-miss wallets and goes back to the first page when the toggle is on', async () => {
+    (getRiskDashboardAffectedWallets as Mock).mockResolvedValue({
+      ...fakeAffectedWallets,
+      total: 500,
+    });
+
+    renderComponent(<DrawdownCalculator />, {
+      routerInitialEntries: ['/?affectedWalletsPage=3'],
+    });
+
+    await waitFor(() =>
+      expect(getRiskDashboardAffectedWallets).toHaveBeenCalledWith(
+        expect.objectContaining({ includeNearMiss: false, page: 3 }),
+      ),
+    );
+
+    fireEvent.click(screen.getByRole('checkbox'));
+
+    await waitFor(() =>
+      expect(getRiskDashboardAffectedWallets).toHaveBeenLastCalledWith(
+        expect.objectContaining({ includeNearMiss: true, page: 1 }),
+      ),
+    );
+    expect(
+      screen.getByText(
+        en.statsPage.risk.affectedWallets.descriptionWithNearMiss.replace(
+          '{{drawdownPercentage}}',
+          '30',
+        ),
+      ),
+    ).toBeInTheDocument();
   });
 
   it('goes back to the first page of wallets when the slider moves', async () => {

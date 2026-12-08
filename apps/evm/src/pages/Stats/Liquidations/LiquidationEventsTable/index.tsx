@@ -13,8 +13,8 @@ import { useChainId } from 'libs/wallet';
 import { useRef } from 'react';
 import { formatCentsToReadableValue, truncateAddress } from 'utilities';
 import { useGetTokenByMarketAddress } from '../../useGetTokenByMarketAddress';
+import { formatEventTime } from '../formatEventTime';
 import { EVENTS_PER_PAGE, LIQUIDATION_EVENTS_PAGE_PARAM_KEY } from './constants';
-import { formatEventTime } from './formatEventTime';
 
 export interface LiquidationEventsTableProps {
   currentPage: number;

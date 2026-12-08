@@ -36,6 +36,7 @@ describe('getRiskDashboardAffectedWallets', () => {
       chainId: ChainId.BSC_MAINNET,
       scenario: 'all',
       drawdownRatio: 0.3,
+      includeNearMiss: true,
       page: 1,
       limit: 50,
     });
@@ -47,10 +48,27 @@ describe('getRiskDashboardAffectedWallets', () => {
         chainId: ChainId.BSC_MAINNET,
         scenario: 'all',
         drawdownRatio: 0.3,
+        includeNearMiss: true,
         page: 1,
         limit: 50,
       },
     });
     expect(response).toEqual(fakeResponse);
+  });
+
+  it('does not send includeNearMiss when it is off', async () => {
+    (restService as Mock).mockResolvedValue({ data: fakeResponse });
+
+    await getRiskDashboardAffectedWallets({
+      chainId: ChainId.BSC_MAINNET,
+      scenario: 'all',
+      drawdownRatio: 0.3,
+      includeNearMiss: false,
+      page: 1,
+      limit: 50,
+    });
+
+    const [{ params }] = (restService as Mock).mock.calls[0];
+    expect(params.includeNearMiss).toBeUndefined();
   });
 });

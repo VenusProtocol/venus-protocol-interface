@@ -2325,9 +2325,12 @@
           "bonus": "清算ボーナス",
           "collateralSeized": "差し押さえ担保",
           "debtRepaid": "返済された負債",
+          "firstLiquidation": "初回清算",
+          "lastLiquidation": "最終清算",
           "liquidations": "清算",
           "liquidator": "清算人",
-          "rank": "#"
+          "rank": "#",
+          "uniqueBorrowers": "ユニーク借入者"
         },
         "noData": "選択した期間に清算人はいません。",
         "title": "清算人ランキング",
@@ -2423,17 +2426,28 @@
     },
     "risk": {
       "affectedWallets": {
+        "buckets": {
+          "eligible": "清算対象",
+          "nearMiss": "ニアミス"
+        },
         "columns": {
           "badDebt": "不良債権",
+          "bucket": "区分",
           "collateral": "担保",
           "criticalDrawdown": "臨界下落率",
           "debt": "負債",
           "healthFactor": "ヘルスファクター",
           "healthFactorAtDrawdown": "下落時のヘルスファクター",
+          "pool": "プール",
           "wallet": "ウォレット"
         },
+        "corePool": "Venus Core",
         "description": "現在は清算対象ではないものの、価格が{{drawdownPercentage}}%下落すると清算対象になるウォレット。担保、負債、不良債権はその下落時の値です。",
+        "descriptionWithNearMiss": "現在は清算対象ではないものの、価格が{{drawdownPercentage}}%下落すると清算対象になる、またはそれに近づく（ヘルスファクターが1.2未満）ウォレット。担保、負債、不良債権はその下落時の値です。",
+        "includeNearMiss": "ニアミスを含める",
+        "includeNearMissTooltip": "この下落でヘルスファクターが1から1.2の間になるウォレットも表示します。",
         "noData": "この下落率で清算対象になるウォレットはありません。",
+        "noDataWithNearMiss": "この下落率で清算対象になる、またはそれに近づくウォレットはありません。",
         "title": "影響を受けるウォレット",
         "unavailable": "影響を受けるウォレットを取得できません。"
       },
@@ -2554,7 +2568,10 @@
         "borrow": "借入",
         "borrowTooltip": "VAI負債を含みます。",
         "collateral": "担保",
+        "eModeGroup": "eModeグループ",
         "healthFactor": "ヘルスファクター",
+        "liquidity": "流動性",
+        "shortfall": "不足額",
         "suppliedAssets": "供給資産",
         "supply": "供給",
         "vaiDebt": "VAI負債",
@@ -2564,6 +2581,7 @@
         "borrowedAssets": "借入資産",
         "market": "マーケット",
         "riskStatus": "リスク状態",
+        "searchPlaceholder": "ウォレットアドレスで検索",
         "suppliedAssets": "供給資産"
       },
       "noData": "選択したフィルターに一致するウォレットはありません。",
@@ -2571,8 +2589,10 @@
         "all": "すべて",
         "atRisk": "リスクあり",
         "badDebt": "不良債権",
-        "eligibleForLiquidation": "清算対象"
-      }
+        "eligibleForLiquidation": "清算対象",
+        "noRisk": "リスクなし"
+      },
+      "unavailable": "ウォレットを取得できません。"
     }
   },
   "swap": {

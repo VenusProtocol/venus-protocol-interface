@@ -1,15 +1,23 @@
 import { screen, waitFor } from '@testing-library/react';
 import type { Mock } from 'vitest';
 
-import { getRiskDashboardAffectedWallets } from 'clients/api';
+import { chains } from '@venusprotocol/chains';
+import { spokePools } from '__mocks__/models/spokePools';
+import { getRiskDashboardAffectedWallets, useGetSpokePools } from 'clients/api';
 import { PLACEHOLDER_KEY } from 'constants/placeholders';
 import en from 'libs/translations/translations/en.json';
+import { getTableColumnTexts } from 'testUtils/getTableColumnTexts';
 import { renderComponent } from 'testUtils/render';
+import { ChainId } from 'types';
+import { truncateAddress } from 'utilities';
 import { AffectedWalletsTable } from '..';
+
+const unknownComptrollerAddress = '0x1111111111111111111111111111111111111111';
 
 const props = {
   scenario: 'all' as const,
   drawdownRatio: 0.3,
+  includeNearMiss: false,
   currentPage: 0,
   onPageChange: vi.fn(),
 };
@@ -88,6 +96,114 @@ describe('AffectedWalletsTable', () => {
     expect(consoleError.mock.calls.some(args => args.join(' ').includes('same key'))).toBe(false);
 
     consoleError.mockRestore();
+  });
+
+  it('shows the pool of each wallet and, with near misses, its bucket', async () => {
+    (useGetSpokePools as Mock).mockReturnValue({ isLoading: false, data: { spokePools } });
+    const wallet = {
+      address: '0x7546966122E636A601a3eA4497d3509F160771d8',
+      collateralUsdCents: '1019405101',
+      debtUsdCents: '839870952',
+      healthFactorMantissa: '1372000000000000000',
+      healthFactorAtDrawdownMantissa: '1100000000000000000',
+      criticalDrawdownRatio: null,
+      badDebtUsdCents: '0',
+    };
+    (getRiskDashboardAffectedWallets as Mock).mockResolvedValue({
+      chainId: '97',
+      scenario: 'all',
+      drawdownRatio: 0.3,
+      asOf: null,
+      page: 1,
+      limit: 50,
+      total: 2,
+      wallets: [
+        {
+          ...wallet,
+          comptrollerAddress: chains[ChainId.BSC_TESTNET].corePoolComptrollerContractAddress,
+          bucket: 'eligible',
+        },
+        { ...wallet, comptrollerAddress: spokePools[0].comptrollerAddress, bucket: 'near_miss' },
+        { ...wallet, comptrollerAddress: unknownComptrollerAddress, bucket: 'near_miss' },
+        { ...wallet, address: '0x2A6CB4C9d2fA4d4cB4f05f37a0d6C6D3E5F8a1b2' },
+      ],
+    });
+
+    renderComponent(<AffectedWalletsTable {...props} includeNearMiss />);
+
+    await waitFor(() =>
+      expect(
+        screen.getAllByText(en.statsPage.risk.affectedWallets.corePool).length,
+      ).toBeGreaterThan(0),
+    );
+    expect(getTableColumnTexts(en.statsPage.risk.affectedWallets.columns.pool)).toEqual([
+      en.statsPage.risk.affectedWallets.corePool,
+      spokePools[0].name,
+      truncateAddress(unknownComptrollerAddress),
+      PLACEHOLDER_KEY,
+    ]);
+    expect(getTableColumnTexts(en.statsPage.risk.affectedWallets.columns.bucket)).toEqual([
+      en.statsPage.risk.affectedWallets.buckets.eligible,
+      en.statsPage.risk.affectedWallets.buckets.nearMiss,
+      en.statsPage.risk.affectedWallets.buckets.nearMiss,
+      PLACEHOLDER_KEY,
+    ]);
+  });
+
+  it('hides the bucket column without near misses', async () => {
+    (getRiskDashboardAffectedWallets as Mock).mockResolvedValue({
+      chainId: '97',
+      scenario: 'all',
+      drawdownRatio: 0.3,
+      asOf: null,
+      page: 1,
+      limit: 50,
+      total: 1,
+      wallets: [
+        {
+          address: '0x7546966122E636A601a3eA4497d3509F160771d8',
+          comptrollerAddress: chains[ChainId.BSC_TESTNET].corePoolComptrollerContractAddress,
+          bucket: 'eligible',
+          collateralUsdCents: '1019405101',
+          debtUsdCents: '839870952',
+          healthFactorMantissa: '1372000000000000000',
+          healthFactorAtDrawdownMantissa: '964000000000000000',
+          criticalDrawdownRatio: 0.2734,
+          badDebtUsdCents: '0',
+        },
+      ],
+    });
+
+    renderComponent(<AffectedWalletsTable {...props} />);
+
+    await waitFor(() => expect(screen.getAllByText('27.34%').length).toBeGreaterThan(0));
+    expect(
+      screen.queryByText(en.statsPage.risk.affectedWallets.columns.bucket),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByText(en.statsPage.risk.affectedWallets.buckets.eligible),
+    ).not.toBeInTheDocument();
+  });
+
+  it('shows the near-miss empty state', async () => {
+    (getRiskDashboardAffectedWallets as Mock).mockResolvedValue({
+      chainId: '97',
+      scenario: 'all',
+      drawdownRatio: 0.3,
+      asOf: null,
+      page: 1,
+      limit: 50,
+      total: 0,
+      wallets: [],
+    });
+
+    renderComponent(<AffectedWalletsTable {...props} includeNearMiss />);
+
+    await waitFor(() =>
+      expect(
+        screen.getByText(en.statsPage.risk.affectedWallets.noDataWithNearMiss),
+      ).toBeInTheDocument(),
+    );
   });
 
   it('shows the unavailable state when the request fails', async () => {

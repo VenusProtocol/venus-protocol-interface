@@ -1,6 +1,7 @@
 import { fireEvent, screen } from '@testing-library/react';
 
 import vTokens from '__mocks__/models/vTokens';
+import en from 'libs/translations/translations/en.json';
 import { renderComponent } from 'testUtils/render';
 import { getAddress } from 'viem';
 import { Wallets } from '..';
@@ -12,12 +13,14 @@ vi.mock('../WalletsTable', async () => {
     WALLETS_PAGE_PARAM_KEY: 'walletsPage',
     WalletsTable: ({
       riskStatus,
+      accountAddresses,
       marketAddresses,
       suppliedMarketAddresses,
       borrowedMarketAddresses,
       currentPage,
     }: {
       riskStatus?: string;
+      accountAddresses: string[];
       marketAddresses: string[];
       suppliedMarketAddresses: string[];
       borrowedMarketAddresses: string[];
@@ -31,6 +34,7 @@ vi.mock('../WalletsTable', async () => {
           data-props={JSON.stringify({
             riskStatus,
             mountRiskStatus,
+            accountAddresses,
             marketAddresses,
             suppliedMarketAddresses,
             borrowedMarketAddresses,
@@ -47,6 +51,8 @@ const bnbVTokenAddress = getAddress(
   vTokens.find(vToken => vToken.symbol === 'vBNB')?.address ?? '',
 );
 
+const badChecksumAddress = '0x7546966122e636A601A3EA4497D3509F160771D8';
+
 const getWalletsTableProps = () =>
   JSON.parse(screen.getByTestId('wallets-table').getAttribute('data-props') ?? '{}');
 
@@ -55,6 +61,7 @@ describe('pages/Stats/Wallets', () => {
     renderComponent(<Wallets />);
 
     expect(getWalletsTableProps()).toEqual({
+      accountAddresses: [],
       marketAddresses: [],
       suppliedMarketAddresses: [],
       borrowedMarketAddresses: [],
@@ -71,6 +78,36 @@ describe('pages/Stats/Wallets', () => {
 
     expect(getWalletsTableProps().riskStatus).toBe('at_risk');
     expect(getWalletsTableProps().currentPage).toBe(0);
+  });
+
+  it('passes the no risk status to the table', () => {
+    renderComponent(<Wallets />);
+
+    fireEvent.click(screen.getByText('All'));
+    fireEvent.click(screen.getAllByText('No risk')[0]);
+
+    expect(getWalletsTableProps().riskStatus).toBe('no_risk');
+  });
+
+  it('searches a valid address in lowercase and resets the page only when the search changes', () => {
+    renderComponent(<Wallets />, { routerInitialEntries: ['/?walletsPage=3'] });
+    const searchField = screen.getByPlaceholderText(
+      en.statsPage.walletsTable.filters.searchPlaceholder,
+    );
+
+    fireEvent.change(searchField, { target: { value: '0x7546' } });
+    expect(getWalletsTableProps().accountAddresses).toEqual([]);
+    expect(getWalletsTableProps().currentPage).toBe(2);
+    expect(searchField.closest('.border-danger')).toBeNull();
+
+    // Wrong checksum
+    fireEvent.change(searchField, { target: { value: ` ${badChecksumAddress} ` } });
+    expect(getWalletsTableProps().accountAddresses).toEqual([badChecksumAddress.toLowerCase()]);
+    expect(getWalletsTableProps().currentPage).toBe(0);
+    expect(searchField.closest('.border-danger')).toBeNull();
+
+    fireEvent.change(searchField, { target: { value: `0x${'z'.repeat(40)}` } });
+    expect(searchField.closest('.border-danger')).not.toBeNull();
   });
 
   it('remounts the table when the risk status changes, so the sort resets', () => {

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 
 import { type ApiRiskDashboardScenario, useGetRiskDashboardDrawdownCurve } from 'clients/api';
-import { Card, Cell } from 'components';
+import { Card, Cell, Toggle } from 'components';
 import { PLACEHOLDER_KEY } from 'constants/placeholders';
 import { ChartContent } from 'containers/ChartContent';
 import { DrawdownControls } from 'containers/DrawdownControls';
@@ -20,6 +20,7 @@ export const DrawdownCalculator: React.FC = () => {
   const { t } = useTranslation();
   const [scenario, setScenario] = useState<ApiRiskDashboardScenario>('all');
   const [drawdownPercentage, setDrawdownPercentage] = useState(DEFAULT_DRAWDOWN_PERCENTAGE);
+  const [includeNearMiss, setIncludeNearMiss] = useState(false);
   // Send one wallets request when the slider stops
   const debouncedDrawdownPercentage = useDebounceValue(drawdownPercentage);
   const { currentPage, setCurrentPage } = useUrlPagination({
@@ -74,6 +75,11 @@ export const DrawdownCalculator: React.FC = () => {
     resetToFirstPage();
   };
 
+  const handleIncludeNearMissChange = (_event: React.ChangeEvent, checked: boolean) => {
+    setIncludeNearMiss(checked);
+    resetToFirstPage();
+  };
+
   return (
     <Card className="p-4 sm:p-6 flex flex-col gap-6">
       <div>
@@ -110,16 +116,31 @@ export const DrawdownCalculator: React.FC = () => {
       </div>
 
       <div className="flex flex-col gap-2">
-        <h3 className="text-b1s">{t('statsPage.risk.affectedWallets.title')}</h3>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h3 className="text-b1s">{t('statsPage.risk.affectedWallets.title')}</h3>
+
+          <Toggle
+            value={includeNearMiss}
+            onChange={handleIncludeNearMissChange}
+            label={t('statsPage.risk.affectedWallets.includeNearMiss')}
+            tooltip={t('statsPage.risk.affectedWallets.includeNearMissTooltip')}
+          />
+        </div>
+
         <p className="text-b1r text-secondary">
-          {t('statsPage.risk.affectedWallets.description', {
-            drawdownPercentage: debouncedDrawdownPercentage,
-          })}
+          {includeNearMiss
+            ? t('statsPage.risk.affectedWallets.descriptionWithNearMiss', {
+                drawdownPercentage: debouncedDrawdownPercentage,
+              })
+            : t('statsPage.risk.affectedWallets.description', {
+                drawdownPercentage: debouncedDrawdownPercentage,
+              })}
         </p>
 
         <AffectedWalletsTable
           scenario={scenario}
           drawdownRatio={convertDrawdownPercentageToRatio(debouncedDrawdownPercentage)}
+          includeNearMiss={includeNearMiss}
           currentPage={currentPage}
           onPageChange={setCurrentPage}
         />
