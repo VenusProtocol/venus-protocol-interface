@@ -19,6 +19,7 @@ export interface ApiRiskDashboardWallet {
   totalSupplyUsdCents: string;
   totalCollateralUsdCents: string;
   totalBorrowUsdCents: string;
+  vaiDebtUsdCents?: string;
   healthFactorMantissa: string;
   badDebtUsdCents: string;
   badDebtStartedAt: string | null;
