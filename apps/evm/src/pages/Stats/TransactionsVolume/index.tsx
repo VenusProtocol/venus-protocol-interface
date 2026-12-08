@@ -1,0 +1,106 @@
+import { theme } from '@venusprotocol/ui';
+import { useGetRiskDashboardTransactionsVolume } from 'clients/api';
+import { Card } from 'components';
+import { useTranslation } from 'libs/translations';
+import {
+  Bar,
+  CartesianGrid,
+  BarChart as RCBarChart,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from 'recharts';
+import { formatCentsToReadableValue } from 'utilities';
+import { ChartContent } from '../ChartContent';
+import { formatDayShort } from '../formatDayShort';
+import { formatDollarsToReadableValue } from '../formatDollarsToReadableValue';
+import { roundUpToScale } from '../roundUpToScale';
+import { Legend } from './Legend';
+import { TransactionsVolumeTooltip } from './TransactionsVolumeTooltip';
+import { buildChartData } from './buildChartData';
+import { KINDS, KIND_COLOR } from './constants';
+
+export interface TransactionsVolumeProps {
+  days?: number;
+}
+
+export const TransactionsVolume: React.FC<TransactionsVolumeProps> = ({ days = 30 }) => {
+  const { t } = useTranslation();
+  const { data, isLoading, isError } = useGetRiskDashboardTransactionsVolume({ days });
+
+  const chartData = data ? buildChartData(data.series) : [];
+
+  return (
+    <Card className="p-4 sm:p-6">
+      <div className="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+        <h2 className="text-lg">{t('statsPage.transactionsVolume.title')}</h2>
+        {data && (
+          <span className="text-b1r text-secondary">
+            {t('statsPage.transactionsVolume.subtitle', {
+              days: data.days,
+              total: formatCentsToReadableValue({ value: data.totalUsdCents }),
+            })}
+          </span>
+        )}
+      </div>
+
+      <div className="mb-4">
+        <Legend />
+      </div>
+
+      <div className="w-full h-100 flex items-center justify-center">
+        <ChartContent
+          isLoading={isLoading}
+          isUnavailable={isError || !data}
+          unavailableMessage={t('statsPage.transactionsVolume.unavailable')}
+        >
+          <ResponsiveContainer>
+            <RCBarChart data={chartData} margin={{ top: 20, left: 0, right: 8, bottom: 0 }}>
+              <CartesianGrid stroke={theme.colors.lightGrey} strokeOpacity={0.3} vertical={false} />
+
+              <XAxis
+                dataKey="day"
+                axisLine={false}
+                tickLine={false}
+                tickFormatter={formatDayShort}
+                stroke={theme.colors.grey}
+                tickMargin={8}
+                className="text-xs"
+              />
+
+              <YAxis
+                axisLine={false}
+                tickLine={false}
+                tickMargin={8}
+                width={56}
+                stroke={theme.colors.grey}
+                domain={[0, roundUpToScale]}
+                tick={({ payload, x, y }) => (
+                  <text x={x} y={y} dy={4} textAnchor="end" fill={theme.colors.grey} fontSize={12}>
+                    {formatDollarsToReadableValue(payload.value)}
+                  </text>
+                )}
+              />
+
+              <Tooltip
+                cursor={{ fill: theme.colors.lightGrey, fillOpacity: 0.1 }}
+                content={<TransactionsVolumeTooltip />}
+              />
+
+              {KINDS.map(kind => (
+                <Bar
+                  key={kind}
+                  dataKey={kind}
+                  stackId="vol"
+                  fill={KIND_COLOR[kind]}
+                  radius={kind === 'liquidate' ? [4, 4, 0, 0] : 0}
+                />
+              ))}
+            </RCBarChart>
+          </ResponsiveContainer>
+        </ChartContent>
+      </div>
+    </Card>
+  );
+};

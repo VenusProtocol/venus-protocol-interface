@@ -2142,10 +2142,117 @@
     "viewOnChain": "Xem danh sách trắng trên chain"
   },
   "statsPage": {
+    "historicalDominance": {
+      "borrows": {
+        "noData": "Chưa có dữ liệu lịch sử.",
+        "ratioLabel": "Vay / Thanh khoản",
+        "title": "Tỷ trọng vay theo thời gian",
+        "unavailable": "Không tải được tỷ trọng vay."
+      },
+      "supply": {
+        "noData": "Chưa có dữ liệu lịch sử.",
+        "ratioLabel": "Cung cấp / Thanh khoản",
+        "title": "Tỷ trọng cung cấp theo thời gian",
+        "unavailable": "Không tải được tỷ trọng cung cấp."
+      }
+    },
+    "historicalLiquidity": {
+      "noData": "Chưa có dữ liệu lịch sử.",
+      "title": "Thanh khoản theo thời gian",
+      "tooltipLabel": "Thanh khoản",
+      "unavailable": "Không tải được lịch sử thanh khoản."
+    },
+    "historicalMarketChart": {
+      "borrows": {
+        "noData": "Chưa có dữ liệu lịch sử.",
+        "title": "Vay",
+        "unavailable": "Không tải được lịch sử vay."
+      },
+      "others": "Khác",
+      "supply": {
+        "noData": "Chưa có dữ liệu lịch sử.",
+        "title": "Cung cấp",
+        "unavailable": "Không tải được lịch sử cung cấp."
+      }
+    },
+    "historyPeriod": {
+      "1y": "1 năm",
+      "30d": "30 ngày",
+      "90d": "90 ngày"
+    },
     "illustrationAlt": "Hình minh họa thống kê",
-    "poweredBy": "Được cung cấp bởi <Link>{{provider}}</Link>",
+    "marketKpis": {
+      "liquidity": "Thanh khoản",
+      "totalBorrows": "Tổng vay",
+      "totalSupply": "Tổng cung cấp",
+      "unavailable": "Không tải được dữ liệu thị trường.",
+      "utilization": "Tỷ lệ sử dụng",
+      "vsLastMonth": "so với tháng trước"
+    },
     "subtitle": "Thông số rủi ro thời gian thực cho thị trường Venus Protocol",
-    "title": "Thống kê Venus"
+    "supplyBorrows": {
+      "currentBreakdown": "Cơ cấu hiện tại",
+      "title": "Cung cấp và Vay",
+      "views": {
+        "byAsset": "Theo tài sản",
+        "total": "Tổng"
+      }
+    },
+    "tabs": {
+      "liquidations": "Thanh lý",
+      "markets": "Thị trường",
+      "overview": "Tổng quan",
+      "wallets": "Ví"
+    },
+    "title": "Thống kê Venus",
+    "topAccounts": {
+      "columns": {
+        "debt": "Nợ",
+        "healthFactor": "Chỉ số sức khỏe",
+        "largestPosition": "Vị thế lớn nhất",
+        "markets": "Thị trường",
+        "netEquity": "Vốn ròng",
+        "supply": "Cung cấp",
+        "wallet": "Ví"
+      }
+    },
+    "topCount": "Top {{topCount}}",
+    "topWallets": {
+      "noData": "Chưa có dữ liệu.",
+      "tooltip": {
+        "borrow": "Vay",
+        "supply": "Cung cấp"
+      },
+      "topBorrowers": "Người vay hàng đầu",
+      "topSuppliers": "Người cung cấp hàng đầu",
+      "unavailableBorrowers": "Không tải được người vay hàng đầu.",
+      "unavailableSuppliers": "Không tải được người cung cấp hàng đầu."
+    },
+    "transactionsVolume": {
+      "legend": {
+        "borrow": "Vay",
+        "liquidate": "Thanh lý",
+        "mint": "Mint",
+        "redeem": "Rút",
+        "repay": "Hoàn trả"
+      },
+      "subtitle": "{{days}} ngày qua · {{total}}",
+      "title": "Khối lượng giao dịch",
+      "tooltipTotal": "Tổng",
+      "unavailable": "Không tải được khối lượng giao dịch."
+    },
+    "walletKpis": {
+      "borrowersWithPositionAboveMinUsdValue": "Người vay > $10",
+      "eligibleForLiquidation": "Ví đủ điều kiện thanh lý",
+      "suppliersWithPositionAboveMinUsdValue": "Người cung cấp > $10",
+      "totalBadDebt": "Tổng nợ xấu",
+      "totalBorrowers": "Tổng số người vay",
+      "totalCollateralAtRisk": "Tổng tài sản thế chấp có rủi ro",
+      "totalSuppliers": "Tổng số người cung cấp",
+      "unavailable": "Không tải được dữ liệu ví.",
+      "valueEligibleForLiquidation": "Giá trị đủ điều kiện thanh lý",
+      "walletsAtRisk": "Ví có rủi ro"
+    }
   },
   "swap": {
     "errors": {
