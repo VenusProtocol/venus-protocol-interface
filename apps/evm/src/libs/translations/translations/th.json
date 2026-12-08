@@ -2215,6 +2215,73 @@
       "90d": "90 วัน"
     },
     "illustrationAlt": "ภาพประกอบสถิติ",
+    "liquidations": {
+      "dailyChart": {
+        "noData": "ไม่มีการชำระบัญชีในช่วงเวลาที่เลือก",
+        "title": "กิจกรรมการชำระบัญชี",
+        "tooltip": {
+          "activeLiquidators": "ผู้ชำระบัญชีที่ใช้งาน",
+          "collateralSeized": "หลักประกันที่ถูกยึด",
+          "count": "การชำระบัญชี",
+          "debtRepaid": "หนี้ที่ชำระคืน"
+        },
+        "unavailable": "ไม่สามารถโหลดการชำระบัญชีรายวันได้"
+      },
+      "distributionChart": {
+        "byCollateralTitle": "การชำระบัญชีตามสินทรัพย์หลักประกัน",
+        "byDebtTitle": "การชำระบัญชีตามสินทรัพย์หนี้",
+        "noData": "ไม่มีการชำระบัญชีในช่วงเวลาที่เลือก",
+        "tooltip": {
+          "count": "จำนวน",
+          "value": "มูลค่า"
+        },
+        "unavailable": "ไม่สามารถโหลดการกระจายได้"
+      },
+      "events": {
+        "columns": {
+          "borrower": "ผู้ยืม",
+          "collateralAsset": "สินทรัพย์หลักประกัน",
+          "collateralSeized": "หลักประกันที่ถูกยึด",
+          "debtAsset": "สินทรัพย์หนี้",
+          "debtRepaid": "หนี้ที่ชำระคืน",
+          "liquidator": "ผู้ชำระบัญชี",
+          "time": "เวลา",
+          "transaction": "ธุรกรรม"
+        },
+        "noData": "ไม่มีการชำระบัญชีในช่วงเวลาที่เลือก",
+        "title": "การชำระบัญชีล่าสุด",
+        "unavailable": "ไม่สามารถโหลดรายการการชำระบัญชีได้"
+      },
+      "kpis": {
+        "activeLiquidators": "ผู้ชำระบัญชีที่ใช้งาน",
+        "bonus": "โบนัสการชำระบัญชี",
+        "collateralSeized": "หลักประกันที่ถูกยึด",
+        "count": "การชำระบัญชี",
+        "debtRepaid": "หนี้ที่ชำระคืน",
+        "unavailable": "ไม่สามารถโหลดข้อมูลการชำระบัญชีได้",
+        "uniqueBorrowers": "ผู้ยืมไม่ซ้ำ",
+        "walletsWithBadDebt": "วอลเล็ตที่มีหนี้เสีย"
+      },
+      "leaderboard": {
+        "columns": {
+          "bonus": "โบนัสการชำระบัญชี",
+          "collateralSeized": "หลักประกันที่ถูกยึด",
+          "debtRepaid": "หนี้ที่ชำระคืน",
+          "liquidations": "การชำระบัญชี",
+          "liquidator": "ผู้ชำระบัญชี",
+          "rank": "#"
+        },
+        "noData": "ไม่มีผู้ชำระบัญชีในช่วงเวลาที่เลือก",
+        "title": "อันดับผู้ชำระบัญชี",
+        "unavailable": "ไม่สามารถโหลดอันดับผู้ชำระบัญชีได้"
+      },
+      "period": {
+        "24h": "24 ชม.",
+        "30d": "30 วัน",
+        "7d": "7 วัน",
+        "all": "ทั้งหมด"
+      }
+    },
     "marketKpis": {
       "liquidity": "สภาพคล่อง",
       "totalBorrows": "ยอดยืมรวม",

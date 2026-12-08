@@ -2215,6 +2215,73 @@
       "90d": "90天"
     },
     "illustrationAlt": "统计插图",
+    "liquidations": {
+      "dailyChart": {
+        "noData": "所选时间段内没有清算。",
+        "title": "清算活动",
+        "tooltip": {
+          "activeLiquidators": "活跃清算人",
+          "collateralSeized": "被扣押抵押品",
+          "count": "清算",
+          "debtRepaid": "已偿还债务"
+        },
+        "unavailable": "每日清算数据暂不可用。"
+      },
+      "distributionChart": {
+        "byCollateralTitle": "按抵押资产划分的清算",
+        "byDebtTitle": "按债务资产划分的清算",
+        "noData": "所选时间段内没有清算。",
+        "tooltip": {
+          "count": "次数",
+          "value": "价值"
+        },
+        "unavailable": "分布数据暂不可用。"
+      },
+      "events": {
+        "columns": {
+          "borrower": "借款人",
+          "collateralAsset": "抵押资产",
+          "collateralSeized": "被扣押抵押品",
+          "debtAsset": "债务资产",
+          "debtRepaid": "已偿还债务",
+          "liquidator": "清算人",
+          "time": "时间",
+          "transaction": "交易"
+        },
+        "noData": "所选时间段内没有清算。",
+        "title": "最近清算",
+        "unavailable": "清算事件暂不可用。"
+      },
+      "kpis": {
+        "activeLiquidators": "活跃清算人",
+        "bonus": "清算奖励",
+        "collateralSeized": "被扣押抵押品",
+        "count": "清算",
+        "debtRepaid": "已偿还债务",
+        "unavailable": "清算数据暂不可用。",
+        "uniqueBorrowers": "独立借款人",
+        "walletsWithBadDebt": "有坏账的钱包"
+      },
+      "leaderboard": {
+        "columns": {
+          "bonus": "清算奖励",
+          "collateralSeized": "被扣押抵押品",
+          "debtRepaid": "已偿还债务",
+          "liquidations": "清算",
+          "liquidator": "清算人",
+          "rank": "#"
+        },
+        "noData": "所选时间段内没有清算人。",
+        "title": "清算人排行榜",
+        "unavailable": "清算人排行榜暂不可用。"
+      },
+      "period": {
+        "24h": "24 小时",
+        "30d": "30 天",
+        "7d": "7 天",
+        "all": "全部"
+      }
+    },
     "marketKpis": {
       "liquidity": "流动性",
       "totalBorrows": "总借款",

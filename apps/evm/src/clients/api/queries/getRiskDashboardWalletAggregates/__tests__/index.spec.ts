@@ -21,6 +21,7 @@ const fakeResponse: GetRiskDashboardWalletAggregatesResponse = {
   valueEligibleForLiquidationUsdCents: '8500000',
   totalCollateralAtRiskUsdCents: '125000000',
   totalBadDebtUsdCents: '2100000',
+  walletsWithBadDebt: '18',
 };
 
 describe('getRiskDashboardWalletAggregates', () => {
