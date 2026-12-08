@@ -2236,6 +2236,12 @@
       "nextBuy": "次回購入 · {{date}}",
       "remaining": "残り"
     },
+    "txError": {
+      "depositsUnavailable": "{{tokenSymbol}}の預け入れは一時的に利用できません。",
+      "failed": "取引に失敗しました",
+      "paused": "Smart DCAは一時停止中です",
+      "withdrawalsUnavailable": "{{tokenSymbol}}マーケットからの引き出しは一時的に利用できません。しばらくしてから再度お試しください。"
+    },
     "upTo": "最大{{apy}}"
   },
   "spendingLimit": {

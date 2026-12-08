@@ -2236,6 +2236,12 @@
       "nextBuy": "ซื้อครั้งถัดไป · {{date}}",
       "remaining": "คงเหลือ"
     },
+    "txError": {
+      "depositsUnavailable": "การฝาก {{tokenSymbol}} ไม่พร้อมใช้งานชั่วคราว",
+      "failed": "ธุรกรรมล้มเหลว",
+      "paused": "Smart DCA หยุดชั่วคราว",
+      "withdrawalsUnavailable": "การถอนจากตลาด {{tokenSymbol}} ไม่พร้อมใช้งานชั่วคราว โปรดลองอีกครั้งภายหลัง"
+    },
     "upTo": "สูงสุด {{apy}}"
   },
   "spendingLimit": {

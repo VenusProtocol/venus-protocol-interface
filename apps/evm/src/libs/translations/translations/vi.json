@@ -2236,6 +2236,12 @@
       "nextBuy": "Lần mua tiếp theo · {{date}}",
       "remaining": "Còn lại"
     },
+    "txError": {
+      "depositsUnavailable": "Tạm thời không thể gửi {{tokenSymbol}}.",
+      "failed": "Giao dịch thất bại",
+      "paused": "Smart DCA đang tạm dừng",
+      "withdrawalsUnavailable": "Tạm thời không thể rút từ thị trường {{tokenSymbol}}. Vui lòng thử lại sau."
+    },
     "upTo": "Tối đa {{apy}}"
   },
   "spendingLimit": {

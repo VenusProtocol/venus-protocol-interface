@@ -1,8 +1,8 @@
 import { Button, TertiaryButton } from '@venusprotocol/ui';
 
 import { useCancelSmartDcaPlan } from 'clients/api';
+import { handleSmartDcaError } from 'containers/SmartDca/handleSmartDcaError';
 import { useIsWrongChain } from 'containers/SmartDca/useIsWrongChain';
-import { handleError } from 'libs/errors';
 import { useTranslation } from 'libs/translations';
 import type { SmartDcaPlan } from 'types';
 import { formatSmartDcaTokens, getSmartDcaPlanActions } from 'utilities';
@@ -18,7 +18,7 @@ export const CancelStep: React.FC<CancelStepProps> = ({ plan, isPaused, onBack, 
   const { t } = useTranslation();
   const isWrongChain = useIsWrongChain();
   const { mutate: cancelPlan, isPending } = useCancelSmartDcaPlan({
-    onError: error => handleError({ error }),
+    onError: error => handleSmartDcaError({ error, action: 'withdraw', pair: plan.pair }),
   });
   const { canCancel } = getSmartDcaPlanActions({ plan, isPaused: isPaused || isWrongChain });
   const waitingText = formatSmartDcaTokens({

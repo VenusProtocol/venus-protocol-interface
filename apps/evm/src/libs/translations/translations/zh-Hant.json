@@ -2236,6 +2236,12 @@
       "nextBuy": "下次買入 · {{date}}",
       "remaining": "剩餘"
     },
+    "txError": {
+      "depositsUnavailable": "{{tokenSymbol}} 存款暫時無法使用。",
+      "failed": "交易失敗",
+      "paused": "Smart DCA 已暫停",
+      "withdrawalsUnavailable": "{{tokenSymbol}} 市場暫時無法提取，請稍後再試。"
+    },
     "upTo": "最高 {{apy}}"
   },
   "spendingLimit": {

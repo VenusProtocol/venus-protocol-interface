@@ -2242,6 +2242,12 @@
       "nextBuy": "Next buy · {{date}}",
       "remaining": "Remaining"
     },
+    "txError": {
+      "depositsUnavailable": "Deposits of {{tokenSymbol}} are temporarily unavailable.",
+      "failed": "Transaction failed",
+      "paused": "Smart DCA is paused",
+      "withdrawalsUnavailable": "Withdrawals from the {{tokenSymbol}} market are temporarily unavailable. Try again later."
+    },
     "upTo": "Up to {{apy}}"
   },
   "spendingLimit": {

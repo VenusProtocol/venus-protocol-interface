@@ -2,8 +2,8 @@ import { Button, TertiaryButton } from '@venusprotocol/ui';
 import { useState } from 'react';
 
 import { type WithdrawSmartDcaPlanInput, useWithdrawSmartDcaPlan } from 'clients/api';
+import { handleSmartDcaError } from 'containers/SmartDca/handleSmartDcaError';
 import { useIsWrongChain } from 'containers/SmartDca/useIsWrongChain';
-import { handleError } from 'libs/errors';
 import { useTranslation } from 'libs/translations';
 import type { SmartDcaPlan } from 'types';
 import { formatSmartDcaTokens, getSmartDcaPlanActions } from 'utilities';
@@ -21,7 +21,7 @@ export const WithdrawStep: React.FC<WithdrawStepProps> = ({ plan, isPaused, onBa
   const isWrongChain = useIsWrongChain();
   const [destination, setDestination] = useState<WithdrawSmartDcaPlanInput['destination']>();
   const { mutate: withdraw, isPending } = useWithdrawSmartDcaPlan({
-    onError: error => handleError({ error }),
+    onError: error => handleSmartDcaError({ error, action: 'withdraw', pair: plan.pair }),
   });
   const { canWithdraw } = getSmartDcaPlanActions({ plan, isPaused: isPaused || isWrongChain });
 

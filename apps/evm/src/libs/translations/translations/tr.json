@@ -2242,6 +2242,12 @@
       "nextBuy": "Sonraki alım · {{date}}",
       "remaining": "Kalan"
     },
+    "txError": {
+      "depositsUnavailable": "{{tokenSymbol}} yatırımları geçici olarak kullanılamıyor.",
+      "failed": "İşlem başarısız",
+      "paused": "Smart DCA duraklatıldı",
+      "withdrawalsUnavailable": "{{tokenSymbol}} piyasasından çekimler geçici olarak kullanılamıyor. Daha sonra tekrar deneyin."
+    },
     "upTo": "{{apy}}'ye kadar"
   },
   "spendingLimit": {
