@@ -170,7 +170,9 @@ export const PlanProjection: React.FC<PlanProjectionProps> = ({
         <PlanStat
           className="max-sm:flex-row max-sm:items-baseline max-sm:justify-between"
           label={extraLabel}
-          valueClassName="text-success"
+          valueClassName={
+            projection?.extraAssetTokens.isGreaterThan(0) ? 'text-success' : undefined
+          }
           value={
             projection
               ? formatSmartDcaTokens({
