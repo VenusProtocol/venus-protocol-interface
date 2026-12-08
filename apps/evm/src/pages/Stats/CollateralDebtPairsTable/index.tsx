@@ -6,9 +6,9 @@ import { Spinner, Table, type TableColumn } from 'components';
 import { useTranslation } from 'libs/translations';
 import { useMemo } from 'react';
 import { formatCentsToReadableValue } from 'utilities';
+import { MarketToken } from '../MarketToken';
 import { formatInteger } from '../formatInteger';
 import { useGetTokenByMarketAddress } from '../useGetTokenByMarketAddress';
-import { MarketToken } from './MarketToken';
 import { TOP_PAIRS_COUNT } from './constants';
 
 export const CollateralDebtPairsTable: React.FC = () => {

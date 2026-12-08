@@ -2144,6 +2144,33 @@
     "viewOnChain": "View whitelist on-chain"
   },
   "statsPage": {
+    "collateral": {
+      "breakdown": {
+        "share": "Share"
+      },
+      "collateralDeepDive": {
+        "breakdownTitle": "Debt Breakdown",
+        "collateralAsset": "Collateral asset",
+        "collateralEnabled": "Collateral Enabled",
+        "debtAssets": "Debt Assets",
+        "debtSupported": "Debt Supported",
+        "description": "Pick one collateral asset to see the debt it supports.",
+        "title": "Collateral Deep Dive",
+        "totalDeposited": "Total Deposited",
+        "usedAsCollateral": "Used as Collateral"
+      },
+      "debtSpotlight": {
+        "breakdownTitle": "Collateral Breakdown",
+        "collateralSources": "Collateral Sources",
+        "debtAsset": "Debt asset",
+        "description": "Pick one borrowed asset to see the collateral behind its debt.",
+        "title": "Debt Spotlight",
+        "totalAttributedDebt": "Total Attributed Debt"
+      },
+      "distinctUsers": "Distinct Users",
+      "noData": "No collateral data yet.",
+      "unavailable": "Collateral data unavailable."
+    },
     "collateralDebtPairs": {
       "columns": {
         "attributedDebt": "Attributed Debt",
@@ -2161,6 +2188,11 @@
       "noData": "No debt data yet.",
       "title": "Debt by Borrowed Asset",
       "unavailable": "Debt by borrowed asset unavailable."
+    },
+    "debtByCollateralAsset": {
+      "noData": "No debt data yet.",
+      "title": "Debt by Collateral Asset",
+      "unavailable": "Debt by collateral asset unavailable."
     },
     "eModeTable": {
       "columns": {
@@ -2443,6 +2475,7 @@
       }
     },
     "tabs": {
+      "collateral": "Collateral",
       "liquidations": "Liquidations",
       "markets": "Markets",
       "overview": "Overview",

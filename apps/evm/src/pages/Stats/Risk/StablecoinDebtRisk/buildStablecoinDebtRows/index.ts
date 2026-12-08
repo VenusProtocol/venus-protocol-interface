@@ -1,9 +1,9 @@
 import type { ApiRiskDashboardAttributedCollateralMarket } from 'clients/api';
 import type { Token } from 'types';
 import { getAddress } from 'viem';
+import { calculateRatio } from '../../../calculateRatio';
 import { convertCentsToDollars } from '../../../convertCentsToDollars';
 import { formatMarketLabel } from '../../../formatMarketLabel';
-import { calculateNearLiquidationShare } from '../calculateNearLiquidationShare';
 import type { StablecoinDebtRow } from '../types';
 
 export interface BuildStablecoinDebtRowsInput {
@@ -25,12 +25,12 @@ export const buildStablecoinDebtRows = ({
       return [];
     }
 
-    const nearLiquidationShare = calculateNearLiquidationShare({
-      stablecoinDebtUsdCents,
+    const nearLiquidationShare = calculateRatio(
       stablecoinDebtNearLiquidationUsdCents,
-    });
+      stablecoinDebtUsdCents,
+    );
 
-    if (nearLiquidationShare === undefined) {
+    if (nearLiquidationShare === null) {
       return [];
     }
 

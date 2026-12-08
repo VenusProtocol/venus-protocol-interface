@@ -1,0 +1,1 @@
+export const TOP_COLLATERAL_ASSET_COUNT = 10;
