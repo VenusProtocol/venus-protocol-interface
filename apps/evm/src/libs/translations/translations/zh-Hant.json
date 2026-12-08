@@ -2319,6 +2319,50 @@
       "title": "市場",
       "unavailable": "市場資料暫時無法取得。"
     },
+    "rates": {
+      "apyChart": {
+        "borrows": {
+          "noData": "暫無歷史快照。",
+          "title": "按資產劃分的借款 APY 走勢",
+          "unavailable": "借款 APY 暫時無法取得。"
+        },
+        "supply": {
+          "noData": "暫無歷史快照。",
+          "title": "按資產劃分的供應 APY 走勢",
+          "unavailable": "供應 APY 暫時無法取得。"
+        }
+      },
+      "assetRates": {
+        "asset": "資產",
+        "noData": "暫無利率歷史。",
+        "title": "按資產劃分的利率",
+        "unavailable": "利率暫時無法取得。"
+      },
+      "dominance": {
+        "borrows": {
+          "noData": "暫無歷史快照。",
+          "title": "穩定幣借款佔比走勢",
+          "unavailable": "借款佔比暫時無法取得。"
+        },
+        "supply": {
+          "noData": "暫無歷史快照。",
+          "title": "穩定幣供應佔比走勢",
+          "unavailable": "供應佔比暫時無法取得。"
+        }
+      },
+      "stablecoinRates": {
+        "noData": "暫無歷史快照。",
+        "title": "穩定幣加權平均利率走勢",
+        "unavailable": "穩定幣利率暫時無法取得。"
+      },
+      "totals": {
+        "borrowLabel": "總借款",
+        "noData": "暫無歷史快照。",
+        "supplyLabel": "總供應",
+        "title": "穩定幣總供應與總借款走勢",
+        "unavailable": "穩定幣總額暫時無法取得。"
+      }
+    },
     "riskParametersTable": {
       "columns": {
         "asset": "資產",
@@ -2348,6 +2392,7 @@
       "liquidations": "清算",
       "markets": "市場",
       "overview": "概覽",
+      "rates": "利率",
       "wallets": "錢包"
     },
     "title": "Venus 統計",

@@ -2319,6 +2319,50 @@
       "title": "Thị trường",
       "unavailable": "Không tải được dữ liệu thị trường."
     },
+    "rates": {
+      "apyChart": {
+        "borrows": {
+          "noData": "Chưa có dữ liệu lịch sử.",
+          "title": "APY vay theo tài sản theo thời gian",
+          "unavailable": "Không tải được APY vay."
+        },
+        "supply": {
+          "noData": "Chưa có dữ liệu lịch sử.",
+          "title": "APY cung cấp theo tài sản theo thời gian",
+          "unavailable": "Không tải được APY cung cấp."
+        }
+      },
+      "assetRates": {
+        "asset": "Tài sản",
+        "noData": "Chưa có lịch sử lãi suất.",
+        "title": "Lãi suất theo tài sản",
+        "unavailable": "Không tải được lãi suất."
+      },
+      "dominance": {
+        "borrows": {
+          "noData": "Chưa có dữ liệu lịch sử.",
+          "title": "Tỷ trọng vay stablecoin theo thời gian",
+          "unavailable": "Không tải được tỷ trọng vay."
+        },
+        "supply": {
+          "noData": "Chưa có dữ liệu lịch sử.",
+          "title": "Tỷ trọng cung cấp stablecoin theo thời gian",
+          "unavailable": "Không tải được tỷ trọng cung cấp."
+        }
+      },
+      "stablecoinRates": {
+        "noData": "Chưa có dữ liệu lịch sử.",
+        "title": "Lãi suất stablecoin bình quân gia quyền theo thời gian",
+        "unavailable": "Không tải được lãi suất stablecoin."
+      },
+      "totals": {
+        "borrowLabel": "Tổng vay",
+        "noData": "Chưa có dữ liệu lịch sử.",
+        "supplyLabel": "Tổng cung cấp",
+        "title": "Tổng cung cấp và tổng vay stablecoin theo thời gian",
+        "unavailable": "Không tải được tổng số stablecoin."
+      }
+    },
     "riskParametersTable": {
       "columns": {
         "asset": "Tài sản",
@@ -2348,6 +2392,7 @@
       "liquidations": "Thanh lý",
       "markets": "Thị trường",
       "overview": "Tổng quan",
+      "rates": "Lãi suất",
       "wallets": "Ví"
     },
     "title": "Thống kê Venus",
