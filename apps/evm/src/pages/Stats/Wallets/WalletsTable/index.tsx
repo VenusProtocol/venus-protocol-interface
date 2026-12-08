@@ -22,6 +22,7 @@ import { useTranslation } from 'libs/translations';
 import type { Token } from 'types';
 import { getAddress } from 'viem';
 import { convertHealthFactorMantissaToNumber } from '../../convertHealthFactorMantissaToNumber';
+import { formatNullableUsdCents } from '../../formatNullableFigure';
 import { NO_EMODE_GROUP_ID, useGetEModeGroupLabels } from '../../useGetEModeGroupLabels';
 import { formatBadDebtDuration } from './formatBadDebtDuration';
 import { formatUsdCents } from './formatUsdCents';
@@ -30,9 +31,6 @@ import { isOrderByKey } from './isOrderByKey';
 
 export const WALLETS_PAGE_PARAM_KEY = 'walletsPage';
 const ITEMS_PER_PAGE = 50;
-
-const formatNullableUsdCents = (usdCents?: string | null) =>
-  usdCents === undefined || usdCents === null ? PLACEHOLDER_KEY : formatUsdCents(usdCents);
 
 export interface WalletsTableProps {
   riskStatus?: RiskDashboardWalletsRiskStatus;

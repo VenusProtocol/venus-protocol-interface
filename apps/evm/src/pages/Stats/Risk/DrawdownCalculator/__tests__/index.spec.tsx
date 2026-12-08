@@ -14,8 +14,9 @@ vi.mock('../PoolDrawdownTable', () => ({
   PoolDrawdownTable: ({
     scenario,
     drawdownPercentage,
-  }: { scenario: string; drawdownPercentage: number }) => (
-    <div data-testid="pool-drawdown-table">{`${scenario}-${drawdownPercentage}`}</div>
+    definition,
+  }: { scenario: string; drawdownPercentage: number; definition: string }) => (
+    <div data-testid="pool-drawdown-table">{`${scenario}-${drawdownPercentage}-${definition}`}</div>
   ),
 }));
 
@@ -53,6 +54,12 @@ const fakeCurve: GetRiskDashboardDrawdownCurveResponse = {
     collateralAtRiskUsdCents: String((index + 1) * 1000),
     eligibleDebtUsdCents: '0',
     estimatedBadDebtUsdCents: String((index + 1) * 100),
+    calibratedAtRiskWalletCount: 300 + index,
+    calibratedCollateralAtRiskUsdCents: String((index + 1) * 500),
+    eligibleAboveOneDollarWalletCount: 500 + index,
+    eligibleAboveOneDollarDebtUsdCents: '0',
+    badDebtAboveSupplyUsdCents: String((index + 1) * 50),
+    deprecatedBadDebtAboveSupplyUsdCents: '700',
   })),
 };
 
@@ -83,6 +90,78 @@ describe('DrawdownCalculator', () => {
     expect(getRiskDashboardDrawdownCurve).toHaveBeenCalledWith({ scenario: 'all' });
   });
 
+  it('shows the calibrated figures and passes the definition on when the switch is on Calibrated', async () => {
+    renderComponent(<DrawdownCalculator />);
+    await waitFor(() => expect(screen.getByText('$31')).toBeInTheDocument());
+
+    fireEvent.click(screen.getByText(en.statsPage.risk.definitions.calibrated));
+
+    expect(screen.getByText(en.statsPage.risk.calculator.badDebt)).toBeInTheDocument();
+    expect(screen.getByText('$15.5')).toBeInTheDocument();
+    expect(screen.getByText('$155')).toBeInTheDocument();
+    expect(screen.getByText('530')).toBeInTheDocument();
+    expect(screen.getByText('330')).toBeInTheDocument();
+    expect(screen.getByTestId('pool-drawdown-table')).toHaveTextContent('all-30-calibrated');
+    // The info icon holds the deprecated bad debt tooltip
+    expect(
+      screen.getByText(en.statsPage.risk.calculator.badDebt).nextElementSibling,
+    ).not.toBeNull();
+
+    fireEvent.click(screen.getByText(en.statsPage.risk.definitions.venus));
+
+    expect(screen.getByText(en.statsPage.risk.calculator.estimatedBadDebt)).toBeInTheDocument();
+    expect(screen.getByText('$31')).toBeInTheDocument();
+    // No info icon next to the label
+    expect(
+      screen.getByText(en.statsPage.risk.calculator.estimatedBadDebt).nextElementSibling,
+    ).toBeNull();
+  });
+
+  it('hides the deprecated bad debt tooltip when the amount is zero', async () => {
+    (getRiskDashboardDrawdownCurve as Mock).mockResolvedValue({
+      ...fakeCurve,
+      points: fakeCurve.points.map(point => ({
+        ...point,
+        deprecatedBadDebtAboveSupplyUsdCents: '0',
+      })),
+    });
+    renderComponent(<DrawdownCalculator />);
+    await waitFor(() => expect(screen.getByText('$31')).toBeInTheDocument());
+
+    fireEvent.click(screen.getByText(en.statsPage.risk.definitions.calibrated));
+
+    expect(screen.getByText(en.statsPage.risk.calculator.badDebt).nextElementSibling).toBeNull();
+  });
+
+  it('shows the empty state in calibrated mode when the slot has no calibrated figures', async () => {
+    (getRiskDashboardDrawdownCurve as Mock).mockResolvedValue({
+      ...fakeCurve,
+      points: fakeCurve.points.map(
+        ({
+          drawdownRatio,
+          eligibleWalletCount,
+          atRiskWalletCount,
+          collateralAtRiskUsdCents,
+          eligibleDebtUsdCents,
+          estimatedBadDebtUsdCents,
+        }) => ({
+          drawdownRatio,
+          eligibleWalletCount,
+          atRiskWalletCount,
+          collateralAtRiskUsdCents,
+          eligibleDebtUsdCents,
+          estimatedBadDebtUsdCents,
+        }),
+      ),
+    });
+    renderComponent(<DrawdownCalculator />);
+    await waitFor(() => expect(screen.getByText('$31')).toBeInTheDocument());
+
+    fireEvent.click(screen.getByText(en.statsPage.risk.definitions.calibrated));
+
+    expect(screen.getByText(en.statsPage.risk.noData)).toBeInTheDocument();
+  });
+
   it('reads the next point when the slider moves, with no new curve request', async () => {
     renderComponent(<DrawdownCalculator />);
     await waitFor(() => expect(screen.getByText('$31')).toBeInTheDocument());
@@ -101,13 +180,13 @@ describe('DrawdownCalculator', () => {
 
   it('passes the selected asset class and drawdown to the pool table', async () => {
     renderComponent(<DrawdownCalculator />);
-    expect(screen.getByTestId('pool-drawdown-table')).toHaveTextContent('all-30');
+    expect(screen.getByTestId('pool-drawdown-table')).toHaveTextContent('all-30-venus');
 
     fireEvent.click(screen.getByText(en.drawdownControls.scenarios.btc));
     fireEvent.change(screen.getByTestId('slider'), { target: { value: '50' } });
 
     await waitFor(() =>
-      expect(screen.getByTestId('pool-drawdown-table')).toHaveTextContent('btc-50'),
+      expect(screen.getByTestId('pool-drawdown-table')).toHaveTextContent('btc-50-venus'),
     );
   });
 

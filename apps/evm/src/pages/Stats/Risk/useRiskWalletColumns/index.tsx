@@ -51,8 +51,11 @@ export const useRiskWalletColumns = <TWallet extends RiskWallet>({
       key: 'pool',
       label: t('statsPage.risk.affectedWallets.columns.pool'),
       selectOptionLabel: t('statsPage.risk.affectedWallets.columns.pool'),
-      renderCell: wallet =>
-        wallet.comptrollerAddress ? getPoolLabel(wallet.comptrollerAddress) : PLACEHOLDER_KEY,
+      renderCell: wallet => (
+        <span className="whitespace-nowrap">
+          {wallet.comptrollerAddress ? getPoolLabel(wallet.comptrollerAddress) : PLACEHOLDER_KEY}
+        </span>
+      ),
     },
     ...(includeNearMiss ? [bucketColumn] : []),
     {

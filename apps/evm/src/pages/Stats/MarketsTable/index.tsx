@@ -11,6 +11,7 @@ import { formatPercentageToReadableValue } from 'utilities';
 import { getAddress } from 'viem';
 import { calculateRatio } from '../calculateRatio';
 import { compareNullable } from '../compareNullable';
+import { convertNullableCentsToNumber } from '../convertNullableCentsToNumber';
 import { useGetTokenByMarketAddress } from '../useGetTokenByMarketAddress';
 import { calculateApyPercentage } from './calculateApyPercentage';
 import {
@@ -19,7 +20,6 @@ import {
   UTILIZATION_DANGER_FRACTION,
   UTILIZATION_WARNING_FRACTION,
 } from './constants';
-import { convertNullableCentsToNumber } from './convertNullableCentsToNumber';
 import { countActiveMarkets } from './countActiveMarkets';
 import { renderPercentageCell } from './renderPercentageCell';
 import { renderRiskLevelPercentageCell } from './renderRiskLevelPercentageCell';

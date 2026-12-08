@@ -8,6 +8,7 @@ import {
   getRiskDashboardPoolDrawdownCurve,
   useGetSpokePools,
 } from 'clients/api';
+import { PLACEHOLDER_KEY } from 'constants/placeholders';
 import en from 'libs/translations/translations/en.json';
 import { getTableColumnTexts } from 'testUtils/getTableColumnTexts';
 import { renderComponent } from 'testUtils/render';
@@ -52,7 +53,7 @@ describe('PoolDrawdownTable', () => {
       ],
     });
 
-    renderComponent(<PoolDrawdownTable scenario="btc" drawdownPercentage={1} />);
+    renderComponent(<PoolDrawdownTable scenario="btc" drawdownPercentage={1} definition="venus" />);
 
     await waitFor(() =>
       expect(getTableColumnTexts(en.statsPage.risk.affectedWallets.columns.pool)).toEqual([
@@ -77,6 +78,40 @@ describe('PoolDrawdownTable', () => {
     expect(getRiskDashboardPoolDrawdownCurve).toHaveBeenCalledWith({ scenario: 'btc' });
   });
 
+  it('shows the calibrated figures with the calibrated definition', async () => {
+    (getRiskDashboardPoolDrawdownCurve as Mock).mockResolvedValue({
+      chainId: '97',
+      scenario: 'all',
+      asOf: null,
+      pools: [
+        {
+          comptrollerAddress: corePoolComptrollerAddress,
+          emodePoolId: '0',
+          points: [
+            {
+              ...makePoint('500000', 7),
+              calibratedCollateralAtRiskUsdCents: '200000',
+              badDebtAboveSupplyUsdCents: '12345',
+              calibratedAtRiskWalletCount: null,
+            },
+          ],
+        },
+      ],
+    });
+
+    renderComponent(
+      <PoolDrawdownTable scenario="all" drawdownPercentage={0} definition="calibrated" />,
+    );
+
+    await waitFor(() =>
+      expect(getTableColumnTexts(en.statsPage.risk.collateralAtRisk)).toEqual(['$2K']),
+    );
+    expect(getTableColumnTexts(en.statsPage.risk.calculator.badDebt)).toEqual(['$123.45']);
+    expect(getTableColumnTexts(en.statsPage.risk.calculator.atRiskWallets)).toEqual([
+      PLACEHOLDER_KEY,
+    ]);
+  });
+
   it('leaves out a pool with no point at the selected drawdown', async () => {
     (getRiskDashboardPoolDrawdownCurve as Mock).mockResolvedValue({
       chainId: '97',
@@ -88,7 +123,7 @@ describe('PoolDrawdownTable', () => {
       ],
     });
 
-    renderComponent(<PoolDrawdownTable scenario="all" drawdownPercentage={1} />);
+    renderComponent(<PoolDrawdownTable scenario="all" drawdownPercentage={1} definition="venus" />);
 
     // The loading row has one cell only, so this waits for the data
     await waitFor(() =>
@@ -104,7 +139,9 @@ describe('PoolDrawdownTable', () => {
       pools: [],
     });
 
-    renderComponent(<PoolDrawdownTable scenario="all" drawdownPercentage={30} />);
+    renderComponent(
+      <PoolDrawdownTable scenario="all" drawdownPercentage={30} definition="venus" />,
+    );
 
     await waitFor(() => expect(screen.getByText(en.statsPage.risk.noData)).toBeInTheDocument());
   });
@@ -112,7 +149,9 @@ describe('PoolDrawdownTable', () => {
   it('shows the unavailable state when the request fails', async () => {
     (getRiskDashboardPoolDrawdownCurve as Mock).mockRejectedValue(new Error('fake error'));
 
-    renderComponent(<PoolDrawdownTable scenario="all" drawdownPercentage={30} />);
+    renderComponent(
+      <PoolDrawdownTable scenario="all" drawdownPercentage={30} definition="venus" />,
+    );
 
     await waitFor(() =>
       expect(screen.getByText(en.statsPage.risk.poolDrawdown.unavailable)).toBeInTheDocument(),

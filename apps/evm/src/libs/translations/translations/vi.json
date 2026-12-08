@@ -2200,7 +2200,8 @@
         "attributedDebt": "Nợ được phân bổ",
         "borrowed": "Đã vay",
         "collateral": "Tài sản thế chấp",
-        "users": "Người dùng"
+        "users": "Người dùng",
+        "withinTenPercentOfLiquidation": "Cách thanh lý trong 10%"
       },
       "noData": "Chưa có dữ liệu tài sản thế chấp và nợ.",
       "note": "Khoản nợ của mỗi người vay được chia cho các tài sản thế chấp, theo tỷ lệ giá trị tài sản thế chấp × hệ số thế chấp.",
@@ -2436,22 +2437,33 @@
           "collateral": "Tài sản thế chấp",
           "criticalDrawdown": "Mức giảm tới hạn",
           "debt": "Nợ",
+          "eligibleAboveOneDollar": "Đủ điều kiện thanh lý (trên 1 $)",
           "healthFactor": "Chỉ số sức khỏe",
           "healthFactorAtDrawdown": "Chỉ số sức khỏe khi giảm giá",
           "pool": "Nhóm",
+          "positionKind": "Loại vị thế",
           "wallet": "Ví"
         },
         "description": "Các ví hiện chưa đủ điều kiện thanh lý nhưng sẽ đủ điều kiện khi giá giảm {{drawdownPercentage}}%. Tài sản thế chấp, nợ và nợ xấu là giá trị tại mức giảm đó.",
         "descriptionWithNearMiss": "Các ví hiện chưa đủ điều kiện thanh lý nhưng sẽ đủ điều kiện hoặc gần đủ điều kiện (chỉ số sức khỏe dưới 1,2) khi giá giảm {{drawdownPercentage}}%. Tài sản thế chấp, nợ và nợ xấu là giá trị tại mức giảm đó.",
         "includeNearMiss": "Bao gồm ví suýt đủ điều kiện",
         "includeNearMissTooltip": "Hiển thị thêm các ví có chỉ số sức khỏe giảm xuống trong khoảng 1 đến 1,2 ở mức giảm này.",
+        "no": "Không",
         "noData": "Không có ví nào đủ điều kiện thanh lý ở mức giảm này.",
         "noDataWithNearMiss": "Không có ví nào đủ điều kiện hoặc gần đủ điều kiện thanh lý ở mức giảm này.",
+        "positionKinds": {
+          "correlated": "Tương quan",
+          "sameAsset": "Cùng tài sản",
+          "uncorrelated": "Không tương quan"
+        },
         "title": "Ví bị ảnh hưởng",
-        "unavailable": "Không tải được ví bị ảnh hưởng."
+        "unavailable": "Không tải được ví bị ảnh hưởng.",
+        "yes": "Có"
       },
       "calculator": {
         "atRiskWallets": "Ví có rủi ro",
+        "badDebt": "Nợ xấu",
+        "deprecatedBadDebtTooltip": "Không bao gồm {{amount}} nợ xấu ở các thị trường đã ngừng hoạt động.",
         "description": "Giảm giá của một loại tài sản và xem ảnh hưởng đến tất cả các vị thế.",
         "eligibleWallets": "Ví đủ điều kiện thanh lý",
         "estimatedBadDebt": "Nợ xấu ước tính",
@@ -2461,6 +2473,12 @@
       "collateralAtRiskSection": {
         "description": "Tài sản thế chấp của các ví có chỉ số sức khỏe từ 1.0 đến 1.2 khi giá của tất cả tài sản trừ stablecoin giảm cùng một tỷ lệ.",
         "title": "Tài sản thế chấp có rủi ro theo mức giảm giá"
+      },
+      "definitions": {
+        "calibrated": "Hiệu chỉnh",
+        "label": "Định nghĩa",
+        "tooltip": "Định nghĩa hiệu chỉnh đặt ngưỡng rủi ro theo loại vị thế (tương quan 1,02, không tương quan 1,1, loại trừ cùng tài sản), chỉ tính ví đủ điều kiện thanh lý khi tài sản thế chấp trên 1 $ và nợ ngoài các thị trường đã ngừng hoạt động trên 1 $, và tính nợ xấu của mỗi ví là phần nợ vượt quá toàn bộ tài sản ví đã gửi.",
+        "venus": "Venus"
       },
       "noData": "Chưa có dữ liệu rủi ro.",
       "poolDrawdown": {
@@ -2500,7 +2518,8 @@
         "noData": "Chưa có dữ liệu nợ stablecoin.",
         "shareOfTotal": "Tỷ trọng trên tổng",
         "stablecoinDebt": "Nợ stablecoin",
-        "title": "Rủi ro nợ stablecoin"
+        "title": "Rủi ro nợ stablecoin",
+        "withinTenPercentOfLiquidationDebt": "Nợ cách thanh lý trong 10%"
       },
       "unavailable": "Không tải được dữ liệu rủi ro."
     },

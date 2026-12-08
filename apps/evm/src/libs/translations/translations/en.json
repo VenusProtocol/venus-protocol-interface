@@ -2202,7 +2202,8 @@
         "attributedDebt": "Attributed Debt",
         "borrowed": "Borrowed",
         "collateral": "Collateral",
-        "users": "Users"
+        "users": "Users",
+        "withinTenPercentOfLiquidation": "Within 10% of Liquidation"
       },
       "noData": "No collateral and debt data yet.",
       "note": "Each borrower's debt is split across their collateral, in proportion to collateral value × collateral factor.",
@@ -2438,22 +2439,33 @@
           "collateral": "Collateral",
           "criticalDrawdown": "Critical Drawdown",
           "debt": "Debt",
+          "eligibleAboveOneDollar": "Eligible Above $1",
           "healthFactor": "Health Factor",
           "healthFactorAtDrawdown": "Health Factor at Drawdown",
           "pool": "Pool",
+          "positionKind": "Position Kind",
           "wallet": "Wallet"
         },
         "description": "Wallets that are not eligible for liquidation now, but are at a {{drawdownPercentage}}% price drop. Collateral, debt and bad debt are values at that drop.",
         "descriptionWithNearMiss": "Wallets that are not eligible for liquidation now, but are, or come close (health factor below 1.2), at a {{drawdownPercentage}}% price drop. Collateral, debt and bad debt are values at that drop.",
         "includeNearMiss": "Include near misses",
         "includeNearMissTooltip": "Also show wallets whose health factor falls to between 1 and 1.2 at this drop.",
+        "no": "No",
         "noData": "No wallets become eligible for liquidation at this drawdown.",
         "noDataWithNearMiss": "No wallets become eligible for liquidation, or come close, at this drawdown.",
+        "positionKinds": {
+          "correlated": "Correlated",
+          "sameAsset": "Same asset",
+          "uncorrelated": "Uncorrelated"
+        },
         "title": "Affected Wallets",
-        "unavailable": "Affected wallets unavailable."
+        "unavailable": "Affected wallets unavailable.",
+        "yes": "Yes"
       },
       "calculator": {
         "atRiskWallets": "Wallets at Risk",
+        "badDebt": "Bad Debt",
+        "deprecatedBadDebtTooltip": "Leaves out {{amount}} of bad debt in deprecated markets.",
         "description": "Lower the prices of one asset class and see the effect on all positions.",
         "eligibleWallets": "Wallets Eligible for Liquidation",
         "estimatedBadDebt": "Estimated Bad Debt",
@@ -2463,6 +2475,12 @@
       "collateralAtRiskSection": {
         "description": "Collateral of wallets with a health factor between 1.0 and 1.2 when the prices of all assets except stablecoins drop by the same percentage.",
         "title": "Collateral at Risk by Drawdown"
+      },
+      "definitions": {
+        "calibrated": "Calibrated",
+        "label": "Definition",
+        "tooltip": "Calibrated sets the at-risk limit by position type (1.02 correlated, 1.1 uncorrelated, same-asset left out), counts eligible wallets with more than $1 of collateral and more than $1 of debt outside deprecated markets, and measures each wallet's bad debt as the debt above all it supplied.",
+        "venus": "Venus"
       },
       "noData": "No risk data yet.",
       "poolDrawdown": {
@@ -2502,7 +2520,8 @@
         "noData": "No stablecoin debt data yet.",
         "shareOfTotal": "Share of total",
         "stablecoinDebt": "Stablecoin debt",
-        "title": "Stablecoin Debt Risk"
+        "title": "Stablecoin Debt Risk",
+        "withinTenPercentOfLiquidationDebt": "Debt within 10% of liquidation"
       },
       "unavailable": "Risk data unavailable."
     },

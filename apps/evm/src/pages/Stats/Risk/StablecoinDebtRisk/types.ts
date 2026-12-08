@@ -5,4 +5,5 @@ export interface StablecoinDebtRow {
   stablecoinDebtDollars: number;
   nearLiquidationUsdCents: string;
   nearLiquidationShare: number;
+  withinTenPercentDropUsdCents: string | null;
 }

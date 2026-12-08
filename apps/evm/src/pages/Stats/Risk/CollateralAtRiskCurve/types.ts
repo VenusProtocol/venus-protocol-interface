@@ -1,5 +1,5 @@
 export interface CurveDatum {
   drawdownPercentage: number;
-  collateralAtRiskUsdCents: string;
-  collateralAtRiskDollars: number;
+  collateralAtRiskUsdCents: string | null;
+  collateralAtRiskDollars: number | null;
 }

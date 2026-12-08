@@ -2200,7 +2200,8 @@
         "attributedDebt": "配分された負債",
         "borrowed": "借入",
         "collateral": "担保",
-        "users": "ユーザー"
+        "users": "ユーザー",
+        "withinTenPercentOfLiquidation": "清算まで10%以内"
       },
       "noData": "担保と負債のデータはまだありません。",
       "note": "各借入者の負債は、担保価値 × 担保係数に比例して担保ごとに配分されます。",
@@ -2436,22 +2437,33 @@
           "collateral": "担保",
           "criticalDrawdown": "臨界下落率",
           "debt": "負債",
+          "eligibleAboveOneDollar": "1ドル超で清算対象",
           "healthFactor": "ヘルスファクター",
           "healthFactorAtDrawdown": "下落時のヘルスファクター",
           "pool": "プール",
+          "positionKind": "ポジションの種類",
           "wallet": "ウォレット"
         },
         "description": "現在は清算対象ではないものの、価格が{{drawdownPercentage}}%下落すると清算対象になるウォレット。担保、負債、不良債権はその下落時の値です。",
         "descriptionWithNearMiss": "現在は清算対象ではないものの、価格が{{drawdownPercentage}}%下落すると清算対象になる、またはそれに近づく（ヘルスファクターが1.2未満）ウォレット。担保、負債、不良債権はその下落時の値です。",
         "includeNearMiss": "ニアミスを含める",
         "includeNearMissTooltip": "この下落でヘルスファクターが1から1.2の間になるウォレットも表示します。",
+        "no": "いいえ",
         "noData": "この下落率で清算対象になるウォレットはありません。",
         "noDataWithNearMiss": "この下落率で清算対象になる、またはそれに近づくウォレットはありません。",
+        "positionKinds": {
+          "correlated": "相関あり",
+          "sameAsset": "同一資産",
+          "uncorrelated": "相関なし"
+        },
         "title": "影響を受けるウォレット",
-        "unavailable": "影響を受けるウォレットを取得できません。"
+        "unavailable": "影響を受けるウォレットを取得できません。",
+        "yes": "はい"
       },
       "calculator": {
         "atRiskWallets": "リスクのあるウォレット",
+        "badDebt": "不良債権",
+        "deprecatedBadDebtTooltip": "廃止されたマーケットの不良債権{{amount}}は含まれていません。",
         "description": "1つの資産クラスの価格を下げ、すべてのポジションへの影響を確認します。",
         "eligibleWallets": "清算対象のウォレット",
         "estimatedBadDebt": "推定不良債権",
@@ -2461,6 +2473,12 @@
       "collateralAtRiskSection": {
         "description": "ステーブルコインを除くすべての資産の価格が同じ割合で下落したときの、ヘルスファクターが1.0〜1.2のウォレットの担保。",
         "title": "下落率別のリスクのある担保"
+      },
+      "definitions": {
+        "calibrated": "キャリブレーション",
+        "label": "定義",
+        "tooltip": "キャリブレーションは、ポジションの種類ごとにリスク閾値を設定し（相関あり1.02、相関なし1.1、同一資産は除外）、担保が1ドル超かつ廃止されたマーケット以外の負債が1ドル超のウォレットを清算対象として数え、各ウォレットの不良債権を供給したすべての資産を超える負債として算出します。",
+        "venus": "Venus"
       },
       "noData": "リスクデータはまだありません。",
       "poolDrawdown": {
@@ -2500,7 +2518,8 @@
         "noData": "ステーブルコイン負債のデータはまだありません。",
         "shareOfTotal": "全体に占める割合",
         "stablecoinDebt": "ステーブルコイン負債",
-        "title": "ステーブルコイン負債リスク"
+        "title": "ステーブルコイン負債リスク",
+        "withinTenPercentOfLiquidationDebt": "清算まで10%以内の負債"
       },
       "unavailable": "リスクデータを取得できません。"
     },
