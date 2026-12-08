@@ -5,6 +5,7 @@ import { getRiskDashboardCollateralAttribution, getRiskDashboardMarkets } from '
 import { PLACEHOLDER_KEY } from 'constants/placeholders';
 import en from 'libs/translations/translations/en.json';
 import { renderComponent } from 'testUtils/render';
+import { truncateAddress } from 'utilities';
 import { CollateralDeepDive } from '..';
 import {
   BNB_MARKET_ADDRESS,
@@ -45,8 +46,8 @@ describe('CollateralDeepDive', () => {
     renderComponent(<CollateralDeepDive />);
     await waitFor(() => expect(screen.getByText('$500')).toBeInTheDocument());
 
-    fireEvent.click(screen.getByText(BTCB_MARKET_ADDRESS));
-    fireEvent.click(screen.getAllByText(BNB_MARKET_ADDRESS).at(-1) as HTMLElement);
+    fireEvent.click(screen.getByText(truncateAddress(BTCB_MARKET_ADDRESS)));
+    fireEvent.click(screen.getAllByText(truncateAddress(BNB_MARKET_ADDRESS)).at(-1) as HTMLElement);
 
     await waitFor(() => expect(screen.getByText('$30')).toBeInTheDocument());
     expect(screen.queryByText('$500')).not.toBeInTheDocument();

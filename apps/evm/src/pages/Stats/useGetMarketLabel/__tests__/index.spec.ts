@@ -12,6 +12,12 @@ vi.mock('libs/tokens/hooks/useGetVTokens', () => ({
   useGetVTokens: vi.fn(),
 }));
 
+vi.mock('../../useGetVaiMarketAddress', () => ({
+  useGetVaiMarketAddress: () => VAI_CONTROLLER_ADDRESS,
+}));
+
+const VAI_CONTROLLER_ADDRESS = '0x004065D34C6b18cE4370ced1CeBDE94865DbFAFE';
+
 const UNKNOWN_MARKET_ADDRESS = '0xd43e18D5568E544aA98b2EB1f3039f4a24267B7c';
 
 describe('useGetMarketLabel', () => {
@@ -43,6 +49,27 @@ describe('useGetMarketLabel', () => {
     expect(result.current(getAddress(asset.vToken.address))).toBe(
       asset.vToken.underlyingToken.symbol,
     );
+  });
+
+  it('labels the VAIController address as VAI', () => {
+    (useGetSpokePools as Mock).mockReturnValue({ data: undefined });
+
+    const { result } = renderHook(() => useGetMarketLabel());
+
+    expect(result.current(VAI_CONTROLLER_ADDRESS)).toBe('VAI');
+  });
+
+  it('reads a lowercase address and returns a chart key that is not an address as it is', () => {
+    (useGetSpokePools as Mock).mockReturnValue({ data: { spokePools } });
+    const [pool] = spokePools;
+    const [asset] = pool.assets;
+
+    const { result } = renderHook(() => useGetMarketLabel());
+
+    expect(result.current(asset.vToken.address.toLowerCase())).toBe(
+      `${asset.vToken.underlyingToken.symbol} (${pool.name})`,
+    );
+    expect(result.current('others')).toBe('others');
   });
 
   it('shows a short address for an unknown market, for example while the spoke pools load', () => {

@@ -17,7 +17,8 @@ import {
 import { OTHERS_KEY } from '../HistoricalMarketChart/constants';
 import { BAR_ROW_HEIGHT_PX, X_AXIS_HEIGHT_PX } from '../constants';
 import { formatDollarsToReadableValue } from '../formatDollarsToReadableValue';
-import { useGetTokenByMarketAddress } from '../useGetTokenByMarketAddress';
+import { useGetMarketLabel } from '../useGetMarketLabel';
+import { useMarketLabelAxisWidth } from '../useMarketLabelAxisWidth';
 import { DebtTooltip } from './DebtTooltip';
 import { buildChartData } from './buildChartData';
 import { TOP_COLLATERAL_ASSET_COUNT } from './constants';
@@ -39,9 +40,10 @@ export interface DebtByAssetChartProps {
 }
 
 export const DebtByAssetChart: React.FC<DebtByAssetChartProps> = ({ side }) => {
+  const marketLabelAxisWidthPx = useMarketLabelAxisWidth();
   const { t } = useTranslation();
   const { data, isLoading, isError } = useGetRiskDashboardCollateralAttribution();
-  const getTokenByMarketAddress = useGetTokenByMarketAddress();
+  const getMarketLabel = useGetMarketLabel();
 
   const othersLabel = t('statsPage.historicalMarketChart.others');
   const translationKeyPrefix = TRANSLATION_KEY_PREFIX[side];
@@ -50,11 +52,11 @@ export const DebtByAssetChart: React.FC<DebtByAssetChartProps> = ({ side }) => {
     () =>
       buildChartData({
         markets: (side === 'borrowed' ? data?.debtMarkets : data?.collateralMarkets) ?? [],
-        getTokenByMarketAddress,
+        getMarketLabel,
         othersLabel,
         topCount: side === 'collateral' ? TOP_COLLATERAL_ASSET_COUNT : undefined,
       }),
-    [data, side, getTokenByMarketAddress, othersLabel],
+    [data, side, getMarketLabel, othersLabel],
   );
 
   const chartHeightPx = chartData.length * BAR_ROW_HEIGHT_PX + X_AXIS_HEIGHT_PX;
@@ -102,7 +104,7 @@ export const DebtByAssetChart: React.FC<DebtByAssetChartProps> = ({ side }) => {
                 axisLine={false}
                 tickLine={false}
                 tickMargin={8}
-                width={88}
+                width={marketLabelAxisWidthPx}
                 interval={0}
                 stroke={theme.colors.grey}
                 className="text-xs"

@@ -1,6 +1,5 @@
 import { Select } from 'components';
-import { MarketToken } from '../../MarketToken';
-import { useGetTokenByMarketAddress } from '../../useGetTokenByMarketAddress';
+import { useRenderMarketToken } from '../../MarketToken';
 
 export interface MarketSelectProps {
   label: string;
@@ -15,13 +14,10 @@ export const MarketSelect: React.FC<MarketSelectProps> = ({
   value,
   onChange,
 }) => {
-  const getTokenByMarketAddress = useGetTokenByMarketAddress();
-
+  const renderMarketToken = useRenderMarketToken();
   const options = marketAddresses.map(marketAddress => ({
     value: marketAddress,
-    label: (
-      <MarketToken marketAddress={marketAddress} token={getTokenByMarketAddress(marketAddress)} />
-    ),
+    label: renderMarketToken(marketAddress),
   }));
 
   return (

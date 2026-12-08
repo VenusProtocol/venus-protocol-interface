@@ -1,34 +1,32 @@
-import { useGetSpokePools } from 'clients/api';
-import { useGetVTokens } from 'libs/tokens/hooks/useGetVTokens';
-import { useCallback, useMemo } from 'react';
+import { useCallback } from 'react';
 import { truncateAddress } from 'utilities';
-import { getAddress } from 'viem';
+import { getAddress, isAddress } from 'viem';
+import { useGetSpokeMarkets } from '../useGetSpokeMarkets';
+import { useGetTokenByMarketAddress } from '../useGetTokenByMarketAddress';
 
-export const useGetMarketLabel = () => {
-  const vTokens = useGetVTokens();
-  const { data } = useGetSpokePools();
+export const useGetMarketLookups = () => {
+  const getTokenByMarketAddress = useGetTokenByMarketAddress();
+  const spokeMarkets = useGetSpokeMarkets();
 
-  const labelByMarketAddress = useMemo(() => {
-    const spokeLabelEntries = (data?.spokePools ?? []).flatMap(pool =>
-      pool.assets.map(asset => [
-        getAddress(asset.vToken.address),
-        `${asset.vToken.underlyingToken.symbol} (${pool.name})`,
-      ]),
-    );
-    const vTokenLabelEntries = vTokens.map(vToken => [
-      getAddress(vToken.address),
-      vToken.underlyingToken.symbol,
-    ]);
+  const getMarketLabel = useCallback(
+    (marketAddress: string) => {
+      // Chart keys like "others" are not addresses
+      if (!isAddress(marketAddress, { strict: false })) {
+        return marketAddress;
+      }
 
-    return new Map<string, string>([...spokeLabelEntries, ...vTokenLabelEntries] as [
-      string,
-      string,
-    ][]);
-  }, [vTokens, data]);
+      const token = getTokenByMarketAddress(marketAddress);
+      if (!token) {
+        return truncateAddress(marketAddress);
+      }
 
-  return useCallback(
-    (marketAddress: string) =>
-      labelByMarketAddress.get(marketAddress) ?? truncateAddress(marketAddress),
-    [labelByMarketAddress],
+      const spokeMarket = spokeMarkets.get(getAddress(marketAddress));
+      return spokeMarket ? `${token.symbol} (${spokeMarket.poolName})` : token.symbol;
+    },
+    [getTokenByMarketAddress, spokeMarkets],
   );
+
+  return { getTokenByMarketAddress, getMarketLabel };
 };
+
+export const useGetMarketLabel = () => useGetMarketLookups().getMarketLabel;

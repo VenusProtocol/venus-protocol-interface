@@ -11,6 +11,7 @@ import { PLACEHOLDER_KEY } from 'constants/placeholders';
 import en from 'libs/translations/translations/en.json';
 import { getTableColumnTexts } from 'testUtils/getTableColumnTexts';
 import { renderComponent } from 'testUtils/render';
+import { truncateAddress } from 'utilities';
 import { CollateralDebtPairsTable } from '..';
 import { TOP_PAIRS_COUNT } from '../constants';
 
@@ -100,7 +101,7 @@ describe('CollateralDebtPairsTable', () => {
     renderComponent(<CollateralDebtPairsTable />);
 
     await waitFor(() => expect(screen.getAllByText(vai.symbol).length).toBeGreaterThan(0));
-    expect(screen.getAllByText(UNKNOWN_MARKET_ADDRESS).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(truncateAddress(UNKNOWN_MARKET_ADDRESS)).length).toBeGreaterThan(0);
   });
 
   it('shows the empty state when the API has no snapshot yet', async () => {
