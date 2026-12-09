@@ -8,13 +8,14 @@ import type { SmartDcaPlan } from 'types';
 import { formatSmartDcaDate, formatSmartDcaTokens, getSmartDcaEstimatedBuys } from 'utilities';
 import { EstimatedBuyRows } from './EstimatedBuyRows';
 
-const MAX_COMPACT_BRICKS = 12;
+const MAX_WIDE_GAP_BRICKS = 12;
 
 export interface BuyBricksProps {
   plan: SmartDcaPlan;
   variant?: 'compact' | 'detailed';
   feeRatePercentage?: BigNumber;
   isPaused?: boolean;
+  maxBricks?: number;
   className?: string;
 }
 
@@ -23,6 +24,7 @@ export const BuyBricks: React.FC<BuyBricksProps> = ({
   variant = 'compact',
   feeRatePercentage,
   isPaused = false,
+  maxBricks = 24,
   className,
 }) => {
   const { t, language } = useTranslation();
@@ -56,7 +58,7 @@ export const BuyBricks: React.FC<BuyBricksProps> = ({
     return { index, buy, isDone, isRunning };
   });
 
-  if (!isDetailed && plan.totalBuys > MAX_COMPACT_BRICKS) {
+  if (!isDetailed && plan.totalBuys > maxBricks) {
     return (
       <div aria-hidden className={cn('h-1.5 overflow-hidden rounded-[1px] bg-neutral', className)}>
         <div
@@ -71,7 +73,14 @@ export const BuyBricks: React.FC<BuyBricksProps> = ({
 
   if (!isDetailed) {
     return (
-      <div aria-hidden className={cn('flex h-1.5 gap-0.5', className)}>
+      <div
+        aria-hidden
+        className={cn(
+          'flex h-1.5',
+          plan.totalBuys > MAX_WIDE_GAP_BRICKS ? 'gap-px' : 'gap-0.5',
+          className,
+        )}
+      >
         {bricks.map(({ index, isDone }) => (
           <div
             key={index}

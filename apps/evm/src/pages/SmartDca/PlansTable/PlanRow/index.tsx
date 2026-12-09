@@ -90,9 +90,9 @@ export const PlanRow: React.FC<PlanRowProps> = ({ plan, isPaused, onManage }) =>
     </span>
   );
 
-  const renderProgress = (bricksClassName: string) => (
+  const renderProgress = (bricksClassName: string, maxBricks: number) => (
     <div className="flex items-center gap-2">
-      <BuyBricks plan={plan} className={bricksClassName} />
+      <BuyBricks plan={plan} maxBricks={maxBricks} className={bricksClassName} />
       <span className="whitespace-nowrap text-xs text-secondary">
         <span className="font-semibold text-primary">{plan.completedBuys}</span>
         {` / ${t('smartDca.plan.buys', { count: plan.totalBuys })}`}
@@ -191,7 +191,7 @@ export const PlanRow: React.FC<PlanRowProps> = ({ plan, isPaused, onManage }) =>
         <div className="flex min-w-0 flex-col gap-1.5 pr-4 pl-13">
           {amount}
           {schedule}
-          {renderProgress('min-w-12 max-w-30 flex-1')}
+          {renderProgress('min-w-12 max-w-30 flex-1', 24)}
         </div>
         <div className="min-w-0 px-4">{holding}</div>
         <div className="min-w-0 px-4">{waiting}</div>
@@ -211,7 +211,7 @@ export const PlanRow: React.FC<PlanRowProps> = ({ plan, isPaused, onManage }) =>
           {renderAction('min-w-30 shrink-0 max-md:hidden')}
         </div>
 
-        {renderProgress('flex-1')}
+        {renderProgress('flex-1', 36)}
 
         <dl className="flex flex-col gap-2.5 text-sm">
           {[
