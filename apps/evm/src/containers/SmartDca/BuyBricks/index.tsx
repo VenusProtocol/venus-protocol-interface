@@ -8,6 +8,8 @@ import type { SmartDcaPlan } from 'types';
 import { formatSmartDcaDate, formatSmartDcaTokens, getSmartDcaEstimatedBuys } from 'utilities';
 import { EstimatedBuyRows } from './EstimatedBuyRows';
 
+const MAX_COMPACT_BRICKS = 12;
+
 export interface BuyBricksProps {
   plan: SmartDcaPlan;
   variant?: 'compact' | 'detailed';
@@ -53,6 +55,19 @@ export const BuyBricks: React.FC<BuyBricksProps> = ({
 
     return { index, buy, isDone, isRunning };
   });
+
+  if (!isDetailed && plan.totalBuys > MAX_COMPACT_BRICKS) {
+    return (
+      <div aria-hidden className={cn('h-1.5 overflow-hidden rounded-[1px] bg-neutral', className)}>
+        <div
+          className="h-full bg-brand"
+          style={{
+            width: `${(Math.min(plan.completedBuys, plan.totalBuys) / plan.totalBuys) * 100}%`,
+          }}
+        />
+      </div>
+    );
+  }
 
   if (!isDetailed) {
     return (
