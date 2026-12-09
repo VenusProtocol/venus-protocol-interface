@@ -2195,7 +2195,6 @@
       "showPlans": "Show {{tokenSymbol}} plans"
     },
     "plans": {
-      "newPlan": "New plan",
       "title": "Your plans"
     },
     "preview": {

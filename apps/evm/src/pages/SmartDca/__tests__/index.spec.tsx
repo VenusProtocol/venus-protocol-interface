@@ -167,20 +167,6 @@ describe('SmartDca page', () => {
     expect(screen.getAllByText(/buy in progress/).length).toBeGreaterThan(0);
   });
 
-  it('opens a new plan from the Your plans header', async () => {
-    const { pairsData, plansData } = await getSmartDcaMockData();
-
-    (useGetSmartDcaPlans as Mock).mockImplementation(() => ({ data: plansData, isLoading: false }));
-
-    renderComponent(<SmartDca />, { accountAddress: fakeAccountAddress });
-
-    fireEvent.click(screen.getByRole('button', { name: 'New plan' }));
-
-    expect(
-      await screen.findByText(`New ${pairsData.pairs[0].assetToken.symbol} plan`),
-    ).toBeInTheDocument();
-  });
-
   it('pages a long list of plans in an asset group', async () => {
     const { plansData } = await getSmartDcaMockData();
     const [firstPlan] = plansData.plans;

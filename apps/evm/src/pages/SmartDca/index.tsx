@@ -186,7 +186,6 @@ const SmartDca: React.FC = () => {
           onToggle={handleToggle}
           onAddPlan={(group: SmartDcaAssetGroup) => handleStartPlan(group.assetToken.address)}
           onManage={setManagePlanId}
-          onNewPlan={() => pairs[0] && handleStartPlan(pairs[0].assetToken.address)}
         />
       )}
 
