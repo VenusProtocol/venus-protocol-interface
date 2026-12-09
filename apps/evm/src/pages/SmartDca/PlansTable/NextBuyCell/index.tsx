@@ -35,7 +35,7 @@ export const NextBuyCell: React.FC<NextBuyCellProps> = ({ state, date, sub, isBo
         <PeriodChip variant="neutral">{t('smartDca.period.paused')}</PeriodChip>
       )}
 
-      {!!sub && <span className="whitespace-nowrap text-xs text-secondary">{sub}</span>}
+      {!!sub && <span className="text-xs text-secondary">{sub}</span>}
     </div>
   );
 };
