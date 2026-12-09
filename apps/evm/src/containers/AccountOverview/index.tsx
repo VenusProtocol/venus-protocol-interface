@@ -8,6 +8,7 @@ import {
   useGetAccountPerformanceHistory,
   useGetLiquidityHubs,
   useGetPool,
+  useGetSmartDcaPairs,
   useGetSmartDcaPlans,
   useGetSpokePools,
   useGetVaults,
@@ -163,16 +164,18 @@ export const AccountOverview: React.FC<AccountOverviewProps> = ({
     isLoading: isGetSmartDcaPlansLoading,
     isLoadingError: isGetSmartDcaPlansLoadingError,
   } = useGetSmartDcaPlans({ accountAddress }, { enabled: isSmartDcaFeatureEnabled });
-  const isSmartDcaLoadingError = isSmartDcaFeatureEnabled && isGetSmartDcaPlansLoadingError;
+  const { isLoading: isGetSmartDcaPairsLoading, isLoadingError: isGetSmartDcaPairsLoadingError } =
+    useGetSmartDcaPairs();
+  const isSmartDcaLoading =
+    isSmartDcaFeatureEnabled && (isGetSmartDcaPairsLoading || isGetSmartDcaPlansLoading);
+  const isSmartDcaLoadingError =
+    isSmartDcaFeatureEnabled && (isGetSmartDcaPairsLoadingError || isGetSmartDcaPlansLoadingError);
   const userSmartDcaBalanceCents = new BigNumber(
     getSmartDcaPlansData?.summary.holdingsCents ?? 0,
   ).plus(getSmartDcaPlansData?.summary.waitingCents ?? 0);
 
   const areBalancesLoading =
-    isGetPoolLoading ||
-    isGetVaultsLoading ||
-    isGetLiquidityHubsLoading ||
-    (isSmartDcaFeatureEnabled && isGetSmartDcaPlansLoading);
+    isGetPoolLoading || isGetVaultsLoading || isGetLiquidityHubsLoading || isSmartDcaLoading;
 
   const isTradeFeatureEnabled = useIsFeatureEnabled({ name: 'trade' });
   const { data: getTradePositionsData, isLoading: isGetTradePositionsLoading } =
@@ -186,7 +189,7 @@ export const AccountOverview: React.FC<AccountOverviewProps> = ({
     !isGetLiquidityHubsLoading &&
     !isGetLiquidityHubsLoadingError &&
     (!isTradeFeatureEnabled || !isGetTradePositionsLoading) &&
-    (!isSmartDcaFeatureEnabled || !isGetSmartDcaPlansLoading) &&
+    !isSmartDcaLoading &&
     !isSmartDcaLoadingError;
 
   const {

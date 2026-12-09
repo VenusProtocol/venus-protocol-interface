@@ -50,11 +50,13 @@ export const PoolPositions: React.FC<PoolPositionsProps> = ({
     errorUpdateCount: getSpokePoolsErrorCount,
   } = useGetSpokePools({ accountAddress }, { enabled: !!accountAddress });
 
-  const { data: getSmartDcaPairsData } = useGetSmartDcaPairs();
-  const { data: getSmartDcaPlansData, isLoading: isSmartDcaPlansLoading } = useGetSmartDcaPlans(
+  const { data: getSmartDcaPairsData, isLoading: isGetSmartDcaPairsLoading } =
+    useGetSmartDcaPairs();
+  const { data: getSmartDcaPlansData, isLoading: isGetSmartDcaPlansLoading } = useGetSmartDcaPlans(
     { accountAddress },
     { enabled: isSmartDcaEnabled },
   );
+  const isSmartDcaPlansLoading = isGetSmartDcaPairsLoading || isGetSmartDcaPlansLoading;
   const smartDcaPlans = getSmartDcaPlansData?.plans ?? [];
 
   const isLoading = isPoolLoading || (isGetSpokePoolsLoading && getSpokePoolsErrorCount === 0);

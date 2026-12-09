@@ -10,6 +10,7 @@ import {
   useGetAccountPerformanceHistory,
   useGetLiquidityHubs,
   useGetPool,
+  useGetSmartDcaPairs,
   useGetSmartDcaPlans,
   useGetSpokePools,
   useGetVaults,
@@ -339,6 +340,48 @@ describe('AccountOverview', () => {
     );
 
     expect(container.textContent).not.toContain(`${en.dashboard.overview.netWorth.label}$500`);
+  });
+
+  it.each([
+    ['loading', { isLoading: true, isLoadingError: false }],
+    ['failed', { isLoading: false, isLoadingError: true }],
+  ])('holds back the account figures while the Smart DCA pairs are %s', async (_, pairsState) => {
+    (useIsFeatureEnabled as Mock).mockImplementation(({ name }) => name === 'smartDca');
+    (useGetPool as Mock).mockImplementation(() => ({
+      isLoading: false,
+      data: {
+        pool: {
+          ...poolData[0],
+          userSupplyBalanceCents: new BigNumber(50000),
+          userBorrowBalanceCents: new BigNumber(0),
+          vai: undefined,
+        },
+      },
+    }));
+    (useGetVaults as Mock).mockImplementation(() => ({ isLoading: false, data: [] }));
+    (useGetLiquidityHubs as Mock).mockImplementation(() => ({
+      isLoading: false,
+      data: { liquidityHubs: [] },
+    }));
+    (useGetSmartDcaPairs as Mock).mockImplementation(() => ({ ...pairsState, data: undefined }));
+    (useGetSmartDcaPlans as Mock).mockImplementation(() => ({
+      isLoading: false,
+      isLoadingError: false,
+      data: undefined,
+    }));
+
+    const { container } = renderComponent(<AccountOverview accountAddress={fakeAccountAddress} />, {
+      accountAddress: fakeAccountAddress,
+    });
+
+    await waitFor(() =>
+      expect(container.textContent).toContain(en.dashboard.overview.netWorth.label),
+    );
+
+    expect(container.textContent).not.toContain(`${en.dashboard.overview.netWorth.label}$500`);
+    expect(container.textContent).toContain(
+      `${en.dashboard.overview.netWorth.label}${PLACEHOLDER_KEY}`,
+    );
   });
 
   it('counts Liquidity Hub deposits and Spoke positions together in the net worth', async () => {
