@@ -55,10 +55,12 @@ export const useColumns = ({
       label: t('smartDca.columns.waitingApy'),
       selectOptionLabel: t('smartDca.columns.waitingApy'),
       renderCell: group => (
-        <span className="text-success">
-          {t('smartDca.upTo', {
-            apy: formatPercentageToReadableValue(group.maxStableApyPercentage),
-          })}
+        <span className={cn(group.maxStableApyPercentage && 'text-success')}>
+          {group.maxStableApyPercentage
+            ? t('smartDca.upTo', {
+                apy: formatPercentageToReadableValue(group.maxStableApyPercentage),
+              })
+            : PLACEHOLDER_KEY}
         </span>
       ),
     },

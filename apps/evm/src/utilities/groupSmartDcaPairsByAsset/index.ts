@@ -19,7 +19,9 @@ export const groupSmartDcaPairsByAsset = (pairs: SmartDcaPair[]): SmartDcaPairGr
   });
 
   return [...groups.values()].map(groupPairs => {
-    const stableApys = groupPairs.flatMap(pair => pair.stableApyPercentage ?? []);
+    const stableApys = groupPairs.flatMap(pair =>
+      pair.isPaused ? [] : pair.stableApyPercentage ?? [],
+    );
 
     return {
       assetToken: groupPairs[0].assetToken,
