@@ -84,7 +84,7 @@ export const PlanRow: React.FC<PlanRowProps> = ({ plan, isPaused, onManage }) =>
     <div className="flex flex-col gap-1.5">
       {!!scheduleDate && (
         <span className="inline-flex items-start gap-1.5 text-xs text-secondary">
-          <Icon name="countdown" className="mt-0.5 size-3 shrink-0 text-secondary" />
+          <Icon name="calendar" className="mt-0.5 size-3 shrink-0 text-secondary" />
           {t('smartDca.plan.rule', {
             day: formatOrdinalDay(scheduleDate, language.bcp47Tag),
             time: formatSmartDcaDate(scheduleDate, 'time', language.bcp47Tag),
@@ -185,20 +185,20 @@ export const PlanRow: React.FC<PlanRowProps> = ({ plan, isPaused, onManage }) =>
     <>
       <div
         className={cn(
-          'hidden items-center rounded-lg bg-surface-4 px-2 py-3 xl:grid',
+          'relative isolate hidden items-center py-3 before:absolute before:inset-y-0 before:inset-x-2 before:-z-10 before:rounded-lg before:bg-surface-4 xl:grid',
           PLAN_ROW_GRID_CLASS_NAME,
         )}
       >
-        <div className="flex flex-col gap-1.5 pl-9">
+        <div className="flex min-w-0 flex-col gap-1.5 pr-4 pl-13">
           {amount}
           {progress}
         </div>
-        <div className="px-2">{holding}</div>
-        <div className="px-2">{waiting}</div>
-        <div className="px-2">{avgCost}</div>
-        <div className="px-2">{earned}</div>
-        <div className="px-2">{nextBuy}</div>
-        <div className="flex justify-end pr-[63px]">{action}</div>
+        <div className="min-w-0 px-4">{holding}</div>
+        <div className="min-w-0 px-4">{waiting}</div>
+        <div className="min-w-0 px-4">{avgCost}</div>
+        <div className="min-w-0 px-4">{earned}</div>
+        <div className="min-w-0 px-4">{nextBuy}</div>
+        <div className="flex min-w-0 justify-end pr-[63px] pl-4">{action}</div>
       </div>
 
       <div className="flex flex-col gap-3 rounded-lg bg-surface-4 p-3 xl:hidden">

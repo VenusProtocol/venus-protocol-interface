@@ -25,7 +25,7 @@ export const PlanGroupFooter: React.FC<PlanGroupFooterProps> = ({
 
   return (
     <AccordionAnimatedContent isOpen={isOpen}>
-      <div className="flex flex-col gap-1 pb-3 xl:px-2">
+      <div className="flex flex-col gap-1 pb-3">
         {pagePlans.map(plan => (
           <PlanRow key={plan.planId} plan={plan} isPaused={isPaused} onManage={onManage} />
         ))}
