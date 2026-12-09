@@ -268,7 +268,7 @@ export const AccountOverview: React.FC<AccountOverviewProps> = ({
     {
       label: t('dashboard.overview.todaysChange'),
       value: (
-        <div className="space-x-2 flex items-center">
+        <div className="flex flex-wrap items-center gap-x-2">
           <HidableUserBalance>
             <DollarValueChange value={dailyChangeCents} />
 
