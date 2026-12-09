@@ -9,13 +9,13 @@ import { formatSmartDcaDate, formatSmartDcaTokens, getSmartDcaEstimatedBuys } fr
 import { EstimatedBuyRows } from './EstimatedBuyRows';
 
 const MAX_WIDE_GAP_BRICKS = 12;
+const MAX_BRICKS = 36;
 
 export interface BuyBricksProps {
   plan: SmartDcaPlan;
   variant?: 'compact' | 'detailed';
   feeRatePercentage?: BigNumber;
   isPaused?: boolean;
-  maxBricks?: number;
   className?: string;
 }
 
@@ -24,7 +24,6 @@ export const BuyBricks: React.FC<BuyBricksProps> = ({
   variant = 'compact',
   feeRatePercentage,
   isPaused = false,
-  maxBricks = 24,
   className,
 }) => {
   const { t, language } = useTranslation();
@@ -58,15 +57,17 @@ export const BuyBricks: React.FC<BuyBricksProps> = ({
     return { index, buy, isDone, isRunning };
   });
 
-  if (!isDetailed && plan.totalBuys > maxBricks) {
+  if (plan.totalBuys > MAX_BRICKS) {
     return (
-      <div aria-hidden className={cn('h-1.5 overflow-hidden rounded-[1px] bg-neutral', className)}>
-        <div
-          className="h-full bg-brand"
-          style={{
-            width: `${(Math.min(plan.completedBuys, plan.totalBuys) / plan.totalBuys) * 100}%`,
-          }}
-        />
+      <div aria-hidden className={cn(isDetailed && 'flex h-5 items-center', className)}>
+        <div className="h-1.5 w-full overflow-hidden rounded-[1px] bg-neutral">
+          <div
+            className="h-full bg-brand"
+            style={{
+              width: `${(Math.min(plan.completedBuys, plan.totalBuys) / plan.totalBuys) * 100}%`,
+            }}
+          />
+        </div>
       </div>
     );
   }
@@ -80,6 +81,9 @@ export const BuyBricks: React.FC<BuyBricksProps> = ({
           plan.totalBuys > MAX_WIDE_GAP_BRICKS ? 'gap-px' : 'gap-0.5',
           className,
         )}
+        style={
+          plan.totalBuys > MAX_WIDE_GAP_BRICKS ? { minWidth: plan.totalBuys * 2 - 1 } : undefined
+        }
       >
         {bricks.map(({ index, isDone }) => (
           <div

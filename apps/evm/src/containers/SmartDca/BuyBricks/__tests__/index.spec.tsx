@@ -24,31 +24,32 @@ describe('BuyBricks', () => {
     expect(container.firstElementChild?.children).toHaveLength(12);
   });
 
-  it('renders one brick per buy up to the given limit', () => {
+  it('renders one brick per buy up to 36 buys with room for every brick', () => {
     const { container } = renderComponent(
-      <BuyBricks plan={makePlan({ totalBuys: 36, completedBuys: 20 })} maxBricks={36} />,
+      <BuyBricks plan={makePlan({ totalBuys: 36, completedBuys: 20 })} />,
     );
+    const bricks = container.firstElementChild as HTMLElement;
 
-    expect(container.firstElementChild?.children).toHaveLength(36);
-  });
-
-  it('renders a filled bar above the default limit', () => {
-    const { container } = renderComponent(
-      <BuyBricks plan={makePlan({ totalBuys: 36, completedBuys: 18 })} />,
-    );
-    const bars = container.firstElementChild?.children;
-
-    expect(bars).toHaveLength(1);
-    expect((bars?.[0] as HTMLElement).style.width).toBe('50%');
+    expect(bricks.children).toHaveLength(36);
+    expect(bricks.style.minWidth).toBe('71px');
   });
 
   it('renders a filled bar for long plans', () => {
     const { container } = renderComponent(
       <BuyBricks plan={makePlan({ totalBuys: 60, completedBuys: 36 })} />,
     );
-    const bars = container.firstElementChild?.children;
+    const fill = container.firstElementChild?.firstElementChild?.firstElementChild as HTMLElement;
 
-    expect(bars).toHaveLength(1);
-    expect((bars?.[0] as HTMLElement).style.width).toBe('60%');
+    expect(container.firstElementChild?.children).toHaveLength(1);
+    expect(fill.style.width).toBe('60%');
+  });
+
+  it('renders a filled bar in the detailed view for long plans', () => {
+    const { container } = renderComponent(
+      <BuyBricks plan={makePlan({ totalBuys: 60, completedBuys: 38 })} variant="detailed" />,
+    );
+    const fill = container.firstElementChild?.firstElementChild?.firstElementChild as HTMLElement;
+
+    expect(fill.style.width).toBe(`${(38 / 60) * 100}%`);
   });
 });
