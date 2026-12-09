@@ -33,16 +33,24 @@ export const DcaCard: React.FC<DcaCardProps> = ({ group, isPaused }) => {
       value: group.nextBuyDate
         ? formatSmartDcaDate(group.nextBuyDate, 'shortDate', language.bcp47Tag)
         : PLACEHOLDER_KEY,
-      sub: t('smartDca.approximately', {
-        value: formatSmartDcaCents({ value: group.nextBuyCents }),
-      }),
+      sub: (
+        <HidableUserBalance>
+          {t('smartDca.approximately', {
+            value: formatSmartDcaCents({ value: group.nextBuyCents }),
+          })}
+        </HidableUserBalance>
+      ),
     },
     buying: {
       label: t('smartDca.dashboard.nextBuy'),
       value: t('smartDca.dashboard.inProgress'),
-      sub: t('smartDca.approximately', {
-        value: formatSmartDcaCents({ value: group.nextBuyCents }),
-      }),
+      sub: (
+        <HidableUserBalance>
+          {t('smartDca.approximately', {
+            value: formatSmartDcaCents({ value: group.nextBuyCents }),
+          })}
+        </HidableUserBalance>
+      ),
     },
     completed: {
       label: t('smartDca.dashboard.lastBuy'),
@@ -102,9 +110,11 @@ export const DcaCard: React.FC<DcaCardProps> = ({ group, isPaused }) => {
             className="items-end text-right"
             label={t('smartDca.columns.earned')}
             value={
-              <span className={getSmartDcaSignClassName(group.earnedCents)}>
-                {formatSmartDcaCents({ value: group.earnedCents, sign: true })}
-              </span>
+              <HidableUserBalance>
+                <span className={getSmartDcaSignClassName(group.earnedCents)}>
+                  {formatSmartDcaCents({ value: group.earnedCents, sign: true })}
+                </span>
+              </HidableUserBalance>
             }
           />
           <Cell

@@ -1,5 +1,9 @@
 import { screen } from '@testing-library/react';
+import type { Mock } from 'vitest';
 
+import fakeAccountAddress from '__mocks__/models/address';
+import { HIDDEN_BALANCE_KEY } from 'constants/placeholders';
+import { defaultUserChainSettings, useUserChainSettings } from 'hooks/useUserChainSettings';
 import { getSmartDcaMockData } from 'testUtils/getSmartDcaMockData';
 import { renderComponent } from 'testUtils/render';
 
@@ -32,5 +36,21 @@ describe('Dashboard SmartDca', () => {
     renderComponent(<SmartDca plans={plansData.plans} isPaused />);
 
     expect(screen.getAllByText('No buys while paused').length).toBeGreaterThan(0);
+  });
+
+  it('hides Earned and the next buy amount in hide mode', async () => {
+    (useUserChainSettings as Mock).mockReturnValue([
+      { ...defaultUserChainSettings, doNotShowUserBalances: true },
+      vi.fn(),
+    ]);
+    const { plansData } = await getSmartDcaMockData();
+
+    renderComponent(<SmartDca plans={plansData.plans} isPaused={false} />, {
+      accountAddress: fakeAccountAddress,
+    });
+
+    expect(screen.queryByText(/≈ \$/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/^[+-]\$/)).not.toBeInTheDocument();
+    expect(screen.getAllByText(HIDDEN_BALANCE_KEY).length).toBeGreaterThan(0);
   });
 });
