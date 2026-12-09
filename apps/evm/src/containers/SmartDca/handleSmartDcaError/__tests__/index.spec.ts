@@ -90,6 +90,19 @@ describe('handleSmartDcaError', () => {
     );
   });
 
+  it.each(['math error', 'action is paused'])(
+    'reports a Core market revert "%s" as the asset market being unavailable',
+    reason => {
+      const data = concat(['0x08c379a0', encodeAbiParameters([{ type: 'string' }], [reason])]);
+
+      handleSmartDcaError({ error: buildRevert(data), action: 'withdraw', pair });
+
+      expect(getFriendlyPhrase()).toBe(
+        `Withdrawals from the ${xvs.symbol} market are temporarily unavailable. Try again later.`,
+      );
+    },
+  );
+
   it('names the stablecoin market when the Liquidity Hub cannot pay out', () => {
     handleSmartDcaError({ error: buildRevert(hubLiquidityData), action: 'withdraw', pair });
 

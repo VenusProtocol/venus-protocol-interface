@@ -28,6 +28,7 @@ const SMART_DCA_ERROR_NAMES: string[] = smartDcaAbi.flatMap(item =>
 
 const PAUSED_REASONS = ['Pausable: paused'];
 const PAUSED_ERROR_NAMES = ['EnforcedPause'];
+const WITHDRAWAL_UNAVAILABLE_REASONS = ['math error', 'action is paused'];
 
 const HUB_ERROR_NAMES = [
   'HubCapacityExceeded',
@@ -100,6 +101,15 @@ const getSmartDcaErrorPhrase = ({
 
   if (action === 'deposit' && DEPOSIT_UNAVAILABLE_ERROR_NAMES.includes(errorName)) {
     return t('smartDca.txError.depositsUnavailable', { tokenSymbol: pair.stableToken.symbol });
+  }
+
+  if (
+    action === 'withdraw' &&
+    errorName === 'Error' &&
+    typeof reason === 'string' &&
+    WITHDRAWAL_UNAVAILABLE_REASONS.includes(reason)
+  ) {
+    return t('smartDca.txError.withdrawalsUnavailable', { tokenSymbol: pair.assetToken.symbol });
   }
 
   if (action === 'withdraw' && WITHDRAWAL_UNAVAILABLE_ERROR_NAMES.includes(errorName)) {
