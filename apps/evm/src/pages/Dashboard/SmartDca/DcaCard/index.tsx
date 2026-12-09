@@ -36,7 +36,7 @@ export const DcaCard: React.FC<DcaCardProps> = ({ group, isPaused }) => {
       sub: (
         <HidableUserBalance>
           {t('smartDca.approximately', {
-            value: formatSmartDcaCents({ value: group.nextBuyCents }),
+            value: formatSmartDcaCents({ value: group.nextBuyCents, shorten: true }),
           })}
         </HidableUserBalance>
       ),
@@ -47,7 +47,7 @@ export const DcaCard: React.FC<DcaCardProps> = ({ group, isPaused }) => {
       sub: (
         <HidableUserBalance>
           {t('smartDca.approximately', {
-            value: formatSmartDcaCents({ value: group.nextBuyCents }),
+            value: formatSmartDcaCents({ value: group.nextBuyCents, shorten: true }),
           })}
         </HidableUserBalance>
       ),
@@ -89,6 +89,7 @@ export const DcaCard: React.FC<DcaCardProps> = ({ group, isPaused }) => {
                   {formatSmartDcaTokens({
                     value: group.holdingTokens,
                     token: group.assetToken,
+                    shorten: true,
                   })}
                 </HidableUserBalance>
               </span>
@@ -102,7 +103,7 @@ export const DcaCard: React.FC<DcaCardProps> = ({ group, isPaused }) => {
             label={t('smartDca.columns.waiting')}
             value={
               <HidableUserBalance>
-                {formatSmartDcaCents({ value: group.waitingCents })}
+                {formatSmartDcaCents({ value: group.waitingCents, shorten: true })}
               </HidableUserBalance>
             }
           />
@@ -112,7 +113,7 @@ export const DcaCard: React.FC<DcaCardProps> = ({ group, isPaused }) => {
             value={
               <HidableUserBalance>
                 <span className={getSmartDcaSignClassName(group.earnedCents)}>
-                  {formatSmartDcaCents({ value: group.earnedCents, sign: true })}
+                  {formatSmartDcaCents({ value: group.earnedCents, sign: true, shorten: true })}
                 </span>
               </HidableUserBalance>
             }
@@ -121,7 +122,7 @@ export const DcaCard: React.FC<DcaCardProps> = ({ group, isPaused }) => {
             label={t('smartDca.columns.avgCost')}
             value={
               group.avgCostCents
-                ? formatSmartDcaCents({ value: group.avgCostCents })
+                ? formatSmartDcaCents({ value: group.avgCostCents, shorten: true })
                 : PLACEHOLDER_KEY
             }
           />

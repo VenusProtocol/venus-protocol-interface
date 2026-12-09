@@ -13,8 +13,13 @@ describe('formatSmartDcaCents', () => {
     expect(formatSmartDcaCents({ value: new BigNumber(-500), sign: true })).toBe('−$5.00');
   });
 
-  it('does not show a sign for values that round to zero', () => {
-    expect(formatSmartDcaCents({ value: new BigNumber(-0.4) })).toBe('$0.00');
+  it('shows non-zero amounts under one cent as below the smallest unit', () => {
+    expect(formatSmartDcaCents({ value: new BigNumber(-0.035) })).toBe('< $0.01');
+    expect(formatSmartDcaCents({ value: new BigNumber(0.34), sign: true })).toBe('< $0.01');
+    expect(formatSmartDcaCents({ value: new BigNumber(-0.4), sign: true })).toBe('< $0.01');
+    expect(formatSmartDcaCents({ value: new BigNumber(0) })).toBe('$0.00');
+    expect(formatSmartDcaCents({ value: new BigNumber(0), sign: true })).toBe('+$0.00');
+    expect(formatSmartDcaCents({ value: new BigNumber(1) })).toBe('$0.01');
   });
 
   it('shortens values from 1,000 when asked', () => {

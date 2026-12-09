@@ -23,6 +23,13 @@ describe('formatSmartDcaTokens', () => {
     );
   });
 
+  it('shows non-zero dust as below the smallest unit', () => {
+    expect(formatSmartDcaTokens({ value: new BigNumber(0.0000003), token: btcb })).toBe(
+      '< 0.000001 BTCB',
+    );
+    expect(formatSmartDcaTokens({ value: new BigNumber(0), token: btcb })).toBe('0.000000 BTCB');
+  });
+
   it('can hide the symbol', () => {
     expect(
       formatSmartDcaTokens({

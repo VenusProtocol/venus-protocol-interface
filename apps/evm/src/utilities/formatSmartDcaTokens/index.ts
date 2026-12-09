@@ -54,7 +54,11 @@ export const formatSmartDcaTokens = ({
   }
 
   if (!sign) {
-    return withSymbol(value.toFormat(places, BigNumber.ROUND_DOWN));
+    return withSymbol(
+      roundedValue.isZero() && !value.isZero()
+        ? `< ${new BigNumber(10).pow(-places).toFormat(places)}`
+        : value.toFormat(places, BigNumber.ROUND_DOWN),
+    );
   }
 
   if (roundedValue.isZero() && value.isGreaterThan(0)) {
