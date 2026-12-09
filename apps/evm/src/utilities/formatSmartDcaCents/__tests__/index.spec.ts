@@ -24,4 +24,23 @@ describe('formatSmartDcaCents', () => {
     );
     expect(formatSmartDcaCents({ value: new BigNumber(61240), shorten: true })).toBe('$612.40');
   });
+
+  it('starts shortening from a given value', () => {
+    expect(
+      formatSmartDcaCents({
+        value: new BigNumber(607751412),
+        sign: true,
+        shorten: true,
+        shortenFrom: 1000000,
+      }),
+    ).toBe('+$6.07M');
+    expect(
+      formatSmartDcaCents({
+        value: new BigNumber(12345678),
+        sign: true,
+        shorten: true,
+        shortenFrom: 1000000,
+      }),
+    ).toBe('+$123,456.78');
+  });
 });

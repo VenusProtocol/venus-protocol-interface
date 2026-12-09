@@ -16,10 +16,16 @@ export interface EarnedValueRow {
 export interface EarnedValueProps {
   totalCents?: BigNumber;
   rows: EarnedValueRow[];
+  shortenFrom?: number;
   className?: string;
 }
 
-export const EarnedValue: React.FC<EarnedValueProps> = ({ totalCents, rows, className }) => {
+export const EarnedValue: React.FC<EarnedValueProps> = ({
+  totalCents,
+  rows,
+  shortenFrom,
+  className,
+}) => {
   const { t } = useTranslation();
 
   const content = (
@@ -58,7 +64,12 @@ export const EarnedValue: React.FC<EarnedValueProps> = ({ totalCents, rows, clas
           getSmartDcaSignClassName(totalCents),
         )}
       >
-        {formatSmartDcaCents({ value: totalCents, sign: true })}
+        {formatSmartDcaCents({
+          value: totalCents,
+          sign: true,
+          shorten: shortenFrom !== undefined,
+          shortenFrom,
+        })}
       </button>
     </Tooltip>
   );

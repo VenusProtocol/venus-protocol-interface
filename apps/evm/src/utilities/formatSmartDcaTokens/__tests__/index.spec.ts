@@ -53,4 +53,31 @@ describe('formatSmartDcaTokens', () => {
       '< 0.000001 BTCB',
     );
   });
+
+  it('shortens values from one million when asked', () => {
+    expect(
+      formatSmartDcaTokens({
+        value: new BigNumber(123456789012),
+        token: usdt,
+        isStable: true,
+        shorten: true,
+      }),
+    ).toBe('123.45B USDT');
+    expect(
+      formatSmartDcaTokens({
+        value: new BigNumber(2500000),
+        token: btcb,
+        sign: true,
+        shorten: true,
+      }),
+    ).toBe('+2.5M BTCB');
+    expect(
+      formatSmartDcaTokens({
+        value: new BigNumber(999999.99),
+        token: usdt,
+        isStable: true,
+        shorten: true,
+      }),
+    ).toBe('999,999.99 USDT');
+  });
 });

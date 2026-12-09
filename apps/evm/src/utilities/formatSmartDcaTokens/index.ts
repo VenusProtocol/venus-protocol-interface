@@ -1,7 +1,9 @@
 import BigNumber from 'bignumber.js';
 
+import { ONE_MILLION } from 'constants/numbers';
 import { PLACEHOLDER_KEY } from 'constants/placeholders';
 import type { Token } from 'types';
+import shortenValueWithSuffix from 'utilities/shortenValueWithSuffix';
 
 export interface FormatSmartDcaTokensInput {
   value?: BigNumber;
@@ -10,6 +12,7 @@ export interface FormatSmartDcaTokensInput {
   decimalPlaces?: number;
   addSymbol?: boolean;
   sign?: boolean;
+  shorten?: boolean;
 }
 
 const STABLE_DECIMAL_PLACES = 2;
@@ -23,6 +26,7 @@ export const formatSmartDcaTokens = ({
   decimalPlaces,
   addSymbol = true,
   sign = false,
+  shorten = false,
 }: FormatSmartDcaTokensInput) => {
   if (!value || !token || value.isNaN()) {
     return PLACEHOLDER_KEY;
@@ -35,6 +39,19 @@ export const formatSmartDcaTokens = ({
   const roundedValue = value.decimalPlaces(places, BigNumber.ROUND_DOWN);
   const withSymbol = (readableValue: string) =>
     addSymbol ? `${readableValue} ${token.symbol}` : readableValue;
+
+  if (shorten && roundedValue.absoluteValue().isGreaterThanOrEqualTo(ONE_MILLION)) {
+    const shortenedValue = shortenValueWithSuffix({
+      value: roundedValue.absoluteValue(),
+      maxDecimalPlaces: places,
+      roundingMode: BigNumber.ROUND_DOWN,
+    });
+    const negativeLabel = roundedValue.isNegative() ? '−' : '';
+
+    return withSymbol(
+      `${sign && !roundedValue.isNegative() ? '+' : negativeLabel}${shortenedValue}`,
+    );
+  }
 
   if (!sign) {
     return withSymbol(value.toFormat(places, BigNumber.ROUND_DOWN));

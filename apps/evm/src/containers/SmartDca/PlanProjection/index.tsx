@@ -2,6 +2,7 @@ import { cn } from '@venusprotocol/ui';
 import type BigNumber from 'bignumber.js';
 
 import { Icon, TokenIcon } from 'components';
+import { ONE_MILLION } from 'constants/numbers';
 import { PLACEHOLDER_KEY } from 'constants/placeholders';
 import { useTranslation } from 'libs/translations';
 import type { Token } from 'types';
@@ -12,6 +13,7 @@ import { ApyPill } from '../ApyPill';
 import { EarnedValue } from '../EarnedValue';
 import { PlanChart } from '../PlanChart';
 import { PlanStat } from '../PlanStat';
+import { ShortenedValue } from '../ShortenedValue';
 
 export interface PlanProjectionProps {
   stableToken: Token;
@@ -131,13 +133,23 @@ export const PlanProjection: React.FC<PlanProjectionProps> = ({
           className="max-sm:flex-row max-sm:items-baseline max-sm:justify-between"
           label={t('smartDca.projection.totalBought')}
           value={
-            projection
-              ? formatSmartDcaTokens({
+            projection ? (
+              <ShortenedValue
+                value={formatSmartDcaTokens({
                   value: projection.totalBoughtTokens,
                   token: stableToken,
                   isStable: true,
-                })
-              : PLACEHOLDER_KEY
+                  shorten: true,
+                })}
+                fullValue={formatSmartDcaTokens({
+                  value: projection.totalBoughtTokens,
+                  token: stableToken,
+                  isStable: true,
+                })}
+              />
+            ) : (
+              PLACEHOLDER_KEY
+            )
           }
         />
 
@@ -148,6 +160,7 @@ export const PlanProjection: React.FC<PlanProjectionProps> = ({
             projection ? (
               <EarnedValue
                 totalCents={projection.projectedEarningsCents}
+                shortenFrom={ONE_MILLION}
                 rows={[
                   {
                     token: stableToken,
@@ -174,13 +187,23 @@ export const PlanProjection: React.FC<PlanProjectionProps> = ({
             projection?.extraAssetTokens.isGreaterThan(0) ? 'text-success' : undefined
           }
           value={
-            projection
-              ? formatSmartDcaTokens({
+            projection ? (
+              <ShortenedValue
+                value={formatSmartDcaTokens({
                   value: projection.extraAssetTokens,
                   token: assetToken,
                   sign: true,
-                })
-              : PLACEHOLDER_KEY
+                  shorten: true,
+                })}
+                fullValue={formatSmartDcaTokens({
+                  value: projection.extraAssetTokens,
+                  token: assetToken,
+                  sign: true,
+                })}
+              />
+            ) : (
+              PLACEHOLDER_KEY
+            )
           }
         />
       </div>
