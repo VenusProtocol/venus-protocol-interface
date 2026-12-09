@@ -6,6 +6,7 @@ import fakeAccountAddress from '__mocks__/models/address';
 import { smartDcaPlanDetails } from '__mocks__/models/smartDca';
 import { useCancelSmartDcaPlan, useGetSmartDcaPlan } from 'clients/api';
 import { formatToSmartDcaPlan } from 'clients/api/queries/getSmartDca/formatToSmartDcaPlan';
+import { PAGE_CONTAINER_ID } from 'constants/layout';
 import { getSmartDcaMockData } from 'testUtils/getSmartDcaMockData';
 import { renderComponent } from 'testUtils/render';
 import type { SmartDcaPlan } from 'types';
@@ -135,5 +136,36 @@ describe('ManageDcaPlanModal', () => {
 
     expect(screen.getByText('All actions paused')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /^Withdraw$/ })).toBeDisabled();
+  });
+
+  it('pages the history without scrolling the page behind the dialog', () => {
+    const doneBuy = { ...plan.buys[0], status: 'done' as const };
+    const buys = Array.from({ length: 6 }, (_, index) => ({
+      ...doneBuy,
+      buyIndex: index,
+      date: new Date(doneBuy.date.getTime() - index * 86400000),
+    }));
+    (useGetSmartDcaPlan as Mock).mockImplementation(() => ({ data: { plan: { ...plan, buys } } }));
+
+    const pageContainer = document.createElement('div');
+    pageContainer.id = PAGE_CONTAINER_ID;
+    pageContainer.scrollTo = vi.fn();
+    document.body.appendChild(pageContainer);
+    const { scrollIntoView: originalScrollIntoView } = Element.prototype;
+    const scrollIntoView = vi.fn();
+    Element.prototype.scrollIntoView = scrollIntoView;
+
+    renderComponent(
+      <ManageDcaPlanModal isOpen planId={plan.planId} config={config} handleClose={vi.fn()} />,
+      { accountAddress: fakeAccountAddress },
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: 'Go to next page' }));
+
+    expect(pageContainer.scrollTo).not.toHaveBeenCalled();
+    expect(scrollIntoView).toHaveBeenCalledTimes(1);
+
+    pageContainer.remove();
+    Element.prototype.scrollIntoView = originalScrollIntoView;
   });
 });

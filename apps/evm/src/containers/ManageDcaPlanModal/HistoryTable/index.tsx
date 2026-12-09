@@ -1,3 +1,5 @@
+import { useRef } from 'react';
+
 import { Pagination, Table, type TableColumn } from 'components';
 import { PLACEHOLDER_KEY } from 'constants/placeholders';
 import { ChainExplorerLink } from 'containers/ChainExplorerLink';
@@ -17,6 +19,7 @@ const ITEMS_PER_PAGE = 4;
 const HISTORY_PAGE_PARAM_KEY = 'dcaHistoryPage';
 
 export const HistoryTable: React.FC<HistoryTableProps> = ({ plan }) => {
+  const historyRef = useRef<HTMLDivElement>(null);
   const { t, language } = useTranslation();
   const { chainId } = useChainId();
   const { address: smartDcaAddress } = useGetContractAddress({ name: 'SmartDca' });
@@ -105,7 +108,7 @@ export const HistoryTable: React.FC<HistoryTableProps> = ({ plan }) => {
   ];
 
   return (
-    <div className="flex flex-col gap-1">
+    <div ref={historyRef} className="flex flex-col gap-1">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h3 className="text-base font-semibold">{t('smartDca.history.title')}</h3>
 
@@ -151,6 +154,7 @@ export const HistoryTable: React.FC<HistoryTableProps> = ({ plan }) => {
             itemsPerPageCount={ITEMS_PER_PAGE}
             paramKey={HISTORY_PAGE_PARAM_KEY}
             onChange={setCurrentPage}
+            scrollToRef={historyRef}
           />
         </>
       )}
