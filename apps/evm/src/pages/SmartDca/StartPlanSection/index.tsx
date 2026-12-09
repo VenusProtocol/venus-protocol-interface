@@ -52,11 +52,7 @@ export const StartPlanSection: React.FC<StartPlanSectionProps> = ({
           fullWidth={false}
           buttonSize="sm"
           ariaLabel={t('smartDca.pairs.categoryLabel')}
-          buttonLabels={[
-            t('smartDca.pairs.crypto'),
-            t('smartDca.pairs.bStock'),
-            t('smartDca.pairs.rwa'),
-          ]}
+          buttonLabels={[t('smartDca.pairs.crypto'), t('smartDca.pairs.rwa')]}
           activeButtonIndex={categoryIndex}
           onButtonClick={setCategoryIndex}
         />

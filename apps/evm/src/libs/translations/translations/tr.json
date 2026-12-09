@@ -2165,7 +2165,6 @@
     "pairs": {
       "activePlans_one": "{{count}} aktif",
       "activePlans_other": "{{count}} aktif",
-      "bStock": "bStock",
       "categoryLabel": "Varlık kategorisi",
       "crypto": "Kripto",
       "empty": "Bu kategoride henüz varlık yok",

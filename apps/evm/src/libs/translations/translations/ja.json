@@ -2160,7 +2160,6 @@
     },
     "pairs": {
       "activePlans_other": "{{count}}件が有効",
-      "bStock": "bStock",
       "categoryLabel": "資産カテゴリ",
       "crypto": "暗号資産",
       "empty": "このカテゴリにはまだ資産がありません",

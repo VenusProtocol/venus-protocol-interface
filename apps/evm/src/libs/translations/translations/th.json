@@ -2160,7 +2160,6 @@
     },
     "pairs": {
       "activePlans_other": "ใช้งานอยู่ {{count}} แผน",
-      "bStock": "bStock",
       "categoryLabel": "หมวดสินทรัพย์",
       "crypto": "คริปโต",
       "empty": "ยังไม่มีสินทรัพย์ในหมวดนี้",
