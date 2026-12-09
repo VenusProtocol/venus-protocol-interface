@@ -10,13 +10,20 @@ export interface NextBuyCellProps {
   date?: Date;
   sub?: string;
   isBold?: boolean;
+  className?: string;
 }
 
-export const NextBuyCell: React.FC<NextBuyCellProps> = ({ state, date, sub, isBold = false }) => {
+export const NextBuyCell: React.FC<NextBuyCellProps> = ({
+  state,
+  date,
+  sub,
+  isBold = false,
+  className,
+}) => {
   const { t, language } = useTranslation();
 
   return (
-    <div className="flex flex-col items-start gap-0.5">
+    <div className={cn('flex flex-col items-start gap-0.5', className)}>
       {state === 'scheduled' && !!date && (
         <span className={cn('whitespace-nowrap text-sm', isBold && 'font-semibold')}>
           {formatSmartDcaDate(date, 'dateTime', language.bcp47Tag)}

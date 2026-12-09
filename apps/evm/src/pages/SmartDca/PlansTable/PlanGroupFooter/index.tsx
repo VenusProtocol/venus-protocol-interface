@@ -1,3 +1,5 @@
+import { cn } from '@venusprotocol/ui';
+
 import { AccordionAnimatedContent, Pagination } from 'components';
 import { useUrlPagination } from 'hooks/useUrlPagination';
 import type { SmartDcaAssetGroup } from 'utilities';
@@ -11,6 +13,7 @@ export interface PlanGroupFooterProps {
   isOpen: boolean;
   isPaused: boolean;
   onManage: (planId: string) => void;
+  className?: string;
 }
 
 export const PlanGroupFooter: React.FC<PlanGroupFooterProps> = ({
@@ -18,6 +21,7 @@ export const PlanGroupFooter: React.FC<PlanGroupFooterProps> = ({
   isOpen,
   isPaused,
   onManage,
+  className,
 }) => {
   const paramKey = `dcaPlansPage${group.assetToken.symbol}`;
   const { currentPage: pageIndex, setCurrentPage } = useUrlPagination({ paramKey });
@@ -25,7 +29,7 @@ export const PlanGroupFooter: React.FC<PlanGroupFooterProps> = ({
 
   return (
     <AccordionAnimatedContent isOpen={isOpen}>
-      <div className="flex flex-col gap-1 pb-3">
+      <div className={cn('flex flex-col gap-1 pb-3', className)}>
         {pagePlans.map(plan => (
           <PlanRow key={plan.planId} plan={plan} isPaused={isPaused} onManage={onManage} />
         ))}

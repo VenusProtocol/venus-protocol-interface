@@ -1,10 +1,7 @@
-import { TertiaryButton, cn } from '@venusprotocol/ui';
-
-import { Icon, type TableColumn, TokenIconWithSymbol } from 'components';
+import { type TableColumn, TokenIconWithSymbol } from 'components';
 import { PLACEHOLDER_KEY } from 'constants/placeholders';
 import { ApyPill } from 'containers/SmartDca/ApyPill';
 import { EarnedValue } from 'containers/SmartDca/EarnedValue';
-import { useIsWrongChain } from 'containers/SmartDca/useIsWrongChain';
 import { useTranslation } from 'libs/translations';
 import type { SmartDcaPair } from 'types';
 import {
@@ -15,6 +12,8 @@ import {
   getSmartDcaNextBuyState,
 } from 'utilities';
 
+import { AddPlanButton } from '../AddPlanButton';
+import { ExpandButton } from '../ExpandButton';
 import { NextBuyCell } from '../NextBuyCell';
 import { StableIcons } from '../StableIcons';
 import { getAssetKey } from '../getAssetKey';
@@ -35,7 +34,6 @@ export const useColumns = ({
   onAddPlan,
 }: UseColumnsInput) => {
   const { t, language } = useTranslation();
-  const isWrongChain = useIsWrongChain();
 
   const columns: TableColumn<SmartDcaAssetGroup>[] = [
     {
@@ -49,7 +47,7 @@ export const useColumns = ({
       label: t('smartDca.columns.holding'),
       selectOptionLabel: t('smartDca.columns.holding'),
       renderCell: group => (
-        <div className="flex flex-col gap-0.5 max-xl:items-end">
+        <div className="flex flex-col gap-0.5">
           <span className="text-sm font-semibold">
             {formatSmartDcaTokens({ value: group.holdingTokens, token: group.assetToken })}
           </span>
@@ -65,7 +63,7 @@ export const useColumns = ({
       label: t('smartDca.columns.waiting'),
       selectOptionLabel: t('smartDca.columns.waiting'),
       renderCell: group => (
-        <div className="flex flex-col gap-0.5 max-xl:items-end">
+        <div className="flex flex-col gap-0.5">
           <span className="text-sm font-semibold">
             {formatSmartDcaCents({ value: group.waitingCents })}
           </span>
@@ -81,7 +79,7 @@ export const useColumns = ({
       label: t('smartDca.columns.avgCost'),
       selectOptionLabel: t('smartDca.columns.avgCost'),
       renderCell: group => (
-        <div className="flex flex-col gap-0.5 max-xl:items-end">
+        <div className="flex flex-col gap-0.5">
           <span className="text-sm font-semibold">
             {group.avgCostCents
               ? formatSmartDcaCents({ value: group.avgCostCents })
@@ -102,7 +100,7 @@ export const useColumns = ({
       selectOptionLabel: t('smartDca.columns.earned'),
       renderCell: group => (
         <EarnedValue
-          className="text-sm max-xl:ml-auto"
+          className="text-sm"
           totalCents={group.earnedCents}
           rows={[
             {
@@ -142,9 +140,13 @@ export const useColumns = ({
         };
 
         return (
-          <div className="max-xl:flex max-xl:justify-end">
-            <NextBuyCell state={state} date={group.nextBuyDate} sub={subs[state]} isBold />
-          </div>
+          <NextBuyCell
+            state={state}
+            date={group.nextBuyDate}
+            sub={subs[state]}
+            isBold
+            className="max-xl:items-end max-xl:text-right"
+          />
         );
       },
     },
@@ -153,46 +155,16 @@ export const useColumns = ({
       label: <span className="sr-only">{t('smartDca.columns.actions')}</span>,
       selectOptionLabel: t('smartDca.columns.actions'),
       align: 'right',
-      renderCell: group => {
-        const assetKey = getAssetKey(group);
-        const isOpen = openAssetKeys.includes(assetKey);
-
-        return (
-          <div className="flex items-center justify-end gap-2">
-            <TertiaryButton
-              size="sm"
-              className="min-w-30"
-              disabled={
-                isPaused ||
-                isWrongChain ||
-                pairs
-                  .filter(pair => pair.assetToken.address === group.assetToken.address)
-                  .every(pair => pair.isPaused)
-              }
-              onClick={() => onAddPlan(group)}
-            >
-              {t('smartDca.plan.addPlan')}
-            </TertiaryButton>
-
-            <TertiaryButton
-              size="sm"
-              className="size-[39px] shrink-0 p-0"
-              aria-expanded={isOpen}
-              aria-label={
-                isOpen
-                  ? t('smartDca.plan.hidePlans', { tokenSymbol: group.assetToken.symbol })
-                  : t('smartDca.plan.showPlans', { tokenSymbol: group.assetToken.symbol })
-              }
-              onClick={() => onToggle(assetKey)}
-            >
-              <Icon
-                name="chevronDown"
-                className={cn('size-4 text-inherit', isOpen && 'rotate-180')}
-              />
-            </TertiaryButton>
-          </div>
-        );
-      },
+      renderCell: group => (
+        <div className="flex items-center justify-end gap-2">
+          <AddPlanButton group={group} pairs={pairs} isPaused={isPaused} onAddPlan={onAddPlan} />
+          <ExpandButton
+            group={group}
+            isOpen={openAssetKeys.includes(getAssetKey(group))}
+            onToggle={onToggle}
+          />
+        </div>
+      ),
     },
   ];
 
