@@ -43,7 +43,7 @@ export const HistoryTable: React.FC<HistoryTableProps> = ({ plan }) => {
             target="_blank"
             rel="noopener noreferrer"
             onClick={event => event.stopPropagation()}
-            className="whitespace-nowrap text-primary hover:text-brand"
+            className="whitespace-nowrap text-sm text-primary hover:text-brand"
           >
             {formatSmartDcaDate(buy.date, 'fullDate', language.bcp47Tag)}
           </a>

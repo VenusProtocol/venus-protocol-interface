@@ -122,7 +122,7 @@ export const DcaCard: React.FC<DcaCardProps> = ({ group, isPaused }) => {
               <span className="flex flex-col items-end gap-0.5">
                 {nextBuyCell.value}
                 {!!nextBuyCell.sub && (
-                  <span className="text-xs font-normal text-secondary">{nextBuyCell.sub}</span>
+                  <span className="text-sm font-normal text-secondary">{nextBuyCell.sub}</span>
                 )}
               </span>
             }

@@ -41,13 +41,13 @@ export const MonthsField: React.FC<MonthsFieldProps> = ({
         autoComplete="off"
         disabled={disabled}
         hasError={hasError}
-        inputClassName="text-right"
+        inputClassName="text-right text-lg"
         inputContainerClassName="px-2"
         onChange={event => onChange(event.currentTarget.value.replace(/[^0-9]/g, '').slice(0, 3))}
         leftAdornment={
           <TertiaryButton
             size="sm"
-            className="size-9 p-0 text-lg"
+            className="size-9 p-0 text-[1.125rem]"
             aria-label={t('smartDca.form.oneMonthLess')}
             disabled={disabled || currentMonths <= minMonths}
             onClick={() => setMonths(currentMonths - 1)}
@@ -62,7 +62,7 @@ export const MonthsField: React.FC<MonthsFieldProps> = ({
             </span>
             <TertiaryButton
               size="sm"
-              className="size-9 p-0 text-lg"
+              className="size-9 p-0 text-[1.125rem]"
               aria-label={t('smartDca.form.oneMonthMore')}
               disabled={disabled || currentMonths >= maxMonths}
               onClick={() => setMonths(currentMonths + 1)}

@@ -59,7 +59,7 @@ export const PlanPreview: React.FC<PlanPreviewProps> = ({ pairs, config, onStart
         <span
           className={cn(
             'inline-flex items-center gap-2.5',
-            isRenderedInButton && 'text-xl font-semibold',
+            isRenderedInButton && 'text-lg font-semibold',
           )}
         >
           <TokenIcon token={group.assetToken} size={isRenderedInButton ? 'lg' : 'md'} />

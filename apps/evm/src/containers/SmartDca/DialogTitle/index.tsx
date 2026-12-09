@@ -20,7 +20,7 @@ export const DialogTitle: React.FC<DialogTitleProps> = ({ token, title, priceCen
       <TokenIcon token={token} className="mt-1 size-10" />
       <div className="flex min-w-0 flex-col gap-1">
         <span className="text-lg font-semibold">{title}</span>
-        <span className="flex flex-wrap items-center gap-2 text-sm font-normal text-secondary">
+        <span className="flex flex-wrap items-center gap-2 text-xs font-normal text-secondary">
           {chips}
           <span>
             {t('smartDca.dialog.price')}{' '}

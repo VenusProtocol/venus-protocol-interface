@@ -48,7 +48,7 @@ export const PlanGroupCard: React.FC<PlanGroupCardProps> = ({
       >
         <div className="flex flex-col gap-4">
           <div className="flex items-center justify-between gap-3">
-            {assetColumn.renderCell(group, 0)}
+            <div className="text-sm">{assetColumn.renderCell(group, 0)}</div>
             <ExpandButton group={group} isOpen={isOpen} onToggle={onToggle} />
           </div>
 

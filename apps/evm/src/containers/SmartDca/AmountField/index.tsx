@@ -78,7 +78,7 @@ export const AmountField: React.FC<AmountFieldProps> = ({
       placeholder="0"
       disabled={disabled}
       hasError={hasError}
-      inputClassName="text-xl"
+      inputClassName="text-lg"
       onChange={event =>
         onChange(sanitizeSmartDcaAmount(event.currentTarget.value, SMART_DCA_AMOUNT_DECIMAL_PLACES))
       }
@@ -131,7 +131,7 @@ export const AmountField: React.FC<AmountFieldProps> = ({
       }
       description={
         <p
-          className={cn('text-xs', hasError ? 'text-danger' : 'text-secondary')}
+          className={cn('text-sm', hasError ? 'text-danger' : 'text-secondary')}
           role={hasError ? 'alert' : 'note'}
         >
           {error ?? hint}

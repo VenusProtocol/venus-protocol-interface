@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-import { ButtonGroup, Card, NoResults, Table } from 'components';
+import { ButtonGroup, Card, NoResults, Table, type TableColumn } from 'components';
 import { useTranslation } from 'libs/translations';
 import type { SmartDcaPair } from 'types';
 import { type SmartDcaPairGroup, groupSmartDcaPairsByAsset } from 'utilities';
@@ -27,6 +27,15 @@ export const StartPlanSection: React.FC<StartPlanSectionProps> = ({
   const [categoryIndex, setCategoryIndex] = useState(0);
   const columns = useColumns({ isPaused, getActivePlanCount, onShowPlans, onStartPlan });
   const groups = categoryIndex === 0 ? groupSmartDcaPairsByAsset(pairs) : [];
+
+  const cardColumns: TableColumn<SmartDcaPairGroup>[] = columns.map(column => ({
+    ...column,
+    label: <span className="text-xs">{column.label}</span>,
+    renderCell:
+      column.key === 'asset'
+        ? (group, rowIndex) => <div className="text-sm">{column.renderCell(group, rowIndex)}</div>
+        : column.renderCell,
+  }));
 
   return (
     <section aria-labelledby="smart-dca-start-heading" className="flex flex-col gap-5">
@@ -61,6 +70,7 @@ export const StartPlanSection: React.FC<StartPlanSectionProps> = ({
           <Table
             breakpoint="xl"
             columns={columns}
+            cardColumns={cardColumns}
             columnWidths={COLUMN_WIDTHS}
             data={groups}
             rowKeyExtractor={group => group.assetToken.address}

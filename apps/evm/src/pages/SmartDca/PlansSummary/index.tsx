@@ -69,6 +69,7 @@ export const PlansSummary: React.FC<PlansSummaryProps> = ({ summary }) => {
             {label(t('smartDca.summary.total'))}
             <ButtonGroup
               buttonSize="sm"
+              buttonClassName="max-xl:text-xs"
               ariaLabel={t('smartDca.summary.total')}
               buttonLabels={[t('smartDca.summary.earnedTab'), t('smartDca.summary.pnlTab')]}
               activeButtonIndex={totalViewIndex}
