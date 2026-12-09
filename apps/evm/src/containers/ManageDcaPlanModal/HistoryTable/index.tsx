@@ -1,9 +1,9 @@
 import { Pagination, Table, type TableColumn } from 'components';
 import { PLACEHOLDER_KEY } from 'constants/placeholders';
 import { ChainExplorerLink } from 'containers/ChainExplorerLink';
+import { useSmartDcaPagination } from 'containers/SmartDca/useSmartDcaPagination';
 import { useBreakpointUp } from 'hooks/responsive';
 import { useGetContractAddress } from 'hooks/useGetContractAddress';
-import { useUrlPagination } from 'hooks/useUrlPagination';
 import { useTranslation } from 'libs/translations';
 import { useChainId } from 'libs/wallet';
 import type { SmartDcaBuy, SmartDcaPlan } from 'types';
@@ -20,7 +20,7 @@ export const HistoryTable: React.FC<HistoryTableProps> = ({ plan }) => {
   const { t, language } = useTranslation();
   const { chainId } = useChainId();
   const { address: smartDcaAddress } = useGetContractAddress({ name: 'SmartDca' });
-  const { currentPage: pageIndex, setCurrentPage } = useUrlPagination({
+  const { currentPage: pageIndex, setCurrentPage } = useSmartDcaPagination({
     paramKey: HISTORY_PAGE_PARAM_KEY,
   });
   const { stableToken, assetToken } = plan.pair;
