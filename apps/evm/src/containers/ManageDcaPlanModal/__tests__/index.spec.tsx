@@ -52,6 +52,22 @@ describe('ManageDcaPlanModal', () => {
     expect(screen.getByRole('button', { name: 'Keep plan' })).toBeInTheDocument();
   });
 
+  it('shows a PnL loss under one cent in red', () => {
+    (useGetSmartDcaPlan as Mock).mockImplementation(() => ({
+      data: { plan: { ...plan, pnlCents: new BigNumber(-0.0001) } },
+    }));
+
+    renderComponent(
+      <ManageDcaPlanModal isOpen planId={plan.planId} config={config} handleClose={vi.fn()} />,
+      { accountAddress: fakeAccountAddress },
+    );
+
+    const pnlValue = screen.getByText('PnL').nextElementSibling;
+
+    expect(pnlValue).toHaveTextContent('< $0.01');
+    expect(pnlValue).toHaveClass('text-danger');
+  });
+
   it('locks top up and cancel for a plan in the running buy', () => {
     (useGetSmartDcaPlan as Mock).mockImplementation(() => ({
       data: { plan: { ...plan, isInCurrentRound: true, pair: { ...plan.pair, isLocked: true } } },

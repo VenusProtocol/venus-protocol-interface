@@ -1,13 +1,10 @@
-import { cn } from '@venusprotocol/ui';
-import BigNumber from 'bignumber.js';
-
 import { PLACEHOLDER_KEY } from 'constants/placeholders';
 import { ApyPill } from 'containers/SmartDca/ApyPill';
 import { EarnedValue } from 'containers/SmartDca/EarnedValue';
 import { PlanStat } from 'containers/SmartDca/PlanStat';
 import { useTranslation } from 'libs/translations';
 import type { SmartDcaPlan } from 'types';
-import { formatSmartDcaCents, formatSmartDcaTokens } from 'utilities';
+import { formatSmartDcaCents, formatSmartDcaTokens, getSmartDcaSignClassName } from 'utilities';
 
 export interface PlanStatsProps {
   plan: SmartDcaPlan;
@@ -17,7 +14,6 @@ export const PlanStats: React.FC<PlanStatsProps> = ({ plan }) => {
   const { t } = useTranslation();
   const { pair } = plan;
   const hasBuys = plan.totalBoughtTokens.isGreaterThan(0);
-  const roundedPnlCents = plan.pnlCents?.integerValue(BigNumber.ROUND_HALF_UP);
 
   return (
     <div className="grid grid-cols-2 gap-4 border-y border-subtle py-4 sm:grid-cols-3">
@@ -107,10 +103,7 @@ export const PlanStats: React.FC<PlanStatsProps> = ({ plan }) => {
 
       <PlanStat
         label={t('smartDca.manage.pnl')}
-        valueClassName={cn(
-          roundedPnlCents?.isLessThan(0) && 'text-danger',
-          roundedPnlCents?.isGreaterThanOrEqualTo(0) && 'text-success',
-        )}
+        valueClassName={getSmartDcaSignClassName(plan.pnlCents)}
         value={formatSmartDcaCents({ value: plan.pnlCents, sign: true })}
       />
     </div>
