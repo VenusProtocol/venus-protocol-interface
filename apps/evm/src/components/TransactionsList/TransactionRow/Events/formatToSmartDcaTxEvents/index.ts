@@ -2,7 +2,7 @@ import type { TFunction } from 'i18next';
 
 import { PLACEHOLDER_KEY } from 'constants/placeholders';
 import type { SmartDcaTx } from 'types';
-import { formatTokensToReadableValue } from 'utilities';
+import { formatSmartDcaTokens } from 'utilities';
 
 import type { EventProps } from '../Event';
 import { formatSmartDcaAmountEvent } from './formatSmartDcaAmountEvent';
@@ -56,12 +56,12 @@ export const formatToSmartDcaTxEvents = ({
     token: assetToken,
     title: t('account.transactions.smartDca.planTitle', {
       assetSymbol: assetToken.symbol,
-      amount: transaction.planDepositedTokens
-        ? formatTokensToReadableValue({
-            token: stableToken,
-            value: transaction.planDepositedTokens,
-          })
-        : PLACEHOLDER_KEY,
+      amount: formatSmartDcaTokens({
+        value: transaction.planDepositedTokens,
+        token: stableToken,
+        isStable: true,
+        decimalPlaces: transaction.planDepositedTokens?.isInteger() ? 0 : 2,
+      }),
     }),
     description: planDescription,
   });
