@@ -111,6 +111,19 @@ describe('handleSmartDcaError', () => {
     );
   });
 
+  it('names the stablecoin market when the Liquidity Hub cannot redeem the amount in one go', () => {
+    const data = concat([
+      '0x08c379a0',
+      encodeAbiParameters([{ type: 'string' }], ['ERC4626: redeem more than max']),
+    ]);
+
+    handleSmartDcaError({ error: buildRevert(data), action: 'withdraw', pair });
+
+    expect(getFriendlyPhrase()).toBe(
+      `Withdrawals from the ${busd.symbol} market are temporarily unavailable. Try again later.`,
+    );
+  });
+
   it('keeps the Smart DCA contract error messages', () => {
     handleSmartDcaError({ error: buildRevert('0xfeb7c323'), action: 'withdraw', pair });
 

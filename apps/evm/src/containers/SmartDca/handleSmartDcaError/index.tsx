@@ -29,6 +29,7 @@ const SMART_DCA_ERROR_NAMES: string[] = smartDcaAbi.flatMap(item =>
 const PAUSED_REASONS = ['Pausable: paused'];
 const PAUSED_ERROR_NAMES = ['EnforcedPause'];
 const WITHDRAWAL_UNAVAILABLE_REASONS = ['math error', 'action is paused'];
+const HUB_WITHDRAWAL_UNAVAILABLE_REASONS = ['ERC4626: redeem more than max'];
 
 const HUB_ERROR_NAMES = [
   'HubCapacityExceeded',
@@ -110,6 +111,15 @@ const getSmartDcaErrorPhrase = ({
     WITHDRAWAL_UNAVAILABLE_REASONS.includes(reason)
   ) {
     return t('smartDca.txError.withdrawalsUnavailable', { tokenSymbol: pair.assetToken.symbol });
+  }
+
+  if (
+    action === 'withdraw' &&
+    errorName === 'Error' &&
+    typeof reason === 'string' &&
+    HUB_WITHDRAWAL_UNAVAILABLE_REASONS.includes(reason)
+  ) {
+    return t('smartDca.txError.withdrawalsUnavailable', { tokenSymbol: pair.stableToken.symbol });
   }
 
   if (action === 'withdraw' && WITHDRAWAL_UNAVAILABLE_ERROR_NAMES.includes(errorName)) {
