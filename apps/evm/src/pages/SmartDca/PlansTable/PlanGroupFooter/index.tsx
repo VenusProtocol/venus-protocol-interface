@@ -1,4 +1,5 @@
 import { cn } from '@venusprotocol/ui';
+import { useRef } from 'react';
 
 import { AccordionAnimatedContent, Pagination } from 'components';
 import { useSmartDcaPagination } from 'containers/SmartDca/useSmartDcaPagination';
@@ -23,13 +24,14 @@ export const PlanGroupFooter: React.FC<PlanGroupFooterProps> = ({
   onManage,
   className,
 }) => {
+  const plansRef = useRef<HTMLDivElement>(null);
   const paramKey = `dcaPlansPage${group.assetToken.symbol}`;
   const { currentPage: pageIndex, setCurrentPage } = useSmartDcaPagination({ paramKey });
   const pagePlans = group.plans.slice(pageIndex * PLANS_PER_PAGE, (pageIndex + 1) * PLANS_PER_PAGE);
 
   return (
     <AccordionAnimatedContent isOpen={isOpen}>
-      <div className={cn('flex flex-col gap-1 pb-3', className)}>
+      <div ref={plansRef} className={cn('flex scroll-mt-6 flex-col gap-1 pb-3', className)}>
         {pagePlans.map(plan => (
           <PlanRow key={plan.planId} plan={plan} isPaused={isPaused} onManage={onManage} />
         ))}
@@ -39,6 +41,7 @@ export const PlanGroupFooter: React.FC<PlanGroupFooterProps> = ({
           itemsPerPageCount={PLANS_PER_PAGE}
           paramKey={paramKey}
           onChange={setCurrentPage}
+          scrollToRef={plansRef}
         />
       </div>
     </AccordionAnimatedContent>
