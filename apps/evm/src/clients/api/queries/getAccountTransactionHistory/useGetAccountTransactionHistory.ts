@@ -2,6 +2,7 @@ import { type QueryObserverOptions, useQuery } from '@tanstack/react-query';
 import { type Address, isAddress } from 'viem';
 
 import FunctionKey from 'constants/functionKey';
+import { useGetTokens } from 'libs/tokens';
 import { useChainId } from 'libs/wallet';
 import type { ChainId } from 'types';
 import {
@@ -15,7 +16,7 @@ import { useGetPools } from '../useGetPools';
 
 type TrimmedGetAccountTransactionHistoryInput = Omit<
   GetAccountTransactionHistoryInput,
-  'chainId' | 'getPoolsData' | 'liquidityHubs' | 'pools' | 'spokePools' | 'liquidityHubs'
+  'chainId' | 'getPoolsData' | 'liquidityHubs' | 'pools' | 'spokePools' | 'tokens'
 >;
 
 type Options = QueryObserverOptions<
@@ -39,6 +40,7 @@ export const useGetAccountTransactionHistory = (
   options?: Partial<Options>,
 ) => {
   const { chainId } = useChainId();
+  const tokens = useGetTokens({ chainId });
   const accountAddress = isAddress(params.accountAddress) ? params.accountAddress : undefined;
   const { data: getPoolsData, isLoading: arePoolsLoading } = useGetPools({
     accountAddress,
@@ -67,6 +69,7 @@ export const useGetAccountTransactionHistory = (
     pools,
     spokePools,
     liquidityHubs,
+    tokens,
     chainId,
   };
 

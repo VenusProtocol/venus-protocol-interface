@@ -1518,3 +1518,44 @@ export const useWithdrawFromInstitutionalVault = vi.fn((options?: MutationObserv
     ...options,
   }),
 );
+
+export const useGetSmartDcaPairs = vi.fn(() => ({
+  isLoading: false,
+  data: undefined,
+}));
+
+export const useGetSmartDcaPlans = vi.fn(() => ({
+  isLoading: false,
+  data: undefined,
+}));
+
+export const useGetSmartDcaPlan = vi.fn(() => ({
+  isLoading: false,
+  data: undefined,
+}));
+
+export const useCreateSmartDcaPlan = vi.fn(() => ({
+  mutate: vi.fn(),
+  mutateAsync: vi.fn(),
+  isPending: false,
+}));
+export const useTopUpSmartDcaPlan = vi.fn(() => ({
+  mutate: vi.fn(),
+  mutateAsync: vi.fn(),
+  isPending: false,
+}));
+export const useWithdrawSmartDcaPlan = vi.fn(() => ({
+  mutate: vi.fn(),
+  mutateAsync: vi.fn(),
+  isPending: false,
+}));
+export const useCancelSmartDcaPlan = vi.fn(() => ({
+  mutate: vi.fn(),
+  mutateAsync: vi.fn(),
+  isPending: false,
+}));
+export const useClaimSmartDcaPlan = vi.fn(() => ({
+  mutate: vi.fn(),
+  mutateAsync: vi.fn(),
+  isPending: false,
+}));

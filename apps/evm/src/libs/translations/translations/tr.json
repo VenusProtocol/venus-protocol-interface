@@ -111,6 +111,7 @@
     "tabs": {
       "hubs": "Likidite Merkezi",
       "settings": "Ayarlar",
+      "smartDca": "Smart DCA",
       "transactions": "İşlemler",
       "vaults": "Kasalar"
     },
@@ -125,15 +126,26 @@
       },
       "selects": {
         "source": {
-          "all": "Tüm kaynaklar"
+          "all": "Tüm kaynaklar",
+          "smartDcaPair": "{{stableSymbol}} → {{assetSymbol}} - DCA"
         },
         "txType": {
           "all": "Tüm işlemler"
         }
       },
+      "smartDca": {
+        "buys": "{{completed}} / {{total}} alım",
+        "cancelledAt": "{{completed}} / {{total}} alımda iptal edildi",
+        "monthlyBuys_one": "{{count}} aylık alım",
+        "monthlyBuys_other": "{{count}} aylık alım",
+        "planTitle": "{{assetSymbol}} planı · {{amount}}",
+        "toCore": "Core havuzuna",
+        "toWallet": "Cüzdana"
+      },
       "today": "Bugün",
       "txSource": {
         "liquidityHub": "Likidite Merkezi",
+        "smartDca": "Smart DCA",
         "trade": "Trade",
         "venusCore": "Venus Core",
         "venusSpoke": "Venus Spoke"
@@ -162,7 +174,12 @@
         "principalWithdrawn": "Çek",
         "realizedPnl": "Gerçekleşen K/Z",
         "redeem": "Çek",
-        "repay": "Geri öde"
+        "repay": "Geri öde",
+        "smartDcaCancel": "Planı iptal et",
+        "smartDcaClaim": "Talep et",
+        "smartDcaCreate": "Plan oluştur",
+        "smartDcaTopUp": "Bakiye ekle",
+        "smartDcaWithdraw": "Çek"
       },
       "yesterday": "Dün"
     },
@@ -493,6 +510,7 @@
   "contractErrors": {
     "actionPaused": "Bu işlem şu anda bu pazarda duraklatıldı.",
     "borrowCapExceeded": "Bu pazar için borçlanma üst sınırına ulaşıldı.",
+    "depositTooSmall": "Tutar, bu plan için minimum tutarın altında.",
     "hubCapacityExceeded": "Bu Likidite Merkezi dolu. Çekimler yapılana veya arz üst sınırı artırılana kadar daha fazla arz sağlayamazsınız.",
     "insufficientCollateral": "Bu işlem için yeterli teminat yok.",
     "insufficientLiquidity": "Bu işlem için yeterli likidite mevcut değil.",
@@ -503,6 +521,10 @@
       "hideRawError": "Ham hatayı gizle",
       "showRawError": "Ham hatayı göster"
     },
+    "pairUnavailable": "Bu Smart DCA çifti şu anda yatırım kabul etmiyor.",
+    "planInRunningRound": "Bu ayın alımı başladı. Bakiye ekleme ve iptal işlemleri uzlaşmadan sonra yeniden açılır.",
+    "planMatured": "Bu plan tüm alımlarını tamamladı. Bunun yerine talep edin.",
+    "planNotActive": "Bu plan artık aktif değil. Son durumu görmek için sayfayı yenileyin.",
     "slippageExceeded": "Fiyat, kayma toleransınızın ötesinde değişti. Lütfen tekrar deneyin.",
     "supplyCapExceeded": "Bu pazar için arz üst sınırına ulaşıldı.",
     "supplyNotAllowed": "Bu pazar yalnızca onaylı sağlayıcılardan yatırma kabul eder.",
@@ -888,6 +910,9 @@
           "light": "Açık",
           "system": "Sistem"
         }
+      },
+      "smartDca": {
+        "label": "Smart DCA"
       },
       "vaults": {
         "label": "Kasalar"
@@ -1989,6 +2014,236 @@
       },
       "title": "Venus-agent.md"
     }
+  },
+  "smartDca": {
+    "approximately": "≈ {{value}}",
+    "apy": "{{apy}} APY",
+    "bricks": {
+      "bought": "Alındı",
+      "buyTitle": "Alım {{index}}",
+      "estBought": "Tahmini alım",
+      "estSpend": "Tahmini harcama",
+      "next": "Sıradaki",
+      "price": "Fiyat",
+      "scheduled": "Planlandı",
+      "spent": "Harcanan"
+    },
+    "chart": {
+      "bought": "Alındı",
+      "month": "Ay {{index}} / {{total}}",
+      "waiting": "Bekleyen"
+    },
+    "columns": {
+      "actions": "Eylemler",
+      "asset": "Varlık",
+      "assetApy": "Varlık APY",
+      "avgCost": "Ort. maliyet",
+      "blended": "Birleşik",
+      "earned": "Kazanılan",
+      "holding": "Sahip olunan",
+      "nextBuy": "Sonraki alım",
+      "payWith": "Ödeme",
+      "price": "Fiyat",
+      "waiting": "Bekleyen",
+      "waitingApy": "Bekleyen APY",
+      "yourPlans": "Planlarınız"
+    },
+    "cta": {
+      "approve": "{{tokenSymbol}} onayla",
+      "approving": "{{tokenSymbol}} onaylanıyor…",
+      "deposit": "{{amount}} yatır",
+      "depositing": "Yatırılıyor…",
+      "enterValidAmount": "Geçerli bir tutar girin",
+      "toppingUp": "Bakiye ekleniyor…",
+      "topUp": "{{amount}} ekle",
+      "unavailable": "Geçici olarak kullanılamıyor",
+      "viewMyPlans": "Planlarımı görüntüle"
+    },
+    "dashboard": {
+      "dailyEarnings": "Günlük kazanç",
+      "dailyEarningsTooltip": "Tüm DCA planlarınızdaki tahmini günlük kazancınız; bekleyen stabil coinler için Liquidity Hub APY'sine, satın alınan varlıklar için Core havuzu APY'sine dayanır. Gerçek kazançlar farklılık gösterebilir.",
+      "inProgress": "Devam ediyor",
+      "lastBuy": "Son alım",
+      "nextBuy": "Sonraki alım",
+      "placeholder": "Smart DCA planınız yok",
+      "totalSuppliedValue": "Toplam sağlanan değer"
+    },
+    "dialog": {
+      "price": "Fiyat"
+    },
+    "earned": {
+      "total": "Toplam"
+    },
+    "error": {
+      "belowMinimum": "Tutar, {{minAmount}} minimum tutarın altında",
+      "insufficientBalance": "Yetersiz {{tokenSymbol}} bakiyesi",
+      "monthsOutOfRange": "{{min}} ile {{max}} ay arasında seçin"
+    },
+    "form": {
+      "assumption": "Projeksiyon, son alıma kadar {{assetSymbol}} fiyatının bugünkü değerde ({{price}}) ve APY'lerin ({{stableSymbol}} {{stableApy}}, {{assetSymbol}} {{assetApy}}) aynı kalacağını varsayar. Gerçek sonuçlar farklılık gösterecektir.",
+      "balance": "Bakiye",
+      "buy": "Al",
+      "every": "Her",
+      "firstBuy": "İlk alım",
+      "max": "Maks",
+      "minimumHint": "Aylık minimum {{perBuy}}, toplamda {{total}}",
+      "months_one": "ay",
+      "months_other": "ay",
+      "oneMonthLess": "Bir ay az",
+      "oneMonthMore": "Bir ay fazla",
+      "payWith": "Ödeme",
+      "spreadOver": "Dağıtım süresi",
+      "whileWaiting": "beklerken",
+      "youBuy": "Alacağınız",
+      "youDeposit": "Yatıracağınız"
+    },
+    "history": {
+      "bought": "Alınan",
+      "date": "Tarih",
+      "empty": "Henüz alım yok · ilk alım {{date}}",
+      "fee": "Ücret",
+      "price": "Fiyat",
+      "spent": "Harcanan",
+      "title": "Geçmiş"
+    },
+    "howItWorks": {
+      "buyDescription": "Her ay {{time}} saatinde bakiyenizin bir kısmı varlığı satın alır.",
+      "buyMonthlyDescription": "Her ay bakiyenizin bir kısmı varlığı satın alır.",
+      "buyMonthlyTitle": "Her ay alım yapın",
+      "buyTitle": "Ayın {{day}} günü alım yapın",
+      "depositDescription": "Tek bir yatırım tüm alımları finanse eder. Alımlar arasında bakiye ekleyin veya iptal edin.",
+      "depositTitle": "Bir kez yatırın",
+      "earnDescription": "Stabil coinler yatırılana kadar {{apy}} APY'ye varan getiri sağlar. Satın alınan varlıklar da kazanmaya devam eder.",
+      "earnTitle": "Beklerken kazanın",
+      "title": "Nasıl çalışır"
+    },
+    "manage": {
+      "active": "Aktif",
+      "allBuysDone": "Tüm alımlar tamamlandı",
+      "back": "Geri",
+      "backToPlans": "Planlarıma dön",
+      "cancelConfirm": "İptal et ve geri al",
+      "cancelled": "Plan iptal edildi · fonlar cüzdanınıza gönderildi.",
+      "cancelling": "İptal ediliyor…",
+      "cancelPlan": "Planı iptal et",
+      "claimable": "Talep edilebilir",
+      "claimedToCore": "Talep edildi · {{amount}} Core havuzuna sağlandı.",
+      "claimedToWallet": "Talep edildi · {{amount}} cüzdanınıza gönderildi.",
+      "claimToCore": "Core havuzuna talep et",
+      "claimToWallet": "Cüzdana talep et",
+      "keepPlan": "Planı koru",
+      "lockedTooltip": "{{date}} alımı çalışırken kilitli. Tahmini uzlaşma {{settlementDate}}, ~{{time}}.",
+      "matured": "Tamamlandı",
+      "notInBuy": "{{date}} alımında yok",
+      "pairDisabledTooltip": "Bu çift artık bakiye eklemeyi kabul etmiyor. Yine de çekebilir veya iptal edebilirsiniz.",
+      "pairPausedTooltip": "Bu çift duraklatıldı, şu an bakiye eklemeyi kabul etmiyor. Yine de çekebilir veya iptal edebilirsiniz.",
+      "pnl": "PnL",
+      "spent": "{{value}} harcandı",
+      "supplying": "Sağlanıyor…",
+      "title": "{{tokenSymbol}} planı · {{amount}}",
+      "toCore": "Core havuzuna",
+      "topUp": "Bakiye ekle",
+      "totalBought": "Toplam alınan",
+      "toWallet": "Cüzdana",
+      "withdraw": "Çek",
+      "withdrawable": "Çekilebilir",
+      "withdrawing": "Çekiliyor…"
+    },
+    "newPlan": {
+      "title": "Yeni {{tokenSymbol}} planı"
+    },
+    "nextBuy": {
+      "buying": "Alınıyor",
+      "completed": "Tamamlandı",
+      "lastBuy": "Son alım {{date}}",
+      "noBuysWhilePaused": "Duraklatıldığında alım yapılmaz"
+    },
+    "page": {
+      "subtitle": "Bir kez fonlayın ve çalışmasına izin verin. Alımlar programınıza göre otomatik yapılırken kalan bakiye bu sürede faiz kazanır ve varlıklarınıza eklenir.",
+      "title": "Kriptonuzu Ay Ay Büyütün"
+    },
+    "pairs": {
+      "activePlans_one": "{{count}} aktif",
+      "activePlans_other": "{{count}} aktif",
+      "empty": "Henüz kullanılabilir varlık yok",
+      "payWithPaused": "{{tokenSymbol}} · Duraklatıldı",
+      "startPlan": "Planı başlat",
+      "subtitle": "Belirli aralıklarla almak için bir varlık seçin. Stabil coinleriniz beklerken kazanır.",
+      "title": "Yeni plan başlat"
+    },
+    "period": {
+      "allActionsPaused": "Tüm eylemler duraklatıldı",
+      "buyInProgress": "{{date}} alımı sürüyor",
+      "lockedHint": "Bu alımdaki planlar için bakiye ekleme ve iptal duraklatıldı",
+      "nextBuy": "Sonraki alım",
+      "paused": "Duraklatıldı"
+    },
+    "plan": {
+      "addPlan": "Plan ekle",
+      "buys_one": "{{count}} alım",
+      "buys_other": "{{count}} alım",
+      "claim": "Talep et",
+      "hidePlans": "{{tokenSymbol}} planlarını gizle",
+      "manage": "Yönet",
+      "noBuysYet": "Henüz alım yok",
+      "notInThisBuy": "Bu alımda yok",
+      "rule": "Her ayın {{day}} · {{time}}",
+      "showPlans": "{{tokenSymbol}} planlarını göster"
+    },
+    "plans": {
+      "title": "Planlarınız"
+    },
+    "preview": {
+      "connectToStart": "Başlamak için bağlanın",
+      "intro": "Kendi rakamlarınızı deneyin. Başlatana kadar hiçbir şey yatırılmaz.",
+      "startThisPlan": "Bu planı başlat",
+      "title": "Plan önizlemesi"
+    },
+    "projection": {
+      "bought": "Alınan",
+      "enterAmount": "Planınızı görmek için bir tutar girin.",
+      "extra": "Tahmini ekstra {{tokenSymbol}} kazancı",
+      "extraBought": "Tahmini ekstra {{tokenSymbol}} alımı",
+      "fixField": "Planınızı görmek için vurgulanan alanı düzeltin.",
+      "monthlyBuys": "aylık alım",
+      "projectedEarnings": "Tahmini kazanç",
+      "totalBought": "Tahmini toplam alım",
+      "waiting": "Bekleyen"
+    },
+    "summary": {
+      "deposited": "Toplam yatırılan",
+      "earned": "{{value}} kazanıldı",
+      "earnedTab": "Kazanılan",
+      "earnedTooltip": "Bekleyen stabil coinler ve satın alınan varlıklar üzerinden kazanılan faiz; çekilenler dahil. Fiyat değişimlerini içermez.",
+      "holdings": "Varlık değeri",
+      "pnlChange": "{{value}} · faiz + fiyat değişimi",
+      "pnlTab": "PnL",
+      "pnlTooltip": "Varlıklar + bekleyen + çekilen − toplam yatırılan. Fiyat değişimlerini içerir.",
+      "total": "Toplam",
+      "waiting": "Yatırım bekleyen"
+    },
+    "switchChain": {
+      "description": "Smart DCA'yı kullanmak için cüzdanınızı {{chainName}} ağına geçirin."
+    },
+    "terms": {
+      "betweenBuys": "Alımlar arasında",
+      "executionFee": "İşlem ücreti",
+      "maxSlippage": "Maks. kayma",
+      "topUpAndCancel": "Bakiye ekleme ve iptal"
+    },
+    "topUp": {
+      "label": "Bakiye ekle",
+      "minimumHint": "Kalan alım başına minimum {{perBuy}}, toplamda {{total}}",
+      "nextBuy": "Sonraki alım · {{date}}",
+      "remaining": "Kalan"
+    },
+    "txError": {
+      "depositsUnavailable": "{{tokenSymbol}} yatırımları geçici olarak kullanılamıyor.",
+      "failed": "İşlem başarısız",
+      "paused": "Smart DCA duraklatıldı",
+      "withdrawalsUnavailable": "{{tokenSymbol}} piyasasından çekimler geçici olarak kullanılamıyor. Daha sonra tekrar deneyin."
+    },
+    "upTo": "{{apy}}'ye kadar"
   },
   "spendingLimit": {
     "label": "Harcama limiti",

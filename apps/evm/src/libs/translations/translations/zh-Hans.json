@@ -111,6 +111,7 @@
     "tabs": {
       "hubs": "流动性中心",
       "settings": "设置",
+      "smartDca": "Smart DCA",
       "transactions": "交易",
       "vaults": "金库"
     },
@@ -125,15 +126,25 @@
       },
       "selects": {
         "source": {
-          "all": "所有来源"
+          "all": "所有来源",
+          "smartDcaPair": "{{stableSymbol}} → {{assetSymbol}} - DCA"
         },
         "txType": {
           "all": "所有交易"
         }
       },
+      "smartDca": {
+        "buys": "已买入 {{completed}} / {{total}} 次",
+        "cancelledAt": "已取消，已买入 {{completed}} / {{total}} 次",
+        "monthlyBuys_other": "按月买入，共 {{count}} 次",
+        "planTitle": "{{assetSymbol}} 计划 · {{amount}}",
+        "toCore": "转入 Core 池",
+        "toWallet": "转入钱包"
+      },
       "today": "今天",
       "txSource": {
         "liquidityHub": "流动性中心",
+        "smartDca": "Smart DCA",
         "trade": "Trade",
         "venusCore": "Venus Core",
         "venusSpoke": "Venus Spoke"
@@ -162,7 +173,12 @@
         "principalWithdrawn": "取款",
         "realizedPnl": "已实现盈亏",
         "redeem": "取款",
-        "repay": "还款"
+        "repay": "还款",
+        "smartDcaCancel": "取消计划",
+        "smartDcaClaim": "领取",
+        "smartDcaCreate": "创建计划",
+        "smartDcaTopUp": "追加投入",
+        "smartDcaWithdraw": "提取"
       },
       "yesterday": "昨天"
     },
@@ -493,6 +509,7 @@
   "contractErrors": {
     "actionPaused": "该市场暂时禁用此操作。",
     "borrowCapExceeded": "该市场已达到借款上限。",
+    "depositTooSmall": "金额低于此计划的最低要求。",
     "hubCapacityExceeded": "该流动性中心已满。在有用户提取或存款上限提高之前，您无法继续供应。",
     "insufficientCollateral": "抵押品不足以完成此操作。",
     "insufficientLiquidity": "可用流动性不足以完成此操作。",
@@ -503,6 +520,10 @@
       "hideRawError": "隐藏原始错误",
       "showRawError": "显示原始错误"
     },
+    "pairUnavailable": "该 Smart DCA 交易对目前暂不接受存款。",
+    "planInRunningRound": "本月买入已开始。结算后将重新开放追加投入和取消。",
+    "planMatured": "此计划已完成所有买入，请直接领取。",
+    "planNotActive": "此计划已不再有效。请刷新以查看最新状态。",
     "slippageExceeded": "价格变动超出了您的滑点容忍度，请重试。",
     "supplyCapExceeded": "该市场已达到存款上限。",
     "supplyNotAllowed": "该市场只接受白名单地址存入。",
@@ -887,6 +908,9 @@
           "light": "浅色",
           "system": "跟随系统"
         }
+      },
+      "smartDca": {
+        "label": "Smart DCA"
       },
       "vaults": {
         "label": "金库"
@@ -1987,6 +2011,233 @@
       },
       "title": "Venus-agent.md"
     }
+  },
+  "smartDca": {
+    "approximately": "≈ {{value}}",
+    "apy": "{{apy}} APY",
+    "bricks": {
+      "bought": "已买入",
+      "buyTitle": "第 {{index}} 次买入",
+      "estBought": "预计买入",
+      "estSpend": "预计花费",
+      "next": "下一次",
+      "price": "价格",
+      "scheduled": "已安排",
+      "spent": "已花费"
+    },
+    "chart": {
+      "bought": "已买入",
+      "month": "第 {{index}} / {{total}} 个月",
+      "waiting": "待投资"
+    },
+    "columns": {
+      "actions": "操作",
+      "asset": "资产",
+      "assetApy": "资产 APY",
+      "avgCost": "平均成本",
+      "blended": "综合",
+      "earned": "收益",
+      "holding": "持有",
+      "nextBuy": "下次买入",
+      "payWith": "支付币种",
+      "price": "价格",
+      "waiting": "待投资",
+      "waitingApy": "待投资 APY",
+      "yourPlans": "我的计划"
+    },
+    "cta": {
+      "approve": "授权 {{tokenSymbol}}",
+      "approving": "正在授权 {{tokenSymbol}}…",
+      "deposit": "存入 {{amount}}",
+      "depositing": "存款中…",
+      "enterValidAmount": "请输入有效金额",
+      "toppingUp": "追加投入中…",
+      "topUp": "追加投入 {{amount}}",
+      "unavailable": "暂时不可用",
+      "viewMyPlans": "查看我的计划"
+    },
+    "dashboard": {
+      "dailyEarnings": "每日收益",
+      "dailyEarningsTooltip": "所有 DCA 计划的预估每日收益，待投资稳定币按 Liquidity Hub APY 计算，已买入资产按 Core 池 APY 计算。实际收益可能有所不同。",
+      "inProgress": "进行中",
+      "lastBuy": "上次买入",
+      "nextBuy": "下次买入",
+      "placeholder": "你还没有 Smart DCA 计划",
+      "totalSuppliedValue": "总供应价值"
+    },
+    "dialog": {
+      "price": "价格"
+    },
+    "earned": {
+      "total": "总计"
+    },
+    "error": {
+      "belowMinimum": "金额低于最低限额 {{minAmount}}",
+      "insufficientBalance": "{{tokenSymbol}} 余额不足",
+      "monthsOutOfRange": "请选择 {{min}} 至 {{max}} 个月"
+    },
+    "form": {
+      "assumption": "预测假设 {{assetSymbol}} 的当前价格（{{price}}）和 APY（{{stableSymbol}} {{stableApy}}，{{assetSymbol}} {{assetApy}}）在最后一次买入前保持不变。实际结果会有所不同。",
+      "balance": "余额",
+      "buy": "买入",
+      "every": "每",
+      "firstBuy": "首次买入",
+      "max": "最大",
+      "minimumHint": "每月最低 {{perBuy}}，合计 {{total}}",
+      "months_other": "个月",
+      "oneMonthLess": "减少一个月",
+      "oneMonthMore": "增加一个月",
+      "payWith": "支付币种",
+      "spreadOver": "分摊周期",
+      "whileWaiting": "待投资期间",
+      "youBuy": "你将买入",
+      "youDeposit": "你将存入"
+    },
+    "history": {
+      "bought": "已买入",
+      "date": "日期",
+      "empty": "暂无买入记录 · 首次买入 {{date}}",
+      "fee": "费用",
+      "price": "价格",
+      "spent": "已花费",
+      "title": "历史记录"
+    },
+    "howItWorks": {
+      "buyDescription": "每月 {{time}}，使用部分余额买入资产。",
+      "buyMonthlyDescription": "每月使用部分余额买入资产。",
+      "buyMonthlyTitle": "每月买入",
+      "buyTitle": "在{{day}}买入",
+      "depositDescription": "一次存入即可覆盖所有买入。两次买入之间可追加投入或取消。",
+      "depositTitle": "一次存入",
+      "earnDescription": "稳定币在投资前最高可赚取 {{apy}} APY，已买入的资产也会继续赚取收益。",
+      "earnTitle": "等待期间也有收益",
+      "title": "运作方式"
+    },
+    "manage": {
+      "active": "进行中",
+      "allBuysDone": "全部买入已完成",
+      "back": "返回",
+      "backToPlans": "返回我的计划",
+      "cancelConfirm": "取消并取回资金",
+      "cancelled": "计划已取消 · 资金已转入你的钱包。",
+      "cancelling": "取消中…",
+      "cancelPlan": "取消计划",
+      "claimable": "可领取",
+      "claimedToCore": "已领取 · {{amount}} 已存入 Core 池。",
+      "claimedToWallet": "已领取 · {{amount}} 已转入你的钱包。",
+      "claimToCore": "领取至 Core 池",
+      "claimToWallet": "领取至钱包",
+      "keepPlan": "保留计划",
+      "lockedTooltip": "{{date}} 的买入执行期间已锁定。预计结算时间 {{settlementDate}}，约 {{time}}。",
+      "matured": "已到期",
+      "notInBuy": "未参与 {{date}} 的买入",
+      "pairDisabledTooltip": "该交易对已不再接受追加投入，你仍然可以提取或取消。",
+      "pairPausedTooltip": "该交易对已暂停，暂时不接受追加投入，你仍然可以提取或取消。",
+      "pnl": "盈亏",
+      "spent": "已花费 {{value}}",
+      "supplying": "存入中…",
+      "title": "{{tokenSymbol}} 计划 · {{amount}}",
+      "toCore": "转入 Core 池",
+      "topUp": "追加投入",
+      "totalBought": "累计买入",
+      "toWallet": "转入钱包",
+      "withdraw": "提取",
+      "withdrawable": "可提取",
+      "withdrawing": "提取中…"
+    },
+    "newPlan": {
+      "title": "新建 {{tokenSymbol}} 计划"
+    },
+    "nextBuy": {
+      "buying": "买入中",
+      "completed": "已完成",
+      "lastBuy": "上次买入 {{date}}",
+      "noBuysWhilePaused": "暂停期间不会买入"
+    },
+    "page": {
+      "subtitle": "一次投入，自动运行。按你的计划自动买入，剩余余额期间持续赚取利息，进一步增加你的持仓。",
+      "title": "按月积累你的加密资产"
+    },
+    "pairs": {
+      "activePlans_other": "{{count}} 个进行中",
+      "empty": "暂无可用资产",
+      "payWithPaused": "{{tokenSymbol}} · 已暂停",
+      "startPlan": "开始计划",
+      "subtitle": "选择要定期买入的资产，等待期间稳定币持续赚取收益。",
+      "title": "开始新计划"
+    },
+    "period": {
+      "allActionsPaused": "所有操作已暂停",
+      "buyInProgress": "{{date}} 的买入进行中",
+      "lockedHint": "参与本次买入的计划已暂停追加投入和取消",
+      "nextBuy": "下次买入",
+      "paused": "已暂停"
+    },
+    "plan": {
+      "addPlan": "添加计划",
+      "buys_other": "买入 {{count}} 次",
+      "claim": "领取",
+      "hidePlans": "隐藏 {{tokenSymbol}} 计划",
+      "manage": "管理",
+      "noBuysYet": "暂无买入记录",
+      "notInThisBuy": "未参与本次买入",
+      "rule": "每月{{day}} · {{time}}",
+      "showPlans": "显示 {{tokenSymbol}} 计划"
+    },
+    "plans": {
+      "title": "我的计划"
+    },
+    "preview": {
+      "connectToStart": "连接钱包开始",
+      "intro": "输入你自己的数值试试看。开始之前不会存入任何资金。",
+      "startThisPlan": "开始此计划",
+      "title": "计划预览"
+    },
+    "projection": {
+      "bought": "已买入",
+      "enterAmount": "输入金额以查看你的计划。",
+      "extra": "预计额外获得的 {{tokenSymbol}}",
+      "extraBought": "预计额外买入的 {{tokenSymbol}}",
+      "fixField": "修正高亮字段以查看你的计划。",
+      "monthlyBuys": "次按月买入",
+      "projectedEarnings": "预计收益",
+      "totalBought": "预计累计买入",
+      "waiting": "待投资"
+    },
+    "summary": {
+      "deposited": "累计存入",
+      "earned": "已赚取 {{value}}",
+      "earnedTab": "收益",
+      "earnedTooltip": "待投资稳定币和已买入资产（含已提取部分）赚取的利息，不含价格变动。",
+      "holdings": "持仓价值",
+      "pnlChange": "{{value}} · 利息 + 价格变动",
+      "pnlTab": "盈亏",
+      "pnlTooltip": "持仓 + 待投资 + 已提取 − 累计存入。包含价格变动。",
+      "total": "总计",
+      "waiting": "待投资金额"
+    },
+    "switchChain": {
+      "description": "请将钱包切换到 {{chainName}} 以使用 Smart DCA。"
+    },
+    "terms": {
+      "betweenBuys": "两次买入之间",
+      "executionFee": "执行费",
+      "maxSlippage": "最大滑点",
+      "topUpAndCancel": "追加投入和取消"
+    },
+    "topUp": {
+      "label": "追加投入",
+      "minimumHint": "每次剩余买入最低 {{perBuy}}，合计 {{total}}",
+      "nextBuy": "下次买入 · {{date}}",
+      "remaining": "剩余"
+    },
+    "txError": {
+      "depositsUnavailable": "{{tokenSymbol}} 存款暂时不可用。",
+      "failed": "交易失败",
+      "paused": "Smart DCA 已暂停",
+      "withdrawalsUnavailable": "{{tokenSymbol}} 市场暂时无法提取，请稍后再试。"
+    },
+    "upTo": "最高 {{apy}}"
   },
   "spendingLimit": {
     "label": "支出限额",

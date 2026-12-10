@@ -10,6 +10,8 @@ import {
   useGetAccountPerformanceHistory,
   useGetLiquidityHubs,
   useGetPool,
+  useGetSmartDcaPairs,
+  useGetSmartDcaPlans,
   useGetSpokePools,
   useGetVaults,
 } from 'clients/api';
@@ -268,6 +270,118 @@ describe('AccountOverview', () => {
     );
 
     await waitFor(() => expect(queryByText('$500')).toBeInTheDocument());
+  });
+
+  it('adds Smart DCA holdings and waiting balances to the net worth', async () => {
+    (useIsFeatureEnabled as Mock).mockImplementation(({ name }) => name === 'smartDca');
+    (useGetPool as Mock).mockImplementation(() => ({
+      isLoading: false,
+      data: {
+        pool: {
+          ...poolData[0],
+          userSupplyBalanceCents: new BigNumber(0),
+          userBorrowBalanceCents: new BigNumber(0),
+          vai: undefined,
+        },
+      },
+    }));
+    (useGetVaults as Mock).mockImplementation(() => ({ isLoading: false, data: [] }));
+    (useGetLiquidityHubs as Mock).mockImplementation(() => ({
+      isLoading: false,
+      data: { liquidityHubs: [] },
+    }));
+    (useGetSmartDcaPlans as Mock).mockImplementation(() => ({
+      isLoading: false,
+      data: {
+        plans: [],
+        summary: { holdingsCents: new BigNumber(30000), waitingCents: new BigNumber(12000) },
+      },
+    }));
+
+    const { container } = renderComponent(<AccountOverview accountAddress={fakeAccountAddress} />, {
+      accountAddress: fakeAccountAddress,
+    });
+
+    await waitFor(() =>
+      expect(container.textContent).toContain(`${en.dashboard.overview.netWorth.label}$420`),
+    );
+  });
+
+  it('holds back the account figures when the Smart DCA plans fail to load', async () => {
+    (useIsFeatureEnabled as Mock).mockImplementation(({ name }) => name === 'smartDca');
+    (useGetPool as Mock).mockImplementation(() => ({
+      isLoading: false,
+      data: {
+        pool: {
+          ...poolData[0],
+          userSupplyBalanceCents: new BigNumber(50000),
+          userBorrowBalanceCents: new BigNumber(0),
+          vai: undefined,
+        },
+      },
+    }));
+    (useGetVaults as Mock).mockImplementation(() => ({ isLoading: false, data: [] }));
+    (useGetLiquidityHubs as Mock).mockImplementation(() => ({
+      isLoading: false,
+      data: { liquidityHubs: [] },
+    }));
+    (useGetSmartDcaPlans as Mock).mockImplementation(() => ({
+      isLoading: false,
+      isLoadingError: true,
+      data: undefined,
+    }));
+
+    const { container } = renderComponent(<AccountOverview accountAddress={fakeAccountAddress} />, {
+      accountAddress: fakeAccountAddress,
+    });
+
+    await waitFor(() =>
+      expect(container.textContent).toContain(en.dashboard.overview.netWorth.label),
+    );
+
+    expect(container.textContent).not.toContain(`${en.dashboard.overview.netWorth.label}$500`);
+  });
+
+  it.each([
+    ['loading', { isLoading: true, isLoadingError: false }],
+    ['failed', { isLoading: false, isLoadingError: true }],
+  ])('holds back the account figures while the Smart DCA pairs are %s', async (_, pairsState) => {
+    (useIsFeatureEnabled as Mock).mockImplementation(({ name }) => name === 'smartDca');
+    (useGetPool as Mock).mockImplementation(() => ({
+      isLoading: false,
+      data: {
+        pool: {
+          ...poolData[0],
+          userSupplyBalanceCents: new BigNumber(50000),
+          userBorrowBalanceCents: new BigNumber(0),
+          vai: undefined,
+        },
+      },
+    }));
+    (useGetVaults as Mock).mockImplementation(() => ({ isLoading: false, data: [] }));
+    (useGetLiquidityHubs as Mock).mockImplementation(() => ({
+      isLoading: false,
+      data: { liquidityHubs: [] },
+    }));
+    (useGetSmartDcaPairs as Mock).mockImplementation(() => ({ ...pairsState, data: undefined }));
+    (useGetSmartDcaPlans as Mock).mockImplementation(() => ({
+      isLoading: false,
+      isLoadingError: false,
+      data: undefined,
+    }));
+
+    const { container } = renderComponent(<AccountOverview accountAddress={fakeAccountAddress} />, {
+      accountAddress: fakeAccountAddress,
+    });
+
+    await waitFor(() =>
+      expect(container.textContent).toContain(en.dashboard.overview.netWorth.label),
+    );
+
+    expect(container.textContent).not.toContain(`${en.dashboard.overview.netWorth.label}$500`);
+    expect(container.textContent).toContain(
+      `${en.dashboard.overview.netWorth.label}${PLACEHOLDER_KEY}`,
+    );
   });
 
   it('counts Liquidity Hub deposits and Spoke positions together in the net worth', async () => {

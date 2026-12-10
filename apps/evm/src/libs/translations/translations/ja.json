@@ -111,6 +111,7 @@
     "tabs": {
       "hubs": "流動性ハブ",
       "settings": "設定",
+      "smartDca": "Smart DCA",
       "transactions": "取引",
       "vaults": "ボールト"
     },
@@ -125,15 +126,25 @@
       },
       "selects": {
         "source": {
-          "all": "すべてのソース"
+          "all": "すべてのソース",
+          "smartDcaPair": "{{stableSymbol}} → {{assetSymbol}} - DCA"
         },
         "txType": {
           "all": "すべての取引"
         }
       },
+      "smartDca": {
+        "buys": "{{completed}} / {{total}} 回購入",
+        "cancelledAt": "{{completed}} / {{total}} 回購入でキャンセル",
+        "monthlyBuys_other": "月次購入 {{count}} 回",
+        "planTitle": "{{assetSymbol}}プラン · {{amount}}",
+        "toCore": "Coreプールへ",
+        "toWallet": "ウォレットへ"
+      },
       "today": "今日",
       "txSource": {
         "liquidityHub": "流動性ハブ",
+        "smartDca": "Smart DCA",
         "trade": "Trade",
         "venusCore": "Venus Core",
         "venusSpoke": "Venus Spoke"
@@ -162,7 +173,12 @@
         "principalWithdrawn": "引き出し",
         "realizedPnl": "実現損益",
         "redeem": "引き出し",
-        "repay": "返済"
+        "repay": "返済",
+        "smartDcaCancel": "プランをキャンセル",
+        "smartDcaClaim": "請求",
+        "smartDcaCreate": "プランを作成",
+        "smartDcaTopUp": "追加入金",
+        "smartDcaWithdraw": "引き出し"
       },
       "yesterday": "昨日"
     },
@@ -493,6 +509,7 @@
   "contractErrors": {
     "actionPaused": "このマーケットでは現在この操作が一時停止されています。",
     "borrowCapExceeded": "このマーケットの借入上限に達しました。",
+    "depositTooSmall": "入金額がこのプランの最低額を下回っています。",
     "hubCapacityExceeded": "この流動性ハブは上限に達しています。引き出しが行われるか供給上限が引き上げられるまで、これ以上供給できません。",
     "insufficientCollateral": "この操作に必要な担保が不足しています。",
     "insufficientLiquidity": "この操作に必要な流動性が不足しています。",
@@ -503,6 +520,10 @@
       "hideRawError": "元のエラーを非表示",
       "showRawError": "元のエラーを表示"
     },
+    "pairUnavailable": "この Smart DCA ペアは現在入金を受け付けていません。",
+    "planInRunningRound": "今月の購入が開始されました。追加入金とキャンセルは決済後に再開されます。",
+    "planMatured": "このプランはすべての購入を完了しました。代わりに請求してください。",
+    "planNotActive": "このプランは有効ではなくなりました。更新して最新の状態を確認してください。",
     "slippageExceeded": "価格がスリッページ許容度を超えて変動しました。もう一度お試しください。",
     "supplyCapExceeded": "このマーケットの供給上限に達しました。",
     "supplyNotAllowed": "このマーケットは許可された供給者からの預け入れのみ受け付けます。",
@@ -887,6 +908,9 @@
           "light": "ライト",
           "system": "システム"
         }
+      },
+      "smartDca": {
+        "label": "Smart DCA"
       },
       "vaults": {
         "label": "ボールト"
@@ -1987,6 +2011,233 @@
       },
       "title": "Venus-agent.md"
     }
+  },
+  "smartDca": {
+    "approximately": "≈ {{value}}",
+    "apy": "{{apy}} APY",
+    "bricks": {
+      "bought": "購入済み",
+      "buyTitle": "{{index}}回目の購入",
+      "estBought": "推定購入",
+      "estSpend": "推定支出",
+      "next": "次回",
+      "price": "価格",
+      "scheduled": "予定",
+      "spent": "支出額"
+    },
+    "chart": {
+      "bought": "購入済み",
+      "month": "{{total}}か月中{{index}}か月目",
+      "waiting": "待機中"
+    },
+    "columns": {
+      "actions": "アクション",
+      "asset": "資産",
+      "assetApy": "資産APY",
+      "avgCost": "平均取得単価",
+      "blended": "合算",
+      "earned": "収益",
+      "holding": "保有",
+      "nextBuy": "次回購入",
+      "payWith": "支払い通貨",
+      "price": "価格",
+      "waiting": "待機中",
+      "waitingApy": "待機中APY",
+      "yourPlans": "あなたのプラン"
+    },
+    "cta": {
+      "approve": "{{tokenSymbol}}を承認",
+      "approving": "{{tokenSymbol}}を承認中…",
+      "deposit": "{{amount}}を入金",
+      "depositing": "入金中…",
+      "enterValidAmount": "有効な金額を入力してください",
+      "toppingUp": "追加入金中…",
+      "topUp": "{{amount}}を追加入金",
+      "unavailable": "一時的に利用できません",
+      "viewMyPlans": "マイプランを見る"
+    },
+    "dashboard": {
+      "dailyEarnings": "1日あたりの収益",
+      "dailyEarningsTooltip": "すべてのDCAプランにわたる1日あたりの推定収益です。待機中のステーブルコインはLiquidity HubのAPY、購入済み資産はCoreプールのAPYに基づきます。実際の収益は異なる場合があります。",
+      "inProgress": "進行中",
+      "lastBuy": "前回の購入",
+      "nextBuy": "次回購入",
+      "placeholder": "Smart DCAプランはありません",
+      "totalSuppliedValue": "供給総額"
+    },
+    "dialog": {
+      "price": "価格"
+    },
+    "earned": {
+      "total": "合計"
+    },
+    "error": {
+      "belowMinimum": "金額が最低額{{minAmount}}を下回っています",
+      "insufficientBalance": "{{tokenSymbol}}の残高が不足しています",
+      "monthsOutOfRange": "{{min}}〜{{max}}か月の範囲で選択してください"
+    },
+    "form": {
+      "assumption": "試算は、{{assetSymbol}}の現在価格（{{price}}）とAPY（{{stableSymbol}} {{stableApy}}、{{assetSymbol}} {{assetApy}}）が最後の購入まで変わらないと仮定しています。実際の結果は異なります。",
+      "balance": "残高",
+      "buy": "購入",
+      "every": "毎月",
+      "firstBuy": "初回購入",
+      "max": "最大",
+      "minimumHint": "最低額は月{{perBuy}}、合計{{total}}",
+      "months_other": "か月",
+      "oneMonthLess": "1か月減らす",
+      "oneMonthMore": "1か月増やす",
+      "payWith": "支払い通貨",
+      "spreadOver": "分割期間",
+      "whileWaiting": "待機中",
+      "youBuy": "購入する資産",
+      "youDeposit": "入金額"
+    },
+    "history": {
+      "bought": "購入済み",
+      "date": "日付",
+      "empty": "購入履歴はまだありません · 初回購入 {{date}}",
+      "fee": "手数料",
+      "price": "価格",
+      "spent": "支出額",
+      "title": "履歴"
+    },
+    "howItWorks": {
+      "buyDescription": "毎月{{time}}に、残高の一部で資産を購入します。",
+      "buyMonthlyDescription": "毎月、残高の一部で資産を購入します。",
+      "buyMonthlyTitle": "毎月購入",
+      "buyTitle": "{{day}}に購入",
+      "depositDescription": "1回の入金ですべての購入を賄えます。購入の合間に追加入金やキャンセルができます。",
+      "depositTitle": "1回だけ入金",
+      "earnDescription": "ステーブルコインは投資されるまで最大{{apy}} APYで運用されます。購入した資産も引き続き運用されます。",
+      "earnTitle": "待機中も運用",
+      "title": "仕組み"
+    },
+    "manage": {
+      "active": "有効",
+      "allBuysDone": "すべての購入が完了",
+      "back": "戻る",
+      "backToPlans": "マイプランに戻る",
+      "cancelConfirm": "キャンセルして返金を受ける",
+      "cancelled": "プランをキャンセルしました · 資金はウォレットに送金されました。",
+      "cancelling": "キャンセル中…",
+      "cancelPlan": "プランをキャンセル",
+      "claimable": "請求可能",
+      "claimedToCore": "請求済み · {{amount}}をCoreプールに供給しました。",
+      "claimedToWallet": "請求済み · {{amount}}をウォレットに送金しました。",
+      "claimToCore": "Coreプールへ請求",
+      "claimToWallet": "ウォレットへ請求",
+      "keepPlan": "プランを継続",
+      "lockedTooltip": "{{date}}の購入の実行中はロックされます。決済予定日: {{settlementDate}}、約{{time}}。",
+      "matured": "満期",
+      "notInBuy": "{{date}}の購入に含まれません",
+      "pairDisabledTooltip": "このペアでは追加入金を受け付けていません。引き出しやキャンセルは引き続き可能です。",
+      "pairPausedTooltip": "このペアは一時停止中のため、現在は追加入金できません。引き出しやキャンセルは引き続き可能です。",
+      "pnl": "損益",
+      "spent": "{{value}}支出",
+      "supplying": "供給中…",
+      "title": "{{tokenSymbol}}プラン · {{amount}}",
+      "toCore": "Coreプールへ",
+      "topUp": "追加入金",
+      "totalBought": "合計購入額",
+      "toWallet": "ウォレットへ",
+      "withdraw": "引き出し",
+      "withdrawable": "引き出し可能",
+      "withdrawing": "引き出し中…"
+    },
+    "newPlan": {
+      "title": "新しい{{tokenSymbol}}プラン"
+    },
+    "nextBuy": {
+      "buying": "購入中",
+      "completed": "完了",
+      "lastBuy": "前回の購入 {{date}}",
+      "noBuysWhilePaused": "一時停止中は購入されません"
+    },
+    "page": {
+      "subtitle": "一度入金したら、あとはおまかせ。購入はスケジュールどおり自動で実行され、待機中の残高には利息が付き、保有資産が増えていきます。",
+      "title": "毎月コツコツ、暗号資産を育てよう"
+    },
+    "pairs": {
+      "activePlans_other": "{{count}}件が有効",
+      "empty": "利用できる資産はまだありません",
+      "payWithPaused": "{{tokenSymbol}} · 一時停止中",
+      "startPlan": "プランを開始",
+      "subtitle": "購入する資産を選んでスケジュールを設定しましょう。待機中のステーブルコインは運用されます。",
+      "title": "新しいプランを開始"
+    },
+    "period": {
+      "allActionsPaused": "すべての操作が停止中",
+      "buyInProgress": "{{date}}の購入が進行中",
+      "lockedHint": "この購入に含まれるプランの追加入金とキャンセルは停止中です",
+      "nextBuy": "次回購入",
+      "paused": "一時停止中"
+    },
+    "plan": {
+      "addPlan": "プランを追加",
+      "buys_other": "{{count}}回購入",
+      "claim": "請求",
+      "hidePlans": "{{tokenSymbol}}のプランを非表示",
+      "manage": "管理",
+      "noBuysYet": "購入履歴はまだありません",
+      "notInThisBuy": "この購入に含まれません",
+      "rule": "毎月{{day}} · {{time}}",
+      "showPlans": "{{tokenSymbol}}のプランを表示"
+    },
+    "plans": {
+      "title": "あなたのプラン"
+    },
+    "preview": {
+      "connectToStart": "接続して開始",
+      "intro": "好きな数値で試せます。開始するまで入金されることはありません。",
+      "startThisPlan": "このプランを開始",
+      "title": "プランのプレビュー"
+    },
+    "projection": {
+      "bought": "購入済み",
+      "enterAmount": "金額を入力するとプランが表示されます。",
+      "extra": "推定追加受取{{tokenSymbol}}",
+      "extraBought": "推定追加購入{{tokenSymbol}}",
+      "fixField": "ハイライトされた項目を修正するとプランが表示されます。",
+      "monthlyBuys": "回の月次購入",
+      "projectedEarnings": "予想収益",
+      "totalBought": "推定購入総額",
+      "waiting": "待機中"
+    },
+    "summary": {
+      "deposited": "入金総額",
+      "earned": "収益 {{value}}",
+      "earnedTab": "収益",
+      "earnedTooltip": "待機中のステーブルコインと購入済み資産（引き出し済みを含む）で得た利息です。価格変動は含まれません。",
+      "holdings": "保有資産額",
+      "pnlChange": "{{value}} · 利息 + 価格変動",
+      "pnlTab": "損益",
+      "pnlTooltip": "保有資産 + 待機中 + 引き出し済み − 入金総額。価格変動を含みます。",
+      "total": "合計",
+      "waiting": "投資待ち"
+    },
+    "switchChain": {
+      "description": "Smart DCA を使うには、ウォレットを {{chainName}} に切り替えてください。"
+    },
+    "terms": {
+      "betweenBuys": "購入の合間",
+      "executionFee": "実行手数料",
+      "maxSlippage": "最大スリッページ",
+      "topUpAndCancel": "追加入金とキャンセル"
+    },
+    "topUp": {
+      "label": "追加入金",
+      "minimumHint": "残り購入1回あたり最低{{perBuy}}、合計{{total}}",
+      "nextBuy": "次回購入 · {{date}}",
+      "remaining": "残り"
+    },
+    "txError": {
+      "depositsUnavailable": "{{tokenSymbol}}の預け入れは一時的に利用できません。",
+      "failed": "取引に失敗しました",
+      "paused": "Smart DCAは一時停止中です",
+      "withdrawalsUnavailable": "{{tokenSymbol}}マーケットからの引き出しは一時的に利用できません。しばらくしてから再度お試しください。"
+    },
+    "upTo": "最大{{apy}}"
   },
   "spendingLimit": {
     "label": "支出上限",

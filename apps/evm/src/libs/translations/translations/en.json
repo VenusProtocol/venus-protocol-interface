@@ -111,6 +111,7 @@
     "tabs": {
       "hubs": "Liquidity Hub",
       "settings": "Settings",
+      "smartDca": "Smart DCA",
       "transactions": "Transactions",
       "vaults": "Vaults"
     },
@@ -125,15 +126,26 @@
       },
       "selects": {
         "source": {
-          "all": "All sources"
+          "all": "All sources",
+          "smartDcaPair": "{{stableSymbol}} → {{assetSymbol}} - DCA"
         },
         "txType": {
           "all": "All transactions"
         }
       },
+      "smartDca": {
+        "buys": "{{completed}} / {{total}} buys",
+        "cancelledAt": "Cancelled at {{completed}} / {{total}} buys",
+        "monthlyBuys_one": "{{count}} monthly buy",
+        "monthlyBuys_other": "{{count}} monthly buys",
+        "planTitle": "{{assetSymbol}} plan · {{amount}}",
+        "toCore": "To Core pool",
+        "toWallet": "To wallet"
+      },
       "today": "Today",
       "txSource": {
         "liquidityHub": "Liquidity Hub",
+        "smartDca": "Smart DCA",
         "trade": "Trade",
         "venusCore": "Venus Core",
         "venusSpoke": "Venus Spoke"
@@ -162,7 +174,12 @@
         "principalWithdrawn": "Withdraw",
         "realizedPnl": "Realized PnL",
         "redeem": "Withdraw",
-        "repay": "Repay"
+        "repay": "Repay",
+        "smartDcaCancel": "Cancel plan",
+        "smartDcaClaim": "Claim",
+        "smartDcaCreate": "Create plan",
+        "smartDcaTopUp": "Top up",
+        "smartDcaWithdraw": "Withdraw"
       },
       "yesterday": "Yesterday"
     },
@@ -493,6 +510,7 @@
   "contractErrors": {
     "actionPaused": "This action is currently paused on this market.",
     "borrowCapExceeded": "Borrow cap reached for this market.",
+    "depositTooSmall": "The amount is below the minimum for this plan.",
     "hubCapacityExceeded": "This Liquidity Hub is full. You can't supply more until withdrawals are made or its supply cap is increased.",
     "insufficientCollateral": "Not enough collateral for this operation.",
     "insufficientLiquidity": "Not enough liquidity available for this operation.",
@@ -503,6 +521,10 @@
       "hideRawError": "Hide raw error",
       "showRawError": "Show raw error"
     },
+    "pairUnavailable": "This Smart DCA pair is not taking deposits right now.",
+    "planInRunningRound": "This month's buy has started. Top-ups and cancellations reopen after settlement.",
+    "planMatured": "This plan has finished all its buys. Claim it instead.",
+    "planNotActive": "This plan is no longer active. Refresh to see its latest state.",
     "slippageExceeded": "Price moved beyond your slippage tolerance. Please try again.",
     "supplyCapExceeded": "Supply cap reached for this market.",
     "supplyNotAllowed": "This market only accepts deposits from approved suppliers.",
@@ -888,6 +910,9 @@
           "light": "Light",
           "system": "System"
         }
+      },
+      "smartDca": {
+        "label": "Smart DCA"
       },
       "vaults": {
         "label": "Vaults"
@@ -1989,6 +2014,236 @@
       },
       "title": "Venus-agent.md"
     }
+  },
+  "smartDca": {
+    "approximately": "≈ {{value}}",
+    "apy": "{{apy}} APY",
+    "bricks": {
+      "bought": "Bought",
+      "buyTitle": "Buy {{index}}",
+      "estBought": "Est. bought",
+      "estSpend": "Est. spend",
+      "next": "Next",
+      "price": "Price",
+      "scheduled": "Scheduled",
+      "spent": "Spent"
+    },
+    "chart": {
+      "bought": "Bought",
+      "month": "Month {{index}} of {{total}}",
+      "waiting": "Waiting"
+    },
+    "columns": {
+      "actions": "Actions",
+      "asset": "Asset",
+      "assetApy": "Asset APY",
+      "avgCost": "Avg. cost",
+      "blended": "Blended",
+      "earned": "Earned",
+      "holding": "Holding",
+      "nextBuy": "Next buy",
+      "payWith": "Pay with",
+      "price": "Price",
+      "waiting": "Waiting",
+      "waitingApy": "Waiting APY",
+      "yourPlans": "Your plans"
+    },
+    "cta": {
+      "approve": "Approve {{tokenSymbol}}",
+      "approving": "Approving {{tokenSymbol}}…",
+      "deposit": "Deposit {{amount}}",
+      "depositing": "Depositing…",
+      "enterValidAmount": "Enter valid amount",
+      "toppingUp": "Topping up…",
+      "topUp": "Top up {{amount}}",
+      "unavailable": "Temporarily unavailable",
+      "viewMyPlans": "View my plans"
+    },
+    "dashboard": {
+      "dailyEarnings": "Daily earnings",
+      "dailyEarningsTooltip": "Your estimated daily earnings across all DCA plans, based on the Liquidity Hub APY for waiting stablecoins and the Core pool APY for bought assets. Actual earnings may vary.",
+      "inProgress": "In progress",
+      "lastBuy": "Last buy",
+      "nextBuy": "Next buy",
+      "placeholder": "You have no Smart DCA plans",
+      "totalSuppliedValue": "Total supplied value"
+    },
+    "dialog": {
+      "price": "Price"
+    },
+    "earned": {
+      "total": "Total"
+    },
+    "error": {
+      "belowMinimum": "Amount is below the minimum of {{minAmount}}",
+      "insufficientBalance": "Insufficient {{tokenSymbol}} balance",
+      "monthsOutOfRange": "Choose between {{min}} and {{max}} months"
+    },
+    "form": {
+      "assumption": "Projection assumes today's {{assetSymbol}} price ({{price}}) and APYs ({{stableSymbol}} {{stableApy}}, {{assetSymbol}} {{assetApy}}) stay the same until the last buy. Actual results will vary.",
+      "balance": "Balance",
+      "buy": "Buy",
+      "every": "Every",
+      "firstBuy": "First buy",
+      "max": "Max",
+      "minimumHint": "Minimum {{perBuy}} per month, {{total}} in total",
+      "months_one": "month",
+      "months_other": "months",
+      "oneMonthLess": "One month less",
+      "oneMonthMore": "One month more",
+      "payWith": "Pay with",
+      "spreadOver": "Spread over",
+      "whileWaiting": "while waiting",
+      "youBuy": "You buy",
+      "youDeposit": "You deposit"
+    },
+    "history": {
+      "bought": "Bought",
+      "date": "Date",
+      "empty": "No buys yet · first buy {{date}}",
+      "fee": "Fee",
+      "price": "Price",
+      "spent": "Spent",
+      "title": "History"
+    },
+    "howItWorks": {
+      "buyDescription": "Every month at {{time}}, part of your balance buys the asset.",
+      "buyMonthlyDescription": "Every month, part of your balance buys the asset.",
+      "buyMonthlyTitle": "Buy every month",
+      "buyTitle": "Buy on the {{day}}",
+      "depositDescription": "One deposit funds every buy. Top up or cancel between buys.",
+      "depositTitle": "Deposit once",
+      "earnDescription": "Stablecoins earn up to {{apy}} APY until invested. Bought assets keep earning.",
+      "earnTitle": "Earn while waiting",
+      "title": "How it works"
+    },
+    "manage": {
+      "active": "Active",
+      "allBuysDone": "All buys done",
+      "back": "Back",
+      "backToPlans": "Back to my plans",
+      "cancelConfirm": "Cancel and get back",
+      "cancelled": "Plan cancelled · funds sent to your wallet.",
+      "cancelling": "Cancelling…",
+      "cancelPlan": "Cancel plan",
+      "claimable": "Claimable",
+      "claimedToCore": "Claimed · {{amount}} supplied to the Core pool.",
+      "claimedToWallet": "Claimed · {{amount}} sent to your wallet.",
+      "claimToCore": "Claim to Core pool",
+      "claimToWallet": "Claim to wallet",
+      "keepPlan": "Keep plan",
+      "lockedTooltip": "Locked while the {{date}} buy runs. Est. settlement {{settlementDate}}, ~{{time}}.",
+      "matured": "Matured",
+      "notInBuy": "Not in the {{date}} buy",
+      "pairDisabledTooltip": "This pair no longer takes top-ups. You can still withdraw or cancel.",
+      "pairPausedTooltip": "This pair is paused, so it takes no top-ups for now. You can still withdraw or cancel.",
+      "pnl": "PnL",
+      "spent": "{{value}} spent",
+      "supplying": "Supplying…",
+      "title": "{{tokenSymbol}} plan · {{amount}}",
+      "toCore": "To Core pool",
+      "topUp": "Top up",
+      "totalBought": "Total bought",
+      "toWallet": "To wallet",
+      "withdraw": "Withdraw",
+      "withdrawable": "Withdrawable",
+      "withdrawing": "Withdrawing…"
+    },
+    "newPlan": {
+      "title": "New {{tokenSymbol}} plan"
+    },
+    "nextBuy": {
+      "buying": "Buying",
+      "completed": "Completed",
+      "lastBuy": "Last buy {{date}}",
+      "noBuysWhilePaused": "No buys while paused"
+    },
+    "page": {
+      "subtitle": "Fund it once and let it run. Purchases happen automatically on your schedule, while the remaining balance earns interest in the meantime, which adds to your holdings.",
+      "title": "Grow Your Crypto Month by Month"
+    },
+    "pairs": {
+      "activePlans_one": "{{count}} active",
+      "activePlans_other": "{{count}} active",
+      "empty": "No assets available yet",
+      "payWithPaused": "{{tokenSymbol}} · Paused",
+      "startPlan": "Start plan",
+      "subtitle": "Pick an asset to buy on a schedule. Your stablecoins earn while they wait.",
+      "title": "Start a new plan"
+    },
+    "period": {
+      "allActionsPaused": "All actions paused",
+      "buyInProgress": "{{date}} buy in progress",
+      "lockedHint": "Top-ups & cancellations paused for plans in this buy",
+      "nextBuy": "Next buy",
+      "paused": "Paused"
+    },
+    "plan": {
+      "addPlan": "Add plan",
+      "buys_one": "{{count}} buy",
+      "buys_other": "{{count}} buys",
+      "claim": "Claim",
+      "hidePlans": "Hide {{tokenSymbol}} plans",
+      "manage": "Manage",
+      "noBuysYet": "No buys yet",
+      "notInThisBuy": "Not in this buy",
+      "rule": "{{day}} of each month · {{time}}",
+      "showPlans": "Show {{tokenSymbol}} plans"
+    },
+    "plans": {
+      "title": "Your plans"
+    },
+    "preview": {
+      "connectToStart": "Connect to start",
+      "intro": "Try your own numbers. Nothing is deposited until you start.",
+      "startThisPlan": "Start this plan",
+      "title": "Plan preview"
+    },
+    "projection": {
+      "bought": "Bought",
+      "enterAmount": "Enter an amount to see your plan.",
+      "extra": "Est. extra {{tokenSymbol}} receive",
+      "extraBought": "Est. extra {{tokenSymbol}} bought",
+      "fixField": "Fix the highlighted field to see your plan.",
+      "monthlyBuys": "monthly buys",
+      "projectedEarnings": "Projected earnings",
+      "totalBought": "Est. total bought",
+      "waiting": "Waiting"
+    },
+    "summary": {
+      "deposited": "Total deposited",
+      "earned": "{{value}} earned",
+      "earnedTab": "Earned",
+      "earnedTooltip": "Interest earned on waiting stablecoins and bought assets, withdrawn ones included. Excludes price changes.",
+      "holdings": "Holdings value",
+      "pnlChange": "{{value}} · interest + price change",
+      "pnlTab": "PnL",
+      "pnlTooltip": "Holdings + waiting + withdrawn − total deposited. Includes price changes.",
+      "total": "Total",
+      "waiting": "Waiting to invest"
+    },
+    "switchChain": {
+      "description": "Switch your wallet to {{chainName}} to use Smart DCA."
+    },
+    "terms": {
+      "betweenBuys": "Between buys",
+      "executionFee": "Execution fee",
+      "maxSlippage": "Max slippage",
+      "topUpAndCancel": "Top up & Cancel"
+    },
+    "topUp": {
+      "label": "Top up",
+      "minimumHint": "Minimum {{perBuy}} per remaining buy, {{total}} in total",
+      "nextBuy": "Next buy · {{date}}",
+      "remaining": "Remaining"
+    },
+    "txError": {
+      "depositsUnavailable": "Deposits of {{tokenSymbol}} are temporarily unavailable.",
+      "failed": "Transaction failed",
+      "paused": "Smart DCA is paused",
+      "withdrawalsUnavailable": "Withdrawals from the {{tokenSymbol}} market are temporarily unavailable. Try again later."
+    },
+    "upTo": "Up to {{apy}}"
   },
   "spendingLimit": {
     "label": "Spending limit",

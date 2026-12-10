@@ -111,6 +111,7 @@
     "tabs": {
       "hubs": "ศูนย์สภาพคล่อง",
       "settings": "การตั้งค่า",
+      "smartDca": "Smart DCA",
       "transactions": "ธุรกรรม",
       "vaults": "คลัง"
     },
@@ -125,15 +126,25 @@
       },
       "selects": {
         "source": {
-          "all": "แหล่งที่มาทั้งหมด"
+          "all": "แหล่งที่มาทั้งหมด",
+          "smartDcaPair": "{{stableSymbol}} → {{assetSymbol}} - DCA"
         },
         "txType": {
           "all": "ธุรกรรมทั้งหมด"
         }
       },
+      "smartDca": {
+        "buys": "ซื้อแล้ว {{completed}} / {{total}} ครั้ง",
+        "cancelledAt": "ยกเลิกเมื่อซื้อแล้ว {{completed}} / {{total}} ครั้ง",
+        "monthlyBuys_other": "ซื้อรายเดือน {{count}} ครั้ง",
+        "planTitle": "แผน {{assetSymbol}} · {{amount}}",
+        "toCore": "ไปยัง Core pool",
+        "toWallet": "ไปยังวอลเล็ต"
+      },
       "today": "วันนี้",
       "txSource": {
         "liquidityHub": "ศูนย์สภาพคล่อง",
+        "smartDca": "Smart DCA",
         "trade": "Trade",
         "venusCore": "Venus Core",
         "venusSpoke": "Venus Spoke"
@@ -162,7 +173,12 @@
         "principalWithdrawn": "ถอน",
         "realizedPnl": "กำไร/ขาดทุนที่รับรู้",
         "redeem": "ถอน",
-        "repay": "ชำระคืน"
+        "repay": "ชำระคืน",
+        "smartDcaCancel": "ยกเลิกแผน",
+        "smartDcaClaim": "อ้างสิทธิ์",
+        "smartDcaCreate": "สร้างแผน",
+        "smartDcaTopUp": "เติมเงิน",
+        "smartDcaWithdraw": "ถอน"
       },
       "yesterday": "เมื่อวาน"
     },
@@ -493,6 +509,7 @@
   "contractErrors": {
     "actionPaused": "ขณะนี้การดำเนินการนี้ถูกระงับในตลาดนี้",
     "borrowCapExceeded": "ถึงขีดจำกัดการกู้ยืมของตลาดนี้แล้ว",
+    "depositTooSmall": "จำนวนเงินต่ำกว่าขั้นต่ำของแผนนี้",
     "hubCapacityExceeded": "Liquidity Hub นี้เต็มแล้ว คุณไม่สามารถฝากเพิ่มได้จนกว่าจะมีการถอนหรือเพิ่มขีดจำกัดการฝาก",
     "insufficientCollateral": "หลักประกันไม่เพียงพอสำหรับการดำเนินการนี้",
     "insufficientLiquidity": "สภาพคล่องไม่เพียงพอสำหรับการดำเนินการนี้",
@@ -503,6 +520,10 @@
       "hideRawError": "ซ่อนข้อผิดพลาดดิบ",
       "showRawError": "แสดงข้อผิดพลาดดิบ"
     },
+    "pairUnavailable": "Smart DCA คู่นี้ยังไม่รับฝากในขณะนี้",
+    "planInRunningRound": "การซื้อของเดือนนี้เริ่มแล้ว การเติมเงินและการยกเลิกจะเปิดอีกครั้งหลังชำระราคา",
+    "planMatured": "แผนนี้ซื้อครบทุกครั้งแล้ว โปรดอ้างสิทธิ์แทน",
+    "planNotActive": "แผนนี้ไม่ได้ใช้งานอยู่แล้ว รีเฟรชเพื่อดูสถานะล่าสุด",
     "slippageExceeded": "ราคาเปลี่ยนแปลงเกินความคลาดเคลื่อนที่ยอมรับได้ของคุณ โปรดลองอีกครั้ง",
     "supplyCapExceeded": "ถึงขีดจำกัดการฝากของตลาดนี้แล้ว",
     "supplyNotAllowed": "ตลาดนี้รับฝากเฉพาะจากผู้ที่ได้รับอนุญาตเท่านั้น",
@@ -887,6 +908,9 @@
           "light": "สว่าง",
           "system": "ตามระบบ"
         }
+      },
+      "smartDca": {
+        "label": "Smart DCA"
       },
       "vaults": {
         "label": "คลัง"
@@ -1987,6 +2011,233 @@
       },
       "title": "Venus-agent.md"
     }
+  },
+  "smartDca": {
+    "approximately": "≈ {{value}}",
+    "apy": "APY {{apy}}",
+    "bricks": {
+      "bought": "ซื้อแล้ว",
+      "buyTitle": "ซื้อครั้งที่ {{index}}",
+      "estBought": "ประมาณการซื้อ",
+      "estSpend": "ประมาณการใช้จ่าย",
+      "next": "ครั้งถัดไป",
+      "price": "ราคา",
+      "scheduled": "กำหนดการ",
+      "spent": "ใช้ไป"
+    },
+    "chart": {
+      "bought": "ซื้อแล้ว",
+      "month": "เดือนที่ {{index}} จาก {{total}}",
+      "waiting": "รออยู่"
+    },
+    "columns": {
+      "actions": "การดำเนินการ",
+      "asset": "สินทรัพย์",
+      "assetApy": "APY ของสินทรัพย์",
+      "avgCost": "ต้นทุนเฉลี่ย",
+      "blended": "รวม",
+      "earned": "ได้รับ",
+      "holding": "ถือครอง",
+      "nextBuy": "ซื้อครั้งถัดไป",
+      "payWith": "ชำระด้วย",
+      "price": "ราคา",
+      "waiting": "รออยู่",
+      "waitingApy": "APY ระหว่างรอ",
+      "yourPlans": "แผนของคุณ"
+    },
+    "cta": {
+      "approve": "อนุมัติ {{tokenSymbol}}",
+      "approving": "กำลังอนุมัติ {{tokenSymbol}}…",
+      "deposit": "ฝาก {{amount}}",
+      "depositing": "กำลังฝาก…",
+      "enterValidAmount": "ป้อนจำนวนที่ถูกต้อง",
+      "toppingUp": "กำลังเติมเงิน…",
+      "topUp": "เติมเงิน {{amount}}",
+      "unavailable": "ไม่พร้อมใช้งานชั่วคราว",
+      "viewMyPlans": "ดูแผนของฉัน"
+    },
+    "dashboard": {
+      "dailyEarnings": "รายได้รายวัน",
+      "dailyEarningsTooltip": "รายได้รายวันโดยประมาณของคุณจากแผน DCA ทั้งหมด โดยอิงจาก APY ของ Liquidity Hub สำหรับเหรียญเสถียรที่รออยู่ และ APY ของ Core pool สำหรับสินทรัพย์ที่ซื้อแล้ว รายได้จริงอาจแตกต่างกัน",
+      "inProgress": "กำลังดำเนินการ",
+      "lastBuy": "ซื้อล่าสุด",
+      "nextBuy": "ซื้อครั้งถัดไป",
+      "placeholder": "คุณยังไม่มีแผน Smart DCA",
+      "totalSuppliedValue": "มูลค่าที่ฝากทั้งหมด"
+    },
+    "dialog": {
+      "price": "ราคา"
+    },
+    "earned": {
+      "total": "รวม"
+    },
+    "error": {
+      "belowMinimum": "จำนวนเงินต่ำกว่าขั้นต่ำ {{minAmount}}",
+      "insufficientBalance": "ยอด {{tokenSymbol}} ไม่เพียงพอ",
+      "monthsOutOfRange": "เลือกระหว่าง {{min}} ถึง {{max}} เดือน"
+    },
+    "form": {
+      "assumption": "ประมาณการนี้สมมติว่าราคา {{assetSymbol}} ในวันนี้ ({{price}}) และ APY ({{stableSymbol}} {{stableApy}}, {{assetSymbol}} {{assetApy}}) คงที่จนถึงการซื้อครั้งสุดท้าย ผลลัพธ์จริงอาจแตกต่างกัน",
+      "balance": "ยอดคงเหลือ",
+      "buy": "ซื้อ",
+      "every": "ทุก",
+      "firstBuy": "ซื้อครั้งแรก",
+      "max": "MAX",
+      "minimumHint": "ขั้นต่ำ {{perBuy}} ต่อเดือน รวม {{total}}",
+      "months_other": "เดือน",
+      "oneMonthLess": "ลดหนึ่งเดือน",
+      "oneMonthMore": "เพิ่มหนึ่งเดือน",
+      "payWith": "ชำระด้วย",
+      "spreadOver": "กระจายตลอด",
+      "whileWaiting": "ระหว่างรอ",
+      "youBuy": "คุณซื้อ",
+      "youDeposit": "คุณฝาก"
+    },
+    "history": {
+      "bought": "ซื้อแล้ว",
+      "date": "วันที่",
+      "empty": "ยังไม่มีการซื้อ · ซื้อครั้งแรก {{date}}",
+      "fee": "ค่าธรรมเนียม",
+      "price": "ราคา",
+      "spent": "ใช้ไป",
+      "title": "ประวัติ"
+    },
+    "howItWorks": {
+      "buyDescription": "ทุกเดือนเวลา {{time}} ยอดคงเหลือส่วนหนึ่งของคุณจะถูกนำไปซื้อสินทรัพย์",
+      "buyMonthlyDescription": "ทุกเดือน ยอดคงเหลือส่วนหนึ่งของคุณจะถูกนำไปซื้อสินทรัพย์",
+      "buyMonthlyTitle": "ซื้อทุกเดือน",
+      "buyTitle": "ซื้อในวันที่ {{day}}",
+      "depositDescription": "ฝากครั้งเดียวก็ครอบคลุมทุกการซื้อ เติมเงินหรือยกเลิกได้ระหว่างการซื้อ",
+      "depositTitle": "ฝากครั้งเดียว",
+      "earnDescription": "เหรียญเสถียรได้รับ APY สูงสุด {{apy}} จนกว่าจะถูกนำไปลงทุน สินทรัพย์ที่ซื้อแล้วก็ยังได้รับผลตอบแทนต่อเนื่อง",
+      "earnTitle": "รับผลตอบแทนระหว่างรอ",
+      "title": "วิธีการทำงาน"
+    },
+    "manage": {
+      "active": "กำลังใช้งาน",
+      "allBuysDone": "ซื้อครบทุกครั้งแล้ว",
+      "back": "กลับ",
+      "backToPlans": "กลับไปที่แผนของฉัน",
+      "cancelConfirm": "ยกเลิกและรับเงินคืน",
+      "cancelled": "ยกเลิกแผนแล้ว · ส่งเงินไปยังวอลเล็ตของคุณแล้ว",
+      "cancelling": "กำลังยกเลิก…",
+      "cancelPlan": "ยกเลิกแผน",
+      "claimable": "อ้างสิทธิ์ได้",
+      "claimedToCore": "อ้างสิทธิ์แล้ว · ฝาก {{amount}} เข้า Core pool แล้ว",
+      "claimedToWallet": "อ้างสิทธิ์แล้ว · ส่ง {{amount}} ไปยังวอลเล็ตของคุณแล้ว",
+      "claimToCore": "อ้างสิทธิ์ไปยัง Core pool",
+      "claimToWallet": "อ้างสิทธิ์ไปยังวอลเล็ต",
+      "keepPlan": "คงแผนไว้",
+      "lockedTooltip": "ล็อกอยู่ระหว่างการซื้อวันที่ {{date}} คาดว่าจะชำระราคา {{settlementDate}} ประมาณ {{time}}",
+      "matured": "ครบกำหนด",
+      "notInBuy": "ไม่รวมในการซื้อวันที่ {{date}}",
+      "pairDisabledTooltip": "คู่นี้ไม่รับการเติมเงินแล้ว คุณยังถอนหรือยกเลิกได้",
+      "pairPausedTooltip": "คู่นี้ถูกหยุดชั่วคราว จึงยังเติมเงินไม่ได้ในตอนนี้ คุณยังถอนหรือยกเลิกได้",
+      "pnl": "PnL",
+      "spent": "ใช้ไป {{value}}",
+      "supplying": "กำลังฝาก…",
+      "title": "แผน {{tokenSymbol}} · {{amount}}",
+      "toCore": "ไปยัง Core pool",
+      "topUp": "เติมเงิน",
+      "totalBought": "ซื้อรวม",
+      "toWallet": "ไปยังวอลเล็ต",
+      "withdraw": "ถอน",
+      "withdrawable": "ถอนได้",
+      "withdrawing": "กำลังถอน…"
+    },
+    "newPlan": {
+      "title": "แผน {{tokenSymbol}} ใหม่"
+    },
+    "nextBuy": {
+      "buying": "กำลังซื้อ",
+      "completed": "เสร็จสิ้น",
+      "lastBuy": "ซื้อล่าสุด {{date}}",
+      "noBuysWhilePaused": "ไม่มีการซื้อขณะหยุดชั่วคราว"
+    },
+    "page": {
+      "subtitle": "ตั้งค่าครั้งเดียวแล้วปล่อยให้ทำงานต่อเอง การซื้อจะเกิดขึ้นอัตโนมัติตามกำหนดของคุณ ขณะที่ยอดคงเหลือส่วนที่เหลือได้รับดอกเบี้ยในระหว่างนั้น ซึ่งช่วยเพิ่มสินทรัพย์ที่คุณถือครอง",
+      "title": "เพิ่มคริปโตของคุณทีละเดือน"
+    },
+    "pairs": {
+      "activePlans_other": "ใช้งานอยู่ {{count}} แผน",
+      "empty": "ยังไม่มีสินทรัพย์ที่ใช้ได้",
+      "payWithPaused": "{{tokenSymbol}} · หยุดชั่วคราว",
+      "startPlan": "เริ่มแผน",
+      "subtitle": "เลือกสินทรัพย์ที่จะซื้อตามกำหนด เหรียญเสถียรของคุณได้รับผลตอบแทนระหว่างรอ",
+      "title": "เริ่มแผนใหม่"
+    },
+    "period": {
+      "allActionsPaused": "หยุดการดำเนินการทั้งหมดชั่วคราว",
+      "buyInProgress": "กำลังซื้อวันที่ {{date}}",
+      "lockedHint": "หยุดการเติมเงินและการยกเลิกชั่วคราวสำหรับแผนที่อยู่ในการซื้อนี้",
+      "nextBuy": "ซื้อครั้งถัดไป",
+      "paused": "หยุดชั่วคราว"
+    },
+    "plan": {
+      "addPlan": "เพิ่มแผน",
+      "buys_other": "ซื้อ {{count}} ครั้ง",
+      "claim": "อ้างสิทธิ์",
+      "hidePlans": "ซ่อนแผน {{tokenSymbol}}",
+      "manage": "จัดการ",
+      "noBuysYet": "ยังไม่มีการซื้อ",
+      "notInThisBuy": "ไม่รวมในการซื้อนี้",
+      "rule": "วันที่ {{day}} ของทุกเดือน · {{time}}",
+      "showPlans": "แสดงแผน {{tokenSymbol}}"
+    },
+    "plans": {
+      "title": "แผนของคุณ"
+    },
+    "preview": {
+      "connectToStart": "เชื่อมต่อเพื่อเริ่มต้น",
+      "intro": "ลองใส่ตัวเลขของคุณเองได้ จะไม่มีการฝากเงินจนกว่าคุณจะเริ่มแผน",
+      "startThisPlan": "เริ่มแผนนี้",
+      "title": "ตัวอย่างแผน"
+    },
+    "projection": {
+      "bought": "ซื้อแล้ว",
+      "enterAmount": "ป้อนจำนวนเงินเพื่อดูแผนของคุณ",
+      "extra": "ประมาณการ {{tokenSymbol}} ที่ได้รับเพิ่มเติม",
+      "extraBought": "ประมาณการ {{tokenSymbol}} ที่ซื้อเพิ่มเติม",
+      "fixField": "แก้ไขช่องที่ไฮไลต์เพื่อดูแผนของคุณ",
+      "monthlyBuys": "ครั้งของการซื้อรายเดือน",
+      "projectedEarnings": "ผลตอบแทนที่คาดการณ์",
+      "totalBought": "ประมาณการซื้อรวม",
+      "waiting": "รออยู่"
+    },
+    "summary": {
+      "deposited": "ฝากทั้งหมด",
+      "earned": "ได้รับ {{value}}",
+      "earnedTab": "ได้รับ",
+      "earnedTooltip": "ดอกเบี้ยที่ได้รับจากเหรียญเสถียรที่รออยู่และสินทรัพย์ที่ซื้อแล้ว รวมส่วนที่ถอนไปแล้ว ไม่รวมการเปลี่ยนแปลงของราคา",
+      "holdings": "มูลค่าที่ถือครอง",
+      "pnlChange": "{{value}} · ดอกเบี้ย + การเปลี่ยนแปลงราคา",
+      "pnlTab": "PnL",
+      "pnlTooltip": "สินทรัพย์ที่ถือครอง + ที่รออยู่ + ที่ถอนแล้ว − ฝากทั้งหมด รวมการเปลี่ยนแปลงของราคา",
+      "total": "รวม",
+      "waiting": "รอลงทุน"
+    },
+    "switchChain": {
+      "description": "สลับวอลเล็ตของคุณไปที่ {{chainName}} เพื่อใช้ Smart DCA"
+    },
+    "terms": {
+      "betweenBuys": "ระหว่างการซื้อ",
+      "executionFee": "ค่าธรรมเนียมดำเนินการ",
+      "maxSlippage": "Slippage สูงสุด",
+      "topUpAndCancel": "เติมเงินและยกเลิก"
+    },
+    "topUp": {
+      "label": "เติมเงิน",
+      "minimumHint": "ขั้นต่ำ {{perBuy}} ต่อการซื้อที่เหลือ รวม {{total}}",
+      "nextBuy": "ซื้อครั้งถัดไป · {{date}}",
+      "remaining": "คงเหลือ"
+    },
+    "txError": {
+      "depositsUnavailable": "การฝาก {{tokenSymbol}} ไม่พร้อมใช้งานชั่วคราว",
+      "failed": "ธุรกรรมล้มเหลว",
+      "paused": "Smart DCA หยุดชั่วคราว",
+      "withdrawalsUnavailable": "การถอนจากตลาด {{tokenSymbol}} ไม่พร้อมใช้งานชั่วคราว โปรดลองอีกครั้งภายหลัง"
+    },
+    "upTo": "สูงสุด {{apy}}"
   },
   "spendingLimit": {
     "label": "ขีดจำกัดการใช้จ่าย",
