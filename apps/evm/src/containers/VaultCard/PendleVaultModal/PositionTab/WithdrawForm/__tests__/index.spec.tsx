@@ -3,6 +3,7 @@ import BigNumber from 'bignumber.js';
 import type { Mock } from 'vitest';
 
 import fakeAccountAddress from '__mocks__/models/address';
+import { poolData } from '__mocks__/models/pools';
 import { bnb, busd, xvs } from '__mocks__/models/tokens';
 import { vBnb, vXvs } from '__mocks__/models/vTokens';
 import { pendleVault } from '__mocks__/models/vaults';
@@ -10,6 +11,7 @@ import {
   type GetPendleSwapQuoteOutput,
   useGetBalanceOf,
   useGetPendleSwapQuote,
+  useGetPool,
   useGetVTokenBalance,
   useWithdraw,
   useWithdrawFromPendleVault,
@@ -46,6 +48,7 @@ const vault = {
   asset: {
     ...pendleVault.asset,
     vToken: vXvs,
+    userSupplyBalanceTokens: new BigNumber(12),
   },
   key: 'pendle-test-vault',
   liquidityCents: new BigNumber(1000000),
@@ -75,6 +78,7 @@ const maturedVault: PendleVault = {
 describe('WithdrawForm', () => {
   const mockUseGetBalanceOf = useGetBalanceOf as Mock;
   const mockUseGetPendleSwapQuote = useGetPendleSwapQuote as Mock;
+  const mockUseGetPool = useGetPool as Mock;
   const mockUseGetVTokenBalance = useGetVTokenBalance as Mock;
   const mockUseGetUserSlippageTolerance = useGetUserSlippageTolerance as Mock;
   const mockUseNow = useNow as Mock;
@@ -82,6 +86,17 @@ describe('WithdrawForm', () => {
   const mockUseWithdrawFromPendleVault = useWithdrawFromPendleVault as Mock;
 
   beforeEach(() => {
+    mockUseGetPool.mockReturnValue({
+      isLoading: false,
+      isLoadingError: false,
+      refetch: vi.fn(),
+      data: {
+        pool: {
+          ...poolData[0],
+          userBorrowBalanceCents: new BigNumber(0),
+        },
+      },
+    });
     mockUseNow.mockReturnValue(new Date('2026-04-29T00:00:00.000Z'));
     mockUseGetUserSlippageTolerance.mockReturnValue({
       userSlippageTolerancePercentage: 5,
@@ -207,6 +222,115 @@ describe('WithdrawForm', () => {
     expect(mockUseWithdrawFromPendleVault).toHaveBeenCalledWith({
       pendleMarketAddress: fakeSwapQuote.pendleMarketAddress,
     });
+  });
+
+  it('limits the withdrawable amount when the position backs a borrow', async () => {
+    const withdraw = vi.fn().mockResolvedValue(undefined);
+
+    mockUseWithdrawFromPendleVault.mockReturnValue({
+      mutateAsync: withdraw,
+    });
+    mockUseGetPool.mockReturnValue({
+      isLoading: false,
+      isLoadingError: false,
+      refetch: vi.fn(),
+      data: {
+        pool: {
+          ...poolData[0],
+          userBorrowBalanceCents: new BigNumber(1000),
+          userBorrowBalanceProtectedCents: new BigNumber(1000),
+          userBorrowLimitCents: new BigNumber('1319.66835'),
+          userBorrowLimitProtectedCents: new BigNumber('1319.66835'),
+          userLiquidationThresholdCents: new BigNumber('1319.66835'),
+        },
+      },
+    });
+
+    renderComponent(<WithdrawForm vault={vault} onClose={vi.fn()} />, {
+      accountAddress: fakeAccountAddress,
+    });
+
+    const input = screen.getByPlaceholderText('0.00') as HTMLInputElement;
+
+    expect(screen.queryByRole('button', { name: '12 XVS' })).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: '5 XVS' }));
+
+    await waitFor(() => expect(input.value).toBe('5'));
+    await waitFor(() =>
+      expect(
+        screen.getByRole('button', {
+          name: en.vault.modals.withdraw,
+        }),
+      ).toBeEnabled(),
+    );
+
+    fireEvent.click(
+      screen.getByRole('button', {
+        name: en.vault.modals.withdraw,
+      }),
+    );
+
+    await waitFor(() => expect(withdraw).toHaveBeenCalledTimes(1));
+    expect(withdraw).toHaveBeenCalledWith(
+      expect.objectContaining({
+        amountMantissa: new BigNumber('500000000'),
+      }),
+    );
+  });
+
+  it('redeems the limited amount at maturity when the position backs a borrow', async () => {
+    const withdrawAfterMaturity = vi.fn().mockResolvedValue(undefined);
+
+    mockUseWithdraw.mockReturnValue({
+      mutateAsync: withdrawAfterMaturity,
+    });
+    mockUseGetPool.mockReturnValue({
+      isLoading: false,
+      isLoadingError: false,
+      refetch: vi.fn(),
+      data: {
+        pool: {
+          ...poolData[0],
+          userBorrowBalanceCents: new BigNumber(1000),
+          userBorrowBalanceProtectedCents: new BigNumber(1000),
+          userBorrowLimitCents: new BigNumber('1319.66835'),
+          userBorrowLimitProtectedCents: new BigNumber('1319.66835'),
+          userLiquidationThresholdCents: new BigNumber('1319.66835'),
+        },
+      },
+    });
+
+    renderComponent(<WithdrawForm vault={maturedVault} onClose={vi.fn()} />, {
+      accountAddress: fakeAccountAddress,
+    });
+
+    const input = screen.getByPlaceholderText('0.00') as HTMLInputElement;
+
+    fireEvent.click(screen.getByRole('button', { name: '5 BNB' }));
+
+    await waitFor(() => expect(input.value).toBe('5'));
+    await waitFor(() =>
+      expect(
+        screen.getByRole('button', {
+          name: en.vault.modals.withdraw,
+        }),
+      ).toBeEnabled(),
+    );
+
+    fireEvent.click(
+      screen.getByRole('button', {
+        name: en.vault.modals.withdraw,
+      }),
+    );
+
+    await waitFor(() => expect(withdrawAfterMaturity).toHaveBeenCalledTimes(1));
+    expect(withdrawAfterMaturity).toHaveBeenCalledWith(
+      expect.objectContaining({
+        withdrawFullSupply: false,
+        amountMantissa: new BigNumber('5000000000000000000'),
+      }),
+    );
   });
 
   it('redeems at maturity and links to Pendle for the final redemption step', async () => {
