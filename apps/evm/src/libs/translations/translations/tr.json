@@ -2165,11 +2165,8 @@
     "pairs": {
       "activePlans_one": "{{count}} aktif",
       "activePlans_other": "{{count}} aktif",
-      "categoryLabel": "Varlık kategorisi",
-      "crypto": "Kripto",
-      "empty": "Bu kategoride henüz varlık yok",
+      "empty": "Henüz kullanılabilir varlık yok",
       "payWithPaused": "{{tokenSymbol}} · Duraklatıldı",
-      "rwa": "RWA",
       "startPlan": "Planı başlat",
       "subtitle": "Belirli aralıklarla almak için bir varlık seçin. Stabil coinleriniz beklerken kazanır.",
       "title": "Yeni plan başlat"

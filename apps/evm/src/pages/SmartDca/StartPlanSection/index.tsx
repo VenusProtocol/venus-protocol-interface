@@ -1,6 +1,4 @@
-import { useState } from 'react';
-
-import { ButtonGroup, Card, NoResults, Table, type TableColumn } from 'components';
+import { Card, NoResults, Table, type TableColumn } from 'components';
 import { useTranslation } from 'libs/translations';
 import type { SmartDcaPair } from 'types';
 import { type SmartDcaPairGroup, groupSmartDcaPairsByAsset } from 'utilities';
@@ -24,9 +22,8 @@ export const StartPlanSection: React.FC<StartPlanSectionProps> = ({
   onStartPlan,
 }) => {
   const { t } = useTranslation();
-  const [categoryIndex, setCategoryIndex] = useState(0);
   const columns = useColumns({ isPaused, getActivePlanCount, onShowPlans, onStartPlan });
-  const groups = categoryIndex === 0 ? groupSmartDcaPairsByAsset(pairs) : [];
+  const groups = groupSmartDcaPairsByAsset(pairs);
 
   const cardColumns: TableColumn<SmartDcaPairGroup>[] = columns.map(column => ({
     ...column,
@@ -39,23 +36,11 @@ export const StartPlanSection: React.FC<StartPlanSectionProps> = ({
 
   return (
     <section aria-labelledby="smart-dca-start-heading" className="flex flex-col gap-5">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div className="flex flex-col gap-1">
-          <h2 id="smart-dca-start-heading" className="text-lg font-semibold">
-            {t('smartDca.pairs.title')}
-          </h2>
-          <p className="text-sm text-secondary">{t('smartDca.pairs.subtitle')}</p>
-        </div>
-
-        <ButtonGroup
-          className="max-md:w-full"
-          fullWidth={false}
-          buttonSize="sm"
-          ariaLabel={t('smartDca.pairs.categoryLabel')}
-          buttonLabels={[t('smartDca.pairs.crypto'), t('smartDca.pairs.rwa')]}
-          activeButtonIndex={categoryIndex}
-          onButtonClick={setCategoryIndex}
-        />
+      <div className="flex flex-col gap-1">
+        <h2 id="smart-dca-start-heading" className="text-lg font-semibold">
+          {t('smartDca.pairs.title')}
+        </h2>
+        <p className="text-sm text-secondary">{t('smartDca.pairs.subtitle')}</p>
       </div>
 
       {groups.length > 0 ? (

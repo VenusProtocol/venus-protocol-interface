@@ -2160,11 +2160,8 @@
     },
     "pairs": {
       "activePlans_other": "{{count}} 个进行中",
-      "categoryLabel": "资产类别",
-      "crypto": "加密货币",
-      "empty": "此类别暂无资产",
+      "empty": "暂无可用资产",
       "payWithPaused": "{{tokenSymbol}} · 已暂停",
-      "rwa": "RWA",
       "startPlan": "开始计划",
       "subtitle": "选择要定期买入的资产，等待期间稳定币持续赚取收益。",
       "title": "开始新计划"

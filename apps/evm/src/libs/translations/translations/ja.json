@@ -2160,11 +2160,8 @@
     },
     "pairs": {
       "activePlans_other": "{{count}}件が有効",
-      "categoryLabel": "資産カテゴリ",
-      "crypto": "暗号資産",
-      "empty": "このカテゴリにはまだ資産がありません",
+      "empty": "利用できる資産はまだありません",
       "payWithPaused": "{{tokenSymbol}} · 一時停止中",
-      "rwa": "RWA",
       "startPlan": "プランを開始",
       "subtitle": "購入する資産を選んでスケジュールを設定しましょう。待機中のステーブルコインは運用されます。",
       "title": "新しいプランを開始"

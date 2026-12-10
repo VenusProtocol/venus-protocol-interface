@@ -2160,11 +2160,8 @@
     },
     "pairs": {
       "activePlans_other": "{{count}} đang hoạt động",
-      "categoryLabel": "Danh mục tài sản",
-      "crypto": "Crypto",
-      "empty": "Chưa có tài sản nào trong danh mục này",
+      "empty": "Chưa có tài sản nào",
       "payWithPaused": "{{tokenSymbol}} · Tạm dừng",
-      "rwa": "RWA",
       "startPlan": "Bắt đầu kế hoạch",
       "subtitle": "Chọn một tài sản để mua theo lịch. Stablecoin của bạn sinh lời trong khi chờ.",
       "title": "Bắt đầu kế hoạch mới"

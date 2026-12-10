@@ -2165,11 +2165,8 @@
     "pairs": {
       "activePlans_one": "{{count}} active",
       "activePlans_other": "{{count}} active",
-      "categoryLabel": "Asset category",
-      "crypto": "Crypto",
-      "empty": "No assets in this category yet",
+      "empty": "No assets available yet",
       "payWithPaused": "{{tokenSymbol}} · Paused",
-      "rwa": "RWA",
       "startPlan": "Start plan",
       "subtitle": "Pick an asset to buy on a schedule. Your stablecoins earn while they wait.",
       "title": "Start a new plan"
