@@ -3,6 +3,7 @@ import { useWatch } from 'react-hook-form';
 
 import {
   useGetPendleSwapQuote,
+  useGetPool,
   useGetVTokenBalance,
   useWithdraw,
   useWithdrawFromPendleVault,
@@ -19,6 +20,7 @@ import { useVaultForm } from 'hooks/useVaultForm';
 import { useTranslation } from 'libs/translations';
 import type { PendleVault } from 'types';
 import {
+  calculateCollateralWithdrawLimits,
   convertMantissaToTokens,
   convertTokensToMantissa,
   formatTokensToReadableValue,
@@ -58,7 +60,14 @@ export const WithdrawForm: React.FC<WithdrawFormProps> = ({ vault, onClose }) =>
     token: vault.asset.vToken.underlyingToken,
   });
 
-  const limitFromTokens = userStakedTokens;
+  const { data: getPoolData } = useGetPool({
+    poolComptrollerAddress: vault.poolComptrollerContractAddress,
+    accountAddress,
+  });
+
+  const limitFromTokens = getPoolData
+    ? calculateCollateralWithdrawLimits({ asset: vault.asset, pool: getPoolData.pool }).limitTokens
+    : new BigNumber(0);
 
   const form = useVaultForm({
     limitFromTokens,
@@ -138,7 +147,7 @@ export const WithdrawForm: React.FC<WithdrawFormProps> = ({ vault, onClose }) =>
     // Read the amount from the form directly instead of the closure variable: the closure can
     // capture a stale value (empty string) from an earlier render, which would produce NaN.
     const currentFromAmountTokens = form.getValues('fromAmountTokens') ?? '0';
-    const withdrawFull = currentFromAmountTokens === limitFromTokens.toFixed();
+    const withdrawFull = currentFromAmountTokens === userStakedTokens.toFixed();
 
     const amountMantissa = convertTokensToMantissa({
       value: new BigNumber(withdrawFull ? userStakedTokens : currentFromAmountTokens),
