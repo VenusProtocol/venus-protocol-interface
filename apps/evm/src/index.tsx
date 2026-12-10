@@ -3,6 +3,7 @@ import { Buffer } from 'buffer';
 import { createRoot } from 'react-dom/client';
 
 import 'assets/styles/index.css';
+import './initializeLibraries/zod';
 
 import App from 'App';
 import initializeLibraries from './initializeLibraries';
