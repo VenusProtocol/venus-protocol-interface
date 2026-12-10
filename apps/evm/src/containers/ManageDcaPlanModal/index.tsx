@@ -1,5 +1,6 @@
 import { Spinner } from '@venusprotocol/ui';
 import { useEffect, useRef } from 'react';
+import { useSearchParams } from 'react-router';
 
 import { useGetSmartDcaPlan } from 'clients/api';
 import { ErrorState, Modal } from 'components';
@@ -11,7 +12,7 @@ import { useAccountAddress } from 'libs/wallet';
 import type { SmartDcaConfig, SmartDcaPlan } from 'types';
 import { formatSmartDcaDate, formatSmartDcaTokens, getSmartDcaPlanActions } from 'utilities';
 
-import { HistoryTable } from './HistoryTable';
+import { HISTORY_PAGE_PARAM_KEY, HistoryTable } from './HistoryTable';
 import { ManageFooter } from './ManageFooter';
 import { PlanStats } from './PlanStats';
 import { ProgressLine } from './ProgressLine';
@@ -33,6 +34,20 @@ export const ManageDcaPlanModal: React.FC<ManageDcaPlanModalProps> = ({
   const { accountAddress } = useAccountAddress();
   const { data, error, refetch } = useGetSmartDcaPlan({ accountAddress, planId });
   const lastPlanRef = useRef<{ accountAddress?: string; plan?: SmartDcaPlan }>({});
+  const [, setSearchParams] = useSearchParams();
+  const hasClosedGonePlanRef = useRef(false);
+
+  const closeModal = () => {
+    setSearchParams(
+      currentSearchParams => {
+        const newSearchParams = new URLSearchParams(currentSearchParams);
+        newSearchParams.delete(HISTORY_PAGE_PARAM_KEY);
+        return newSearchParams;
+      },
+      { replace: true },
+    );
+    handleClose();
+  };
 
   if (data?.plan || lastPlanRef.current.accountAddress !== accountAddress) {
     lastPlanRef.current = { accountAddress, plan: data?.plan };
@@ -42,14 +57,15 @@ export const ManageDcaPlanModal: React.FC<ManageDcaPlanModalProps> = ({
   const isPlanGone = !!data && !plan;
 
   useEffect(() => {
-    if (isPlanGone) {
-      handleClose();
+    if (isPlanGone && !hasClosedGonePlanRef.current) {
+      hasClosedGonePlanRef.current = true;
+      closeModal();
     }
-  }, [isPlanGone, handleClose]);
+  }, [isPlanGone, closeModal]);
 
   if (!plan) {
     return (
-      <Modal isOpen={isOpen} handleClose={handleClose} className="max-w-180">
+      <Modal isOpen={isOpen} handleClose={closeModal} className="max-w-180">
         {error ? (
           <ErrorState button={{ label: t('errorState.buttonLabel'), onClick: () => refetch() }} />
         ) : (
@@ -66,7 +82,7 @@ export const ManageDcaPlanModal: React.FC<ManageDcaPlanModalProps> = ({
   return (
     <Modal
       isOpen={isOpen}
-      handleClose={handleClose}
+      handleClose={closeModal}
       className="max-w-180"
       noHorizontalPadding
       contentClassName="pb-0 md:pb-0"
@@ -117,7 +133,7 @@ export const ManageDcaPlanModal: React.FC<ManageDcaPlanModalProps> = ({
         <HistoryTable plan={plan} />
       </div>
 
-      <ManageFooter plan={plan} isPaused={config.isPaused} onClose={handleClose} />
+      <ManageFooter plan={plan} isPaused={config.isPaused} onClose={closeModal} />
     </Modal>
   );
 };

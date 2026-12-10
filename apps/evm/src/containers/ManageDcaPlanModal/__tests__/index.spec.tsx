@@ -1,5 +1,6 @@
 import { fireEvent, screen } from '@testing-library/react';
 import BigNumber from 'bignumber.js';
+import { useLocation } from 'react-router';
 import type { Mock } from 'vitest';
 
 import fakeAccountAddress from '__mocks__/models/address';
@@ -22,6 +23,10 @@ const config = {
 };
 
 let plan: SmartDcaPlan;
+
+const LocationSearch: React.FC = () => (
+  <span data-testid="location-search">{useLocation().search}</span>
+);
 
 describe('ManageDcaPlanModal', () => {
   beforeEach(async () => {
@@ -66,6 +71,23 @@ describe('ManageDcaPlanModal', () => {
 
     expect(pnlValue).toHaveTextContent('< $0.01');
     expect(pnlValue).toHaveClass('text-danger');
+  });
+
+  it('clears the history page when closed so the next plan opens on page 1', () => {
+    const handleClose = vi.fn();
+
+    renderComponent(
+      <>
+        <ManageDcaPlanModal isOpen planId={plan.planId} config={config} handleClose={handleClose} />
+        <LocationSearch />
+      </>,
+      { accountAddress: fakeAccountAddress, routerInitialEntries: ['/?dcaHistoryPage=2&tab=1'] },
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: 'Close' }));
+
+    expect(handleClose).toHaveBeenCalledTimes(1);
+    expect(screen.getByTestId('location-search')).toHaveTextContent(/^\?tab=1$/);
   });
 
   it('locks top up and cancel for a plan in the running buy', () => {

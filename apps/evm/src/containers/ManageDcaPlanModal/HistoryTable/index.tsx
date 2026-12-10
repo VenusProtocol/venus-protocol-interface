@@ -16,7 +16,7 @@ export interface HistoryTableProps {
 }
 
 const ITEMS_PER_PAGE = 4;
-const HISTORY_PAGE_PARAM_KEY = 'dcaHistoryPage';
+export const HISTORY_PAGE_PARAM_KEY = 'dcaHistoryPage';
 
 export const HistoryTable: React.FC<HistoryTableProps> = ({ plan }) => {
   const historyRef = useRef<HTMLDivElement>(null);
