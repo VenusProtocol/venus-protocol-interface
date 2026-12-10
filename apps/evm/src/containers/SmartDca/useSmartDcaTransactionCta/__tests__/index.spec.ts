@@ -46,4 +46,66 @@ describe('useSmartDcaTransactionCta', () => {
       spenderAddress: '0xfakeSmartDcaContractAddress',
     });
   });
+
+  it.each([
+    ['the allowance request has failed', { data: undefined, isLoading: false, isError: true }],
+    ['the allowance is still loading', { data: undefined, isLoading: true }],
+  ])('does not offer an approval while %s', async (_, allowanceQuery) => {
+    const approveToken = vi.fn();
+    const onSubmit = vi.fn();
+    (useApproveToken as Mock).mockImplementation(() => ({
+      mutate: approveToken,
+      isPending: false,
+    }));
+    (useGetAllowance as Mock).mockImplementation(() => allowanceQuery);
+
+    const { pairsData } = await getSmartDcaMockData();
+    const pair = pairsData.pairs[0];
+
+    const { result } = renderHook(
+      () =>
+        useSmartDcaTransactionCta({
+          pair,
+          amountTokens: new BigNumber(100),
+          isValid: true,
+          isPaused: false,
+          submitLabelKey: 'deposit',
+          isSubmitting: false,
+          onSubmit,
+        }),
+      { accountAddress: fakeAccountAddress },
+    );
+
+    expect(result.current.label).toBe(`Deposit 100 ${pair.stableToken.symbol}`);
+    expect(result.current.isDisabled).toBe(true);
+    expect(result.current.isLoading).toBe(true);
+
+    result.current.onClick();
+
+    expect(approveToken).not.toHaveBeenCalled();
+    expect(onSubmit).not.toHaveBeenCalled();
+  });
+
+  it('keeps checking the allowance so the button recovers once the chain is back', async () => {
+    const { pairsData } = await getSmartDcaMockData();
+
+    renderHook(
+      () =>
+        useSmartDcaTransactionCta({
+          pair: pairsData.pairs[0],
+          amountTokens: new BigNumber(100),
+          isValid: true,
+          isPaused: false,
+          submitLabelKey: 'deposit',
+          isSubmitting: false,
+          onSubmit: vi.fn(),
+        }),
+      { accountAddress: fakeAccountAddress },
+    );
+
+    expect(useGetAllowance).toHaveBeenCalledWith(
+      expect.anything(),
+      expect.objectContaining({ refetchInterval: expect.any(Number) }),
+    );
+  });
 });

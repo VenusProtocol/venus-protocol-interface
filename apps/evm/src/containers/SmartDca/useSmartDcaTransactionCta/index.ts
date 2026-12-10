@@ -8,6 +8,9 @@ import { useTranslation } from 'libs/translations';
 import { useAccountAddress } from 'libs/wallet';
 import type { SmartDcaPair } from 'types';
 import { convertMantissaToTokens, formatSmartDcaTokens } from 'utilities';
+import { generatePseudoRandomRefetchInterval } from 'utilities/generatePseudoRandomRefetchInterval';
+
+const refetchInterval = generatePseudoRandomRefetchInterval();
 
 export interface UseSmartDcaTransactionCtaInput {
   pair: SmartDcaPair;
@@ -35,13 +38,13 @@ export const useSmartDcaTransactionCta = ({
   const { mutate: approveToken, isPending: isApproving } = useApproveToken({
     waitForConfirmation: true,
   });
-  const { data: allowanceData, isLoading: isAllowanceLoading } = useGetAllowance(
+  const { data: allowanceData } = useGetAllowance(
     {
       token: pair.stableToken,
       spenderAddress: smartDcaAddress ?? NULL_ADDRESS,
       accountAddress: accountAddress ?? NULL_ADDRESS,
     },
-    { enabled: !!smartDcaAddress && !!accountAddress },
+    { enabled: !!smartDcaAddress && !!accountAddress, refetchInterval },
   );
 
   const allowanceTokens =
@@ -77,7 +80,7 @@ export const useSmartDcaTransactionCta = ({
       return t('smartDca.cta.enterValidAmount');
     }
 
-    if (!isApproved) {
+    if (allowanceTokens && !isApproved) {
       return t('smartDca.cta.approve', { tokenSymbol: pair.stableToken.symbol });
     }
 
@@ -87,7 +90,7 @@ export const useSmartDcaTransactionCta = ({
   };
 
   const handleClick = () => {
-    if (!smartDcaAddress) {
+    if (!smartDcaAddress || !allowanceTokens) {
       return;
     }
 
@@ -104,9 +107,9 @@ export const useSmartDcaTransactionCta = ({
 
   return {
     label: getLabel(),
-    isLoading: isApproving || isSubmitting,
+    isLoading: isApproving || isSubmitting || (isValid && !isPaused && !allowanceTokens),
     isDisabled:
-      isPaused || isWrongChain || !isValid || isApproving || isSubmitting || isAllowanceLoading,
+      isPaused || isWrongChain || !isValid || isApproving || isSubmitting || !allowanceTokens,
     onClick: handleClick,
   };
 };
