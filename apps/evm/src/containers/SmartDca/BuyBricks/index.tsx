@@ -57,9 +57,9 @@ export const BuyBricks: React.FC<BuyBricksProps> = ({
     return { index, buy, isDone, isRunning };
   });
 
-  if (plan.totalBuys > MAX_BRICKS) {
+  if (!isDetailed && plan.totalBuys > MAX_BRICKS) {
     return (
-      <div aria-hidden className={cn(isDetailed && 'flex h-5 items-center', className)}>
+      <div aria-hidden className={className}>
         <div className="h-1.5 w-full overflow-hidden rounded-[1px] bg-neutral">
           <div
             className="h-full bg-brand"
@@ -96,7 +96,7 @@ export const BuyBricks: React.FC<BuyBricksProps> = ({
   }
 
   return (
-    <div className={cn('flex gap-[3px]', className)}>
+    <div className={cn('flex', plan.totalBuys > MAX_BRICKS ? 'gap-px' : 'gap-[3px]', className)}>
       {bricks.map(({ index, buy, isDone, isRunning }) => {
         const estimate = estimatedBuys.find(item => item.buyIndex === index + 1);
         const getStatus = () => {

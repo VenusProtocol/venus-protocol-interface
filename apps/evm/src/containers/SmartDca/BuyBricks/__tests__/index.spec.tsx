@@ -6,6 +6,15 @@ import type { SmartDcaPlan } from 'types';
 
 import { BuyBricks } from '..';
 
+vi.mock('components/Tooltip', () => ({
+  Tooltip: ({ children, content }: { children: React.ReactNode; content: React.ReactNode }) => (
+    <div>
+      <div>{content}</div>
+      {children}
+    </div>
+  ),
+}));
+
 const makePlan = ({ totalBuys, completedBuys }: { totalBuys: number; completedBuys: number }) =>
   ({
     totalBuys,
@@ -44,12 +53,15 @@ describe('BuyBricks', () => {
     expect(fill.style.width).toBe('60%');
   });
 
-  it('renders a filled bar in the detailed view for long plans', () => {
-    const { container } = renderComponent(
+  it('keeps one brick with its own tooltip per buy in the detailed view for long plans', () => {
+    const { container, getByText } = renderComponent(
       <BuyBricks plan={makePlan({ totalBuys: 60, completedBuys: 38 })} variant="detailed" />,
     );
-    const fill = container.firstElementChild?.firstElementChild?.firstElementChild as HTMLElement;
+    const bricks = container.firstElementChild as HTMLElement;
 
-    expect(fill.style.width).toBe(`${(38 / 60) * 100}%`);
+    expect(bricks.children).toHaveLength(60);
+    expect(bricks).toHaveClass('gap-px');
+    expect(getByText('Buy 1')).toBeInTheDocument();
+    expect(getByText('Buy 60')).toBeInTheDocument();
   });
 });
