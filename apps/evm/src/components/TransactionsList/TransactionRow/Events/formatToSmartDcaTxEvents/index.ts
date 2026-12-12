@@ -64,6 +64,7 @@ export const formatToSmartDcaTxEvents = ({
       }),
     }),
     description: planDescription,
+    isTitleWrapped: true,
   });
 
   return events;
