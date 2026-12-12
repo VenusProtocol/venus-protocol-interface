@@ -2133,6 +2133,7 @@
       "claimToWallet": "Claim to wallet",
       "keepPlan": "Keep plan",
       "lockedTooltip": "Locked while the {{date}} buy runs. Est. settlement {{settlementDate}}, ~{{time}}.",
+      "lockedTooltipDelayed": "Locked while the {{date}} buy runs. It's taking longer than usual.",
       "matured": "Matured",
       "notInBuy": "Not in the {{date}} buy",
       "pairDisabledTooltip": "This pair no longer takes top-ups. You can still withdraw or cancel.",

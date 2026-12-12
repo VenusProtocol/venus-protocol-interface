@@ -2129,6 +2129,7 @@
       "claimToWallet": "Nhận về ví",
       "keepPlan": "Giữ kế hoạch",
       "lockedTooltip": "Bị khóa trong khi lần mua ngày {{date}} đang chạy. Dự kiến quyết toán {{settlementDate}}, khoảng {{time}}.",
+      "lockedTooltipDelayed": "Bị khóa trong khi lần mua ngày {{date}} đang chạy. Lần mua này đang lâu hơn bình thường.",
       "matured": "Đã đáo hạn",
       "notInBuy": "Không thuộc lần mua ngày {{date}}",
       "pairDisabledTooltip": "Cặp này không còn nhận nạp thêm. Bạn vẫn có thể rút hoặc hủy.",

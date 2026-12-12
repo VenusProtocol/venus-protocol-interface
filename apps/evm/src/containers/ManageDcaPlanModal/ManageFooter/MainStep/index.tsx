@@ -3,6 +3,7 @@ import { Button } from '@venusprotocol/ui';
 import { SMART_DCA_SETTLEMENT_ESTIMATE_MS } from 'constants/smartDca';
 import { PausedNotice } from 'containers/SmartDca/PausedNotice';
 import { useIsWrongChain } from 'containers/SmartDca/useIsWrongChain';
+import { useNow } from 'hooks/useNow';
 import { useTranslation } from 'libs/translations';
 import type { SmartDcaPlan } from 'types';
 import { formatSmartDcaDate, formatSmartDcaTokens, getSmartDcaPlanActions } from 'utilities';
@@ -27,17 +28,24 @@ export const MainStep: React.FC<MainStepProps> = ({
 }) => {
   const { t, language } = useTranslation();
   const isWrongChain = useIsWrongChain();
+  const now = useNow();
   const actions = getSmartDcaPlanActions({ plan, isPaused: isPaused || isWrongChain });
   const settlementDate =
     plan.nextBuyDate && new Date(plan.nextBuyDate.getTime() + SMART_DCA_SETTLEMENT_ESTIMATE_MS);
-  const lockedTooltip =
-    actions.isInThisBuy && plan.nextBuyDate && settlementDate
-      ? t('smartDca.manage.lockedTooltip', {
-          date: formatSmartDcaDate(plan.nextBuyDate, 'shortDate', language.bcp47Tag),
-          settlementDate: formatSmartDcaDate(settlementDate, 'shortDate', language.bcp47Tag),
-          time: formatSmartDcaDate(settlementDate, 'time', language.bcp47Tag),
-        })
-      : undefined;
+  const buyDate =
+    plan.nextBuyDate && formatSmartDcaDate(plan.nextBuyDate, 'shortDate', language.bcp47Tag);
+  let lockedTooltip: string | undefined;
+
+  if (actions.isInThisBuy && buyDate && settlementDate) {
+    lockedTooltip =
+      settlementDate.getTime() <= now.getTime()
+        ? t('smartDca.manage.lockedTooltipDelayed', { date: buyDate })
+        : t('smartDca.manage.lockedTooltip', {
+            date: buyDate,
+            settlementDate: formatSmartDcaDate(settlementDate, 'shortDate', language.bcp47Tag),
+            time: formatSmartDcaDate(settlementDate, 'time', language.bcp47Tag),
+          });
+  }
 
   return (
     <>
