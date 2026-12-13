@@ -1,10 +1,15 @@
 import { waitFor } from '@testing-library/dom';
 import fakeAccountAddress from '__mocks__/models/address';
 import { spokePools } from '__mocks__/models/spokePools';
-import { useGetAccountTransactionHistory, useGetSpokePools } from 'clients/api';
+import {
+  useGetAccountTransactionHistory,
+  useGetSmartDcaPairs,
+  useGetSpokePools,
+} from 'clients/api';
 import { TX_TYPES } from 'constants/marketTxTypes';
 import { type UseIsFeatureEnabledInput, useIsFeatureEnabled } from 'hooks/useIsFeatureEnabled';
 import { en } from 'libs/translations';
+import { getSmartDcaMockData } from 'testUtils/getSmartDcaMockData';
 import { renderComponent } from 'testUtils/render';
 import { type Mock, vi } from 'vitest';
 import { Transactions } from '..';
@@ -203,6 +208,35 @@ describe('Transactions', () => {
       expect(useGetAccountTransactionHistory).toHaveBeenLastCalledWith(
         expect.objectContaining({
           contractAddress: spokeVTokenAddress,
+        }),
+        expect.any(Object),
+      ),
+    );
+  });
+  it('accepts a disabled Smart DCA pair as the source filter', async () => {
+    (useIsFeatureEnabled as Mock).mockImplementation(
+      ({ name }: UseIsFeatureEnabledInput) => name === 'transactionHistory' || name === 'smartDca',
+    );
+    const { pairsData } = await getSmartDcaMockData();
+    const [disabledPair, ...enabledPairs] = pairsData.allPairs;
+    (useGetSmartDcaPairs as Mock).mockImplementation(() => ({
+      data: {
+        ...pairsData,
+        pairs: enabledPairs,
+        allPairs: [{ ...disabledPair, isEnabled: false }, ...enabledPairs],
+      },
+      isLoading: false,
+    }));
+
+    renderComponent(<Transactions />, {
+      accountAddress: fakeAccountAddress,
+      routerInitialEntries: [`/?contractAddress=smart-dca-${disabledPair.pairId}`],
+    });
+
+    await waitFor(() =>
+      expect(useGetAccountTransactionHistory).toHaveBeenLastCalledWith(
+        expect.objectContaining({
+          smartDcaPairId: disabledPair.pairId,
         }),
         expect.any(Object),
       ),

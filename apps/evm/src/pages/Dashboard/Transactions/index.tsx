@@ -233,7 +233,7 @@ export const Transactions: React.FC = () => {
     }
 
     if (isSmartDcaFeatureEnabled) {
-      (getSmartDcaPairsData?.pairs ?? []).forEach(pair => {
+      (getSmartDcaPairsData?.allPairs ?? []).forEach(pair => {
         tokenOptions.push({
           symbol: t('account.transactions.selects.source.smartDcaPair', {
             stableSymbol: pair.stableToken.symbol,
