@@ -307,6 +307,46 @@ describe('AccountOverview', () => {
     );
   });
 
+  it('holds back the net worth when a Smart DCA balance has no price', async () => {
+    (useIsFeatureEnabled as Mock).mockImplementation(({ name }) => name === 'smartDca');
+    (useGetPool as Mock).mockImplementation(() => ({
+      isLoading: false,
+      data: {
+        pool: {
+          ...poolData[0],
+          userSupplyBalanceCents: new BigNumber(50000),
+          userBorrowBalanceCents: new BigNumber(0),
+          vai: undefined,
+        },
+      },
+    }));
+    (useGetVaults as Mock).mockImplementation(() => ({ isLoading: false, data: [] }));
+    (useGetLiquidityHubs as Mock).mockImplementation(() => ({
+      isLoading: false,
+      data: { liquidityHubs: [] },
+    }));
+    (useGetSmartDcaPlans as Mock).mockImplementation(() => ({
+      isLoading: false,
+      data: {
+        plans: [],
+        summary: { holdingsCents: undefined, waitingCents: new BigNumber(12000) },
+      },
+    }));
+
+    const { container } = renderComponent(<AccountOverview accountAddress={fakeAccountAddress} />, {
+      accountAddress: fakeAccountAddress,
+    });
+
+    await waitFor(() =>
+      expect(container.textContent).toContain(
+        `${en.dashboard.overview.netWorth.label}${PLACEHOLDER_KEY}`,
+      ),
+    );
+
+    expect(container.textContent).not.toContain(`${en.dashboard.overview.netWorth.label}$620`);
+    expect(container.textContent).not.toContain(`${en.dashboard.overview.netWorth.label}$500`);
+  });
+
   it('holds back the account figures when the Smart DCA plans fail to load', async () => {
     (useIsFeatureEnabled as Mock).mockImplementation(({ name }) => name === 'smartDca');
     (useGetPool as Mock).mockImplementation(() => ({

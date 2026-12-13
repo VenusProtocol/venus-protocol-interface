@@ -2,7 +2,7 @@ import { screen } from '@testing-library/react';
 import type { Mock } from 'vitest';
 
 import fakeAccountAddress from '__mocks__/models/address';
-import { HIDDEN_BALANCE_KEY } from 'constants/placeholders';
+import { HIDDEN_BALANCE_KEY, PLACEHOLDER_KEY } from 'constants/placeholders';
 import { defaultUserChainSettings, useUserChainSettings } from 'hooks/useUserChainSettings';
 import { getSmartDcaMockData } from 'testUtils/getSmartDcaMockData';
 import { renderComponent } from 'testUtils/render';
@@ -28,6 +28,21 @@ describe('Dashboard SmartDca', () => {
     expect(screen.getByText('Total supplied value')).toBeInTheDocument();
     expect(screen.getByText('Daily earnings')).toBeInTheDocument();
     expect(screen.getAllByText('Avg. cost')).toHaveLength(assetCount);
+  });
+
+  it('shows a placeholder summary when a plan balance has no price', async () => {
+    const { plansData } = await getSmartDcaMockData();
+    const [firstPlan, ...otherPlans] = plansData.plans;
+
+    const { container } = renderComponent(
+      <SmartDca
+        plans={[{ ...firstPlan, holdingCents: undefined }, ...otherPlans]}
+        isPaused={false}
+      />,
+    );
+
+    expect(container.textContent).toContain(`Total supplied value${PLACEHOLDER_KEY}`);
+    expect(container.textContent).toContain(`Daily earnings${PLACEHOLDER_KEY}`);
   });
 
   it('marks every card as paused during an emergency pause', async () => {

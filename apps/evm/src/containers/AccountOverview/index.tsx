@@ -173,6 +173,10 @@ export const AccountOverview: React.FC<AccountOverviewProps> = ({
   const userSmartDcaBalanceCents = new BigNumber(
     getSmartDcaPlansData?.summary.holdingsCents ?? 0,
   ).plus(getSmartDcaPlansData?.summary.waitingCents ?? 0);
+  const isSmartDcaBalanceUnknown =
+    isSmartDcaFeatureEnabled &&
+    !!getSmartDcaPlansData &&
+    (!getSmartDcaPlansData.summary.holdingsCents || !getSmartDcaPlansData.summary.waitingCents);
 
   const areBalancesLoading =
     isGetPoolLoading || isGetVaultsLoading || isGetLiquidityHubsLoading || isSmartDcaLoading;
@@ -190,7 +194,8 @@ export const AccountOverview: React.FC<AccountOverviewProps> = ({
     !isGetLiquidityHubsLoadingError &&
     (!isTradeFeatureEnabled || !isGetTradePositionsLoading) &&
     !isSmartDcaLoading &&
-    !isSmartDcaLoadingError;
+    !isSmartDcaLoadingError &&
+    !isSmartDcaBalanceUnknown;
 
   const {
     data: getAccountPerformanceHistoryData,
@@ -224,7 +229,8 @@ export const AccountOverview: React.FC<AccountOverviewProps> = ({
     isAccountDataAvailable &&
     !areBalancesLoading &&
     !isGetLiquidityHubsLoadingError &&
-    !isSmartDcaLoadingError
+    !isSmartDcaLoadingError &&
+    !isSmartDcaBalanceUnknown
       ? totalSupplyCents
           .plus(userTotalVaultStakeCents || 0)
           .plus(userLiquidityHubSupplyBalanceCents)

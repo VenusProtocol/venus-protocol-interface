@@ -18,6 +18,7 @@ export interface SmartDcaProps {
 export const SmartDca: React.FC<SmartDcaProps> = ({ plans, isPaused }) => {
   const { t } = useTranslation();
   const groups = groupSmartDcaPlansByAsset(plans);
+  const isBalanceUnknown = plans.some(plan => !plan.holdingCents || !plan.waitingCents);
 
   const { suppliedCents, dailyEarningsCents } = plans.reduce(
     (acc, plan) => {
@@ -41,7 +42,9 @@ export const SmartDca: React.FC<SmartDcaProps> = ({ plans, isPaused }) => {
       label: t('smartDca.dashboard.totalSuppliedValue'),
       value: (
         <HidableUserBalance>
-          {formatCentsToReadableValue({ value: suppliedCents })}
+          {formatCentsToReadableValue({
+            value: isBalanceUnknown ? undefined : suppliedCents,
+          })}
         </HidableUserBalance>
       ),
     },
@@ -49,7 +52,9 @@ export const SmartDca: React.FC<SmartDcaProps> = ({ plans, isPaused }) => {
       label: t('smartDca.dashboard.dailyEarnings'),
       value: (
         <HidableUserBalance>
-          {formatCentsToReadableValue({ value: dailyEarningsCents })}
+          {formatCentsToReadableValue({
+            value: isBalanceUnknown ? undefined : dailyEarningsCents,
+          })}
         </HidableUserBalance>
       ),
       tooltip: t('smartDca.dashboard.dailyEarningsTooltip'),
