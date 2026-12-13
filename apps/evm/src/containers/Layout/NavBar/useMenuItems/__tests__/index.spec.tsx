@@ -78,7 +78,7 @@ describe('useMenuItems', () => {
     expect(earnMenu.items.every(item => item.tagLabel === undefined)).toBe(true);
   });
 
-  it('tags only Venus Spoke as new and keeps Borrow to Venus Core and Venus Spoke', () => {
+  it('keeps Borrow to Venus Core and Venus Spoke without tags', () => {
     (useIsFeatureEnabled as Mock).mockImplementation(
       ({ name }) => name === 'spoke' || name === 'liquidityHub',
     );
@@ -89,8 +89,17 @@ describe('useMenuItems', () => {
     expect(borrowMenu.tagLabel).toBeUndefined();
     expect(borrowMenu.items.map(item => [item.label, item.tagLabel])).toEqual([
       [en.layouts.menu.markets.venusCore.label, undefined],
-      [en.layouts.menu.markets.venusSpoke.label, en.layout.menu.new],
+      [en.layouts.menu.markets.venusSpoke.label, undefined],
     ]);
+  });
+
+  it('still tags Smart DCA as new', () => {
+    (useIsFeatureEnabled as Mock).mockImplementation(({ name }) => name === 'smartDca');
+
+    const { result } = renderHook(() => useMenuItems());
+    const smartDcaItem = result.current.find(item => item.label === en.layout.menu.smartDca.label);
+
+    expect(smartDcaItem?.tagLabel).toBe(en.layout.menu.new);
   });
 
   it('lists Flux as an external link in Others, right after Trade', () => {

@@ -67,7 +67,6 @@ export const useMenuItems = () => {
       to: routes.spokePools.path,
       menuIconName: 'spoke',
       label: t('layouts.menu.markets.venusSpoke.label'),
-      tagLabel: t('layout.menu.new'),
       description: t('layouts.menu.markets.venusSpoke.description'),
     });
   }
