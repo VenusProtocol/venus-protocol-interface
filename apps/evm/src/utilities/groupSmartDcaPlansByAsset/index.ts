@@ -3,6 +3,8 @@ import BigNumber from 'bignumber.js';
 import type { SmartDcaPlan, Token } from 'types';
 import { areAddressesEqual } from 'utilities/areAddressesEqual';
 
+import { sumKnown } from './sumKnown';
+
 export interface SmartDcaAssetGroup {
   assetToken: Token;
   plans: SmartDcaPlan[];
@@ -23,12 +25,6 @@ export interface SmartDcaAssetGroup {
   isBuying: boolean;
   isCompleted: boolean;
 }
-
-const sumKnown = (values: (BigNumber | undefined)[]) =>
-  values.reduce<BigNumber | undefined>(
-    (total, value) => (total && value ? total.plus(value) : undefined),
-    new BigNumber(0),
-  );
 
 export const groupSmartDcaPlansByAsset = (plans: SmartDcaPlan[]): SmartDcaAssetGroup[] => {
   const groups = new Map<string, SmartDcaPlan[]>();
