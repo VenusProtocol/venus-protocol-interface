@@ -47,6 +47,16 @@ export const MainStep: React.FC<MainStepProps> = ({
           });
   }
 
+  let topUpLockedTooltip = lockedTooltip;
+
+  if (topUpLockedTooltip === undefined && actions.isPairDisabled) {
+    topUpLockedTooltip = t('smartDca.manage.pairDisabledTooltip');
+  }
+
+  if (topUpLockedTooltip === undefined && actions.isPairPaused) {
+    topUpLockedTooltip = t('smartDca.manage.pairPausedTooltip');
+  }
+
   return (
     <>
       {actions.canWithdraw ? (
@@ -71,14 +81,7 @@ export const MainStep: React.FC<MainStepProps> = ({
 
         <LockedButton
           disabled={!actions.canTopUp}
-          lockedTooltip={
-            lockedTooltip ??
-            (actions.isPairDisabled
-              ? t('smartDca.manage.pairDisabledTooltip')
-              : actions.isPairPaused
-                ? t('smartDca.manage.pairPausedTooltip')
-                : undefined)
-          }
+          lockedTooltip={topUpLockedTooltip}
           onClick={onTopUp}
         >
           {t('smartDca.manage.topUp')}
