@@ -98,13 +98,13 @@ export const PlanProjection: React.FC<PlanProjectionProps> = ({
           <p className="text-sm text-secondary">{fixText}</p>
         )}
 
-        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-secondary">
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-b1r text-secondary">
           <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
             <span aria-hidden className="size-2.5 rounded-[2px] bg-brand" />
             {t('smartDca.projection.bought')}
             <TokenIcon token={assetToken} className="size-4" />
             <b className="font-semibold text-primary">{assetToken.symbol}</b>
-            <ApyPill apyPercentage={assetApyPercentage} />
+            <ApyPill apyPercentage={assetApyPercentage} className="text-b1s leading-[21px]" />
           </span>
 
           <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
@@ -112,7 +112,7 @@ export const PlanProjection: React.FC<PlanProjectionProps> = ({
             {t('smartDca.projection.waiting')}
             <TokenIcon token={stableToken} className="size-4" />
             <b className="font-semibold text-primary">{stableToken.symbol}</b>
-            <ApyPill apyPercentage={stableApyPercentage} />
+            <ApyPill apyPercentage={stableApyPercentage} className="text-b1s leading-[21px]" />
           </span>
         </div>
       </div>
@@ -130,7 +130,8 @@ export const PlanProjection: React.FC<PlanProjectionProps> = ({
 
       <div className="grid grid-cols-1 gap-2.5 border-t border-default pt-4 sm:grid-cols-3 sm:gap-4">
         <PlanStat
-          className="max-sm:flex-row max-sm:items-baseline max-sm:justify-between"
+          className="justify-between max-sm:flex-row max-sm:items-baseline"
+          labelClassName="text-b1r"
           label={t('smartDca.projection.totalBought')}
           value={
             projection ? (
@@ -154,7 +155,8 @@ export const PlanProjection: React.FC<PlanProjectionProps> = ({
         />
 
         <PlanStat
-          className="max-sm:flex-row max-sm:items-baseline max-sm:justify-between"
+          className="justify-between max-sm:flex-row max-sm:items-baseline"
+          labelClassName="text-b1r"
           label={t('smartDca.projection.projectedEarnings')}
           value={
             projection ? (
@@ -181,7 +183,8 @@ export const PlanProjection: React.FC<PlanProjectionProps> = ({
         />
 
         <PlanStat
-          className="max-sm:flex-row max-sm:items-baseline max-sm:justify-between"
+          className="justify-between max-sm:flex-row max-sm:items-baseline"
+          labelClassName="text-b1r"
           label={extraLabel}
           valueClassName={
             projection?.extraAssetTokens.isGreaterThan(0) ? 'text-success' : undefined

@@ -56,16 +56,11 @@ export const PlanPreview: React.FC<PlanPreviewProps> = ({ pairs, config, onStart
     value: group.assetToken.address,
     label: ({ isRenderedInButton }) => (
       <span className="flex w-full items-center justify-between gap-6">
-        <span
-          className={cn(
-            'inline-flex items-center gap-2.5',
-            isRenderedInButton && 'text-lg font-semibold',
-          )}
-        >
+        <span className={cn('inline-flex items-center gap-2.5', isRenderedInButton && 'text-p3s')}>
           <TokenIcon token={group.assetToken} size={isRenderedInButton ? 'lg' : 'md'} />
           {group.assetToken.symbol}
         </span>
-        <span className="text-xs font-normal text-secondary">
+        <span className="text-b1r text-secondary">
           {formatSmartDcaCents({ value: group.assetPriceCents })}
         </span>
       </span>

@@ -171,7 +171,7 @@ export const NewPlanDialog: React.FC<NewPlanDialogProps> = ({
             maxSlippagePercentage={config.maxSlippagePercentage}
           />
 
-          <p className="text-xs text-secondary">
+          <p className="text-b1r text-secondary">
             {t('smartDca.form.assumption', {
               assetSymbol: pair.assetToken.symbol,
               price: formatSmartDcaCents({ value: pair.assetPriceCents }),

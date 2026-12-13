@@ -56,7 +56,7 @@ export const AmountField: React.FC<AmountFieldProps> = ({
             <TokenIcon token={stablePair.stableToken} className="size-5" />
             {stablePair.stableToken.symbol}
           </span>
-          <span className="inline-flex items-center gap-1 text-xs text-secondary">
+          <span className="inline-flex items-center gap-1 text-b1r text-secondary">
             <span className="font-semibold text-success">
               {formatPercentageToReadableValue(stablePair.stableApyPercentage)}
             </span>
@@ -78,13 +78,12 @@ export const AmountField: React.FC<AmountFieldProps> = ({
       placeholder="0"
       disabled={disabled}
       hasError={hasError}
-      inputClassName="text-lg"
       onChange={event =>
         onChange(sanitizeSmartDcaAmount(event.currentTarget.value, SMART_DCA_AMOUNT_DECIMAL_PLACES))
       }
       topRightAdornment={
         balanceTokens ? (
-          <span className="text-xs text-secondary">
+          <span className="text-b1r text-secondary">
             {t('smartDca.form.balance')}{' '}
             <span className="font-semibold text-primary">
               {formatSmartDcaTokens({
