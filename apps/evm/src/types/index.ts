@@ -270,17 +270,37 @@ export interface Pool {
   userEModeGroup?: EModeGroup;
 }
 
+export type LocalizedText = Record<string, string>;
+
+export interface SpokePoolInfoTag {
+  title?: LocalizedText;
+  content: LocalizedText;
+  url?: string;
+  urlLabel?: LocalizedText;
+}
+
 export interface SpokeAsset extends Asset {
   borrowRatePerBlockMantissa: BigNumber;
   isSuppliable: boolean;
   isInactive: boolean;
   isParticipantCountUnavailable: boolean;
+  // Collateral market with its supply allowlist turned on
+  hasWhitelist: boolean;
+  // Connected wallet is on this market's supply allowlist
+  isUserWhitelisted: boolean;
+  // Undefined when the market has borrows but nothing left supplied
+  utilizationRatePercentage?: number;
 }
 
 export interface SpokePool extends Omit<Pool, 'assets'> {
   description: string;
   isUserDataUnavailable: boolean;
   assets: SpokeAsset[];
+  infoTags: SpokePoolInfoTag[];
+  // Every collateral market of the pool has its supply allowlist turned on
+  hasWhitelist: boolean;
+  // Connected wallet is on the allowlist of at least one collateral market
+  isUserWhitelisted: boolean;
 }
 
 export interface LiquidityHubSourceCollateral {
@@ -1134,3 +1154,25 @@ export enum TransactionPoolType {
   Core = 'core',
   Spoke = 'spoke',
 }
+
+export type IosExploitKit = 'Coruna' | 'DarkSword';
+
+export type IosVersionParts = [number, number, number];
+
+export interface IosAffectedRange {
+  kit: IosExploitKit;
+  from: IosVersionParts;
+  to: IosVersionParts;
+  fromLabel: string;
+  toLabel: string;
+}
+
+export type IosRisk =
+  | {
+      status: 'affected';
+      kit: IosExploitKit;
+      version: string;
+      from: string;
+      to: string;
+    }
+  | { status: 'unreadable' };

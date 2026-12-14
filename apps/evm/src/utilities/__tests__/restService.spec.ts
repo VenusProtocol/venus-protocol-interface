@@ -1,5 +1,6 @@
 import type { Mock } from 'vitest';
 
+import { logError } from 'libs/errors';
 import { displayServiceIssueNotification } from 'libs/notifications';
 
 import { restService } from '../restService';
@@ -8,14 +9,19 @@ vi.mock('libs/notifications', () => ({
   displayServiceIssueNotification: vi.fn(),
 }));
 
+vi.mock('libs/errors', () => ({
+  logError: vi.fn(),
+}));
+
 const mockFetch = (response: { status: number; body?: unknown } | Error) =>
-  vi
-    .spyOn(globalThis, 'fetch')
-    .mockImplementation(async () =>
-      response instanceof Error
-        ? Promise.reject(response)
-        : new Response(JSON.stringify(response.body ?? {}), { status: response.status }),
-    );
+  vi.spyOn(globalThis, 'fetch').mockImplementation(async () =>
+    response instanceof Error
+      ? Promise.reject(response)
+      : new Response(JSON.stringify(response.body ?? {}), {
+          status: response.status,
+          headers: { 'Content-Type': 'application/json; charset=utf-8' },
+        }),
+  );
 
 const address = '0x0000000000000000000000000000000000000001';
 
@@ -23,6 +29,31 @@ describe('restService', () => {
   afterEach(() => {
     vi.restoreAllMocks();
     (displayServiceIssueNotification as Mock).mockClear();
+    (logError as Mock).mockClear();
+  });
+
+  it('returns the parsed body of a JSON response', async () => {
+    mockFetch({ status: 200, body: { result: [] } });
+
+    const response = await restService({ endpoint: '/pools', method: 'GET' });
+
+    expect(response).toEqual({ status: 200, data: { result: [] } });
+    expect(logError).not.toHaveBeenCalled();
+  });
+
+  it('logs a response that claims to be JSON but cannot be parsed', async () => {
+    vi.spyOn(globalThis, 'fetch').mockImplementation(
+      async () =>
+        new Response('{', {
+          status: 200,
+          headers: { 'Content-Type': 'application/json' },
+        }),
+    );
+
+    const response = await restService({ endpoint: '/pools', method: 'GET' });
+
+    expect(response).toEqual({ status: 200, data: undefined });
+    expect(logError).toHaveBeenCalledTimes(1);
   });
 
   it.each([500, 502, 503, 504])(
@@ -55,6 +86,22 @@ describe('restService', () => {
       status: 502,
       error: undefined,
     });
+    expect(logError).not.toHaveBeenCalled();
+  });
+
+  it('does not log a plain text error body', async () => {
+    vi.spyOn(globalThis, 'fetch').mockImplementation(
+      async () =>
+        new Response('Unexpected Server Error', {
+          status: 500,
+          headers: { 'Content-Type': 'text/html; charset=utf-8' },
+        }),
+    );
+
+    const response = await restService({ endpoint: '/pools', method: 'GET' });
+
+    expect(response).toEqual({ status: 500, data: undefined });
+    expect(logError).not.toHaveBeenCalled();
   });
 
   it.each([200, 400, 403, 404, 429])('stays silent on a %s', async status => {

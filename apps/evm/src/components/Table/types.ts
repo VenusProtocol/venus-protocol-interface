@@ -39,6 +39,7 @@ export interface TableProps<R> extends Omit<CardProps, 'title' | 'variant'> {
   // Notified when the user changes the sort via a column header
   onOrderChange?: (order: Order<R>) => void;
   cardClassName?: string;
+  maxVisibleCardCount?: number;
   hideCardDelimiter?: boolean;
   className?: string;
   tableRowClassName?: string;
@@ -59,12 +60,14 @@ export interface TableProps<R> extends Omit<CardProps, 'title' | 'variant'> {
   size?: 'sm' | 'md' | 'compact';
   stickyHeader?: boolean;
   controls?: boolean;
+  cardControls?: boolean;
 }
 
 export interface TableCardProps<R>
   extends Pick<
     TableProps<R>,
     | 'cardClassName'
+    | 'maxVisibleCardCount'
     | 'hideCardDelimiter'
     | 'data'
     | 'rowKeyExtractor'

@@ -515,6 +515,7 @@
       "nCategories_one": "{{count}} Kategori",
       "nCategories_other": "{{count}} Kategori",
       "reset": "Sıfırla",
+      "search": "Kategori ara",
       "title": "Kategorileri Seç"
     },
     "pausedAssetsToggle": {
@@ -639,6 +640,7 @@
   "errors": {
     "couldNotRetrieveSigner": "İmzalayıcı alınamadı, lütfen cüzdanınızın kilidinin açık olduğundan emin olun ve sayfayı yenileyin",
     "couldNotSwitchChain": "Zincir değiştirilemedi, lütfen cüzdanınızın kilidinin açık olduğundan emin olun ve sayfayı yenileyin",
+    "importPositionUnavailable": "Pozisyon içe aktarma geçici olarak kullanılamıyor. Lütfen daha sonra tekrar deneyin.",
     "missingAbstainDescription": "Teklifin 'çekimser' oy açıklaması olmalı",
     "missingAgainstDescription": "Teklifin 'karşı' oy açıklaması olmalı",
     "missingDescription": "Dosyada teklif açıklaması yok",
@@ -767,6 +769,15 @@
       "utilizationRate": "Kullanım oranı"
     }
   },
+  "iosRiskModal": {
+    "confirmLabel": "Riski üstlenerek devam etmek için <Bold>{{phrase}}</Bold> yazın",
+    "continueButton": "Devam et",
+    "mismatch": "Metin eşleşmiyor. Şunu yazın: {{phrase}}",
+    "noticeDescription": "{{kit}} (iOS {{from}} – {{to}}), yalnızca kötü amaçlı bir web sitesini açtığınızda cüzdan verilerinizi ve kurtarma ifadelerinizi çalabilir. Cüzdan bağlantısı veya imza gerekmez.<LineBreak/><LineBreak/>1. <Bold>Ayarlar › Genel › Yazılım Güncelleme</Bold> bölümünü açın ve en son iOS sürümünü yükleyin.<LineBreak/>2. Güncelleyemiyor musunuz? Ayarlar › Gizlilik ve Güvenlik bölümünden <Bold>Kilitleme Modu</Bold>'nu açın.",
+    "noticeTitle": "iOS {{version}}, {{kit}} tarafından etkileniyor",
+    "title": "iOS'u şimdi güncelleyin. Fonlarınız risk altında.",
+    "updateButton": "iOS nasıl güncellenir"
+  },
   "kLineChart": {
     "disclaimer": {
       "buttonLabel": "Toplu fiyatlama",
@@ -823,6 +834,9 @@
       "borrow": {
         "label": "Borç al"
       },
+      "dashboard": {
+        "label": "Gösterge paneli"
+      },
       "earn": {
         "label": "Kazan"
       },
@@ -871,7 +885,8 @@
         "theme": {
           "dark": "Koyu",
           "label": "Tema",
-          "light": "Açık"
+          "light": "Açık",
+          "system": "Sistem"
         }
       },
       "vaults": {
@@ -1057,6 +1072,7 @@
         "supplyApy": "Sağlama APY",
         "totalSupply": "Toplam arz"
       },
+      "noResults": "Filtrelerinizle eşleşen hub yok",
       "search": {
         "placeholder": "Varlık ara"
       }
@@ -1098,6 +1114,7 @@
       "reset": "Sıfırla",
       "searchAsset": "Varlık ara",
       "searchAssetAriaLabel": "Varlık ara",
+      "searchCategory": "Kategori ara",
       "searchCollateral": "Teminat ara",
       "searchCollateralAriaLabel": "Teminat ara"
     },
@@ -1113,14 +1130,11 @@
       "label": "Piyasa modu"
     },
     "placeholders": {
-      "clearSearch": "Aramayı temizle",
       "noAssets": "Varlık bulunamadı",
       "noBorrowableAssets": "Borç alınabilecek varlık bulunamadı",
-      "noMarkets": "Bu filtrelerle eşleşen piyasa yok",
-      "noResults": "\"{{query}}\" için sonuç yok",
+      "noMarkets": "Pazar bulunamadı",
+      "noMatchingMarkets": "Filtrelerinizle eşleşen pazar yok",
       "refresh": "Lütfen sayfayı yenileyip tekrar deneyin.",
-      "tryAnotherCollateral": "Başka bir teminat deneyin veya aramayı temizleyin.",
-      "tryAnotherSymbol": "Başka bir sembol deneyin veya aramayı temizleyin.",
       "unavailable": "Piyasa verileri alınamıyor"
     },
     "planets": {
@@ -1381,6 +1395,7 @@
             "threshold": "Eşik"
           },
           "mobileSelectLabel": "Sırala:",
+          "noResults": "Filtrelerinizle eşleşen grup yok",
           "searchPlaceholder": "Varlık veya grup ara"
         }
       },
@@ -1441,6 +1456,7 @@
       "borrowApy": "Pozitif borç APY faiz ödeyeceğiniz, negatif ise faiz kazanacağınız anlamına gelir",
       "supplyApy": "Pozitif tedarik APY faiz kazanacağınız, negatif ise faiz ödeyeceğiniz anlamına gelir"
     },
+    "noResults": "Filtrelerinizle eşleşen pazar yok",
     "pausedAssetsPlaceholder": {
       "description": "Görmek için \"Durdurulan Varlıklar\" anahtarını etkinleştirin.",
       "imgAlt": "Duraklatma ikonu",
@@ -1450,6 +1466,23 @@
     "search": {
       "placeholder": "Varlık ara"
     }
+  },
+  "modalDetailLink": {
+    "ariaLabel": "Venus Pro'da aç: {{destination}}",
+    "destination": {
+      "coreMarket": "Venus Core'daki {{tokenSymbol}} piyasası",
+      "liquidityHub": "{{tokenSymbol}} Liquidity Hub",
+      "spokeMarket": "{{poolName}} havuzundaki {{tokenSymbol}} piyasası",
+      "spokePool": "{{poolName}} havuzundaki {{tokenSymbol}} teminatı"
+    },
+    "tooltipTitle": "Venus Pro'da aç"
+  },
+  "multiSelect": {
+    "clearSearch": "Aramayı temizle",
+    "noResults": "Sonuç bulunamadı"
+  },
+  "noResults": {
+    "resetFilters": "Filtreleri sıfırla"
   },
   "pagination": {
     "currentPage": "Geçerli sayfa",
@@ -2048,6 +2081,10 @@
       "title": "Desteklenen teminatlar"
     }
   },
+  "spokePoolInfo": {
+    "button": "{{poolName}} hakkında",
+    "learnMore": "Daha fazla bilgi"
+  },
   "spokePools": {
     "description": "Özel pazarlarda sağladığınız teminat karşılığında varlık borç alın.",
     "filter": {
@@ -2058,12 +2095,14 @@
       "nCollaterals_other": "{{count}} teminat",
       "nLoanAssets_one": "{{count}} borç varlığı",
       "nLoanAssets_other": "{{count}} borç varlığı",
-      "noResults": "Filtrelerinizle eşleşen pazar yok",
+      "noResults": "Filtrelerinizle eşleşen havuz yok",
       "nPools_one": "{{count}} havuz",
       "nPools_other": "{{count}} havuz",
       "reset": "Sıfırla",
-      "resetFilters": "Filtreleri sıfırla",
+      "searchCollaterals": "Teminat ara",
+      "searchLoanAssets": "Ödünç varlık ara",
       "searchPlaceholder": "Varlık ara",
+      "searchPools": "Havuz ara",
       "selectCollaterals": "Teminat seç",
       "selectLoanAssets": "Borç varlığı seç",
       "selectPools": "Havuz seç"
@@ -2083,15 +2122,31 @@
         },
         "borrowed": "Borç alınan",
         "collateral": {
-          "selectOptionLabel": "Teminat",
           "title": "Teminat <InfoIcon/>",
           "tooltip": "Bu havuzun teminat olarak kabul ettiği varlıklar ve azami LTV değerleri."
         },
         "liquidity": "Likidite",
         "loanAsset": "Borç varlığı",
-        "totalBorrow": "Toplam borç"
+        "totalBorrow": "Toplam borç",
+        "utilizationRate": {
+          "selectOptionLabel": "Kullanım oranı",
+          "title": "Kullanım oranı <InfoIcon/>",
+          "tooltip": "Bu piyasaya sağlanan varlıkların borç alınan payı. Faiz oranı modelinin kink noktasında veya üzerinde çubuk sarıya döner ve borç APY'si daha hızlı yükselir."
+        }
       }
     }
+  },
+  "spokeWhitelist": {
+    "asset": {
+      "description": "Bu teminatı yalnızca beyaz listedeki adresler sağlayabilir.",
+      "userWhitelisted": "Beyaz listedesiniz."
+    },
+    "label": "Beyaz liste",
+    "pool": {
+      "description": "Bu havuzdan yalnızca beyaz listedeki adresler arz edebilir ve ödünç alabilir.",
+      "userWhitelisted": "Bu havuzdan ödünç alma hakkınız var."
+    },
+    "viewOnChain": "Beyaz listeyi zincir üzerinde görüntüle"
   },
   "statsPage": {
     "illustrationAlt": "İstatistik illüstrasyonu",
@@ -2507,6 +2562,12 @@
     }
   },
   "vault": {
+    "borrowerForm": {
+      "button": "Kasa talep et",
+      "fallback": "Form yüklenmiyor mu? <Link>Yeni sekmede açın</Link>",
+      "iframeTitle": "Borçlu başvuru formu",
+      "modalTitle": "Borçlu başvurusu"
+    },
     "card": {
       "apr": "APR",
       "blockingPendingWithdrawalsWarning": "Bu kasayla etkileşime geçmek için bekleyen çekimleri tamamlamanız gerekmektedir.",
@@ -2570,7 +2631,9 @@
       "refund": "İade",
       "repaying": "Geri ödeniyor",
       "reset": "Sıfırla",
-      "resetFilters": "Filtreleri sıfırla",
+      "searchCategories": "Kategori ara",
+      "searchStates": "Durum ara",
+      "searchVenues": "Platform ara",
       "selectCategories": "Kategorileri seç",
       "selectStates": "Durumları seç",
       "selectVenues": "Platformları seç"
@@ -2775,6 +2838,7 @@
       "message": "Teklifler alınamadı"
     },
     "for": "Lehte",
+    "noResults": "Filtrelerinizle eşleşen teklif yok",
     "omnichain": {
       "switchToBnb": "BNB Chain'e geç",
       "votingOnlyEnabledOnBnb": "Oylama yalnızca BNB Chain üzerinde kullanılabilir"

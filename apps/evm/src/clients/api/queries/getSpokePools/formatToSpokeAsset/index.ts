@@ -1,3 +1,4 @@
+import { getBlockTimeByChainId } from '@venusprotocol/chains';
 import BigNumber from 'bignumber.js';
 
 import { NULL_ADDRESS } from 'constants/address';
@@ -10,33 +11,39 @@ import {
   convertMantissaToTokens,
   convertPercentageFromSmartContract,
   convertPriceMantissaToDollars,
+  formatApiRewardDistributors,
   getDisabledTokenActions,
 } from 'utilities';
 import type { Address } from 'viem';
 
 import type { ApiSpokeMarket, SpokeUserPosition } from '../types';
 import { getMarketRole } from './getMarketRole';
+import { getUtilizationRatePercentage } from './getUtilizationRatePercentage';
 
 export interface FormatToSpokeAssetInput {
   apiMarket: ApiSpokeMarket;
   chainId: ChainId;
   tokens: Token[];
+  currentBlockNumber: bigint;
   isUserConnected: boolean;
   priceOracleAddress?: Address;
   oraclePrice?: ApiTokenPrice;
   userPosition?: SpokeUserPosition;
   userTokenBalances: TokenBalance[];
+  isUserWhitelisted: boolean;
 }
 
 export const formatToSpokeAsset = ({
   apiMarket,
   chainId,
   tokens,
+  currentBlockNumber,
   isUserConnected,
   priceOracleAddress,
   oraclePrice,
   userPosition,
   userTokenBalances,
+  isUserWhitelisted,
 }: FormatToSpokeAssetInput): SpokeAsset | undefined => {
   const underlyingToken = tokens.find(
     token =>
@@ -126,6 +133,15 @@ export const formatToSpokeAsset = ({
 
   const { isLiquiditySide, isInactive } = getMarketRole(apiMarket);
 
+  const utilizationRatePercentage = getUtilizationRatePercentage(apiMarket);
+
+  const { supplyTokenDistributions, borrowTokenDistributions } = formatApiRewardDistributors({
+    apiRewardDistributors: apiMarket.rewardsDistributors ?? [],
+    tokens,
+    blocksPerDay: getBlockTimeByChainId({ chainId })?.blocksPerDay,
+    currentBlockNumber,
+  });
+
   const spokeAsset: SpokeAsset = {
     vToken,
     tokenPriceCents,
@@ -137,6 +153,8 @@ export const formatToSpokeAsset = ({
     isSuppliable: apiMarket.suppliable,
     borrowRatePerBlockMantissa: new BigNumber(apiMarket.borrowRatePerBlockMantissa),
     isInactive,
+    hasWhitelist: apiMarket.side === 'collateral' && apiMarket.supplyAllowlistEnabled,
+    isUserWhitelisted: isUserConnected && isUserWhitelisted,
     reserveFactor: convertFactorFromSmartContract({
       factor: new BigNumber(apiMarket.reserveFactorMantissa),
     }),
@@ -159,8 +177,8 @@ export const formatToSpokeAsset = ({
     supplyBalanceCents: new BigNumber(apiMarket.totalSupplyUsdCents),
     borrowBalanceTokens,
     borrowBalanceCents: new BigNumber(apiMarket.totalBorrowsUsdCents),
-    supplyTokenDistributions: [],
-    borrowTokenDistributions: [],
+    supplyTokenDistributions,
+    borrowTokenDistributions,
     supplyPointDistributions: [],
     borrowPointDistributions: [],
     disabledTokenActions: getDisabledTokenActions({
@@ -185,6 +203,7 @@ export const formatToSpokeAsset = ({
     userBorrowLimitSharePercentage: 0,
     isBorrowableByUser: isLiquiditySide && !isInactive,
     isCollateralOfUser: !!userPosition?.isCollateral,
+    utilizationRatePercentage,
   };
 
   return spokeAsset;

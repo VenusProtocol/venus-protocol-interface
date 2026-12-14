@@ -10,3 +10,13 @@ export const FILTER_PARAM_KEYS = [
 ] as const;
 
 export const PARAM_VALUE_SEPARATOR = ',';
+
+export const SPOKE_POOL_COLUMN_WIDTHS = [
+  '15.5%',
+  '13.5%',
+  '17.5%',
+  '15.5%',
+  '16.5%',
+  '19%',
+  '2rem',
+];

@@ -1,16 +1,16 @@
 import { useState } from 'react';
 
-import { useGetSpokePools } from 'clients/api';
-import { type CellProps, MultiSelect, Page, PageStatHeader, Spinner } from 'components';
+import { useGetSpokeInterestRateModelKinks, useGetSpokePools } from 'clients/api';
+import { type CellProps, MultiSelect, NoResults, Page, PageStatHeader, Spinner } from 'components';
 import { PLACEHOLDER_KEY } from 'constants/placeholders';
 import { Controls } from 'containers/Controls';
+import { useBreakpointUp } from 'hooks/responsive';
 import { useUserChainSettings } from 'hooks/useUserChainSettings';
 import { useTranslation } from 'libs/translations';
 import { useAccountAddress } from 'libs/wallet';
 import type { SpokeAsset } from 'types';
 import { formatCentsToReadableValue } from 'utilities';
 
-import { NoResults } from './NoResults';
 import { SpokePoolCard } from './SpokePoolCard';
 import { useFilters } from './useFilters';
 
@@ -18,20 +18,28 @@ const multiSelectClassName = 'sm:flex-1/3 sm:min-w-45 xl:w-60 xl:flex-none';
 
 const SpokePools: React.FC = () => {
   const { t } = useTranslation();
-  const [userChainSettings] = useUserChainSettings();
+  const [userChainSettings, setUserChainSettings] = useUserChainSettings();
   const [searchValue, setSearchValue] = useState('');
   const { accountAddress } = useAccountAddress();
+  const isSmOrUp = useBreakpointUp('sm');
   const { data: getSpokePoolsData, isLoading: isGetSpokePoolsLoading } = useGetSpokePools({
     accountAddress,
   });
   const spokePools = getSpokePoolsData?.spokePools ?? [];
   const totals = getSpokePoolsData?.totals;
 
+  const { data: getSpokeInterestRateModelKinksData } = useGetSpokeInterestRateModelKinks({
+    vTokenAddresses: spokePools.flatMap(spokePool =>
+      spokePool.assets.filter(asset => asset.isBorrowable).map(asset => asset.vToken.address),
+    ),
+  });
+  const kinkPercentages = getSpokeInterestRateModelKinksData?.kinkPercentages ?? {};
+
   const {
-    loanAssets: selectedLoanAssets,
+    loanAssets: loanAssetParams,
     loanAssetOptions,
     setLoanAssets,
-    collaterals: selectedCollaterals,
+    collaterals: collateralParams,
     collateralOptions,
     setCollaterals,
     pools: selectedPools,
@@ -40,9 +48,13 @@ const SpokePools: React.FC = () => {
     reset: resetFilters,
   } = useFilters({ spokePools });
 
+  const selectedLoanAssets = isSmOrUp ? loanAssetParams : [];
+  const selectedCollaterals = isSmOrUp ? collateralParams : [];
+
   const handleResetAll = () => {
     resetFilters();
     setSearchValue('');
+    setUserChainSettings({ showUserSpokeAssetsOnly: false });
   };
 
   const cells: CellProps[] = [
@@ -124,30 +136,38 @@ const SpokePools: React.FC = () => {
     .filter(({ loanAssets }) => loanAssets.length > 0);
 
   const filters = (
-    <div className="grid grid-cols-2 gap-2 w-full sm:flex sm:gap-3 xl:w-fit">
-      <MultiSelect
-        className={multiSelectClassName}
-        options={loanAssetOptions}
-        value={selectedLoanAssets}
-        onChange={setLoanAssets}
-        placeholder={t('spokePools.filter.allLoanAssets')}
-        renderCount={count => t('spokePools.filter.nLoanAssets', { count })}
-        title={t('spokePools.filter.selectLoanAssets')}
-        resetLabel={t('spokePools.filter.reset')}
-        size="xs"
-      />
+    <div className="w-full sm:flex sm:gap-3 xl:w-fit">
+      {isSmOrUp && (
+        <>
+          <MultiSelect
+            className={multiSelectClassName}
+            options={loanAssetOptions}
+            value={selectedLoanAssets}
+            onChange={setLoanAssets}
+            placeholder={t('spokePools.filter.allLoanAssets')}
+            renderCount={count => t('spokePools.filter.nLoanAssets', { count })}
+            title={t('spokePools.filter.selectLoanAssets')}
+            resetLabel={t('spokePools.filter.reset')}
+            searchPlaceholder={t('spokePools.filter.searchLoanAssets')}
+            noResultsLabel={t('multiSelect.noResults')}
+            size="xs"
+          />
 
-      <MultiSelect
-        className={multiSelectClassName}
-        options={collateralOptions}
-        value={selectedCollaterals}
-        onChange={setCollaterals}
-        placeholder={t('spokePools.filter.allCollaterals')}
-        renderCount={count => t('spokePools.filter.nCollaterals', { count })}
-        title={t('spokePools.filter.selectCollaterals')}
-        resetLabel={t('spokePools.filter.reset')}
-        size="xs"
-      />
+          <MultiSelect
+            className={multiSelectClassName}
+            options={collateralOptions}
+            value={selectedCollaterals}
+            onChange={setCollaterals}
+            placeholder={t('spokePools.filter.allCollaterals')}
+            renderCount={count => t('spokePools.filter.nCollaterals', { count })}
+            title={t('spokePools.filter.selectCollaterals')}
+            resetLabel={t('spokePools.filter.reset')}
+            searchPlaceholder={t('spokePools.filter.searchCollaterals')}
+            noResultsLabel={t('multiSelect.noResults')}
+            size="xs"
+          />
+        </>
+      )}
 
       <MultiSelect
         className={multiSelectClassName}
@@ -158,6 +178,8 @@ const SpokePools: React.FC = () => {
         renderCount={count => t('spokePools.filter.nPools', { count })}
         title={t('spokePools.filter.selectPools')}
         resetLabel={t('spokePools.filter.reset')}
+        searchPlaceholder={t('spokePools.filter.searchPools')}
+        noResultsLabel={t('multiSelect.noResults')}
         size="xs"
       />
     </div>
@@ -170,6 +192,7 @@ const SpokePools: React.FC = () => {
         spokePool={spokePool}
         loanAssets={loanAssets}
         collaterals={collaterals}
+        kinkPercentages={kinkPercentages}
       />
     ),
   );
@@ -181,9 +204,16 @@ const SpokePools: React.FC = () => {
     (selectedLoanAssets.length > 0 ||
       selectedCollaterals.length > 0 ||
       selectedPools.length > 0 ||
+      userChainSettings.showUserSpokeAssetsOnly ||
       !!searchValue)
   ) {
-    poolsDom = <NoResults onReset={handleResetAll} />;
+    poolsDom = (
+      <NoResults
+        iconName="market"
+        title={t('spokePools.filter.noResults')}
+        onReset={handleResetAll}
+      />
+    );
   }
 
   return (

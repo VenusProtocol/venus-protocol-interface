@@ -15,15 +15,18 @@ import {
   formatCentsToReadableValue,
   formatPercentageToReadableValue,
   formatTokensToReadableValue,
+  getCombinedDistributionApys,
 } from 'utilities';
 
 export interface BorrowedTableProps {
+  title?: string;
   spokePool: SpokePool;
   loanAssets: SpokeAsset[];
   onRowClick: (asset: SpokeAsset) => void;
 }
 
 export const BorrowedTable: React.FC<BorrowedTableProps> = ({
+  title,
   spokePool,
   loanAssets,
   onRowClick,
@@ -67,7 +70,11 @@ export const BorrowedTable: React.FC<BorrowedTableProps> = ({
       selectOptionLabel: t('account.spoke.borrowed.columns.apy'),
       align: 'right',
       sortRows: (rowA, rowB, direction) =>
-        compareBigNumbers(rowA.borrowApyPercentage, rowB.borrowApyPercentage, direction),
+        compareBigNumbers(
+          getCombinedDistributionApys({ asset: rowA }).totalBorrowApyPercentage,
+          getCombinedDistributionApys({ asset: rowB }).totalBorrowApyPercentage,
+          direction,
+        ),
       renderCell: asset => (
         <Apy
           type="borrow"
@@ -127,7 +134,7 @@ export const BorrowedTable: React.FC<BorrowedTableProps> = ({
   return (
     <Table
       className="pt-4"
-      title={t('account.spoke.borrowed.title')}
+      title={title}
       data={loanAssets}
       columns={columns}
       rowKeyExtractor={asset => asset.vToken.address}

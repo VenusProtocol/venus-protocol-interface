@@ -514,6 +514,7 @@
       "allCategories": "ทุกหมวดหมู่",
       "nCategories_other": "{{count}} หมวดหมู่",
       "reset": "รีเซ็ต",
+      "search": "ค้นหาหมวดหมู่",
       "title": "เลือกหมวดหมู่"
     },
     "pausedAssetsToggle": {
@@ -638,6 +639,7 @@
   "errors": {
     "couldNotRetrieveSigner": "ไม่สามารถดึง signer ได้ โปรดตรวจสอบว่ากระเป๋าของคุณถูกปลดล็อกแล้วและรีโหลดหน้า",
     "couldNotSwitchChain": "ไม่สามารถสลับเชนได้ โปรดตรวจสอบว่ากระเป๋าของคุณถูกปลดล็อกแล้วและรีโหลดหน้า",
+    "importPositionUnavailable": "การนำเข้าโพสิชันไม่พร้อมใช้งานชั่วคราว โปรดลองอีกครั้งในภายหลัง",
     "missingAbstainDescription": "ข้อเสนอต้องมีคำอธิบายคะแนน 'งดออกเสียง'",
     "missingAgainstDescription": "ข้อเสนอต้องมีคำอธิบายคะแนน 'คัดค้าน'",
     "missingDescription": "ไม่มีคำอธิบายข้อเสนอในไฟล์",
@@ -766,6 +768,15 @@
       "utilizationRate": "อัตราการใช้งาน"
     }
   },
+  "iosRiskModal": {
+    "confirmLabel": "หากต้องการดำเนินการต่อโดยยอมรับความเสี่ยงเอง ให้พิมพ์ <Bold>{{phrase}}</Bold>",
+    "continueButton": "ดำเนินการต่อ",
+    "mismatch": "ข้อความไม่ตรงกัน พิมพ์: {{phrase}}",
+    "noticeDescription": "{{kit}} (iOS {{from}} – {{to}}) สามารถขโมยข้อมูลกระเป๋าเงินและวลีกู้คืนได้เพียงแค่คุณเปิดเว็บไซต์อันตราย โดยไม่ต้องเชื่อมต่อกระเป๋าเงินหรือลงนาม<LineBreak/><LineBreak/>1. เปิด <Bold>การตั้งค่า › ทั่วไป › รายการอัปเดตซอฟต์แวร์</Bold> แล้วติดตั้ง iOS เวอร์ชันล่าสุด<LineBreak/>2. อัปเดตไม่ได้? เปิด <Bold>โหมดล็อกดาวน์</Bold> ใน การตั้งค่า › ความเป็นส่วนตัวและความปลอดภัย",
+    "noticeTitle": "iOS {{version}} ได้รับผลกระทบจาก {{kit}}",
+    "title": "อัปเดต iOS ทันที เงินของคุณมีความเสี่ยง",
+    "updateButton": "วิธีอัปเดต iOS"
+  },
   "kLineChart": {
     "disclaimer": {
       "buttonLabel": "การกำหนดราคาแบบรวม",
@@ -822,6 +833,9 @@
       "borrow": {
         "label": "ยืม"
       },
+      "dashboard": {
+        "label": "แดชบอร์ด"
+      },
       "earn": {
         "label": "รับผลตอบแทน"
       },
@@ -870,7 +884,8 @@
         "theme": {
           "dark": "มืด",
           "label": "ธีม",
-          "light": "สว่าง"
+          "light": "สว่าง",
+          "system": "ตามระบบ"
         }
       },
       "vaults": {
@@ -1056,6 +1071,7 @@
         "supplyApy": "ซัพพลาย APY",
         "totalSupply": "ยอดฝากรวม"
       },
+      "noResults": "ไม่มีฮับที่ตรงกับตัวกรองของคุณ",
       "search": {
         "placeholder": "ค้นหาสินทรัพย์"
       }
@@ -1096,6 +1112,7 @@
       "reset": "รีเซ็ต",
       "searchAsset": "ค้นหาสินทรัพย์",
       "searchAssetAriaLabel": "ค้นหาสินทรัพย์",
+      "searchCategory": "ค้นหาหมวดหมู่",
       "searchCollateral": "ค้นหาหลักประกัน",
       "searchCollateralAriaLabel": "ค้นหาหลักประกัน"
     },
@@ -1111,14 +1128,11 @@
       "label": "โหมดตลาด"
     },
     "placeholders": {
-      "clearSearch": "ล้างการค้นหา",
       "noAssets": "ไม่พบสินทรัพย์",
       "noBorrowableAssets": "ไม่พบสินทรัพย์ที่ยืมได้",
-      "noMarkets": "ไม่มีตลาดที่ตรงกับตัวกรองเหล่านี้",
-      "noResults": "ไม่พบผลลัพธ์สำหรับ \"{{query}}\"",
+      "noMarkets": "ไม่พบตลาด",
+      "noMatchingMarkets": "ไม่มีตลาดที่ตรงกับตัวกรองของคุณ",
       "refresh": "กรุณารีเฟรชแล้วลองใหม่อีกครั้ง",
-      "tryAnotherCollateral": "ลองใช้หลักประกันอื่น หรือล้างการค้นหา",
-      "tryAnotherSymbol": "ลองค้นหาด้วยสัญลักษณ์อื่น หรือล้างการค้นหา",
       "unavailable": "ไม่สามารถโหลดข้อมูลตลาดได้"
     },
     "planets": {
@@ -1379,6 +1393,7 @@
             "threshold": "เกณฑ์"
           },
           "mobileSelectLabel": "เรียงตาม:",
+          "noResults": "ไม่มีกลุ่มที่ตรงกับตัวกรองของคุณ",
           "searchPlaceholder": "ค้นหาสินทรัพย์หรือกลุ่ม"
         }
       },
@@ -1439,6 +1454,7 @@
       "borrowApy": "APY การยืมเป็นบวกหมายถึงคุณต้องจ่ายดอกเบี้ย และถ้าเป็นลบหมายถึงคุณจะได้รับดอกเบี้ย",
       "supplyApy": "APY การฝากเป็นบวกหมายถึงคุณจะได้รับดอกเบี้ย และถ้าเป็นลบหมายถึงคุณต้องจ่ายดอกเบี้ย"
     },
+    "noResults": "ไม่มีตลาดที่ตรงกับตัวกรองของคุณ",
     "pausedAssetsPlaceholder": {
       "description": "โปรดเปิดสวิตช์ \"สินทรัพย์ที่หยุดไว้\" เพื่อดู",
       "imgAlt": "ไอคอนหยุด",
@@ -1448,6 +1464,23 @@
     "search": {
       "placeholder": "ค้นหาสินทรัพย์"
     }
+  },
+  "modalDetailLink": {
+    "ariaLabel": "เปิดใน Venus Pro: {{destination}}",
+    "destination": {
+      "coreMarket": "ตลาด {{tokenSymbol}} ใน Venus Core",
+      "liquidityHub": "{{tokenSymbol}} Liquidity Hub",
+      "spokeMarket": "ตลาด {{tokenSymbol}} ในพูล {{poolName}}",
+      "spokePool": "หลักประกัน {{tokenSymbol}} ในพูล {{poolName}}"
+    },
+    "tooltipTitle": "เปิดใน Venus Pro"
+  },
+  "multiSelect": {
+    "clearSearch": "ล้างการค้นหา",
+    "noResults": "ไม่พบผลลัพธ์"
+  },
+  "noResults": {
+    "resetFilters": "รีเซ็ตตัวกรอง"
   },
   "pagination": {
     "currentPage": "หน้าปัจจุบัน",
@@ -2046,6 +2079,10 @@
       "title": "หลักประกันที่รองรับ"
     }
   },
+  "spokePoolInfo": {
+    "button": "เกี่ยวกับ {{poolName}}",
+    "learnMore": "เรียนรู้เพิ่มเติม"
+  },
   "spokePools": {
     "description": "ยืมสินทรัพย์โดยใช้หลักประกันที่คุณฝากไว้ในตลาดเฉพาะ",
     "filter": {
@@ -2056,12 +2093,14 @@
       "nCollaterals_other": "{{count}} หลักประกัน",
       "nLoanAssets_one": "{{count}} สินทรัพย์กู้",
       "nLoanAssets_other": "{{count}} สินทรัพย์กู้",
-      "noResults": "ไม่มีตลาดที่ตรงกับตัวกรองของคุณ",
+      "noResults": "ไม่มีพูลที่ตรงกับตัวกรองของคุณ",
       "nPools_one": "{{count}} พูล",
       "nPools_other": "{{count}} พูล",
       "reset": "รีเซ็ต",
-      "resetFilters": "รีเซ็ตตัวกรอง",
+      "searchCollaterals": "ค้นหาหลักประกัน",
+      "searchLoanAssets": "ค้นหาสินทรัพย์ที่ยืม",
       "searchPlaceholder": "ค้นหาสินทรัพย์",
+      "searchPools": "ค้นหาพูล",
       "selectCollaterals": "เลือกหลักประกัน",
       "selectLoanAssets": "เลือกสินทรัพย์กู้",
       "selectPools": "เลือกพูล"
@@ -2081,15 +2120,31 @@
         },
         "borrowed": "ยืมแล้ว",
         "collateral": {
-          "selectOptionLabel": "หลักประกัน",
           "title": "หลักประกัน <InfoIcon/>",
           "tooltip": "สินทรัพย์ที่พูลนี้รับเป็นหลักประกัน พร้อม LTV สูงสุด"
         },
         "liquidity": "สภาพคล่อง",
         "loanAsset": "สินทรัพย์กู้",
-        "totalBorrow": "ยอดกู้รวม"
+        "totalBorrow": "ยอดกู้รวม",
+        "utilizationRate": {
+          "selectOptionLabel": "อัตราการใช้งาน",
+          "title": "อัตราการใช้งาน <InfoIcon/>",
+          "tooltip": "สัดส่วนของสินทรัพย์ที่ฝากในตลาดนี้ซึ่งถูกกู้ยืมไป เมื่อถึงหรือเกินจุด kink ของโมเดลอัตราดอกเบี้ย แถบจะเปลี่ยนเป็นสีเหลือง และ APY การกู้ยืมจะเพิ่มขึ้นเร็วขึ้น"
+        }
       }
     }
+  },
+  "spokeWhitelist": {
+    "asset": {
+      "description": "มีเพียงที่อยู่ในไวท์ลิสต์เท่านั้นที่สามารถจัดหาหลักประกันนี้ได้",
+      "userWhitelisted": "คุณอยู่ในไวท์ลิสต์"
+    },
+    "label": "ไวท์ลิสต์",
+    "pool": {
+      "description": "มีเพียงที่อยู่ในไวท์ลิสต์เท่านั้นที่สามารถจัดหาและยืมจากพูลนี้ได้",
+      "userWhitelisted": "คุณมีสิทธิ์ยืมจากพูลนี้"
+    },
+    "viewOnChain": "ดูไวท์ลิสต์บนเชน"
   },
   "statsPage": {
     "illustrationAlt": "ภาพประกอบสถิติ",
@@ -2505,6 +2560,12 @@
     }
   },
   "vault": {
+    "borrowerForm": {
+      "button": "ขอเปิดวอลต์",
+      "fallback": "ฟอร์มไม่โหลดใช่ไหม? <Link>เปิดในแท็บใหม่</Link>",
+      "iframeTitle": "แบบฟอร์มใบสมัครผู้กู้",
+      "modalTitle": "ใบสมัครผู้กู้"
+    },
     "card": {
       "apr": "APR",
       "blockingPendingWithdrawalsWarning": "คุณต้องดำเนินการถอนเงินที่รอดำเนินการให้เสร็จสิ้นก่อนจึงจะสามารถโต้ตอบกับ vault นี้ได้",
@@ -2563,7 +2624,9 @@
       "refund": "คืนเงิน",
       "repaying": "กำลังชำระคืน",
       "reset": "รีเซ็ต",
-      "resetFilters": "รีเซ็ตตัวกรอง",
+      "searchCategories": "ค้นหาหมวดหมู่",
+      "searchStates": "ค้นหาสถานะ",
+      "searchVenues": "ค้นหาแพลตฟอร์ม",
       "selectCategories": "เลือกหมวดหมู่",
       "selectStates": "เลือกสถานะ",
       "selectVenues": "เลือกแพลตฟอร์ม"
@@ -2768,6 +2831,7 @@
       "message": "ดึงข้อเสนอไม่สำเร็จ"
     },
     "for": "เห็นด้วย",
+    "noResults": "ไม่มีข้อเสนอที่ตรงกับตัวกรองของคุณ",
     "omnichain": {
       "switchToBnb": "สลับไปยัง BNB Chain",
       "votingOnlyEnabledOnBnb": "การโหวตใช้ได้เฉพาะบน BNB Chain เท่านั้น"

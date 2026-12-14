@@ -1,4 +1,4 @@
-import type { ChainId, ImportableProtocol } from 'types';
+import type { ChainId, ImportableProtocol, IosExploitKit } from 'types';
 import type { Address } from 'viem';
 
 // These props are automatically set with every event, but we allow individual events to override
@@ -179,8 +179,84 @@ type MarketsAdBanner = AnalyticEvent & {
   ctaUrl?: string;
 };
 
+export type ProShortcutVariant =
+  | 'dashboard_core_supply'
+  | 'dashboard_core_borrow'
+  | 'dashboard_spoke_supply'
+  | 'dashboard_spoke_borrow'
+  | 'lite_earn_hub'
+  | 'lite_earn_core'
+  | 'lite_earn_xvs_vault'
+  | 'lite_borrow_spoke'
+  | 'lite_borrow_core';
+
+export type ProShortcutDestination =
+  | 'core_market'
+  | 'spoke_market'
+  | 'spoke_pools'
+  | 'liquidity_hub'
+  | 'prime_leaderboard';
+
+export type ProShortcut = Omit<AnalyticEvent, 'variant'> & {
+  variant: ProShortcutVariant;
+  destination: ProShortcutDestination;
+  poolName: string;
+  assetSymbol: string;
+};
+
+type ProShortcutClick = ProShortcut & {
+  activeTab?: string;
+};
+
 type HubSelected = AnalyticEvent & {
   assetSymbol: string;
+};
+
+type Version = 'pro' | 'lite';
+
+type VersionSwitched = AnalyticEvent & {
+  prevVersion: Version;
+  version: Version;
+};
+
+type IosRiskEvent = AnalyticEvent & {
+  kit: IosExploitKit;
+  ios_version: string;
+};
+
+type IosRiskPopupShown = IosRiskEvent & {
+  browser: string;
+  layer: 'lite' | 'pro';
+  wallet_connected: boolean;
+};
+
+type IosRiskAcknowledged = IosRiskEvent & {
+  time_to_ack_ms: number;
+};
+
+type IosRiskDetectFailed = AnalyticEvent & {
+  user_agent: string;
+};
+
+type AppEmbeddedInIframe = AnalyticEvent & {
+  ancestorOrigins: string[];
+  referrerOrigin?: string;
+  isSafeApp: boolean;
+};
+
+type CspViolationObserved = AnalyticEvent & {
+  effectiveDirective: string;
+  blockedOrigin: string;
+  sourceFile?: string;
+  sample?: string;
+  disposition: string;
+  inAppBrowser?: string;
+};
+
+type CspSessionSummary = AnalyticEvent & {
+  violationCounts: Record<string, number>;
+  resourceOrigins: Record<string, string[]>;
+  inAppBrowser?: string;
 };
 
 type EventMap = {
@@ -270,9 +346,26 @@ type EventMap = {
   'Institutional vault redeem': InstitutionalVaultTx;
   'Institutional vault withdraw': InstitutionalVaultTx;
 
+  vault_request_modal_viewed: AnalyticEvent;
+  vault_request_modal_closed: AnalyticEvent;
+
+  pro_shortcut_viewed: ProShortcut;
+  pro_shortcut_click: ProShortcutClick;
+
   promo_banner_viewed: MarketsAdBanner;
   promo_banner_cta_click: MarketsAdBanner;
   promo_banner_dismissed: MarketsAdBanner;
+
+  version_switched: VersionSwitched;
+
+  ios_risk_popup_shown: IosRiskPopupShown;
+  ios_risk_update_clicked: IosRiskEvent;
+  ios_risk_acknowledged: IosRiskAcknowledged;
+  ios_risk_detect_failed: IosRiskDetectFailed;
+
+  app_embedded_in_iframe: AppEmbeddedInIframe;
+  csp_violation_observed: CspViolationObserved;
+  csp_session_summary: CspSessionSummary;
 };
 
 export type AnalyticEventName = keyof EventMap;

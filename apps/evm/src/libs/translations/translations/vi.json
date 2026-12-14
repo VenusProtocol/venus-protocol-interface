@@ -514,6 +514,7 @@
       "allCategories": "Tất cả danh mục",
       "nCategories_other": "{{count}} danh mục",
       "reset": "Đặt lại",
+      "search": "Tìm danh mục",
       "title": "Chọn danh mục"
     },
     "pausedAssetsToggle": {
@@ -638,6 +639,7 @@
   "errors": {
     "couldNotRetrieveSigner": "Không thể lấy signer, hãy đảm bảo ví của bạn đã mở khóa rồi tải lại trang",
     "couldNotSwitchChain": "Không thể chuyển chain, hãy đảm bảo ví của bạn đã mở khóa rồi tải lại trang",
+    "importPositionUnavailable": "Tính năng nhập vị thế tạm thời không khả dụng. Vui lòng thử lại sau.",
     "missingAbstainDescription": "Đề xuất cần mô tả phiếu 'abstain'",
     "missingAgainstDescription": "Đề xuất cần mô tả phiếu 'against'",
     "missingDescription": "Không có mô tả đề xuất trong tệp",
@@ -766,6 +768,15 @@
       "utilizationRate": "Tỷ lệ sử dụng"
     }
   },
+  "iosRiskModal": {
+    "confirmLabel": "Để tiếp tục và tự chịu rủi ro, hãy nhập <Bold>{{phrase}}</Bold>",
+    "continueButton": "Tiếp tục",
+    "mismatch": "Nội dung không khớp. Hãy nhập: {{phrase}}",
+    "noticeDescription": "{{kit}} (iOS {{from}} – {{to}}) có thể đánh cắp dữ liệu ví và cụm từ khôi phục chỉ khi bạn mở một trang web độc hại. Không cần kết nối ví hay ký giao dịch.<LineBreak/><LineBreak/>1. Mở <Bold>Cài đặt › Cài đặt chung › Cập nhật phần mềm</Bold> và cài đặt iOS mới nhất.<LineBreak/>2. Không thể cập nhật? Bật <Bold>Chế độ phong tỏa</Bold> trong Cài đặt › Quyền riêng tư & Bảo mật.",
+    "noticeTitle": "iOS {{version}} bị ảnh hưởng bởi {{kit}}",
+    "title": "Hãy cập nhật iOS ngay. Tài sản của bạn đang gặp rủi ro.",
+    "updateButton": "Cách cập nhật iOS"
+  },
   "kLineChart": {
     "disclaimer": {
       "buttonLabel": "Định giá tổng hợp",
@@ -822,6 +833,9 @@
       "borrow": {
         "label": "Vay"
       },
+      "dashboard": {
+        "label": "Bảng điều khiển"
+      },
       "earn": {
         "label": "Kiếm lợi nhuận"
       },
@@ -870,7 +884,8 @@
         "theme": {
           "dark": "Tối",
           "label": "Giao diện",
-          "light": "Sáng"
+          "light": "Sáng",
+          "system": "Hệ thống"
         }
       },
       "vaults": {
@@ -1056,6 +1071,7 @@
         "supplyApy": "APY cung cấp",
         "totalSupply": "Tổng cung cấp"
       },
+      "noResults": "Không có hub nào khớp bộ lọc của bạn",
       "search": {
         "placeholder": "Tìm kiếm tài sản"
       }
@@ -1096,6 +1112,7 @@
       "reset": "Đặt lại",
       "searchAsset": "Tìm tài sản",
       "searchAssetAriaLabel": "Tìm tài sản",
+      "searchCategory": "Tìm danh mục",
       "searchCollateral": "Tìm tài sản thế chấp",
       "searchCollateralAriaLabel": "Tìm tài sản thế chấp"
     },
@@ -1111,14 +1128,11 @@
       "label": "Chế độ thị trường"
     },
     "placeholders": {
-      "clearSearch": "Xóa tìm kiếm",
       "noAssets": "Không tìm thấy tài sản",
       "noBorrowableAssets": "Không có tài sản nào có thể vay",
-      "noMarkets": "Không có thị trường nào khớp với bộ lọc này",
-      "noResults": "Không có kết quả cho \"{{query}}\"",
+      "noMarkets": "Không tìm thấy thị trường",
+      "noMatchingMarkets": "Không có thị trường nào khớp bộ lọc của bạn",
       "refresh": "Vui lòng làm mới và thử lại.",
-      "tryAnotherCollateral": "Hãy thử tài sản thế chấp khác hoặc xóa tìm kiếm.",
-      "tryAnotherSymbol": "Hãy thử ký hiệu khác hoặc xóa tìm kiếm.",
       "unavailable": "Không tải được dữ liệu thị trường"
     },
     "planets": {
@@ -1379,6 +1393,7 @@
             "threshold": "Ngưỡng"
           },
           "mobileSelectLabel": "Sắp xếp theo:",
+          "noResults": "Không có nhóm nào khớp bộ lọc của bạn",
           "searchPlaceholder": "Tìm tài sản hoặc nhóm"
         }
       },
@@ -1439,6 +1454,7 @@
       "borrowApy": "APY vay dương nghĩa là bạn sẽ trả lãi, âm nghĩa là bạn sẽ nhận lãi",
       "supplyApy": "APY cung cấp dương nghĩa là bạn sẽ nhận lãi, âm nghĩa là bạn sẽ trả lãi"
     },
+    "noResults": "Không có thị trường nào khớp bộ lọc của bạn",
     "pausedAssetsPlaceholder": {
       "description": "Vui lòng bật công tắc \"Tài sản tạm dừng\" để xem.",
       "imgAlt": "Biểu tượng tạm dừng",
@@ -1448,6 +1464,23 @@
     "search": {
       "placeholder": "Tìm tài sản"
     }
+  },
+  "modalDetailLink": {
+    "ariaLabel": "Mở trong Venus Pro: {{destination}}",
+    "destination": {
+      "coreMarket": "Thị trường {{tokenSymbol}} trong Venus Core",
+      "liquidityHub": "{{tokenSymbol}} Liquidity Hub",
+      "spokeMarket": "Thị trường {{tokenSymbol}} trong pool {{poolName}}",
+      "spokePool": "Tài sản thế chấp {{tokenSymbol}} trong pool {{poolName}}"
+    },
+    "tooltipTitle": "Mở trong Venus Pro"
+  },
+  "multiSelect": {
+    "clearSearch": "Xóa tìm kiếm",
+    "noResults": "Không tìm thấy kết quả"
+  },
+  "noResults": {
+    "resetFilters": "Đặt lại bộ lọc"
   },
   "pagination": {
     "currentPage": "Trang hiện tại",
@@ -2046,6 +2079,10 @@
       "title": "Tài sản thế chấp được hỗ trợ"
     }
   },
+  "spokePoolInfo": {
+    "button": "Giới thiệu {{poolName}}",
+    "learnMore": "Tìm hiểu thêm"
+  },
   "spokePools": {
     "description": "Vay tài sản bằng tài sản thế chấp bạn đã cung cấp trong các thị trường chuyên biệt.",
     "filter": {
@@ -2056,12 +2093,14 @@
       "nCollaterals_other": "{{count}} tài sản thế chấp",
       "nLoanAssets_one": "{{count}} tài sản vay",
       "nLoanAssets_other": "{{count}} tài sản vay",
-      "noResults": "Không có thị trường nào khớp bộ lọc của bạn",
+      "noResults": "Không có pool nào khớp bộ lọc của bạn",
       "nPools_one": "{{count}} nhóm",
       "nPools_other": "{{count}} nhóm",
       "reset": "Đặt lại",
-      "resetFilters": "Đặt lại bộ lọc",
+      "searchCollaterals": "Tìm tài sản thế chấp",
+      "searchLoanAssets": "Tìm tài sản vay",
       "searchPlaceholder": "Tìm tài sản",
+      "searchPools": "Tìm pool",
       "selectCollaterals": "Chọn tài sản thế chấp",
       "selectLoanAssets": "Chọn tài sản vay",
       "selectPools": "Chọn nhóm"
@@ -2081,15 +2120,31 @@
         },
         "borrowed": "Đã vay",
         "collateral": {
-          "selectOptionLabel": "Tài sản thế chấp",
           "title": "Tài sản thế chấp <InfoIcon/>",
           "tooltip": "Các tài sản nhóm này chấp nhận làm thế chấp, kèm LTV tối đa."
         },
         "liquidity": "Thanh khoản",
         "loanAsset": "Tài sản vay",
-        "totalBorrow": "Tổng vay"
+        "totalBorrow": "Tổng vay",
+        "utilizationRate": {
+          "selectOptionLabel": "Tỷ lệ sử dụng",
+          "title": "Tỷ lệ sử dụng <InfoIcon/>",
+          "tooltip": "Tỷ lệ tài sản được cung cấp vào thị trường này đang được vay. Khi đạt hoặc vượt điểm kink của mô hình lãi suất, thanh sẽ chuyển sang màu vàng và APY vay tăng nhanh hơn."
+        }
       }
     }
+  },
+  "spokeWhitelist": {
+    "asset": {
+      "description": "Chỉ các địa chỉ trong danh sách trắng mới có thể cung cấp tài sản thế chấp này.",
+      "userWhitelisted": "Bạn có trong danh sách trắng."
+    },
+    "label": "Danh sách trắng",
+    "pool": {
+      "description": "Chỉ các địa chỉ trong danh sách trắng mới có thể cung cấp và vay từ pool này.",
+      "userWhitelisted": "Bạn đủ điều kiện vay từ pool này."
+    },
+    "viewOnChain": "Xem danh sách trắng trên chain"
   },
   "statsPage": {
     "illustrationAlt": "Hình minh họa thống kê",
@@ -2505,6 +2560,12 @@
     }
   },
   "vault": {
+    "borrowerForm": {
+      "button": "Yêu cầu tạo kho",
+      "fallback": "Biểu mẫu không tải được? <Link>Mở trong thẻ mới</Link>",
+      "iframeTitle": "Biểu mẫu đăng ký người vay",
+      "modalTitle": "Đăng ký người vay"
+    },
     "card": {
       "apr": "APR",
       "blockingPendingWithdrawalsWarning": "Bạn phải hoàn thành các lệnh rút tiền đang chờ xử lý để tương tác với kho này.",
@@ -2563,7 +2624,9 @@
       "refund": "Hoàn tiền",
       "repaying": "Đang trả nợ",
       "reset": "Đặt lại",
-      "resetFilters": "Đặt lại bộ lọc",
+      "searchCategories": "Tìm danh mục",
+      "searchStates": "Tìm trạng thái",
+      "searchVenues": "Tìm nền tảng",
       "selectCategories": "Chọn danh mục",
       "selectStates": "Chọn trạng thái",
       "selectVenues": "Chọn nền tảng"
@@ -2768,6 +2831,7 @@
       "message": "Không thể lấy đề xuất"
     },
     "for": "Ủng hộ",
+    "noResults": "Không có đề xuất nào khớp bộ lọc của bạn",
     "omnichain": {
       "switchToBnb": "Chuyển sang BNB Chain",
       "votingOnlyEnabledOnBnb": "Bỏ phiếu chỉ khả dụng trên BNB Chain"

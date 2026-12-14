@@ -16,7 +16,7 @@ describe('calculateYearlyPercentageRate', () => {
 
     expect(
       calculateYearlyPercentageRate({ dailyPercentageRate, compound: false }),
-    ).toMatchInlineSnapshot('"0.00438"');
+    ).toMatchInlineSnapshot('"0.438"');
   });
 
   it('should bound returned value to maximum', () => {

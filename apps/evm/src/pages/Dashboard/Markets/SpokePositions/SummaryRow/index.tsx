@@ -17,6 +17,7 @@ import {
   calculateDailyBorrowInterestCents,
   formatCentsToReadableValue,
   formatPercentageToReadableValue,
+  getCombinedDistributionApys,
 } from 'utilities';
 
 export interface SummaryRowProps {
@@ -44,7 +45,11 @@ export const SummaryRow: React.FC<SummaryRowProps> = ({ spokePool, className }) 
     ? borrowedAssets
         .reduce(
           (acc, asset) =>
-            acc.plus(asset.userBorrowBalanceCents.multipliedBy(asset.borrowApyPercentage)),
+            acc.plus(
+              asset.userBorrowBalanceCents.multipliedBy(
+                getCombinedDistributionApys({ asset }).totalBorrowApyPercentage,
+              ),
+            ),
           new BigNumber(0),
         )
         .dividedBy(totalBorrowCents)
@@ -72,10 +77,7 @@ export const SummaryRow: React.FC<SummaryRowProps> = ({ spokePool, className }) 
           {formatPercentageToReadableValue(weightedBorrowApyPercentage)}
         </HidableUserBalance>
       ),
-      className: cn(
-        weightedBorrowApyPercentage.isLessThan(0) ? 'text-danger' : 'text-success',
-        cellClassName,
-      ),
+      className: cn('text-success', cellClassName),
     },
     {
       label: t('account.spoke.summary.dailyBorrowInterest'),
@@ -128,7 +130,7 @@ export const SummaryRow: React.FC<SummaryRowProps> = ({ spokePool, className }) 
         <CellGroup
           cells={cells}
           grid
-          className={cn(accountHealthCell ? 'sm:grid-cols-3' : 'sm:grid-cols-2')}
+          className={cn('bg-transparent', accountHealthCell ? 'sm:grid-cols-3' : 'sm:grid-cols-2')}
         />
 
         {accountHealthCell && <Cell {...accountHealthCell} />}

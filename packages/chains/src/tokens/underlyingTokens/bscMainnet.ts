@@ -712,4 +712,18 @@ export const bscMainnet: Token[] = [
     symbol: 'sUSN',
     iconSrc: iconSrcs.susn,
   },
+  {
+    chainId: ChainId.BSC_MAINNET,
+    address: '0x578B847Fc479Ac4AAfA2F505BEf4f74Bf2e16228',
+    decimals: 18,
+    symbol: 'ctBTC',
+    iconSrc: iconSrcs.ctBTC,
+  },
+  {
+    chainId: ChainId.BSC_MAINNET,
+    address: '0x38Dd26788Cf2d901E3aBf04efE3007d459d0Fc53',
+    decimals: 18,
+    symbol: 'ANTB',
+    iconSrc: iconSrcs.antb,
+  },
 ];

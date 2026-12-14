@@ -1,6 +1,5 @@
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { useIsMdDown } from 'hooks/responsive';
-import { Meteors } from './Meteors';
 import { StarCanvas } from './StarCanvas';
 import { StillStars } from './StillStars';
 import './starfield.css';
@@ -8,11 +7,14 @@ import './starfield.css';
 export const Starfield: React.FC = () => {
   const isCompact = useIsMdDown();
   const prefersReducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)');
-  const isStill = isCompact || prefersReducedMotion;
+
+  if (isCompact) {
+    return undefined;
+  }
 
   return (
     <div className="venus-starfield" aria-hidden="true">
-      {isStill ? (
+      {prefersReducedMotion ? (
         <div className="venus-starfield__still-layer">
           <StillStars />
         </div>
@@ -21,8 +23,6 @@ export const Starfield: React.FC = () => {
           <StarCanvas />
         </div>
       )}
-
-      {!prefersReducedMotion && <Meteors />}
     </div>
   );
 };

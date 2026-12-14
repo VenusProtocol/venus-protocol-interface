@@ -292,6 +292,17 @@ export const useGetLiquidityHubHistory = vi.fn(() => ({
   },
 }));
 
+export const getSpokeInterestRateModelKinks = vi.fn(async () => ({
+  kinkPercentages: {},
+}));
+
+export const useGetSpokeInterestRateModelKinks = vi.fn(() => ({
+  isLoading: false,
+  data: {
+    kinkPercentages: {},
+  },
+}));
+
 export const getSpokePools = vi.fn(async () => ({
   spokePools: [],
   totals: {

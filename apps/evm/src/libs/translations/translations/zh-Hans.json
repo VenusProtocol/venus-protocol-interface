@@ -514,6 +514,7 @@
       "allCategories": "全部类别",
       "nCategories_other": "{{count}} 个类别",
       "reset": "重置",
+      "search": "搜索类别",
       "title": "选择类别"
     },
     "pausedAssetsToggle": {
@@ -638,6 +639,7 @@
   "errors": {
     "couldNotRetrieveSigner": "无法获取签名者，请确保钱包已解锁并刷新页面",
     "couldNotSwitchChain": "无法切换链，请确保钱包已解锁并刷新页面",
+    "importPositionUnavailable": "导入仓位功能暂时不可用，请稍后再试。",
     "missingAbstainDescription": "提案需要“弃权”票描述",
     "missingAgainstDescription": "提案需要“反对”票描述",
     "missingDescription": "文件中没有提案描述",
@@ -766,6 +768,15 @@
       "utilizationRate": "利用率"
     }
   },
+  "iosRiskModal": {
+    "confirmLabel": "如需自行承担风险继续使用，请输入 <Bold>{{phrase}}</Bold>",
+    "continueButton": "继续",
+    "mismatch": "输入内容不一致。请输入：{{phrase}}",
+    "noticeDescription": "只要打开一个恶意网站，{{kit}}（iOS {{from}} – {{to}}）就能窃取钱包数据和助记词，无需连接钱包或签名。<LineBreak/><LineBreak/>1. 打开<Bold>设置 › 通用 › 软件更新</Bold>，安装最新版 iOS。<LineBreak/>2. 无法更新？在设置 › 隐私与安全性中打开<Bold>锁定模式</Bold>。",
+    "noticeTitle": "iOS {{version}} 受 {{kit}} 影响",
+    "title": "请立即更新 iOS，你的资金面临风险。",
+    "updateButton": "如何更新 iOS"
+  },
   "kLineChart": {
     "disclaimer": {
       "buttonLabel": "聚合定价",
@@ -822,6 +833,9 @@
       "borrow": {
         "label": "借款"
       },
+      "dashboard": {
+        "label": "仪表盘"
+      },
       "earn": {
         "label": "赚取"
       },
@@ -870,7 +884,8 @@
         "theme": {
           "dark": "深色",
           "label": "主题",
-          "light": "浅色"
+          "light": "浅色",
+          "system": "跟随系统"
         }
       },
       "vaults": {
@@ -1056,6 +1071,7 @@
         "supplyApy": "供应 APY",
         "totalSupply": "总供应量"
       },
+      "noResults": "没有符合筛选条件的 Hub",
       "search": {
         "placeholder": "搜索资产"
       }
@@ -1096,6 +1112,7 @@
       "reset": "重置",
       "searchAsset": "搜索资产",
       "searchAssetAriaLabel": "搜索资产",
+      "searchCategory": "搜索类别",
       "searchCollateral": "搜索抵押品",
       "searchCollateralAriaLabel": "搜索抵押品"
     },
@@ -1111,14 +1128,11 @@
       "label": "市场模式"
     },
     "placeholders": {
-      "clearSearch": "清除搜索",
       "noAssets": "未找到资产",
       "noBorrowableAssets": "没有可借款的资产",
-      "noMarkets": "没有符合当前筛选条件的市场",
-      "noResults": "没有找到“{{query}}”的结果",
+      "noMarkets": "未找到市场",
+      "noMatchingMarkets": "没有符合筛选条件的市场",
       "refresh": "请刷新后重试。",
-      "tryAnotherCollateral": "换个抵押品试试，或清除搜索。",
-      "tryAnotherSymbol": "换个代号试试，或清除搜索。",
       "unavailable": "市场数据暂不可用"
     },
     "planets": {
@@ -1379,6 +1393,7 @@
             "threshold": "阈值"
           },
           "mobileSelectLabel": "排序：",
+          "noResults": "没有符合筛选条件的分组",
           "searchPlaceholder": "搜索资产或组"
         }
       },
@@ -1439,6 +1454,7 @@
       "borrowApy": "借款 APY 为正表示你需要支付利息，为负表示你将获得利息",
       "supplyApy": "存款 APY 为正表示你将获得利息，为负表示你需要支付利息"
     },
+    "noResults": "没有符合筛选条件的市场",
     "pausedAssetsPlaceholder": {
       "description": "请启用“已暂停资产”开关以查看。",
       "imgAlt": "暂停图标",
@@ -1448,6 +1464,23 @@
     "search": {
       "placeholder": "搜索资产"
     }
+  },
+  "modalDetailLink": {
+    "ariaLabel": "在 Venus Pro 中打开：{{destination}}",
+    "destination": {
+      "coreMarket": "Venus Core 中的 {{tokenSymbol}} 市场",
+      "liquidityHub": "{{tokenSymbol}} Liquidity Hub",
+      "spokeMarket": "{{poolName}} 池中的 {{tokenSymbol}} 市场",
+      "spokePool": "{{poolName}} 池中的 {{tokenSymbol}} 抵押品"
+    },
+    "tooltipTitle": "在 Venus Pro 中打开"
+  },
+  "multiSelect": {
+    "clearSearch": "清除搜索",
+    "noResults": "无匹配结果"
+  },
+  "noResults": {
+    "resetFilters": "重置筛选"
   },
   "pagination": {
     "currentPage": "当前页",
@@ -2046,6 +2079,10 @@
       "title": "支持的抵押品"
     }
   },
+  "spokePoolInfo": {
+    "button": "关于 {{poolName}}",
+    "learnMore": "了解更多"
+  },
   "spokePools": {
     "description": "使用您在专属市场中提供的抵押品借出资产。",
     "filter": {
@@ -2056,12 +2093,14 @@
       "nCollaterals_other": "{{count}} 个抵押品",
       "nLoanAssets_one": "{{count}} 个借贷资产",
       "nLoanAssets_other": "{{count}} 个借贷资产",
-      "noResults": "没有符合筛选条件的市场",
+      "noResults": "没有符合筛选条件的池",
       "nPools_one": "{{count}} 个资金池",
       "nPools_other": "{{count}} 个资金池",
       "reset": "重置",
-      "resetFilters": "重置筛选",
+      "searchCollaterals": "搜索抵押品",
+      "searchLoanAssets": "搜索借贷资产",
       "searchPlaceholder": "搜索资产",
+      "searchPools": "搜索资金池",
       "selectCollaterals": "选择抵押品",
       "selectLoanAssets": "选择借贷资产",
       "selectPools": "选择资金池"
@@ -2081,15 +2120,31 @@
         },
         "borrowed": "已借",
         "collateral": {
-          "selectOptionLabel": "抵押品",
           "title": "抵押品 <InfoIcon/>",
           "tooltip": "该资金池接受的抵押品及其最高抵押率。"
         },
         "liquidity": "流动性",
         "loanAsset": "借贷资产",
-        "totalBorrow": "总借款"
+        "totalBorrow": "总借款",
+        "utilizationRate": {
+          "selectOptionLabel": "利用率",
+          "title": "利用率 <InfoIcon/>",
+          "tooltip": "该市场已供应资产中被借出的比例。达到或超过利率模型的拐点（kink）时，进度条变为黄色，借款 APY 上升更快。"
+        }
       }
     }
+  },
+  "spokeWhitelist": {
+    "asset": {
+      "description": "只有白名单地址可以提供此抵押品。",
+      "userWhitelisted": "您在白名单中。"
+    },
+    "label": "白名单",
+    "pool": {
+      "description": "只有白名单地址可以向该池供应和借款。",
+      "userWhitelisted": "您有资格从该池借款。"
+    },
+    "viewOnChain": "在链上查看白名单"
   },
   "statsPage": {
     "illustrationAlt": "统计插图",
@@ -2505,6 +2560,12 @@
     }
   },
   "vault": {
+    "borrowerForm": {
+      "button": "申请金库",
+      "fallback": "表单无法加载？<Link>在新标签页中打开</Link>",
+      "iframeTitle": "借款人申请表",
+      "modalTitle": "借款人申请"
+    },
     "card": {
       "apr": "APR",
       "blockingPendingWithdrawalsWarning": "您必须先完成待处理的提款才能与此金库互动。",
@@ -2563,7 +2624,9 @@
       "refund": "退款",
       "repaying": "还款中",
       "reset": "重置",
-      "resetFilters": "重置筛选",
+      "searchCategories": "搜索类别",
+      "searchStates": "搜索状态",
+      "searchVenues": "搜索平台",
       "selectCategories": "选择类别",
       "selectStates": "选择状态",
       "selectVenues": "选择平台"
@@ -2768,6 +2831,7 @@
       "message": "提案获取失败"
     },
     "for": "赞成",
+    "noResults": "没有符合筛选条件的提案",
     "omnichain": {
       "switchToBnb": "切换到 BNB Chain",
       "votingOnlyEnabledOnBnb": "投票仅在 BNB Chain 上可用"
