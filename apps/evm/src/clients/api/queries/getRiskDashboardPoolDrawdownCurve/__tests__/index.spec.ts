@@ -23,6 +23,8 @@ const fakeResponse: GetRiskDashboardPoolDrawdownCurveResponse = {
           eligibleWalletCount: 50,
           atRiskWalletCount: 12,
           collateralAtRiskUsdCents: '4372605',
+          eligibleCollateralUsdCents: '3500000',
+          eligibleAboveOneDollarCollateralUsdCents: null,
           eligibleDebtUsdCents: '3100000',
           estimatedBadDebtUsdCents: '288282',
         },

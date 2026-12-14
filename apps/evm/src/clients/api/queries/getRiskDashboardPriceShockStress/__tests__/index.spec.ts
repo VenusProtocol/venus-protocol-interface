@@ -22,6 +22,7 @@ const fakeResponse: GetRiskDashboardPriceShockStressResponse = {
     eligibleWalletCount: 3448,
     atRiskWalletCount: 1612,
     collateralAtRiskUsdCents: '4049263797',
+    eligibleCollateralUsdCents: '1520400000',
     eligibleDebtUsdCents: '1350108755',
     estimatedBadDebtUsdCents: '197839707',
   },
