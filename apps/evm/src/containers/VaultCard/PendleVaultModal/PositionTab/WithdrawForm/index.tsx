@@ -3,6 +3,7 @@ import { useWatch } from 'react-hook-form';
 
 import {
   useGetPendleSwapQuote,
+  useGetPool,
   useGetVTokenBalance,
   useWithdraw,
   useWithdrawFromPendleVault,
@@ -19,6 +20,7 @@ import { useVaultForm } from 'hooks/useVaultForm';
 import { useTranslation } from 'libs/translations';
 import type { PendleVault } from 'types';
 import {
+  calculateCollateralWithdrawLimits,
   convertMantissaToTokens,
   convertTokensToMantissa,
   formatTokensToReadableValue,
@@ -58,10 +60,17 @@ export const WithdrawForm: React.FC<WithdrawFormProps> = ({ vault, onClose }) =>
     token: vault.asset.vToken.underlyingToken,
   });
 
-  const limitFromTokens = userStakedTokens;
+  const { data: getPoolData } = useGetPool({
+    poolComptrollerAddress: vault.poolComptrollerContractAddress,
+    accountAddress,
+  });
+
+  const { safeLimitTokens, moderateRiskMaxTokens } = getPoolData
+    ? calculateCollateralWithdrawLimits({ asset: vault.asset, pool: getPoolData.pool })
+    : { safeLimitTokens: new BigNumber(0), moderateRiskMaxTokens: new BigNumber(0) };
 
   const form = useVaultForm({
-    limitFromTokens,
+    limitFromTokens: moderateRiskMaxTokens,
     fromToken,
   });
 
@@ -89,7 +98,9 @@ export const WithdrawForm: React.FC<WithdrawFormProps> = ({ vault, onClose }) =>
     },
     {
       enabled:
-        !hasMatured && fromAmountTokens.isGreaterThan(0) && fromAmountTokens.lte(limitFromTokens),
+        !hasMatured &&
+        fromAmountTokens.isGreaterThan(0) &&
+        fromAmountTokens.lte(moderateRiskMaxTokens),
     },
   );
 
@@ -138,7 +149,7 @@ export const WithdrawForm: React.FC<WithdrawFormProps> = ({ vault, onClose }) =>
     // Read the amount from the form directly instead of the closure variable: the closure can
     // capture a stale value (empty string) from an earlier render, which would produce NaN.
     const currentFromAmountTokens = form.getValues('fromAmountTokens') ?? '0';
-    const withdrawFull = currentFromAmountTokens === limitFromTokens.toFixed();
+    const withdrawFull = currentFromAmountTokens === userStakedTokens.toFixed();
 
     const amountMantissa = convertTokensToMantissa({
       value: new BigNumber(withdrawFull ? userStakedTokens : currentFromAmountTokens),
@@ -198,7 +209,7 @@ export const WithdrawForm: React.FC<WithdrawFormProps> = ({ vault, onClose }) =>
         onSubmit={handleSubmit}
         form={form}
         fromToken={fromToken}
-        limitFromTokens={limitFromTokens}
+        limitFromTokens={safeLimitTokens}
         fromTokenFieldLabel={t('vault.modals.withdraw')}
         submitButtonLabel={t('vault.modals.withdraw')}
         fromTokenPriceCents={fromTokenPriceCents.toNumber()}
