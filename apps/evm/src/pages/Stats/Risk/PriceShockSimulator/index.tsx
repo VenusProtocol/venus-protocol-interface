@@ -13,12 +13,14 @@ import { formatCentsToReadableValue } from 'utilities';
 import { UpdatedAtLabel } from '../../UpdatedAtLabel';
 import { formatInteger } from '../../formatInteger';
 import { PRICE_SHOCK_WALLETS_PAGE_PARAM_KEY, RISK_WALLETS_PER_PAGE } from '../constants';
+import { sumCollateralAtRiskUsdCents } from '../sumCollateralAtRiskUsdCents';
 import { useRiskWalletsPagination } from '../useRiskWalletsPagination';
 import { PriceShockWalletsTable } from './PriceShockWalletsTable';
 import {
   PRICE_SHOCK_ASSET_CLASSES,
   type PriceChangePercentages,
   buildPriceShocks,
+  hasInvalidPriceChange,
   isPriceChangePercentageValid,
 } from './buildPriceShocks';
 
@@ -37,6 +39,11 @@ export const PriceShockSimulator: React.FC = () => {
   // Send one request when the user stops typing
   const debouncedPriceChangePercentages = useDebounceValue(priceChangePercentages);
   const shocks = buildPriceShocks(debouncedPriceChangePercentages);
+  const isPriceChangeInvalid = hasInvalidPriceChange(priceChangePercentages);
+  // No results while a field is out of range, so the results always match every field.
+  // The debounced values can still hold a value that the user corrected.
+  const hasPendingInvalidPriceChange =
+    isPriceChangeInvalid || hasInvalidPriceChange(debouncedPriceChangePercentages);
   const { currentPage, setCurrentPage, resetToFirstPage } = useRiskWalletsPagination(
     PRICE_SHOCK_WALLETS_PAGE_PARAM_KEY,
   );
@@ -48,7 +55,9 @@ export const PriceShockSimulator: React.FC = () => {
       page: currentPage + 1,
       limit: RISK_WALLETS_PER_PAGE,
     },
-    { enabled: shocks.length > 0 },
+    {
+      enabled: shocks.length > 0 && !hasPendingInvalidPriceChange,
+    },
   );
 
   const scenarioLabels = useScenarioLabels();
@@ -69,8 +78,14 @@ export const PriceShockSimulator: React.FC = () => {
     {
       id: 'collateralAtRisk',
       label: t('statsPage.risk.collateralAtRisk'),
+      tooltip: t('statsPage.risk.priceShock.collateralAtRiskTooltip'),
       value: totals
-        ? formatCentsToReadableValue({ value: totals.collateralAtRiskUsdCents })
+        ? formatCentsToReadableValue({
+            value: sumCollateralAtRiskUsdCents({
+              eligibleCollateralUsdCents: totals.eligibleCollateralUsdCents,
+              nearMissCollateralUsdCents: totals.collateralAtRiskUsdCents,
+            }),
+          })
         : PLACEHOLDER_KEY,
     },
     {
@@ -124,9 +139,15 @@ export const PriceShockSimulator: React.FC = () => {
         ))}
       </div>
 
-      {shocks.length === 0 ? (
+      {isPriceChangeInvalid && (
+        <p className="text-b1r text-danger">{t('statsPage.risk.priceShock.invalidPriceChange')}</p>
+      )}
+
+      {!hasPendingInvalidPriceChange && shocks.length === 0 && (
         <p className="text-b1r text-secondary">{t('statsPage.risk.priceShock.noShock')}</p>
-      ) : (
+      )}
+
+      {!hasPendingInvalidPriceChange && shocks.length > 0 && (
         <>
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-4 sm:gap-6">
             {cells.map(({ id, ...cell }) => (

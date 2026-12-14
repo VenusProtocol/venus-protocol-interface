@@ -20,6 +20,7 @@ const fakeStress = {
     eligibleWalletCount: 3448,
     atRiskWalletCount: 1612,
     collateralAtRiskUsdCents: '4049263797',
+    eligibleCollateralUsdCents: '1520400000',
     eligibleDebtUsdCents: '1350108755',
     estimatedBadDebtUsdCents: '197839707',
   },
@@ -42,7 +43,18 @@ const fakeStress = {
 
 const getPriceField = (label: string) => screen.getByLabelText(label);
 
+// Lets a test hold a debounced value that is older than the field values
+const debouncedValue = vi.hoisted(() => ({ current: undefined as unknown }));
+
+vi.mock('hooks/useDebounceValue', () => ({
+  default: (value: unknown) => debouncedValue.current ?? value,
+}));
+
 describe('PriceShockSimulator', () => {
+  afterEach(() => {
+    debouncedValue.current = undefined;
+  });
+
   beforeEach(() => {
     (getRiskDashboardPriceShockStress as Mock).mockResolvedValue(fakeStress);
   });
@@ -81,12 +93,38 @@ describe('PriceShockSimulator', () => {
       ),
     ).toBeInTheDocument();
     expect(screen.getByText('3,448')).toBeInTheDocument();
+    // Eligible plus near-miss collateral
+    expect(
+      screen.getByText(formatCentsToReadableValue({ value: '5569663797' })),
+    ).toBeInTheDocument();
+    // The info icon holds the collateral at risk tooltip
+    expect(screen.getByText(en.statsPage.risk.collateralAtRisk).nextElementSibling).not.toBeNull();
     expect(getTableColumnTexts(en.statsPage.risk.affectedWallets.columns.pool)).toEqual([
       en.statsPage.risk.pools.corePool,
     ]);
   });
 
-  it('marks a value outside the range and leaves it out of the request', async () => {
+  it('shows the near-miss collateral only when the totals have no eligible collateral', async () => {
+    const { eligibleCollateralUsdCents: _eligibleCollateralUsdCents, ...totalsWithoutEligible } =
+      fakeStress.totals;
+    (getRiskDashboardPriceShockStress as Mock).mockResolvedValue({
+      ...fakeStress,
+      totals: totalsWithoutEligible,
+    });
+    renderComponent(<PriceShockSimulator />);
+
+    fireEvent.change(getPriceField(en.drawdownControls.scenarios.bnb), {
+      target: { value: '-30' },
+    });
+
+    expect(
+      await screen.findByText(
+        formatCentsToReadableValue({ value: fakeStress.totals.collateralAtRiskUsdCents }),
+      ),
+    ).toBeInTheDocument();
+  });
+
+  it('shows no results while a value is outside the range', async () => {
     renderComponent(<PriceShockSimulator />);
     const btcField = getPriceField(en.drawdownControls.scenarios.btc);
 
@@ -96,11 +134,37 @@ describe('PriceShockSimulator', () => {
     });
 
     expect(btcField.closest('.border-danger')).not.toBeNull();
+    expect(screen.getByText(en.statsPage.risk.priceShock.invalidPriceChange)).toBeInTheDocument();
+    expect(
+      screen.queryByText(en.statsPage.risk.calculator.estimatedBadDebt),
+    ).not.toBeInTheDocument();
+
+    // The debounced values still hold the invalid BTC value after the user corrects it
+    debouncedValue.current = { bnb: '', btc: '-100', eth: '10', stablecoin: '', unclassified: '' };
+    fireEvent.change(btcField, { target: { value: '-20' } });
+
+    expect(
+      screen.queryByText(en.statsPage.risk.priceShock.invalidPriceChange),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByText(en.statsPage.risk.calculator.estimatedBadDebt),
+    ).not.toBeInTheDocument();
+    expect(getRiskDashboardPriceShockStress).not.toHaveBeenCalled();
+
+    debouncedValue.current = undefined;
+    fireEvent.change(btcField, { target: { value: '-21' } });
+
     await waitFor(() =>
       expect(getRiskDashboardPriceShockStress).toHaveBeenLastCalledWith(
-        expect.objectContaining({ shocks: [{ assetClass: 'eth', priceChangeRatio: 0.1 }] }),
+        expect.objectContaining({
+          shocks: [
+            { assetClass: 'btc', priceChangeRatio: -0.21 },
+            { assetClass: 'eth', priceChangeRatio: 0.1 },
+          ],
+        }),
       ),
     );
+    expect(getRiskDashboardPriceShockStress).toHaveBeenCalledTimes(1);
   });
 
   it('requests the near-miss wallets and goes back to the first page when the toggle is on', async () => {

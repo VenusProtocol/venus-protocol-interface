@@ -29,6 +29,11 @@ export const isPriceChangePercentageValid = (value: string) => {
   );
 };
 
+export const hasInvalidPriceChange = (priceChangePercentages: PriceChangePercentages) =>
+  PRICE_SHOCK_ASSET_CLASSES.some(
+    assetClass => !isPriceChangePercentageValid(priceChangePercentages[assetClass]),
+  );
+
 export const buildPriceShocks = (
   priceChangePercentages: PriceChangePercentages,
 ): ApiRiskDashboardPriceShock[] =>
