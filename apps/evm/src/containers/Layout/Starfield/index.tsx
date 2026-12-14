@@ -9,7 +9,7 @@ export const Starfield: React.FC = () => {
   const prefersReducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)');
 
   if (isCompact) {
-    return null;
+    return undefined;
   }
 
   return (
