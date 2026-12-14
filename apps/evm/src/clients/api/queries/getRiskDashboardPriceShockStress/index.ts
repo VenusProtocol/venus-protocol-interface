@@ -20,6 +20,7 @@ export type ApiRiskDashboardPriceShockTotals = Pick<
   | 'eligibleWalletCount'
   | 'atRiskWalletCount'
   | 'collateralAtRiskUsdCents'
+  | 'eligibleCollateralUsdCents'
   | 'eligibleDebtUsdCents'
   | 'estimatedBadDebtUsdCents'
 >;
