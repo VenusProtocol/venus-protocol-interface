@@ -73,6 +73,18 @@ describe('groupSmartDcaPlansByAsset', () => {
     expect(group.waitingApyPercentage).toBeUndefined();
   });
 
+  it('shows no waiting APY when a mixed group has an unknown waiting amount', () => {
+    const [group] = groupSmartDcaPlansByAsset([
+      makePlan({}),
+      makePlan({
+        waitingCents: undefined,
+        pair: { ...makePlan({}).pair, stableToken: usdc } as SmartDcaPlan['pair'],
+      }),
+    ]);
+
+    expect(group.waitingApyPercentage).toBeUndefined();
+  });
+
   it('leaves the dollar values unknown when a plan has no price', () => {
     const [group] = groupSmartDcaPlansByAsset([
       makePlan({}),

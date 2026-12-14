@@ -63,6 +63,14 @@ export const groupSmartDcaPlansByAsset = (plans: SmartDcaPlan[]): SmartDcaAssetG
           tokens.findIndex(other => areAddressesEqual(other.address, token.address)) === index,
       );
 
+    let waitingApyPercentage: BigNumber | undefined;
+
+    if (stableTokens.length === 1) {
+      waitingApyPercentage = firstPlan.pair.stableApyPercentage;
+    } else if (waitingCents && !waitingCents.isZero()) {
+      waitingApyPercentage = weightedWaitingApy.dividedBy(waitingCents);
+    }
+
     return {
       assetToken: firstPlan.pair.assetToken,
       plans: groupPlans,
@@ -71,12 +79,7 @@ export const groupSmartDcaPlansByAsset = (plans: SmartDcaPlan[]): SmartDcaAssetG
       holdingCents: sumKnown(groupPlans.map(plan => plan.holdingCents)),
       waitingCents,
       assetApyPercentage: firstPlan.pair.assetApyPercentage,
-      waitingApyPercentage:
-        stableTokens.length === 1
-          ? firstPlan.pair.stableApyPercentage
-          : !waitingCents || waitingCents.isZero()
-            ? undefined
-            : weightedWaitingApy.dividedBy(waitingCents),
+      waitingApyPercentage,
       avgCostCents:
         !spentCents || boughtTokens.isZero() ? undefined : spentCents.dividedBy(boughtTokens),
       earnedCents: sumKnown(groupPlans.map(plan => plan.earnedCents)),
