@@ -10,7 +10,17 @@ describe('sanitizeSmartDcaAmount', () => {
   });
 
   it('removes anything that is not a number', () => {
-    expect(sanitizeSmartDcaAmount('1,000a', 6)).toBe('1000');
+    expect(sanitizeSmartDcaAmount('1,000.5a', 6)).toBe('1000.5');
+  });
+
+  it('reads a single comma as the decimal separator', () => {
+    expect(sanitizeSmartDcaAmount('12,5', 2)).toBe('12.5');
+    expect(sanitizeSmartDcaAmount('12,', 2)).toBe('12.');
+  });
+
+  it('drops commas used as thousands separators', () => {
+    expect(sanitizeSmartDcaAmount('1,000,000', 2)).toBe('1000000');
+    expect(sanitizeSmartDcaAmount('1,234.56', 2)).toBe('1234.56');
   });
 
   it('caps the whole part at twelve digits', () => {
