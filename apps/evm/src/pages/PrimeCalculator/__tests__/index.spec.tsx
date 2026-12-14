@@ -92,6 +92,28 @@ describe('PrimeCalculator', () => {
     await waitFor(() => expect(getByText(en.primeCalculator.noPrimeMarkets)).toBeInTheDocument());
   });
 
+  it('shows a load error with a retry button instead of the no Prime markets message when the pools request fails', async () => {
+    const refetch = vi.fn();
+
+    (useGetPools as Mock).mockImplementation(() => ({
+      data: undefined,
+      isLoading: false,
+      isLoadingError: true,
+      refetch,
+    }));
+
+    const { getByText, getByRole, queryByText } = renderComponent(<PrimeCalculator />);
+
+    await waitFor(() =>
+      expect(getByText(en.market.errorState.failedToFetchMessage)).toBeInTheDocument(),
+    );
+    expect(queryByText(en.primeCalculator.noPrimeMarkets)).not.toBeInTheDocument();
+
+    fireEvent.click(getByRole('button', { name: en.market.errorState.refetchButtonLabel }));
+
+    expect(refetch).toHaveBeenCalledTimes(1);
+  });
+
   it('initializes the search params and form correctly when it contains no token address parameter', async () => {
     const mockSearchParams = new URLSearchParams();
     (useSearchParams as Mock).mockImplementation(() => [mockSearchParams, mockSetSearchParams]);

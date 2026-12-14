@@ -15,6 +15,7 @@ import {
 import {
   Card,
   Delimiter,
+  ErrorState,
   LabeledInlineContent,
   Select,
   type SelectOption,
@@ -57,7 +58,12 @@ export const Form: React.FC = () => {
   const { primeVersion } = usePrimeVersion();
   const isPrimeV2 = primeVersion === 2;
 
-  const { data: getPoolsData, isLoading: isGetPoolsLoading } = useGetPools({
+  const {
+    data: getPoolsData,
+    isLoading: isGetPoolsLoading,
+    isLoadingError: hasGetPoolsLoadingError,
+    refetch: refetchPools,
+  } = useGetPools({
     accountAddress,
   });
 
@@ -335,7 +341,20 @@ export const Form: React.FC = () => {
     return null;
   }
 
-  if (!isGetPoolsLoading && !isGetPrimeStatusLoading && primeAssets.length === 0) {
+  if (hasGetPoolsLoadingError) {
+    return (
+      <ErrorState
+        className="my-20"
+        message={t('market.errorState.failedToFetchMessage')}
+        button={{
+          label: t('market.errorState.refetchButtonLabel'),
+          onClick: refetchPools,
+        }}
+      />
+    );
+  }
+
+  if (getPoolsData && !isGetPrimeStatusLoading && primeAssets.length === 0) {
     return (
       <Card>
         <p role="status" className="py-8 text-center text-b1r text-secondary">
