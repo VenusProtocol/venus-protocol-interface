@@ -6,6 +6,8 @@ import FunctionKey from 'constants/functionKey';
 import { useGetContractAddress } from 'hooks/useGetContractAddress';
 import { useSendTransaction } from 'hooks/useSendTransaction';
 import { useAnalytics } from 'libs/analytics';
+import { VError } from 'libs/errors';
+import { usePublicClient } from 'libs/wallet';
 import { renderHook } from 'testUtils/render';
 
 import { useCancelSmartDcaPlan } from '..';
@@ -45,7 +47,7 @@ describe('useCancelSmartDcaPlan', () => {
 
     const { fn, onConfirmed, options } = (useSendTransaction as Mock).mock.calls[0][0];
 
-    expect(options).toEqual({ waitForConfirmation: true });
+    expect(options).toEqual({ waitForConfirmation: true, rejectUnconfirmed: true });
     expect(await fn({ planId: '9' })).toMatchObject({
       address: fakeSmartDcaAddress,
       functionName: 'cancelPlan',
@@ -76,5 +78,36 @@ describe('useCancelSmartDcaPlan', () => {
       ],
       ['DCA plan cancelled', fakeAnalyticProps],
     ]);
+  });
+
+  it('replays a reverted cancel to surface the contract error', async () => {
+    const revertError = new Error('PlanInRunningRound');
+    const simulateContract = vi.fn().mockRejectedValue(revertError);
+    (usePublicClient as Mock).mockReturnValue({ publicClient: { simulateContract } });
+
+    renderHook(() => useCancelSmartDcaPlan(), { accountAddress: fakeAccountAddress });
+
+    const { onReverted } = (useSendTransaction as Mock).mock.calls[0][0];
+
+    await expect(onReverted({ input: { planId: '9' } })).rejects.toBe(revertError);
+    expect(simulateContract).toHaveBeenCalledWith(
+      expect.objectContaining({
+        address: fakeSmartDcaAddress,
+        functionName: 'cancelPlan',
+        args: [9n, false, fakeAccountAddress],
+        account: fakeAccountAddress,
+      }),
+    );
+  });
+
+  it('still fails a reverted cancel when the replay no longer reverts', async () => {
+    const simulateContract = vi.fn().mockResolvedValue({});
+    (usePublicClient as Mock).mockReturnValue({ publicClient: { simulateContract } });
+
+    renderHook(() => useCancelSmartDcaPlan(), { accountAddress: fakeAccountAddress });
+
+    const { onReverted } = (useSendTransaction as Mock).mock.calls[0][0];
+
+    await expect(onReverted({ input: { planId: '9' } })).rejects.toBeInstanceOf(VError);
   });
 });

@@ -28,6 +28,7 @@ import { useTrackTransaction } from './useTrackTransaction';
 export interface UseSendTransactionOptions<TMutateInput extends Record<string, unknown> | void>
   extends MutationObserverOptions<unknown, Error, TMutateInput> {
   waitForConfirmation?: boolean;
+  rejectUnconfirmed?: boolean;
   tryGasless?: boolean;
 }
 
@@ -170,7 +171,14 @@ export const useSendTransaction = <
 
       if (options?.waitForConfirmation) {
         // Only return when transaction has been confirmed
-        await promise;
+        const isConfirmed = await promise;
+
+        if (options.rejectUnconfirmed && !isConfirmed) {
+          throw new VError({
+            type: 'unexpected',
+            code: 'somethingWentWrong',
+          });
+        }
       }
     },
     onError: (error, variables, context) => {

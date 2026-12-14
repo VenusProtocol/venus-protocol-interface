@@ -41,7 +41,7 @@ describe('useTopUpSmartDcaPlan', () => {
 
     const { fn, onConfirmed, options } = (useSendTransaction as Mock).mock.calls[0][0];
 
-    expect(options).toEqual({ waitForConfirmation: true });
+    expect(options).toEqual({ waitForConfirmation: true, rejectUnconfirmed: true });
     expect(await fn({ planId: '9', amountMantissa: new BigNumber('30000000') })).toMatchObject({
       address: fakeSmartDcaAddress,
       functionName: 'topUpPlan',

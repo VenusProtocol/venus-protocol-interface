@@ -45,7 +45,7 @@ describe('useClaimSmartDcaPlan', () => {
 
     const { fn, onConfirmed, options } = (useSendTransaction as Mock).mock.calls[0][0];
 
-    expect(options).toEqual({ waitForConfirmation: true });
+    expect(options).toEqual({ waitForConfirmation: true, rejectUnconfirmed: true });
     expect(await fn({ planId: '9', destination: 'core' as const })).toMatchObject({
       address: fakeSmartDcaAddress,
       functionName: 'claimPlan',

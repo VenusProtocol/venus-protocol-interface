@@ -6,9 +6,10 @@ import { type UseSendTransactionOptions, useSendTransaction } from 'hooks/useSen
 import { type DcaCreateTx, useAnalytics } from 'libs/analytics';
 import { smartDcaAbi } from 'libs/contracts';
 import { VError } from 'libs/errors';
-import { useAccountAddress } from 'libs/wallet';
+import { useAccountAddress, usePublicClient } from 'libs/wallet';
 
 import { invalidateSmartDcaQueries } from '../invalidateSmartDcaQueries';
+import { throwSmartDcaRevert } from '../throwSmartDcaRevert';
 
 export type CreateSmartDcaPlanInput = {
   pairId: number;
@@ -21,22 +22,25 @@ type Options = UseSendTransactionOptions<CreateSmartDcaPlanInput>;
 
 export const useCreateSmartDcaPlan = (options?: Partial<Options>) => {
   const { accountAddress } = useAccountAddress();
+  const { publicClient } = usePublicClient();
   const { address: smartDcaAddress } = useGetContractAddress({ name: 'SmartDca' });
   const { captureAnalyticEvent } = useAnalytics();
 
-  return useSendTransaction({
-    fn: ({ pairId, amountMantissa, buys }: CreateSmartDcaPlanInput) => {
-      if (!accountAddress || !smartDcaAddress) {
-        throw new VError({ type: 'unexpected', code: 'somethingWentWrong' });
-      }
+  const getCall = ({ pairId, amountMantissa, buys }: CreateSmartDcaPlanInput) => {
+    if (!accountAddress || !smartDcaAddress) {
+      throw new VError({ type: 'unexpected', code: 'somethingWentWrong' });
+    }
 
-      return {
-        abi: smartDcaAbi,
-        address: smartDcaAddress,
-        functionName: 'createPlan' as const,
-        args: [pairId, BigInt(amountMantissa.toFixed()), buys, accountAddress] as const,
-      };
-    },
+    return {
+      abi: smartDcaAbi,
+      address: smartDcaAddress,
+      functionName: 'createPlan' as const,
+      args: [pairId, BigInt(amountMantissa.toFixed()), buys, accountAddress] as const,
+    };
+  };
+
+  return useSendTransaction({
+    fn: getCall,
     onSigned: ({ input }) => {
       if (input.analyticProps) {
         const { tokenAmountTokens: _tokenAmountTokens, ...signedProps } = input.analyticProps;
@@ -63,6 +67,8 @@ export const useCreateSmartDcaPlan = (options?: Partial<Options>) => {
 
       invalidateSmartDcaQueries();
     },
-    options: { waitForConfirmation: true, ...options },
+    onReverted: ({ input }) =>
+      throwSmartDcaRevert({ publicClient, accountAddress, call: getCall(input) }),
+    options: { waitForConfirmation: true, rejectUnconfirmed: true, ...options },
   });
 };

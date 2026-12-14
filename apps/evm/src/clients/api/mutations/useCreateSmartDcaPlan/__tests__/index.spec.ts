@@ -72,7 +72,7 @@ describe('useCreateSmartDcaPlan', () => {
 
     const { fn, onConfirmed, options } = (useSendTransaction as Mock).mock.calls[0][0];
 
-    expect(options).toEqual({ waitForConfirmation: true });
+    expect(options).toEqual({ waitForConfirmation: true, rejectUnconfirmed: true });
     expect(
       await fn({ pairId: 3, amountMantissa: new BigNumber('120000000'), buys: 12 }),
     ).toMatchObject({
