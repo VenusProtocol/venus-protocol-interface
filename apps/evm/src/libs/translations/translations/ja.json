@@ -2470,6 +2470,8 @@
       "calculator": {
         "atRiskWallets": "リスクのあるウォレット",
         "badDebt": "不良債権",
+        "calibratedCollateralAtRiskTooltip": "価格下落後、ヘルスファクターがポジションの種類ごとのリスク閾値（相関あり1.02、相関なし1.1、同一資産は除外）を下回るウォレットの担保。清算対象のウォレットを含みます。",
+        "collateralAtRiskTooltip": "清算対象、またはそれに近い（ヘルスファクターが1.2未満）ウォレットの、価格下落後の担保。",
         "deprecatedBadDebtTooltip": "廃止されたマーケットの不良債権{{amount}}は含まれていません。",
         "description": "1つの資産クラスの価格を下げ、すべてのポジションへの影響を確認します。",
         "eligibleWallets": "清算対象のウォレット",
@@ -2478,7 +2480,7 @@
       },
       "collateralAtRisk": "リスクのある担保",
       "collateralAtRiskSection": {
-        "description": "ステーブルコインを除くすべての資産の価格が同じ割合で下落したときの、ヘルスファクターが1.0〜1.2のウォレットの担保。",
+        "description": "ステーブルコインを除くすべての資産の価格が同じ割合で下落した後の、清算対象、またはそれに近い（ヘルスファクターが1.2未満）ウォレットの担保。",
         "title": "下落率別のリスクのある担保"
       },
       "definitions": {
@@ -2501,11 +2503,13 @@
         "corePool": "Venus Core"
       },
       "priceShock": {
+        "collateralAtRiskTooltip": "清算対象、またはそれに近い（ヘルスファクターが1.2未満）ウォレットの、これらの価格変動後の担保。",
         "columns": {
           "healthFactorAfterShocks": "ショック後のヘルスファクター"
         },
         "description": "複数の資産クラスの価格を同時に上げ下げし、すべてのポジションへの影響を確認します。",
         "includeNearMissTooltip": "これらの価格変動でヘルスファクターが1から1.2の間になるウォレットも表示します。",
+        "invalidPriceChange": "-100%より大きく100%以下の価格変動を入力してください。すべての項目がこの範囲内のときに結果を表示します。",
         "noData": "これらの価格変動で清算対象になるウォレットはありません。",
         "noDataWithNearMiss": "これらの価格変動で清算対象になる、またはそれに近づくウォレットはありません。",
         "noShock": "少なくとも1つの資産クラスに価格変動を入力してください。",

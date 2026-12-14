@@ -2470,6 +2470,8 @@
       "calculator": {
         "atRiskWallets": "風險錢包",
         "badDebt": "壞帳",
+        "calibratedCollateralAtRiskTooltip": "價格下跌後，健康係數低於其倉位類型風險閾值（相關 1.02，不相關 1.1，同一資產不計入）的錢包的抵押品，包括可被清算的錢包。",
+        "collateralAtRiskTooltip": "價格下跌後，可被清算或接近清算（健康係數低於 1.2）的錢包的抵押品。",
         "deprecatedBadDebtTooltip": "不包含已棄用市場中的 {{amount}} 壞帳。",
         "description": "降低一種資產類別的價格，查看對所有倉位的影響。",
         "eligibleWallets": "可被清算的錢包",
@@ -2478,7 +2480,7 @@
       },
       "collateralAtRisk": "風險抵押品",
       "collateralAtRiskSection": {
-        "description": "當除穩定幣外所有資產的價格按相同比例下跌時，健康係數在 1.0 到 1.2 之間的錢包的抵押品。",
+        "description": "除穩定幣外所有資產的價格按相同比例下跌後，可被清算或接近清算（健康係數低於 1.2）的錢包的抵押品。",
         "title": "按跌幅劃分的風險抵押品"
       },
       "definitions": {
@@ -2501,11 +2503,13 @@
         "corePool": "Venus Core"
       },
       "priceShock": {
+        "collateralAtRiskTooltip": "這些價格變動後，可被清算或接近清算（健康係數低於 1.2）的錢包的抵押品。",
         "columns": {
           "healthFactorAfterShocks": "衝擊後的健康係數"
         },
         "description": "同時調高或調低多個資產類別的價格，查看對所有倉位的影響。",
         "includeNearMissTooltip": "同時顯示在這些價格變動後健康係數降至 1 到 1.2 之間的錢包。",
+        "invalidPriceChange": "請輸入大於 -100% 且不超過 100% 的價格變動。所有欄位都在此範圍內時才會顯示結果。",
         "noData": "這些價格變動後沒有錢包變為可被清算。",
         "noDataWithNearMiss": "這些價格變動後沒有錢包變為可被清算或接近清算。",
         "noShock": "請為至少一個資產類別輸入價格變動。",

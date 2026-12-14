@@ -2472,6 +2472,8 @@
       "calculator": {
         "atRiskWallets": "Risk altındaki cüzdanlar",
         "badDebt": "Kötü borç",
+        "calibratedCollateralAtRiskTooltip": "Fiyat düşüşünden sonra sağlık faktörü, pozisyon türünün risk sınırının altında olan (korelasyonlu 1,02, korelasyonsuz 1,1, aynı varlık hariç) cüzdanların teminatı. Likidasyona uygun cüzdanlar dahildir.",
+        "collateralAtRiskTooltip": "Fiyat düşüşünden sonra likidasyona uygun olan veya buna yaklaşan (sağlık faktörü 1,2'nin altında) cüzdanların teminatı.",
         "deprecatedBadDebtTooltip": "Kullanımdan kaldırılmış piyasalardaki {{amount}} kötü borç dahil değildir.",
         "description": "Bir varlık sınıfının fiyatlarını düşürün ve tüm pozisyonlar üzerindeki etkisini görün.",
         "eligibleWallets": "Likidasyona uygun cüzdanlar",
@@ -2480,7 +2482,7 @@
       },
       "collateralAtRisk": "Risk altındaki teminat",
       "collateralAtRiskSection": {
-        "description": "Stablecoin dışındaki tüm varlıkların fiyatları aynı oranda düştüğünde, sağlık faktörü 1.0 ile 1.2 arasında olan cüzdanların teminatı.",
+        "description": "Stablecoin dışındaki tüm varlıkların fiyatları aynı oranda düştükten sonra, likidasyona uygun olan veya buna yaklaşan (sağlık faktörü 1,2'nin altında) cüzdanların teminatı.",
         "title": "Düşüşe göre risk altındaki teminat"
       },
       "definitions": {
@@ -2503,11 +2505,13 @@
         "corePool": "Venus Core"
       },
       "priceShock": {
+        "collateralAtRiskTooltip": "Bu fiyat değişimlerinden sonra likidasyona uygun olan veya buna yaklaşan (sağlık faktörü 1,2'nin altında) cüzdanların teminatı.",
         "columns": {
           "healthFactorAfterShocks": "Şok sonrası sağlık faktörü"
         },
         "description": "Birden fazla varlık sınıfının fiyatını aynı anda düşürün veya artırın ve tüm pozisyonlar üzerindeki etkisini görün.",
         "includeNearMissTooltip": "Bu fiyat değişimlerinden sonra sağlık faktörü 1 ile 1,2 arasına inen cüzdanları da göster.",
+        "invalidPriceChange": "-%100'den büyük ve en fazla %100 olan bir fiyat değişimi girin. Sonuçlar, tüm alanlar bu aralıkta olduğunda gösterilir.",
         "noData": "Bu fiyat değişimlerinden sonra likidasyona uygun hale gelen cüzdan yok.",
         "noDataWithNearMiss": "Bu fiyat değişimlerinden sonra likidasyona uygun hale gelen veya buna yaklaşan cüzdan yok.",
         "noShock": "En az bir varlık sınıfı için bir fiyat değişimi girin.",
