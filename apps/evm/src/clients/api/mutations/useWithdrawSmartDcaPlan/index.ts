@@ -45,12 +45,12 @@ export const useWithdrawSmartDcaPlan = (options?: Partial<Options>) => {
         captureAnalyticEvent('dca_withdraw_signed', signedProps);
       }
     },
-    onConfirmed: ({ input }) => {
+    onConfirmed: async ({ input }) => {
       if (input.analyticProps) {
         captureAnalyticEvent('DCA tokens withdrawn', input.analyticProps);
       }
 
-      invalidateSmartDcaQueries();
+      await invalidateSmartDcaQueries();
     },
     onReverted: ({ input }) =>
       throwSmartDcaRevert({ publicClient, accountAddress, call: getCall(input) }),

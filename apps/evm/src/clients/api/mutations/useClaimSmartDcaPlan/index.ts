@@ -43,12 +43,12 @@ export const useClaimSmartDcaPlan = (options?: Partial<Options>) => {
         captureAnalyticEvent('dca_claim_signed', signedProps);
       }
     },
-    onConfirmed: ({ input }) => {
+    onConfirmed: async ({ input }) => {
       if (input.analyticProps) {
         captureAnalyticEvent('DCA plan claimed', input.analyticProps);
       }
 
-      invalidateSmartDcaQueries();
+      await invalidateSmartDcaQueries();
     },
     onReverted: ({ input }) =>
       throwSmartDcaRevert({ publicClient, accountAddress, call: getCall(input) }),

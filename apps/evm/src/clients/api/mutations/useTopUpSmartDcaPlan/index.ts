@@ -45,12 +45,12 @@ export const useTopUpSmartDcaPlan = (options?: Partial<Options>) => {
         captureAnalyticEvent('dca_top_up_signed', signedProps);
       }
     },
-    onConfirmed: ({ input }) => {
+    onConfirmed: async ({ input }) => {
       if (input.analyticProps) {
         captureAnalyticEvent('DCA plan topped up', input.analyticProps);
       }
 
-      invalidateSmartDcaQueries();
+      await invalidateSmartDcaQueries();
     },
     onReverted: ({ input }) =>
       throwSmartDcaRevert({ publicClient, accountAddress, call: getCall(input) }),

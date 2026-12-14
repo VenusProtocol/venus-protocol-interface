@@ -1,6 +1,6 @@
 import { queryClient } from 'clients/api/queryClient';
 import FunctionKey from 'constants/functionKey';
-import { SMART_DCA_INDEXER_DELAY_MS } from 'constants/smartDca';
+import { SMART_DCA_INDEXER_RETRY_DELAYS_MS } from 'constants/smartDca';
 
 import { invalidateSmartDcaQueries } from '..';
 
@@ -13,7 +13,7 @@ describe('invalidateSmartDcaQueries', () => {
     vi.useRealTimers();
   });
 
-  it('refetches Smart DCA data again once the API has indexed the transaction', () => {
+  it('refetches Smart DCA data again while the API indexes the transaction', () => {
     const invalidateQueriesSpy = vi.spyOn(queryClient, 'invalidateQueries');
 
     invalidateSmartDcaQueries();
@@ -25,8 +25,10 @@ describe('invalidateSmartDcaQueries', () => {
 
     expect(getPlansCalls()).toBe(1);
 
-    vi.advanceTimersByTime(SMART_DCA_INDEXER_DELAY_MS);
-
-    expect(getPlansCalls()).toBe(2);
+    SMART_DCA_INDEXER_RETRY_DELAYS_MS.reduce((elapsedMs, delayMs, index) => {
+      vi.advanceTimersByTime(delayMs - elapsedMs);
+      expect(getPlansCalls()).toBe(index + 2);
+      return delayMs;
+    }, 0);
   });
 });

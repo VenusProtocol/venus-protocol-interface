@@ -41,12 +41,12 @@ export const useCancelSmartDcaPlan = (options?: Partial<Options>) => {
         captureAnalyticEvent('dca_cancel_signed', input.analyticProps);
       }
     },
-    onConfirmed: ({ input }) => {
+    onConfirmed: async ({ input }) => {
       if (input.analyticProps) {
         captureAnalyticEvent('DCA plan cancelled', input.analyticProps);
       }
 
-      invalidateSmartDcaQueries();
+      await invalidateSmartDcaQueries();
     },
     onReverted: ({ input }) =>
       throwSmartDcaRevert({ publicClient, accountAddress, call: getCall(input) }),

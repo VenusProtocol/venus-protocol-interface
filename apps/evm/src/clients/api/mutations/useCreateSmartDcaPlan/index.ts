@@ -47,7 +47,7 @@ export const useCreateSmartDcaPlan = (options?: Partial<Options>) => {
         captureAnalyticEvent('dca_create_signed', signedProps);
       }
     },
-    onConfirmed: ({ input, transactionReceipt }) => {
+    onConfirmed: async ({ input, transactionReceipt }) => {
       if (input.analyticProps) {
         const receipts =
           'transactionStatus' in transactionReceipt
@@ -65,7 +65,7 @@ export const useCreateSmartDcaPlan = (options?: Partial<Options>) => {
         });
       }
 
-      invalidateSmartDcaQueries();
+      await invalidateSmartDcaQueries();
     },
     onReverted: ({ input }) =>
       throwSmartDcaRevert({ publicClient, accountAddress, call: getCall(input) }),
