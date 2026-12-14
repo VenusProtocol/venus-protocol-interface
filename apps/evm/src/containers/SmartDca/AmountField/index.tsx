@@ -46,7 +46,7 @@ export const AmountField: React.FC<AmountFieldProps> = ({
     value: stablePair.pairId,
     label: ({ isRenderedInButton }) =>
       isRenderedInButton ? (
-        <span className="inline-flex items-center gap-2">
+        <span className="flex items-center gap-2">
           <TokenIcon token={stablePair.stableToken} className="size-5" />
           {stablePair.stableToken.symbol}
         </span>
