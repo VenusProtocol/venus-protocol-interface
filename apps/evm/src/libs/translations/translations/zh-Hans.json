@@ -513,6 +513,7 @@
     "hubCapacityExceeded": "该流动性中心已满。在有用户提取或存款上限提高之前，您无法继续供应。",
     "insufficientCollateral": "抵押品不足以完成此操作。",
     "insufficientLiquidity": "可用流动性不足以完成此操作。",
+    "notPlanOwner": "此计划已不属于当前钱包。请刷新以查看最新计划。",
     "notice": {
       "copyDetails": "复制详情",
       "errorLabel": "错误",
@@ -524,6 +525,7 @@
     "planInRunningRound": "本月买入已开始。结算后将重新开放追加投入和取消。",
     "planMatured": "此计划已完成所有买入，请直接领取。",
     "planNotActive": "此计划已不再有效。请刷新以查看最新状态。",
+    "planNotMatured": "最后一次买入仍在结算中，结算完成后再领取。",
     "slippageExceeded": "价格变动超出了您的滑点容忍度，请重试。",
     "supplyCapExceeded": "该市场已达到存款上限。",
     "supplyNotAllowed": "该市场只接受白名单地址存入。",

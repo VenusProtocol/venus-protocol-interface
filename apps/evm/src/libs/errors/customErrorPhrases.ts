@@ -17,6 +17,8 @@ export const customErrorPhrases: Record<string, string> = {
   PlanInRunningRound: t('contractErrors.planInRunningRound'),
   PlanMatured: t('contractErrors.planMatured'),
   PlanNotActive: t('contractErrors.planNotActive'),
+  PlanNotMatured: t('contractErrors.planNotMatured'),
+  NotPlanOwner: t('contractErrors.notPlanOwner'),
   DepositTooSmall: t('contractErrors.depositTooSmall'),
   PairDisabled: t('contractErrors.pairUnavailable'),
   PairLocked: t('contractErrors.pairUnavailable'),

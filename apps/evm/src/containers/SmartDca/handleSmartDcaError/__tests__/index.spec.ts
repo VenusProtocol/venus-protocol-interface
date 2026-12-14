@@ -132,6 +132,22 @@ describe('handleSmartDcaError', () => {
     );
   });
 
+  it.each<[string, string]>([
+    ['PlanNotMatured', 'The last buy is still settling. Claim again once it settles.'],
+    [
+      'NotPlanOwner',
+      'This plan no longer belongs to this wallet. Refresh to see your latest plans.',
+    ],
+  ])('explains a %s refusal', (errorName, expectedPhrase) => {
+    handleSmartDcaError({
+      error: buildRevert(encodeErrorResult({ abi: smartDcaAbi, errorName })),
+      action: 'withdraw',
+      pair,
+    });
+
+    expect(getFriendlyPhrase()).toBe(expectedPhrase);
+  });
+
   it('reports any other refusal as a failed transaction', () => {
     handleSmartDcaError({ error: buildRevert('0xf1291e8d'), action: 'deposit', pair });
 

@@ -514,6 +514,7 @@
     "hubCapacityExceeded": "This Liquidity Hub is full. You can't supply more until withdrawals are made or its supply cap is increased.",
     "insufficientCollateral": "Not enough collateral for this operation.",
     "insufficientLiquidity": "Not enough liquidity available for this operation.",
+    "notPlanOwner": "This plan no longer belongs to this wallet. Refresh to see your latest plans.",
     "notice": {
       "copyDetails": "Copy details",
       "errorLabel": "Error",
@@ -525,6 +526,7 @@
     "planInRunningRound": "This month's buy has started. Top-ups and cancellations reopen after settlement.",
     "planMatured": "This plan has finished all its buys. Claim it instead.",
     "planNotActive": "This plan is no longer active. Refresh to see its latest state.",
+    "planNotMatured": "The last buy is still settling. Claim again once it settles.",
     "slippageExceeded": "Price moved beyond your slippage tolerance. Please try again.",
     "supplyCapExceeded": "Supply cap reached for this market.",
     "supplyNotAllowed": "This market only accepts deposits from approved suppliers.",
