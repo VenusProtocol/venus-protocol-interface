@@ -1,44 +1,20 @@
-import { smartDcaAbi } from 'libs/contracts';
 import { customErrorPhrases } from 'libs/errors/customErrorPhrases';
 import type { ParsedContractError } from 'libs/errors/handleContractError/parseContractError';
 import { t } from 'libs/translations';
 import type { SmartDcaPair } from 'types';
 
+import {
+  DEPOSIT_UNAVAILABLE_ERROR_NAMES,
+  HUB_ERROR_NAMES,
+  HUB_WITHDRAWAL_UNAVAILABLE_REASONS,
+  PAUSED_ERROR_NAMES,
+  PAUSED_REASONS,
+  SMART_DCA_ERROR_NAMES,
+  WITHDRAWAL_UNAVAILABLE_ERROR_NAMES,
+  WITHDRAWAL_UNAVAILABLE_REASONS,
+} from '../constants';
+
 export type SmartDcaErrorAction = 'deposit' | 'withdraw';
-
-const SMART_DCA_ERROR_NAMES: string[] = smartDcaAbi.flatMap(item =>
-  item.type === 'error' ? [item.name] : [],
-);
-
-const PAUSED_REASONS = ['Pausable: paused'];
-const PAUSED_ERROR_NAMES = ['EnforcedPause'];
-const WITHDRAWAL_UNAVAILABLE_REASONS = ['math error', 'action is paused'];
-const HUB_WITHDRAWAL_UNAVAILABLE_REASONS = ['ERC4626: redeem more than max'];
-
-const HUB_ERROR_NAMES = [
-  'HubCapacityExceeded',
-  'HubInsufficientLiquidity',
-  'HubPaused',
-  'HubWithdrawCapExceeded',
-  'YieldGroupPaused',
-];
-
-const DEPOSIT_UNAVAILABLE_ERROR_NAMES = [
-  'ActionPaused',
-  'HubCapacityExceeded',
-  'HubPaused',
-  'SupplyCapExceeded',
-  'YieldGroupPaused',
-];
-
-const WITHDRAWAL_UNAVAILABLE_ERROR_NAMES = [
-  'ActionPaused',
-  'HubInsufficientLiquidity',
-  'HubPaused',
-  'HubWithdrawCapExceeded',
-  'RedeemTransferOutNotPossible',
-  'YieldGroupPaused',
-];
 
 export const getSmartDcaErrorPhrase = ({
   revert,

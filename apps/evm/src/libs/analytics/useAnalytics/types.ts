@@ -219,6 +219,117 @@ type VersionSwitched = AnalyticEvent & {
   version: Version;
 };
 
+export type DcaPeriod = 'open' | 'lock' | 'paused';
+
+export type DcaInputError = 'below_minimum' | 'insufficient_balance' | 'months_out_of_range';
+
+export type DcaReceiveTo = 'wallet' | 'core_pool';
+
+export type DcaBlockedAction = 'create' | 'top_up' | 'withdraw' | 'cancel' | 'claim';
+
+export type DcaBlockReason =
+  | 'buy_started'
+  | 'paused'
+  | 'market_withdraw_unavailable'
+  | 'market_deposit_unavailable';
+
+export type DcaNewPlanVariant =
+  | 'landing_preview_cta'
+  | 'landing_asset_row'
+  | 'plans_asset_row'
+  | 'plans_group_add_plan';
+
+export type DcaPlanContext = {
+  planId: string;
+  assetSymbol: string;
+  stablecoinSymbol: string;
+  planState: 'active' | 'matured';
+  period: DcaPeriod;
+  buysCompleted: number;
+  totalBuys: number;
+};
+
+type DcaNavigation = AnalyticEvent & {
+  assetSymbol?: string;
+};
+
+export type DcaPreviewAmountSet = AnalyticEvent & {
+  assetSymbol: string;
+  stablecoinSymbol: string;
+  usdAmount?: number;
+  totalBuys?: number;
+  inputError?: DcaInputError;
+  period: DcaPeriod;
+};
+
+type DcaNewPlanOpened = Omit<AnalyticEvent, 'variant'> & {
+  variant: DcaNewPlanVariant;
+  assetSymbol: string;
+  prefilled: boolean;
+  period: DcaPeriod;
+};
+
+export type DcaCreateAmountSet = DcaPreviewAmountSet & {
+  maxSelected: boolean;
+};
+
+export type DcaApproval = Omit<AnalyticEvent, 'variant'> & {
+  variant: 'create' | 'top_up';
+  assetSymbol: string;
+  stablecoinSymbol: string;
+  planId?: string;
+};
+
+export type DcaCreateTx = AnalyticEvent & {
+  assetSymbol: string;
+  stablecoinSymbol: string;
+  usdAmount?: number;
+  totalBuys: number;
+  period: DcaPeriod;
+};
+
+type DcaPlanCreated = DcaCreateTx & {
+  planId?: string;
+  tokenAmountTokens: number;
+};
+
+type DcaPlanEvent = AnalyticEvent & DcaPlanContext;
+
+export type DcaTopUpAmountSet = DcaPlanEvent & {
+  usdAmount?: number;
+  maxSelected: boolean;
+  inputError?: DcaInputError;
+};
+
+export type DcaTopUpTx = DcaPlanEvent & {
+  usdAmount?: number;
+};
+
+type DcaPlanToppedUp = DcaTopUpTx & {
+  tokenAmountTokens: number;
+};
+
+export type DcaReceiveTx = DcaPlanEvent & {
+  receiveTo: DcaReceiveTo;
+  usdAmount?: number;
+};
+
+type DcaReceived = DcaReceiveTx & {
+  tokenAmountTokens: number;
+};
+
+export type DcaCancelTx = DcaPlanEvent & {
+  usdAmount?: number;
+  waitingUsdAmount?: number;
+  holdingUsdAmount?: number;
+};
+
+type DcaActionBlocked = AnalyticEvent &
+  Partial<DcaPlanContext> & {
+    blockedAction: DcaBlockedAction;
+    blockReason: DcaBlockReason;
+  };
+
 type IosRiskEvent = AnalyticEvent & {
   kit: IosExploitKit;
   ios_version: string;
@@ -357,6 +468,41 @@ type EventMap = {
   promo_banner_dismissed: MarketsAdBanner;
 
   version_switched: VersionSwitched;
+
+  dca_navigation: DcaNavigation;
+  dca_preview_amount_set: DcaPreviewAmountSet;
+  dca_new_plan_opened: DcaNewPlanOpened;
+  dca_create_amount_set: DcaCreateAmountSet;
+  dca_approval_initiated: DcaApproval;
+  dca_approval_rejected: DcaApproval;
+  dca_approval_signed: DcaApproval;
+  dca_create_initiated: DcaCreateTx;
+  dca_create_rejected: DcaCreateTx;
+  dca_create_signed: DcaCreateTx;
+  'DCA plan created': DcaPlanCreated;
+  dca_manage_opened: DcaPlanEvent;
+  dca_top_up_opened: DcaPlanEvent;
+  dca_top_up_amount_set: DcaTopUpAmountSet;
+  dca_top_up_initiated: DcaTopUpTx;
+  dca_top_up_rejected: DcaTopUpTx;
+  dca_top_up_signed: DcaTopUpTx;
+  'DCA plan topped up': DcaPlanToppedUp;
+  dca_withdraw_opened: DcaTopUpTx;
+  dca_withdraw_initiated: DcaReceiveTx;
+  dca_withdraw_rejected: DcaReceiveTx;
+  dca_withdraw_signed: DcaReceiveTx;
+  'DCA tokens withdrawn': DcaReceived;
+  dca_cancel_opened: DcaCancelTx;
+  dca_cancel_kept: DcaPlanEvent;
+  dca_cancel_initiated: DcaCancelTx;
+  dca_cancel_rejected: DcaCancelTx;
+  dca_cancel_signed: DcaCancelTx;
+  'DCA plan cancelled': DcaCancelTx;
+  dca_claim_initiated: DcaReceiveTx;
+  dca_claim_rejected: DcaReceiveTx;
+  dca_claim_signed: DcaReceiveTx;
+  'DCA plan claimed': DcaReceived;
+  dca_action_blocked: DcaActionBlocked;
 
   ios_risk_popup_shown: IosRiskPopupShown;
   ios_risk_update_clicked: IosRiskEvent;

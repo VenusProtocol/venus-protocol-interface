@@ -9,6 +9,7 @@ import { PausedNotice } from 'containers/SmartDca/PausedNotice';
 import { PlanProjection } from 'containers/SmartDca/PlanProjection';
 import { ScheduleLine } from 'containers/SmartDca/ScheduleLine';
 import { useIsWrongChain } from 'containers/SmartDca/useIsWrongChain';
+import { useSmartDcaAmountSetEvent } from 'containers/SmartDca/useSmartDcaAmountSetEvent';
 import { useSmartDcaPlanForm } from 'containers/SmartDca/useSmartDcaPlanForm';
 import { useTranslation } from 'libs/translations';
 import { useAccountAddress, useAuthModal } from 'libs/wallet';
@@ -16,6 +17,9 @@ import type { SmartDcaConfig, SmartDcaPair } from 'types';
 import {
   formatPercentageToReadableValue,
   formatSmartDcaCents,
+  getSmartDcaAnalyticInputError,
+  getSmartDcaAnalyticPeriod,
+  getSmartDcaUsdAmount,
   groupSmartDcaPairsByAsset,
 } from 'utilities';
 
@@ -45,6 +49,27 @@ export const PlanPreview: React.FC<PlanPreviewProps> = ({ pairs, config, onStart
   const stablePairs = pairs.filter(item => item.assetToken.address === pair?.assetToken.address);
 
   const form = useSmartDcaPlanForm({ pair, config, amount, months });
+  const enteredMonths = Number.parseInt(months, 10);
+
+  const amountSetEvent = useSmartDcaAmountSetEvent({
+    eventName: 'dca_preview_amount_set',
+    eventProps:
+      pair && !form.isAmountEmpty
+        ? {
+            assetSymbol: pair.assetToken.symbol,
+            stablecoinSymbol: pair.stableToken.symbol,
+            usdAmount: getSmartDcaUsdAmount(
+              pair.stablePriceCents && form.amountTokens.multipliedBy(pair.stablePriceCents),
+            ),
+            totalBuys: Number.isFinite(enteredMonths) ? enteredMonths : undefined,
+            inputError: getSmartDcaAnalyticInputError({
+              amountError: form.amountErrorType,
+              isMonthsValid: !form.hasMonthsError,
+            }),
+            period: getSmartDcaAnalyticPeriod({ pair, isPaused: config.isPaused }),
+          }
+        : undefined,
+  });
 
   if (!pair) {
     return undefined;
@@ -77,11 +102,30 @@ export const PlanPreview: React.FC<PlanPreviewProps> = ({ pairs, config, onStart
 
     if (nextPair) {
       setPairId(nextPair.pairId);
+      amountSetEvent.trigger();
     }
   };
 
+  const handleAmountChange = (value: string) => {
+    setAmount(value);
+    amountSetEvent.trigger();
+  };
+
+  const handleStablePairChange = (nextPairId: number) => {
+    setPairId(nextPairId);
+    amountSetEvent.trigger();
+  };
+
+  const handleMonthsChange = (value: string) => {
+    setMonths(value);
+    amountSetEvent.trigger();
+  };
+
   let cta = (
-    <Button className="w-full" onClick={() => openAuthModal({})}>
+    <Button
+      className="w-full"
+      onClick={() => openAuthModal({ analyticVariant: 'dca_landing_preview' })}
+    >
       {t('smartDca.preview.connectToStart')}
     </Button>
   );
@@ -100,7 +144,10 @@ export const PlanPreview: React.FC<PlanPreviewProps> = ({ pairs, config, onStart
       <Button
         className="w-full"
         disabled={!form.isValid || isWrongChain}
-        onClick={() => onStart({ pairId: pair.pairId, amount, months })}
+        onClick={() => {
+          amountSetEvent.flush();
+          onStart({ pairId: pair.pairId, amount, months });
+        }}
       >
         {form.isValid ? t('smartDca.preview.startThisPlan') : t('smartDca.cta.enterValidAmount')}
       </Button>
@@ -134,10 +181,10 @@ export const PlanPreview: React.FC<PlanPreviewProps> = ({ pairs, config, onStart
               id="smart-dca-preview-amount"
               label={t('smartDca.form.youDeposit')}
               value={amount}
-              onChange={setAmount}
+              onChange={handleAmountChange}
               pair={pair}
               stablePairs={stablePairs}
-              onPairChange={setPairId}
+              onPairChange={handleStablePairChange}
               hint={form.amountHint}
               error={form.amountError}
             />
@@ -158,7 +205,7 @@ export const PlanPreview: React.FC<PlanPreviewProps> = ({ pairs, config, onStart
             <MonthsField
               id="smart-dca-preview-months"
               value={months}
-              onChange={setMonths}
+              onChange={handleMonthsChange}
               minMonths={form.minMonths}
               maxMonths={form.maxMonths}
               hasError={form.hasMonthsError}

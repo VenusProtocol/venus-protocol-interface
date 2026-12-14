@@ -1,11 +1,13 @@
 import type { BaseError } from 'viem';
 
 import { invalidateSmartDcaQueryKeys } from 'clients/api/mutations/invalidateSmartDcaQueries/invalidateSmartDcaQueryKeys';
+import type { DcaBlockReason } from 'libs/analytics';
 import { handleError, isUserRejectedTxError, logError } from 'libs/errors';
 import { ContractErrorNotice } from 'libs/errors/ContractErrorNotice';
 import { displayNotification } from 'libs/notifications';
 import type { SmartDcaPair } from 'types';
 
+import { getSmartDcaBlockReason } from './getSmartDcaBlockReason';
 import { type SmartDcaErrorAction, getSmartDcaErrorPhrase } from './getSmartDcaErrorPhrase';
 import { parseSmartDcaRevert } from './parseSmartDcaRevert';
 
@@ -15,9 +17,15 @@ export interface HandleSmartDcaErrorInput {
   error: unknown;
   action: SmartDcaErrorAction;
   pair: SmartDcaPair;
+  onBlocked?: (blockReason: DcaBlockReason) => void;
 }
 
-export const handleSmartDcaError = ({ error, action, pair }: HandleSmartDcaErrorInput) => {
+export const handleSmartDcaError = ({
+  error,
+  action,
+  pair,
+  onBlocked,
+}: HandleSmartDcaErrorInput) => {
   const revert = isUserRejectedTxError({ error }) ? undefined : parseSmartDcaRevert(error);
 
   if (!revert) {
@@ -39,4 +47,10 @@ export const handleSmartDcaError = ({ error, action, pair }: HandleSmartDcaError
     ),
   });
   logError(error);
+
+  const blockReason = getSmartDcaBlockReason({ revert, action });
+
+  if (blockReason) {
+    onBlocked?.(blockReason);
+  }
 };

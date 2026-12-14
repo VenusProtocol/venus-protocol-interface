@@ -6,6 +6,7 @@ import { ApyPill } from 'containers/SmartDca/ApyPill';
 import { BuyBricks } from 'containers/SmartDca/BuyBricks';
 import { EarnedValue } from 'containers/SmartDca/EarnedValue';
 import { PeriodChip } from 'containers/SmartDca/PeriodChip';
+import { useAnalytics } from 'libs/analytics';
 import { useTranslation } from 'libs/translations';
 import type { SmartDcaPlan } from 'types';
 import {
@@ -15,6 +16,7 @@ import {
   formatSmartDcaTokens,
   getSmartDcaNextBuyState,
   getSmartDcaPlanActions,
+  getSmartDcaPlanAnalyticContext,
 } from 'utilities';
 
 import { NextBuyCell } from '../NextBuyCell';
@@ -28,6 +30,7 @@ export interface PlanRowProps {
 
 export const PlanRow: React.FC<PlanRowProps> = ({ plan, isPaused, onManage }) => {
   const { t, language } = useTranslation();
+  const { captureAnalyticEvent } = useAnalytics();
   const { pair } = plan;
   const isMatured = plan.status === 'matured';
   const { isNotInThisBuy } = getSmartDcaPlanActions({ plan, isPaused });
@@ -174,8 +177,16 @@ export const PlanRow: React.FC<PlanRowProps> = ({ plan, isPaused, onManage }) =>
 
   const isClaim = isMatured && plan.holdingTokens.isGreaterThan(0);
 
+  const handleManage = () => {
+    captureAnalyticEvent('dca_manage_opened', {
+      ...getSmartDcaPlanAnalyticContext({ plan, isPaused }),
+      variant: isClaim ? 'claim_button' : 'manage_button',
+    });
+    onManage(plan.planId);
+  };
+
   const renderAction = (className: string) => (
-    <TertiaryButton size="sm" className={className} onClick={() => onManage(plan.planId)}>
+    <TertiaryButton size="sm" className={className} onClick={handleManage}>
       {isClaim ? t('smartDca.plan.claim') : t('smartDca.plan.manage')}
     </TertiaryButton>
   );

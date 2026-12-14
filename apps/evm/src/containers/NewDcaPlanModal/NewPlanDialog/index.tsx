@@ -12,9 +12,12 @@ import { PausedNotice } from 'containers/SmartDca/PausedNotice';
 import { PlanProjection } from 'containers/SmartDca/PlanProjection';
 import { ScheduleLine } from 'containers/SmartDca/ScheduleLine';
 import { handleSmartDcaError } from 'containers/SmartDca/handleSmartDcaError';
+import { useSmartDcaAmountSetEvent } from 'containers/SmartDca/useSmartDcaAmountSetEvent';
 import { useSmartDcaPlanForm } from 'containers/SmartDca/useSmartDcaPlanForm';
 import { useSmartDcaTransactionCta } from 'containers/SmartDca/useSmartDcaTransactionCta';
 import { useWalletBalance } from 'containers/SmartDca/useWalletBalance';
+import { useAnalytics } from 'libs/analytics';
+import { isUserRejectedTxError } from 'libs/errors';
 import { useTranslation } from 'libs/translations';
 import { useAccountAddress, useAuthModal } from 'libs/wallet';
 import type { SmartDcaConfig, SmartDcaPair } from 'types';
@@ -22,6 +25,9 @@ import {
   convertTokensToMantissa,
   formatPercentageToReadableValue,
   formatSmartDcaCents,
+  getSmartDcaAnalyticInputError,
+  getSmartDcaAnalyticPeriod,
+  getSmartDcaUsdAmount,
 } from 'utilities';
 
 import { PlanTerms } from '../PlanTerms';
@@ -53,8 +59,28 @@ export const NewPlanDialog: React.FC<NewPlanDialogProps> = ({
   const [amount, setAmount] = useState(initialAmount ?? '');
   const [months, setMonths] = useState(initialMonths ?? String(SMART_DCA_DEFAULT_MONTHS));
   const [isDone, setIsDone] = useState(false);
+  const [isMaxSelected, setIsMaxSelected] = useState(false);
+  const { captureAnalyticEvent } = useAnalytics();
   const { mutate: createPlan, isPending: isCreating } = useCreateSmartDcaPlan({
-    onError: error => handleSmartDcaError({ error, action: 'deposit', pair }),
+    onError: (error, variables) => {
+      if (variables.analyticProps && isUserRejectedTxError({ error })) {
+        const { tokenAmountTokens: _tokenAmountTokens, ...rejectedProps } = variables.analyticProps;
+        captureAnalyticEvent('dca_create_rejected', rejectedProps);
+      }
+
+      handleSmartDcaError({
+        error,
+        action: 'deposit',
+        pair,
+        onBlocked: blockReason =>
+          captureAnalyticEvent('dca_action_blocked', {
+            blockedAction: 'create',
+            blockReason,
+            assetSymbol: pair.assetToken.symbol,
+            stablecoinSymbol: pair.stableToken.symbol,
+          }),
+      });
+    },
   });
 
   const stablePairs = pairs.filter(
@@ -65,6 +91,80 @@ export const NewPlanDialog: React.FC<NewPlanDialogProps> = ({
   const balanceTokens = useWalletBalance({ token: pair.stableToken });
   const form = useSmartDcaPlanForm({ pair, config, amount, months, balanceTokens });
   const runningBuyDate = pair.isLocked ? pair.nextBuyDate : undefined;
+  const enteredMonths = Number.parseInt(months, 10);
+  const analyticProps = {
+    assetSymbol: pair.assetToken.symbol,
+    stablecoinSymbol: pair.stableToken.symbol,
+    usdAmount: getSmartDcaUsdAmount(
+      pair.stablePriceCents && form.amountTokens.multipliedBy(pair.stablePriceCents),
+    ),
+    period: getSmartDcaAnalyticPeriod({ pair, isPaused: config.isPaused }),
+  };
+
+  const amountSetEvent = useSmartDcaAmountSetEvent({
+    eventName: 'dca_create_amount_set',
+    eventProps: form.isAmountEmpty
+      ? undefined
+      : {
+          ...analyticProps,
+          totalBuys: Number.isFinite(enteredMonths) ? enteredMonths : undefined,
+          inputError: getSmartDcaAnalyticInputError({
+            amountError: form.amountErrorType,
+            isMonthsValid: !form.hasMonthsError,
+          }),
+        },
+  });
+
+  const handleAmountChange = (value: string) => {
+    setAmount(value);
+    setIsMaxSelected(false);
+    amountSetEvent.trigger(false);
+  };
+
+  const handleMaxClick = () => {
+    if (!balanceTokens) {
+      return;
+    }
+
+    setAmount(
+      balanceTokens.decimalPlaces(SMART_DCA_AMOUNT_DECIMAL_PLACES, BigNumber.ROUND_DOWN).toFixed(),
+    );
+    setIsMaxSelected(true);
+    amountSetEvent.trigger(true);
+  };
+
+  const handlePairChange = (pairId: number) => {
+    onPairChange(pairId);
+    amountSetEvent.trigger(isMaxSelected);
+  };
+
+  const handleMonthsChange = (value: string) => {
+    setMonths(value);
+    amountSetEvent.trigger(isMaxSelected);
+  };
+
+  const handleCreate = () => {
+    const createAnalyticProps = { ...analyticProps, totalBuys: form.monthsNumber };
+
+    amountSetEvent.flush();
+    captureAnalyticEvent('dca_create_initiated', createAnalyticProps);
+
+    createPlan(
+      {
+        pairId: pair.pairId,
+        amountMantissa: convertTokensToMantissa({
+          value: form.amountTokens,
+          token: pair.stableToken,
+        }),
+        buys: form.monthsNumber,
+        analyticProps: {
+          ...createAnalyticProps,
+          tokenAmountTokens: form.amountTokens.toNumber(),
+        },
+      },
+      { onSuccess: () => setIsDone(true) },
+    );
+  };
 
   const cta = useSmartDcaTransactionCta({
     pair,
@@ -73,18 +173,7 @@ export const NewPlanDialog: React.FC<NewPlanDialogProps> = ({
     isPaused: config.isPaused || pair.isPaused,
     submitLabelKey: 'deposit',
     isSubmitting: isCreating,
-    onSubmit: () =>
-      createPlan(
-        {
-          pairId: pair.pairId,
-          amountMantissa: convertTokensToMantissa({
-            value: form.amountTokens,
-            token: pair.stableToken,
-          }),
-          buys: form.monthsNumber,
-        },
-        { onSuccess: () => setIsDone(true) },
-      ),
+    onSubmit: handleCreate,
   });
 
   let footerButton = (
@@ -135,28 +224,21 @@ export const NewPlanDialog: React.FC<NewPlanDialogProps> = ({
             id="smart-dca-new-amount"
             label={t('smartDca.form.youDeposit')}
             value={amount}
-            onChange={setAmount}
+            onChange={handleAmountChange}
             pair={pair}
             stablePairs={stablePairs}
-            onPairChange={onPairChange}
+            onPairChange={handlePairChange}
             hint={form.amountHint}
             error={form.amountError}
             balanceTokens={balanceTokens}
-            onMaxClick={() =>
-              balanceTokens &&
-              setAmount(
-                balanceTokens
-                  .decimalPlaces(SMART_DCA_AMOUNT_DECIMAL_PLACES, BigNumber.ROUND_DOWN)
-                  .toFixed(),
-              )
-            }
+            onMaxClick={handleMaxClick}
             disabled={isDone}
           />
 
           <MonthsField
             id="smart-dca-new-months"
             value={months}
-            onChange={setMonths}
+            onChange={handleMonthsChange}
             minMonths={form.minMonths}
             maxMonths={form.maxMonths}
             hasError={form.hasMonthsError}

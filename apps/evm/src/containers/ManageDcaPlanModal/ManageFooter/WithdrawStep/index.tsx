@@ -4,9 +4,16 @@ import { useState } from 'react';
 import { type WithdrawSmartDcaPlanInput, useWithdrawSmartDcaPlan } from 'clients/api';
 import { handleSmartDcaError } from 'containers/SmartDca/handleSmartDcaError';
 import { useIsWrongChain } from 'containers/SmartDca/useIsWrongChain';
+import { useAnalytics } from 'libs/analytics';
+import { isUserRejectedTxError } from 'libs/errors';
 import { useTranslation } from 'libs/translations';
 import type { SmartDcaPlan } from 'types';
-import { formatSmartDcaTokens, getSmartDcaPlanActions } from 'utilities';
+import {
+  formatSmartDcaTokens,
+  getSmartDcaPlanActions,
+  getSmartDcaPlanAnalyticContext,
+  getSmartDcaUsdAmount,
+} from 'utilities';
 
 import { FooterNote } from '../FooterNote';
 
@@ -20,15 +27,48 @@ export const WithdrawStep: React.FC<WithdrawStepProps> = ({ plan, isPaused, onBa
   const { t } = useTranslation();
   const isWrongChain = useIsWrongChain();
   const [destination, setDestination] = useState<WithdrawSmartDcaPlanInput['destination']>();
+  const { captureAnalyticEvent } = useAnalytics();
+  const planContext = getSmartDcaPlanAnalyticContext({ plan, isPaused });
   const { mutate: withdraw, isPending } = useWithdrawSmartDcaPlan({
-    onError: error => handleSmartDcaError({ error, action: 'withdraw', pair: plan.pair }),
+    onError: (error, variables) => {
+      if (variables.analyticProps && isUserRejectedTxError({ error })) {
+        const { tokenAmountTokens: _tokenAmountTokens, ...rejectedProps } = variables.analyticProps;
+        captureAnalyticEvent('dca_withdraw_rejected', rejectedProps);
+      }
+
+      handleSmartDcaError({
+        error,
+        action: 'withdraw',
+        pair: plan.pair,
+        onBlocked: blockReason =>
+          captureAnalyticEvent('dca_action_blocked', {
+            ...planContext,
+            blockedAction: 'withdraw',
+            blockReason,
+          }),
+      });
+    },
   });
   const { canWithdraw } = getSmartDcaPlanActions({ plan, isPaused: isPaused || isWrongChain });
 
   const handleWithdraw = (newDestination: WithdrawSmartDcaPlanInput['destination']) => {
+    const withdrawAnalyticProps = {
+      ...planContext,
+      receiveTo: newDestination === 'core' ? ('core_pool' as const) : ('wallet' as const),
+      usdAmount: getSmartDcaUsdAmount(plan.holdingCents),
+    };
+
     setDestination(newDestination);
+    captureAnalyticEvent('dca_withdraw_initiated', withdrawAnalyticProps);
     withdraw(
-      { planId: plan.planId, destination: newDestination },
+      {
+        planId: plan.planId,
+        destination: newDestination,
+        analyticProps: {
+          ...withdrawAnalyticProps,
+          tokenAmountTokens: plan.holdingTokens.toNumber(),
+        },
+      },
       { onSuccess: onBack, onSettled: () => setDestination(undefined) },
     );
   };

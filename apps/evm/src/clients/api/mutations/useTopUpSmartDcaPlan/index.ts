@@ -2,6 +2,7 @@ import type BigNumber from 'bignumber.js';
 
 import { useGetContractAddress } from 'hooks/useGetContractAddress';
 import { type UseSendTransactionOptions, useSendTransaction } from 'hooks/useSendTransaction';
+import { type DcaTopUpTx, useAnalytics } from 'libs/analytics';
 import { smartDcaAbi } from 'libs/contracts';
 import { VError } from 'libs/errors';
 import { useAccountAddress } from 'libs/wallet';
@@ -11,6 +12,7 @@ import { invalidateSmartDcaQueries } from '../invalidateSmartDcaQueries';
 export type TopUpSmartDcaPlanInput = {
   planId: string;
   amountMantissa: BigNumber;
+  analyticProps?: DcaTopUpTx & { tokenAmountTokens: number };
 };
 
 type Options = UseSendTransactionOptions<TopUpSmartDcaPlanInput>;
@@ -18,6 +20,7 @@ type Options = UseSendTransactionOptions<TopUpSmartDcaPlanInput>;
 export const useTopUpSmartDcaPlan = (options?: Partial<Options>) => {
   const { accountAddress } = useAccountAddress();
   const { address: smartDcaAddress } = useGetContractAddress({ name: 'SmartDca' });
+  const { captureAnalyticEvent } = useAnalytics();
 
   return useSendTransaction({
     fn: ({ planId, amountMantissa }: TopUpSmartDcaPlanInput) => {
@@ -32,7 +35,19 @@ export const useTopUpSmartDcaPlan = (options?: Partial<Options>) => {
         args: [BigInt(planId), BigInt(amountMantissa.toFixed())] as const,
       };
     },
-    onConfirmed: invalidateSmartDcaQueries,
+    onSigned: ({ input }) => {
+      if (input.analyticProps) {
+        const { tokenAmountTokens: _tokenAmountTokens, ...signedProps } = input.analyticProps;
+        captureAnalyticEvent('dca_top_up_signed', signedProps);
+      }
+    },
+    onConfirmed: ({ input }) => {
+      if (input.analyticProps) {
+        captureAnalyticEvent('DCA plan topped up', input.analyticProps);
+      }
+
+      invalidateSmartDcaQueries();
+    },
     options: { waitForConfirmation: true, ...options },
   });
 };

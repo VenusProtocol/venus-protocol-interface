@@ -4,6 +4,8 @@ import { useApproveToken, useGetAllowance } from 'clients/api';
 import { NULL_ADDRESS } from 'constants/address';
 import { useIsWrongChain } from 'containers/SmartDca/useIsWrongChain';
 import { useGetContractAddress } from 'hooks/useGetContractAddress';
+import { useAnalytics } from 'libs/analytics';
+import { isUserRejectedTxError } from 'libs/errors';
 import { useTranslation } from 'libs/translations';
 import { useAccountAddress } from 'libs/wallet';
 import type { SmartDcaPair } from 'types';
@@ -18,6 +20,7 @@ export interface UseSmartDcaTransactionCtaInput {
   isValid: boolean;
   isPaused: boolean;
   submitLabelKey: 'deposit' | 'topUp';
+  planId?: string;
   isSubmitting: boolean;
   onSubmit: () => void;
 }
@@ -28,12 +31,14 @@ export const useSmartDcaTransactionCta = ({
   isValid,
   isPaused,
   submitLabelKey,
+  planId,
   isSubmitting,
   onSubmit,
 }: UseSmartDcaTransactionCtaInput) => {
   const { t } = useTranslation();
   const isWrongChain = useIsWrongChain();
   const { accountAddress } = useAccountAddress();
+  const { captureAnalyticEvent } = useAnalytics();
   const { address: smartDcaAddress } = useGetContractAddress({ name: 'SmartDca' });
   const { mutate: approveToken, isPending: isApproving } = useApproveToken({
     waitForConfirmation: true,
@@ -99,10 +104,29 @@ export const useSmartDcaTransactionCta = ({
       return;
     }
 
-    approveToken({
-      tokenAddress: pair.stableToken.address,
-      spenderAddress: smartDcaAddress,
-    });
+    const approvalAnalyticProps = {
+      variant: submitLabelKey === 'deposit' ? ('create' as const) : ('top_up' as const),
+      assetSymbol: pair.assetToken.symbol,
+      stablecoinSymbol: pair.stableToken.symbol,
+      planId,
+    };
+
+    captureAnalyticEvent('dca_approval_initiated', approvalAnalyticProps);
+
+    approveToken(
+      {
+        tokenAddress: pair.stableToken.address,
+        spenderAddress: smartDcaAddress,
+      },
+      {
+        onSuccess: () => captureAnalyticEvent('dca_approval_signed', approvalAnalyticProps),
+        onError: error => {
+          if (isUserRejectedTxError({ error })) {
+            captureAnalyticEvent('dca_approval_rejected', approvalAnalyticProps);
+          }
+        },
+      },
+    );
   };
 
   return {

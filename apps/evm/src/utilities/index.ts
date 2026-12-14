@@ -109,3 +109,8 @@ export * from './sanitizeSmartDcaAmount';
 export * from './formatSmartDcaTokenChange';
 export * from './getSmartDcaSignClassName';
 export * from './formatSmartDcaPercentageChange';
+export * from './getSmartDcaAnalyticPeriod';
+export * from './getSmartDcaPlanAnalyticContext';
+export * from './getSmartDcaUsdAmount';
+export * from './getSmartDcaAnalyticInputError';
+export * from './getSmartDcaCancelUsdAmounts';

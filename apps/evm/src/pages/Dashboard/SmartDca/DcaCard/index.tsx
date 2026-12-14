@@ -4,6 +4,7 @@ import { routes } from 'constants/routing';
 import { HidableUserBalance } from 'containers/HidableUserBalance';
 import { Link } from 'containers/Link';
 import { PeriodChip } from 'containers/SmartDca/PeriodChip';
+import { useAnalytics } from 'libs/analytics';
 import { useTranslation } from 'libs/translations';
 import {
   type SmartDcaAssetGroup,
@@ -21,6 +22,7 @@ export interface DcaCardProps {
 
 export const DcaCard: React.FC<DcaCardProps> = ({ group, isPaused }) => {
   const { t, language } = useTranslation();
+  const { captureAnalyticEvent } = useAnalytics();
   const state = getSmartDcaNextBuyState({
     isPaused,
     isCompleted: group.isCompleted,
@@ -78,7 +80,16 @@ export const DcaCard: React.FC<DcaCardProps> = ({ group, isPaused }) => {
       asChild
       className="flex h-full w-full flex-col gap-3 bg-card p-6 duration-200 hover:border-brand"
     >
-      <Link noStyle to={`${routes.smartDca.path}?asset=${group.assetToken.address.toLowerCase()}`}>
+      <Link
+        noStyle
+        to={`${routes.smartDca.path}?asset=${group.assetToken.address.toLowerCase()}`}
+        onClick={() =>
+          captureAnalyticEvent('dca_navigation', {
+            variant: 'dashboard_dca_card',
+            assetSymbol: group.assetToken.symbol,
+          })
+        }
+      >
         <div className="flex items-start justify-between gap-2">
           <Cell
             label={t('smartDca.columns.holding')}

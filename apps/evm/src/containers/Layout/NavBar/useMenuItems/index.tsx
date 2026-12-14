@@ -111,6 +111,7 @@ export const useMenuItems = () => {
       to: routes.smartDca.path,
       label: t('layout.menu.smartDca.label'),
       tagLabel: t('layout.menu.new'),
+      onClick: () => captureAnalyticEvent('dca_navigation', { variant: 'topbar_nav' }),
     });
   }
 

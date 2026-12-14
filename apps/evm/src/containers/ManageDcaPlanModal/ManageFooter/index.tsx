@@ -1,7 +1,13 @@
 import { useState } from 'react';
 
+import { useAnalytics } from 'libs/analytics';
 import { useTranslation } from 'libs/translations';
 import type { SmartDcaPlan } from 'types';
+import {
+  getSmartDcaCancelUsdAmounts,
+  getSmartDcaPlanAnalyticContext,
+  getSmartDcaUsdAmount,
+} from 'utilities';
 
 import { TopUpPanel } from '../TopUpPanel';
 import { CancelStep } from './CancelStep';
@@ -22,7 +28,35 @@ export const ManageFooter: React.FC<ManageFooterProps> = ({ plan, isPaused, onCl
   const { t } = useTranslation();
   const [step, setStep] = useState<Step>('main');
   const [closedText, setClosedText] = useState('');
+  const { captureAnalyticEvent } = useAnalytics();
+  const planContext = getSmartDcaPlanAnalyticContext({ plan, isPaused });
   const goToMain = () => setStep('main');
+
+  const openTopUp = () => {
+    captureAnalyticEvent('dca_top_up_opened', planContext);
+    setStep('topUp');
+  };
+
+  const openWithdraw = () => {
+    captureAnalyticEvent('dca_withdraw_opened', {
+      ...planContext,
+      usdAmount: getSmartDcaUsdAmount(plan.holdingCents),
+    });
+    setStep('withdraw');
+  };
+
+  const openCancel = () => {
+    captureAnalyticEvent('dca_cancel_opened', {
+      ...planContext,
+      ...getSmartDcaCancelUsdAmounts(plan),
+    });
+    setStep('cancel');
+  };
+
+  const keepPlan = () => {
+    captureAnalyticEvent('dca_cancel_kept', planContext);
+    goToMain();
+  };
 
   const close = (text: string) => {
     setClosedText(text);
@@ -37,9 +71,9 @@ export const ManageFooter: React.FC<ManageFooterProps> = ({ plan, isPaused, onCl
         <MainStep
           plan={plan}
           isPaused={isPaused}
-          onCancel={() => setStep('cancel')}
-          onTopUp={() => setStep('topUp')}
-          onWithdraw={() => setStep('withdraw')}
+          onCancel={openCancel}
+          onTopUp={openTopUp}
+          onWithdraw={openWithdraw}
         />
       ),
     topUp: <TopUpPanel plan={plan} isPaused={isPaused} onBack={goToMain} onDone={goToMain} />,
@@ -48,7 +82,7 @@ export const ManageFooter: React.FC<ManageFooterProps> = ({ plan, isPaused, onCl
       <CancelStep
         plan={plan}
         isPaused={isPaused}
-        onBack={goToMain}
+        onBack={keepPlan}
         onCancelled={() => close(t('smartDca.manage.cancelled'))}
       />
     ),

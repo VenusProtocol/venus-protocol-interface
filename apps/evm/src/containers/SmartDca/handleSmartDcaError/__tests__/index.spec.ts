@@ -148,4 +148,72 @@ describe('handleSmartDcaError', () => {
     expect(displayNotification).not.toHaveBeenCalled();
     expect(invalidateSmartDcaQueryKeys).not.toHaveBeenCalled();
   });
+
+  describe('blocked reasons', () => {
+    const errorReasonData = (reason: string) =>
+      concat(['0x08c379a0', encodeAbiParameters([{ type: 'string' }], [reason])]);
+
+    it.each<[string, Hex, 'deposit' | 'withdraw', string]>([
+      ['a paused contract', pausedData, 'deposit', 'paused'],
+      [
+        'a paused pair',
+        encodeErrorResult({ abi: smartDcaAbi, errorName: 'PairPaused' }),
+        'deposit',
+        'paused',
+      ],
+      [
+        'a buy already running',
+        encodeErrorResult({ abi: smartDcaAbi, errorName: 'PlanInRunningRound' }),
+        'deposit',
+        'buy_started',
+      ],
+      ['a market refusing deposits', supplyCapData, 'deposit', 'market_deposit_unavailable'],
+      ['a paused market action', actionPausedData, 'withdraw', 'market_withdraw_unavailable'],
+      [
+        'a Core market revert',
+        errorReasonData('math error'),
+        'withdraw',
+        'market_withdraw_unavailable',
+      ],
+      ['a Liquidity Hub refusal', hubLiquidityData, 'withdraw', 'market_withdraw_unavailable'],
+      [
+        'a Liquidity Hub redeem limit',
+        errorReasonData('ERC4626: redeem more than max'),
+        'withdraw',
+        'market_withdraw_unavailable',
+      ],
+    ])('reports %s', (_label, data, action, expectedReason) => {
+      const onBlocked = vi.fn();
+
+      handleSmartDcaError({ error: buildRevert(data), action, pair, onBlocked });
+
+      expect(onBlocked).toHaveBeenCalledTimes(1);
+      expect(onBlocked).toHaveBeenCalledWith(expectedReason);
+    });
+
+    it.each<[string, Hex, 'deposit' | 'withdraw']>([
+      ['other Smart DCA errors', '0xfeb7c323', 'withdraw'],
+      ['unknown reverts', '0xf1291e8d', 'deposit'],
+      ['a Core market revert on deposit', errorReasonData('math error'), 'deposit'],
+    ])('does not report %s', (_label, data, action) => {
+      const onBlocked = vi.fn();
+
+      handleSmartDcaError({ error: buildRevert(data), action, pair, onBlocked });
+
+      expect(onBlocked).not.toHaveBeenCalled();
+    });
+
+    it('does not report a rejected signature', () => {
+      const onBlocked = vi.fn();
+
+      handleSmartDcaError({
+        error: new UserRejectedRequestError(new Error('User rejected')),
+        action: 'deposit',
+        pair,
+        onBlocked,
+      });
+
+      expect(onBlocked).not.toHaveBeenCalled();
+    });
+  });
 });

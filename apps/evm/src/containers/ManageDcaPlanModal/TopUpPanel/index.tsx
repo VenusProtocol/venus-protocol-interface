@@ -8,8 +8,11 @@ import { SMART_DCA_AMOUNT_DECIMAL_PLACES } from 'constants/smartDca';
 import { AmountField } from 'containers/SmartDca/AmountField';
 import { handleSmartDcaError } from 'containers/SmartDca/handleSmartDcaError';
 import { useIsWrongChain } from 'containers/SmartDca/useIsWrongChain';
+import { useSmartDcaAmountSetEvent } from 'containers/SmartDca/useSmartDcaAmountSetEvent';
 import { useSmartDcaTransactionCta } from 'containers/SmartDca/useSmartDcaTransactionCta';
 import { useWalletBalance } from 'containers/SmartDca/useWalletBalance';
+import { useAnalytics } from 'libs/analytics';
+import { isUserRejectedTxError } from 'libs/errors';
 import { useTranslation } from 'libs/translations';
 import type { SmartDcaPlan } from 'types';
 import {
@@ -18,7 +21,10 @@ import {
   formatSmartDcaTokenChange,
   formatSmartDcaTokens,
   getSmartDcaAmountError,
+  getSmartDcaAnalyticInputError,
   getSmartDcaPlanActions,
+  getSmartDcaPlanAnalyticContext,
+  getSmartDcaUsdAmount,
 } from 'utilities';
 
 export interface TopUpPanelProps {
@@ -34,8 +40,27 @@ export const TopUpPanel: React.FC<TopUpPanelProps> = ({ plan, isPaused, onBack, 
   const [amount, setAmount] = useState('');
   const { pair } = plan;
   const balanceTokens = useWalletBalance({ token: pair.stableToken });
+  const { captureAnalyticEvent } = useAnalytics();
+  const planContext = getSmartDcaPlanAnalyticContext({ plan, isPaused });
   const { mutate: topUp, isPending } = useTopUpSmartDcaPlan({
-    onError: error => handleSmartDcaError({ error, action: 'deposit', pair }),
+    onError: (error, variables) => {
+      if (variables.analyticProps && isUserRejectedTxError({ error })) {
+        const { tokenAmountTokens: _tokenAmountTokens, ...rejectedProps } = variables.analyticProps;
+        captureAnalyticEvent('dca_top_up_rejected', rejectedProps);
+      }
+
+      handleSmartDcaError({
+        error,
+        action: 'deposit',
+        pair,
+        onBlocked: blockReason =>
+          captureAnalyticEvent('dca_action_blocked', {
+            ...planContext,
+            blockedAction: 'top_up',
+            blockReason,
+          }),
+      });
+    },
   });
   const amountTokens = new BigNumber(amount || 0);
   const minAmountTokens = pair.minAmountPerBuyTokens.multipliedBy(plan.buysLeft);
@@ -43,6 +68,52 @@ export const TopUpPanel: React.FC<TopUpPanelProps> = ({ plan, isPaused, onBack, 
   const { canTopUp } = getSmartDcaPlanActions({ plan, isPaused: isPaused || isWrongChain });
   const isValid = canTopUp && amountTokens.isGreaterThan(0) && !errorType;
   const nextWaitingTokens = plan.waitingTokens.plus(isValid ? amountTokens : 0);
+  const usdAmount = getSmartDcaUsdAmount(
+    pair.stablePriceCents && amountTokens.multipliedBy(pair.stablePriceCents),
+  );
+
+  const amountSetEvent = useSmartDcaAmountSetEvent({
+    eventName: 'dca_top_up_amount_set',
+    eventProps: amountTokens.isGreaterThan(0)
+      ? {
+          ...planContext,
+          usdAmount,
+          inputError: getSmartDcaAnalyticInputError({ amountError: errorType }),
+        }
+      : undefined,
+  });
+
+  const handleAmountChange = (value: string) => {
+    setAmount(value);
+    amountSetEvent.trigger(false);
+  };
+
+  const handleMaxClick = () => {
+    if (!balanceTokens) {
+      return;
+    }
+
+    setAmount(
+      balanceTokens.decimalPlaces(SMART_DCA_AMOUNT_DECIMAL_PLACES, BigNumber.ROUND_DOWN).toFixed(),
+    );
+    amountSetEvent.trigger(true);
+  };
+
+  const handleTopUp = () => {
+    const topUpAnalyticProps = { ...planContext, usdAmount };
+
+    amountSetEvent.flush();
+    captureAnalyticEvent('dca_top_up_initiated', topUpAnalyticProps);
+
+    topUp(
+      {
+        planId: plan.planId,
+        amountMantissa: convertTokensToMantissa({ value: amountTokens, token: pair.stableToken }),
+        analyticProps: { ...topUpAnalyticProps, tokenAmountTokens: amountTokens.toNumber() },
+      },
+      { onSuccess: onDone },
+    );
+  };
 
   const errors = {
     belowMinimum: t('smartDca.error.belowMinimum', {
@@ -70,15 +141,9 @@ export const TopUpPanel: React.FC<TopUpPanelProps> = ({ plan, isPaused, onBack, 
     isValid,
     isPaused,
     submitLabelKey: 'topUp',
+    planId: plan.planId,
     isSubmitting: isPending,
-    onSubmit: () =>
-      topUp(
-        {
-          planId: plan.planId,
-          amountMantissa: convertTokensToMantissa({ value: amountTokens, token: pair.stableToken }),
-        },
-        { onSuccess: onDone },
-      ),
+    onSubmit: handleTopUp,
   });
 
   const rows = [
@@ -120,7 +185,7 @@ export const TopUpPanel: React.FC<TopUpPanelProps> = ({ plan, isPaused, onBack, 
         id="smart-dca-top-up"
         label={t('smartDca.topUp.label')}
         value={amount}
-        onChange={setAmount}
+        onChange={handleAmountChange}
         pair={pair}
         hint={t('smartDca.topUp.minimumHint', {
           perBuy: formatSmartDcaTokens({
@@ -138,14 +203,7 @@ export const TopUpPanel: React.FC<TopUpPanelProps> = ({ plan, isPaused, onBack, 
         })}
         error={errorType && errors[errorType]}
         balanceTokens={balanceTokens}
-        onMaxClick={() =>
-          balanceTokens &&
-          setAmount(
-            balanceTokens
-              .decimalPlaces(SMART_DCA_AMOUNT_DECIMAL_PLACES, BigNumber.ROUND_DOWN)
-              .toFixed(),
-          )
-        }
+        onMaxClick={handleMaxClick}
       />
 
       <dl className="flex flex-col gap-2 text-sm">

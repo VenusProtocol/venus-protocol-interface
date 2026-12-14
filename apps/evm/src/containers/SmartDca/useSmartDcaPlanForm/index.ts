@@ -94,6 +94,7 @@ export const useSmartDcaPlanForm = ({
     maxMonths,
     firstBuyDate,
     amountError,
+    amountErrorType,
     amountHint,
     hasMonthsError,
     isAmountEmpty,
