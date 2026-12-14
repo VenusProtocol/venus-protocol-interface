@@ -1,6 +1,14 @@
-import { buildPriceShocks, isPriceChangePercentageValid } from '..';
+import { buildPriceShocks, hasInvalidPriceChange, isPriceChangePercentageValid } from '..';
 
 const noChanges = { bnb: '', btc: '', eth: '', stablecoin: '', unclassified: '' };
+
+describe('hasInvalidPriceChange', () => {
+  it('finds a value outside the allowed range in any class', () => {
+    expect(hasInvalidPriceChange(noChanges)).toBe(false);
+    expect(hasInvalidPriceChange({ ...noChanges, eth: '100', bnb: '-99.9' })).toBe(false);
+    expect(hasInvalidPriceChange({ ...noChanges, unclassified: '-100' })).toBe(true);
+  });
+});
 
 describe('buildPriceShocks', () => {
   it('keeps the valid non-zero changes, in class order, as ratios', () => {

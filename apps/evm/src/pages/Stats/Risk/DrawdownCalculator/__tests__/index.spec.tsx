@@ -6,6 +6,8 @@ import {
   getRiskDashboardAffectedWallets,
   getRiskDashboardDrawdownCurve,
 } from 'clients/api';
+import { PLACEHOLDER_KEY } from 'constants/placeholders';
+import { t } from 'libs/translations';
 import en from 'libs/translations/translations/en.json';
 import { renderComponent } from 'testUtils/render';
 import { DrawdownCalculator } from '..';
@@ -43,20 +45,24 @@ vi.mock('@radix-ui/react-slider', () => ({
   Thumb: () => <div />,
 }));
 
+const fakeAsOf = { blockNumber: '136574548', blockTimestamp: '2026-11-30T07:30:00.000Z' };
+
 const fakeCurve: GetRiskDashboardDrawdownCurveResponse = {
   chainId: '56',
   scenario: 'all',
-  asOf: { blockNumber: '136574548', blockTimestamp: '2026-11-30T07:30:00.000Z' },
+  asOf: fakeAsOf,
   points: Array.from({ length: 81 }, (_, index) => ({
     drawdownRatio: index / 100,
     eligibleWalletCount: 1000 + index,
     atRiskWalletCount: 2000 + index,
     collateralAtRiskUsdCents: String((index + 1) * 1000),
+    eligibleCollateralUsdCents: String((index + 1) * 2000),
     eligibleDebtUsdCents: '0',
     estimatedBadDebtUsdCents: String((index + 1) * 100),
     calibratedAtRiskWalletCount: 300 + index,
     calibratedCollateralAtRiskUsdCents: String((index + 1) * 500),
     eligibleAboveOneDollarWalletCount: 500 + index,
+    eligibleAboveOneDollarCollateralUsdCents: String((index + 1) * 400),
     eligibleAboveOneDollarDebtUsdCents: '0',
     badDebtAboveSupplyUsdCents: String((index + 1) * 50),
     deprecatedBadDebtAboveSupplyUsdCents: '700',
@@ -84,7 +90,10 @@ describe('DrawdownCalculator', () => {
     renderComponent(<DrawdownCalculator />);
 
     await waitFor(() => expect(screen.getByText('$31')).toBeInTheDocument());
-    expect(screen.getByText('$310')).toBeInTheDocument();
+    // Eligible ($620) plus near-miss ($310) collateral
+    expect(screen.getByText('$930')).toBeInTheDocument();
+    // The info icon holds the collateral at risk tooltip
+    expect(screen.getByText(en.statsPage.risk.collateralAtRisk).nextElementSibling).not.toBeNull();
     expect(screen.getByText('1,030')).toBeInTheDocument();
     expect(screen.getByText('2,030')).toBeInTheDocument();
     expect(getRiskDashboardDrawdownCurve).toHaveBeenCalledWith({ scenario: 'all' });
@@ -98,7 +107,9 @@ describe('DrawdownCalculator', () => {
 
     expect(screen.getByText(en.statsPage.risk.calculator.badDebt)).toBeInTheDocument();
     expect(screen.getByText('$15.5')).toBeInTheDocument();
+    // Calibrated collateral at risk, with the liquidatable wallets
     expect(screen.getByText('$155')).toBeInTheDocument();
+    expect(screen.queryByText('$930')).not.toBeInTheDocument();
     expect(screen.getByText('530')).toBeInTheDocument();
     expect(screen.getByText('330')).toBeInTheDocument();
     expect(screen.getByTestId('pool-drawdown-table')).toHaveTextContent('all-30-calibrated');
@@ -133,33 +144,45 @@ describe('DrawdownCalculator', () => {
     expect(screen.getByText(en.statsPage.risk.calculator.badDebt).nextElementSibling).toBeNull();
   });
 
-  it('shows the empty state in calibrated mode when the slot has no calibrated figures', async () => {
+  it('shows the near-miss collateral only when the slot has no eligible collateral', async () => {
     (getRiskDashboardDrawdownCurve as Mock).mockResolvedValue({
       ...fakeCurve,
-      points: fakeCurve.points.map(
-        ({
-          drawdownRatio,
-          eligibleWalletCount,
-          atRiskWalletCount,
-          collateralAtRiskUsdCents,
-          eligibleDebtUsdCents,
-          estimatedBadDebtUsdCents,
-        }) => ({
-          drawdownRatio,
-          eligibleWalletCount,
-          atRiskWalletCount,
-          collateralAtRiskUsdCents,
-          eligibleDebtUsdCents,
-          estimatedBadDebtUsdCents,
-        }),
-      ),
+      points: fakeCurve.points.map(point => ({ ...point, eligibleCollateralUsdCents: null })),
+    });
+    renderComponent(<DrawdownCalculator />);
+    await waitFor(() => expect(screen.getByText('$31')).toBeInTheDocument());
+
+    expect(screen.getByText('$310')).toBeInTheDocument();
+  });
+
+  it('shows a placeholder for the calibrated collateral at risk when the slot has none', async () => {
+    (getRiskDashboardDrawdownCurve as Mock).mockResolvedValue({
+      ...fakeCurve,
+      points: fakeCurve.points.map(point => ({
+        ...point,
+        calibratedCollateralAtRiskUsdCents: null,
+      })),
     });
     renderComponent(<DrawdownCalculator />);
     await waitFor(() => expect(screen.getByText('$31')).toBeInTheDocument());
 
     fireEvent.click(screen.getByText(en.statsPage.risk.definitions.calibrated));
 
-    expect(screen.getByText(en.statsPage.risk.noData)).toBeInTheDocument();
+    // The first match is the cell, the second the curve legend
+    expect(
+      screen.getAllByText(en.statsPage.risk.collateralAtRisk)[0].parentElement?.nextElementSibling,
+    ).toHaveTextContent(PLACEHOLDER_KEY);
+    expect(screen.queryByText(en.statsPage.risk.noData)).not.toBeInTheDocument();
+  });
+
+  it('shows the time of the curve snapshot', async () => {
+    renderComponent(<DrawdownCalculator />);
+
+    expect(
+      await screen.findByText(
+        t('statsPage.updatedAt', { date: new Date(fakeAsOf.blockTimestamp) }),
+      ),
+    ).toBeInTheDocument();
   });
 
   it('reads the next point when the slider moves, with no new curve request', async () => {

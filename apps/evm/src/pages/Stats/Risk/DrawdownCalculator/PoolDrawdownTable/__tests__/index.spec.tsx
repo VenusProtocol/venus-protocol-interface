@@ -90,7 +90,9 @@ describe('PoolDrawdownTable', () => {
           points: [
             {
               ...makePoint('500000', 7),
-              calibratedCollateralAtRiskUsdCents: '200000',
+              eligibleCollateralUsdCents: '900000',
+              eligibleAboveOneDollarCollateralUsdCents: '200000',
+              calibratedCollateralAtRiskUsdCents: '400000',
               badDebtAboveSupplyUsdCents: '12345',
               calibratedAtRiskWalletCount: null,
             },
@@ -104,12 +106,69 @@ describe('PoolDrawdownTable', () => {
     );
 
     await waitFor(() =>
-      expect(getTableColumnTexts(en.statsPage.risk.collateralAtRisk)).toEqual(['$2K']),
+      expect(getTableColumnTexts(en.statsPage.risk.collateralAtRisk)).toEqual(['$4K']),
     );
     expect(getTableColumnTexts(en.statsPage.risk.calculator.badDebt)).toEqual(['$123.45']);
     expect(getTableColumnTexts(en.statsPage.risk.calculator.atRiskWallets)).toEqual([
       PLACEHOLDER_KEY,
     ]);
+  });
+
+  it('shows a placeholder for a pool with no calibrated collateral at risk', async () => {
+    (getRiskDashboardPoolDrawdownCurve as Mock).mockResolvedValue({
+      chainId: '97',
+      scenario: 'all',
+      asOf: null,
+      pools: [
+        {
+          comptrollerAddress: corePoolComptrollerAddress,
+          emodePoolId: '0',
+          points: [{ ...makePoint('500000', 7), calibratedCollateralAtRiskUsdCents: '100000' }],
+        },
+        {
+          comptrollerAddress: corePoolComptrollerAddress,
+          emodePoolId: '1',
+          points: [{ ...makePoint('300000', 7), calibratedCollateralAtRiskUsdCents: null }],
+        },
+      ],
+    });
+
+    renderComponent(
+      <PoolDrawdownTable scenario="all" drawdownPercentage={0} definition="calibrated" />,
+    );
+
+    await waitFor(() =>
+      expect(getTableColumnTexts(en.statsPage.risk.collateralAtRisk)).toEqual([
+        '$1K',
+        PLACEHOLDER_KEY,
+      ]),
+    );
+  });
+
+  it('adds the eligible collateral to the near-miss collateral of each pool', async () => {
+    (getRiskDashboardPoolDrawdownCurve as Mock).mockResolvedValue({
+      chainId: '97',
+      scenario: 'all',
+      asOf: null,
+      pools: [
+        {
+          comptrollerAddress: corePoolComptrollerAddress,
+          emodePoolId: '0',
+          points: [{ ...makePoint('500000', 7), eligibleCollateralUsdCents: '100000' }],
+        },
+        {
+          comptrollerAddress: corePoolComptrollerAddress,
+          emodePoolId: '1',
+          points: [{ ...makePoint('300000', 7), eligibleCollateralUsdCents: null }],
+        },
+      ],
+    });
+
+    renderComponent(<PoolDrawdownTable scenario="all" drawdownPercentage={0} definition="venus" />);
+
+    await waitFor(() =>
+      expect(getTableColumnTexts(en.statsPage.risk.collateralAtRisk)).toEqual(['$6K', '$3K']),
+    );
   });
 
   it('leaves out a pool with no point at the selected drawdown', async () => {

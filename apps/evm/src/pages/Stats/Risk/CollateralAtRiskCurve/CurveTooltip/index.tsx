@@ -24,6 +24,18 @@ export const CurveTooltip: React.FC<CurveTooltipProps> = ({ active, payload }) =
           label: t('drawdownControls.drawdown'),
           value: formatPercentageToReadableValue(datum.drawdownPercentage),
         },
+        ...[
+          {
+            label: t('statsPage.risk.affectedWallets.buckets.eligible'),
+            usdCents: datum.eligibleCollateralUsdCents,
+          },
+          {
+            label: t('statsPage.risk.affectedWallets.buckets.nearMiss'),
+            usdCents: datum.nearMissCollateralUsdCents,
+          },
+        ].flatMap(({ label, usdCents }) =>
+          usdCents === null ? [] : [{ label, value: formatNullableUsdCents(usdCents) }],
+        ),
         {
           label: t('statsPage.risk.collateralAtRisk'),
           value: formatNullableUsdCents(datum.collateralAtRiskUsdCents),
