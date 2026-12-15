@@ -17,10 +17,11 @@ import { useCardGridPagination } from 'hooks/useCardGridPagination';
 import { useUserChainSettings } from 'hooks/useUserChainSettings';
 import { useTranslation } from 'libs/translations';
 import { type FC, type HTMLAttributes, useId, useState } from 'react';
-import type { Vault } from 'types';
+import { type Vault, VaultStatus } from 'types';
 
 import { useFilterOptions } from './hooks/useFilterOptions';
 import { isVaultArchived } from './isVaultArchived';
+import { userHasFunds } from './isVaultArchived/userHasFunds';
 
 const multiSelectClassName = 'sm:flex-1/3 sm:min-w-45 xl:flex-none';
 
@@ -70,6 +71,7 @@ export const VaultList: FC<VaultListProps> = ({
   // AND-ed together
   const filteredVaults = (vaults ?? []).filter(vault => {
     return (
+      (vault.status !== VaultStatus.Inactive || userHasFunds(vault)) &&
       (filterCategories.length === 0 || filterCategories.includes(vault.category)) &&
       (filterVenues.length === 0 || filterVenues.includes(vault.venue)) &&
       (filterStatuses.length === 0 || filterStatuses.includes(vault.status)) &&
