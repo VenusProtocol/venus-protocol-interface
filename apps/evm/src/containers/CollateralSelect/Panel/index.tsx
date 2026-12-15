@@ -130,7 +130,7 @@ export const Panel: React.FC<PanelProps> = ({ options, value, onSelect }) => {
                 )}
               >
                 <span className="flex min-w-0 items-center gap-x-2">
-                  <TokenIcon token={token} />
+                  <TokenIcon token={token} className="shrink-0" />
                   <span className="truncate">{getOptionLabel(option)}</span>
                 </span>
 
