@@ -3,6 +3,7 @@ import BigNumber from 'bignumber.js';
 import {
   type LiquidityHub,
   type Pool,
+  type SmartDcaPlan,
   type SpokePool,
   type TradePosition,
   type Vault,
@@ -17,6 +18,7 @@ interface UseExtractDataInput {
   spokePools?: SpokePool[];
   liquidityHubs?: LiquidityHub[];
   tradePositions?: TradePosition[];
+  smartDcaPlans?: SmartDcaPlan[];
 }
 
 export const useExtractData = ({
@@ -25,6 +27,7 @@ export const useExtractData = ({
   spokePools = [],
   liquidityHubs = [],
   tradePositions = [],
+  smartDcaPlans = [],
 }: UseExtractDataInput) => {
   const userTotalVaultStakeCents = vaults?.length
     ? vaults.reduce((acc, vault) => acc.plus(vault.userStakeBalanceCents || 0), new BigNumber(0))
@@ -77,6 +80,22 @@ export const useExtractData = ({
         }),
       };
     }),
+    ...smartDcaPlans.flatMap(plan => [
+      {
+        supplyCents: new BigNumber(plan.holdingCents || 0),
+        yearlyEarningsCents: calculateYearlyInterests({
+          balance: new BigNumber(plan.holdingCents || 0),
+          interestPercentage: new BigNumber(plan.pair.assetApyPercentage || 0),
+        }),
+      },
+      {
+        supplyCents: new BigNumber(plan.waitingCents || 0),
+        yearlyEarningsCents: calculateYearlyInterests({
+          balance: new BigNumber(plan.waitingCents || 0),
+          interestPercentage: new BigNumber(plan.pair.stableApyPercentage || 0),
+        }),
+      },
+    ]),
   ];
 
   const supplyBalanceCents = positions.reduce(

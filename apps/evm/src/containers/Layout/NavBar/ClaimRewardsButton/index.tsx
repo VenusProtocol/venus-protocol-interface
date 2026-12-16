@@ -114,7 +114,7 @@ export const ClaimRewardsButton: React.FC<ClaimRewardsButtonProps> = ({ ...other
         <div className="flex items-center gap-x-2">
           <Icon name="gift" className="text-yellow" />
 
-          <span>{readableClaimableRewards}</span>
+          <span className="whitespace-nowrap">{readableClaimableRewards}</span>
         </div>
       </NavButtonWrapper>
 

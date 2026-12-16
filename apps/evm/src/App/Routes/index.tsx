@@ -36,6 +36,7 @@ const LiquidityHubs = safeLazyLoad(() => import('pages/LiquidityHubs'));
 const LiquidityHub = safeLazyLoad(() => import('pages/LiquidityHub'));
 const SpokePools = safeLazyLoad(() => import('pages/SpokePools'));
 const SpokeMarket = safeLazyLoad(() => import('pages/SpokeMarket'));
+const SmartDca = safeLazyLoad(() => import('pages/SmartDca'));
 
 const AppRoutes = () => {
   const location = useLocation();
@@ -49,6 +50,7 @@ const AppRoutes = () => {
   const primeLeaderboardEnabled = useIsFeatureEnabled({ name: 'primeLeaderboard' });
   const liquidityHubEnabled = useIsFeatureEnabled({ name: 'liquidityHub' });
   const spokeEnabled = useIsFeatureEnabled({ name: 'spoke' });
+  const smartDcaEnabled = useIsFeatureEnabled({ name: 'smartDca' });
 
   // Scroll to the top of the page on route change
   // biome-ignore lint/correctness/useExhaustiveDependencies:
@@ -243,6 +245,17 @@ const AppRoutes = () => {
               }
             />
           </Route>
+        )}
+
+        {smartDcaEnabled && (
+          <Route
+            path={Subdirectory.SMART_DCA}
+            element={
+              <PageSuspense>
+                <SmartDca />
+              </PageSuspense>
+            }
+          />
         )}
 
         {spokeEnabled && (

@@ -16,6 +16,8 @@ export const getTransactionIcon = (txType: TxType): IconName => {
     case 'positionOpened':
     case 'positionClosedWithLoss':
     case 'positionClosedWithProfit':
+    case 'smartDcaCreate':
+    case 'smartDcaTopUp':
       return 'transactionIn';
     default:
       return 'transactionOut';

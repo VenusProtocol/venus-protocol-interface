@@ -23,6 +23,7 @@ export const useMenuItems = () => {
   const primeLeaderboardEnabled = useIsFeatureEnabled({ name: 'primeLeaderboard' });
   const liquidityHubEnabled = useIsFeatureEnabled({ name: 'liquidityHub' });
   const spokeEnabled = useIsFeatureEnabled({ name: 'spoke' });
+  const smartDcaEnabled = useIsFeatureEnabled({ name: 'smartDca' });
   const { marketsPagePath } = useGetMarketsPagePath();
 
   const { data: getLiquidityHubsData } = useGetLiquidityHubs({ accountAddress });
@@ -66,7 +67,6 @@ export const useMenuItems = () => {
       to: routes.spokePools.path,
       menuIconName: 'spoke',
       label: t('layouts.menu.markets.venusSpoke.label'),
-      tagLabel: t('layout.menu.new'),
       description: t('layouts.menu.markets.venusSpoke.description'),
     });
   }
@@ -103,6 +103,15 @@ export const useMenuItems = () => {
     menu.push(borrowSubMenu, {
       to: routes.vaults.path,
       label: t('layout.menu.vaults.label'),
+    });
+  }
+
+  if (smartDcaEnabled) {
+    menu.push({
+      to: routes.smartDca.path,
+      label: t('layout.menu.smartDca.label'),
+      tagLabel: t('layout.menu.new'),
+      onClick: () => captureAnalyticEvent('dca_navigation', { variant: 'topbar_nav' }),
     });
   }
 
@@ -168,16 +177,16 @@ export const useMenuItems = () => {
     });
   }
 
-  menu.push(
-    {
-      href: VENUS_FLUX_URL,
-      label: t('layout.menu.flux.label'),
-    },
-    {
-      label: t('layout.menu.others.label'),
-      items: othersSubMenuItems,
-    },
-  );
+  othersSubMenuItems.push({
+    href: VENUS_FLUX_URL,
+    iconName: 'externalLink',
+    label: t('layout.menu.flux.label'),
+  });
+
+  menu.push({
+    label: t('layout.menu.others.label'),
+    items: othersSubMenuItems,
+  });
 
   return menu;
 };

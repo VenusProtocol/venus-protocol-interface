@@ -136,6 +136,7 @@ import primeLeaderboardAbi from './externalAbis/PrimeLeaderboard.json';
 import primeV2Abi from './externalAbis/PrimeV2.json';
 import primeV2LensAbi from './externalAbis/PrimeV2Lens.json';
 import relativePositionManagerAbi from './externalAbis/RelativePositionManager.json';
+import smartDcaAbi from './externalAbis/SmartDca.json';
 import spokeComptrollerAbi from './externalAbis/SpokeComptroller.json';
 import spokeVTokenAbi from './externalAbis/SpokeVToken.json';
 import swapRouterV2Abi from './externalAbis/SwapRouterV2.json';
@@ -732,6 +733,14 @@ export const contracts: ContractConfig[] = [
         .RelativePositionManager_Proxy as Address,
       [ChainId.BSC_TESTNET]: venusPeripheryBscTestnetDeployments.addresses
         .RelativePositionManager_Proxy as Address,
+    },
+  },
+  {
+    name: 'SmartDca',
+    abi: smartDcaAbi as Abi,
+    address: {
+      // QA copy with 10-minute rounds
+      [ChainId.BSC_TESTNET]: '0x61d9216E92272B44E7E6683F2737A6227CB5E1dB',
     },
   },
   {

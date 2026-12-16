@@ -78,7 +78,7 @@ describe('useMenuItems', () => {
     expect(earnMenu.items.every(item => item.tagLabel === undefined)).toBe(true);
   });
 
-  it('tags only Venus Spoke as new and keeps Borrow to Venus Core and Venus Spoke', () => {
+  it('keeps Borrow to Venus Core and Venus Spoke without tags', () => {
     (useIsFeatureEnabled as Mock).mockImplementation(
       ({ name }) => name === 'spoke' || name === 'liquidityHub',
     );
@@ -89,16 +89,32 @@ describe('useMenuItems', () => {
     expect(borrowMenu.tagLabel).toBeUndefined();
     expect(borrowMenu.items.map(item => [item.label, item.tagLabel])).toEqual([
       [en.layouts.menu.markets.venusCore.label, undefined],
-      [en.layouts.menu.markets.venusSpoke.label, en.layout.menu.new],
+      [en.layouts.menu.markets.venusSpoke.label, undefined],
     ]);
   });
 
-  it('places Flux as an external link right before Others', () => {
-    const { result } = renderHook(() => useMenuItems());
-    const labels = result.current.map(item => item.label);
-    const flux = result.current.find(item => item.label === en.layout.menu.flux.label);
+  it('still tags Smart DCA as new', () => {
+    (useIsFeatureEnabled as Mock).mockImplementation(({ name }) => name === 'smartDca');
 
-    expect(labels.slice(-2)).toEqual([en.layout.menu.flux.label, en.layout.menu.others.label]);
-    expect(flux).toMatchObject({ href: VENUS_FLUX_URL });
+    const { result } = renderHook(() => useMenuItems());
+    const smartDcaItem = result.current.find(item => item.label === en.layout.menu.smartDca.label);
+
+    expect(smartDcaItem?.tagLabel).toBe(en.layout.menu.new);
+  });
+
+  it('lists Flux as an external link in Others, right after Trade', () => {
+    (useIsFeatureEnabled as Mock).mockImplementation(
+      ({ name }) => name === 'liquidityHub' || name === 'trade',
+    );
+    const { result } = renderHook(() => useMenuItems());
+    const othersMenu = findSubMenu(result.current, en.layout.menu.others.label);
+    const othersLabels = othersMenu.items.map(item => item.label);
+
+    expect(result.current.map(item => item.label)).not.toContain(en.layout.menu.flux.label);
+    expect(othersLabels.slice(-2)).toEqual([
+      en.layout.menu.others.trade.label,
+      en.layout.menu.flux.label,
+    ]);
+    expect(othersMenu.items.at(-1)).toMatchObject({ href: VENUS_FLUX_URL });
   });
 });
