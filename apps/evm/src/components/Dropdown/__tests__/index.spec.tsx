@@ -1,4 +1,4 @@
-import { fireEvent, screen } from '@testing-library/react';
+import { fireEvent, screen, waitFor } from '@testing-library/react';
 
 import { renderComponent } from 'testUtils/render';
 
@@ -58,5 +58,16 @@ describe('Dropdown', () => {
 
     expect(menu).toHaveStyle({ bottom: '140px' });
     expect(menu?.style.top).toBe('');
+  });
+
+  it('closes the portal menu when clicking outside, with the backdrop rendered next to the menu', async () => {
+    renderDropdown({ triggerTop: 100 });
+
+    const backdrop = document.body.querySelector<HTMLElement>(':scope > .fixed.inset-0');
+    expect(backdrop).not.toBeNull();
+
+    fireEvent.click(backdrop!);
+
+    await waitFor(() => expect(screen.queryByText('Menu content')).not.toBeInTheDocument());
   });
 });

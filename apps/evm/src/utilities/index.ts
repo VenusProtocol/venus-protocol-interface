@@ -64,6 +64,7 @@ export * from './buffer';
 export * from './formatHealthFactorToReadableValue';
 export * from './formatWaitingPeriod';
 export * from './debounce';
+export * from './filterBySearchQuery';
 export * from './getDecimals';
 export * from './calculateUserPoolValues';
 export * from './addUserBorrowLimitShares';
