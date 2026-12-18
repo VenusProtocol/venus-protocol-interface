@@ -10,6 +10,7 @@ export interface ApiRiskDashboardCollateralDebtPair {
   debtMarketAddress: Address;
   attributedDebtUsdCents: string;
   attributedDebtNearLiquidationUsdCents: string;
+  attributedDebtWithinTenPercentDropUsdCents?: string | null;
   accountCount: number;
   debtMarketAssetClass: ApiRiskDashboardAssetClass | null;
 }
@@ -24,6 +25,7 @@ export interface ApiRiskDashboardAttributedCollateralMarket
   extends ApiRiskDashboardAttributedDebtMarket {
   stablecoinDebtUsdCents?: string;
   stablecoinDebtNearLiquidationUsdCents?: string;
+  stablecoinDebtWithinTenPercentDropUsdCents?: string | null;
 }
 
 export interface GetRiskDashboardCollateralAttributionInput {

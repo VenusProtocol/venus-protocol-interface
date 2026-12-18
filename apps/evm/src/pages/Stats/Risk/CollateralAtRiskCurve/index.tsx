@@ -13,19 +13,22 @@ import {
   YAxis,
 } from 'recharts';
 import { formatDollarsToReadableValue } from '../../formatDollarsToReadableValue';
+import type { RiskDefinition } from '../getDrawdownFigures';
 import { CurveTooltip } from './CurveTooltip';
 import { buildCurveData } from './buildCurveData';
 
 export interface CollateralAtRiskCurveProps {
   points: ApiRiskDashboardDrawdownPoint[];
   markerDrawdownPercentage?: number;
+  definition?: RiskDefinition;
 }
 
 export const CollateralAtRiskCurve: React.FC<CollateralAtRiskCurveProps> = ({
   points,
   markerDrawdownPercentage,
+  definition = 'venus',
 }) => {
-  const curveData = useMemo(() => buildCurveData(points), [points]);
+  const curveData = useMemo(() => buildCurveData(points, definition), [points, definition]);
 
   return (
     <ResponsiveContainer>

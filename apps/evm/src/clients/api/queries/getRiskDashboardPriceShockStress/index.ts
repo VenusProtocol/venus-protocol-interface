@@ -15,7 +15,14 @@ export interface ApiRiskDashboardPriceShock {
   priceChangeRatio: number;
 }
 
-export type ApiRiskDashboardPriceShockTotals = Omit<ApiRiskDashboardDrawdownPoint, 'drawdownRatio'>;
+export type ApiRiskDashboardPriceShockTotals = Pick<
+  ApiRiskDashboardDrawdownPoint,
+  | 'eligibleWalletCount'
+  | 'atRiskWalletCount'
+  | 'collateralAtRiskUsdCents'
+  | 'eligibleDebtUsdCents'
+  | 'estimatedBadDebtUsdCents'
+>;
 
 export interface ApiRiskDashboardPriceShockWallet {
   address: Address;

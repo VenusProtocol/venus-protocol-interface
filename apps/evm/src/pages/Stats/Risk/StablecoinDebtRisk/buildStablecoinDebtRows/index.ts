@@ -44,6 +44,8 @@ export const buildStablecoinDebtRows = ({
         stablecoinDebtDollars: convertCentsToDollars(stablecoinDebtUsdCents),
         nearLiquidationUsdCents: stablecoinDebtNearLiquidationUsdCents,
         nearLiquidationShare,
+        withinTenPercentDropUsdCents:
+          collateralMarket.stablecoinDebtWithinTenPercentDropUsdCents ?? null,
       },
     ];
   });
