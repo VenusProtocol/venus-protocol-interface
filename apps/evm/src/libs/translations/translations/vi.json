@@ -2470,6 +2470,8 @@
       "calculator": {
         "atRiskWallets": "Ví có rủi ro",
         "badDebt": "Nợ xấu",
+        "calibratedCollateralAtRiskTooltip": "Tài sản thế chấp của các ví có chỉ số sức khỏe dưới ngưỡng rủi ro của loại vị thế (tương quan 1,02, không tương quan 1,1, loại trừ cùng tài sản), sau khi giá giảm. Bao gồm cả các ví đủ điều kiện thanh lý.",
+        "collateralAtRiskTooltip": "Tài sản thế chấp của các ví đủ điều kiện thanh lý hoặc gần đủ điều kiện (chỉ số sức khỏe dưới 1,2), sau khi giá giảm.",
         "deprecatedBadDebtTooltip": "Không bao gồm {{amount}} nợ xấu ở các thị trường đã ngừng hoạt động.",
         "description": "Giảm giá của một loại tài sản và xem ảnh hưởng đến tất cả các vị thế.",
         "eligibleWallets": "Ví đủ điều kiện thanh lý",
@@ -2478,7 +2480,7 @@
       },
       "collateralAtRisk": "Tài sản thế chấp có rủi ro",
       "collateralAtRiskSection": {
-        "description": "Tài sản thế chấp của các ví có chỉ số sức khỏe từ 1.0 đến 1.2 khi giá của tất cả tài sản trừ stablecoin giảm cùng một tỷ lệ.",
+        "description": "Tài sản thế chấp của các ví đủ điều kiện thanh lý hoặc gần đủ điều kiện (chỉ số sức khỏe dưới 1,2), sau khi giá của tất cả tài sản trừ stablecoin giảm cùng một tỷ lệ.",
         "title": "Tài sản thế chấp có rủi ro theo mức giảm giá"
       },
       "definitions": {
@@ -2501,11 +2503,13 @@
         "corePool": "Venus Core"
       },
       "priceShock": {
+        "collateralAtRiskTooltip": "Tài sản thế chấp của các ví đủ điều kiện thanh lý hoặc gần đủ điều kiện (chỉ số sức khỏe dưới 1,2), sau các thay đổi giá này.",
         "columns": {
           "healthFactorAfterShocks": "Chỉ số sức khỏe sau cú sốc"
         },
         "description": "Thay đổi giá của nhiều loại tài sản cùng lúc, giảm hoặc tăng, và xem ảnh hưởng đến tất cả các vị thế.",
         "includeNearMissTooltip": "Hiển thị thêm các ví có chỉ số sức khỏe giảm xuống trong khoảng 1 đến 1,2 sau các thay đổi giá này.",
+        "invalidPriceChange": "Nhập mức thay đổi giá lớn hơn -100% và tối đa 100%. Kết quả hiển thị khi mọi ô đều nằm trong khoảng này.",
         "noData": "Không có ví nào đủ điều kiện thanh lý sau các thay đổi giá này.",
         "noDataWithNearMiss": "Không có ví nào đủ điều kiện hoặc gần đủ điều kiện thanh lý sau các thay đổi giá này.",
         "noShock": "Nhập mức thay đổi giá cho ít nhất một loại tài sản.",

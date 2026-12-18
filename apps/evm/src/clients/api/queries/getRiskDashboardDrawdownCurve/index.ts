@@ -9,13 +9,17 @@ export interface ApiRiskDashboardDrawdownPoint {
   drawdownRatio: number;
   eligibleWalletCount: number;
   atRiskWalletCount: number;
+  // Collateral of wallets with a health factor between 1.0 and 1.2
   collateralAtRiskUsdCents: string;
+  // Null on old slots
+  eligibleCollateralUsdCents?: string | null;
   eligibleDebtUsdCents: string;
   estimatedBadDebtUsdCents: string;
   // Calibrated figures; null on slots without the calibrated inputs
   calibratedAtRiskWalletCount?: number | null;
   calibratedCollateralAtRiskUsdCents?: string | null;
   eligibleAboveOneDollarWalletCount?: number | null;
+  eligibleAboveOneDollarCollateralUsdCents?: string | null;
   eligibleAboveOneDollarDebtUsdCents?: string | null;
   badDebtAboveSupplyUsdCents?: string | null;
   deprecatedBadDebtAboveSupplyUsdCents?: string | null;
