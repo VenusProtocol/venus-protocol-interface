@@ -1,12 +1,16 @@
 import { screen, waitFor, within } from '@testing-library/react';
 import type { Mock } from 'vitest';
 
+import { chains } from '@venusprotocol/chains';
+import { spokePools } from '__mocks__/models/spokePools';
 import { vUsdc, vXvs } from '__mocks__/models/vTokens';
-import { getRiskDashboardEModePools, getRiskDashboardWallets } from 'clients/api';
+import { getRiskDashboardEModePools, getRiskDashboardWallets, useGetSpokePools } from 'clients/api';
 import { PLACEHOLDER_KEY } from 'constants/placeholders';
+import { t } from 'libs/translations';
 import en from 'libs/translations/translations/en.json';
 import { getTableColumnCells, getTableColumnTexts } from 'testUtils/getTableColumnTexts';
 import { renderComponent } from 'testUtils/render';
+import { ChainId } from 'types';
 import { WalletsTable } from '..';
 import { formatUsdCents } from '../formatUsdCents';
 
@@ -56,6 +60,7 @@ describe('WalletsTable', () => {
         borrowedMarketAddresses={[]}
         currentPage={0}
         onPageChange={vi.fn()}
+        onResetFilters={vi.fn()}
       />,
     );
 
@@ -87,6 +92,7 @@ describe('WalletsTable', () => {
         borrowedMarketAddresses={[]}
         currentPage={0}
         onPageChange={vi.fn()}
+        onResetFilters={vi.fn()}
       />,
     );
 
@@ -116,6 +122,7 @@ describe('WalletsTable', () => {
         borrowedMarketAddresses={[]}
         currentPage={0}
         onPageChange={vi.fn()}
+        onResetFilters={vi.fn()}
       />,
     );
 
@@ -176,6 +183,7 @@ describe('WalletsTable', () => {
         borrowedMarketAddresses={[]}
         currentPage={0}
         onPageChange={vi.fn()}
+        onResetFilters={vi.fn()}
       />,
     );
 
@@ -236,6 +244,7 @@ describe('WalletsTable', () => {
         borrowedMarketAddresses={[]}
         currentPage={0}
         onPageChange={vi.fn()}
+        onResetFilters={vi.fn()}
       />,
     );
 
@@ -260,6 +269,50 @@ describe('WalletsTable', () => {
     ]);
   });
 
+  it('shows one row per wallet per pool, with the pool name', async () => {
+    (useGetSpokePools as Mock).mockReturnValue({ isLoading: false, data: { spokePools } });
+    const wallet = makeWallet('0x7546966122E636A601a3eA4497d3509F160771d8', '0');
+    (getRiskDashboardWallets as Mock).mockResolvedValue({
+      chainId: '97',
+      asOf: null,
+      page: 1,
+      limit: 50,
+      total: 3,
+      wallets: [
+        {
+          ...wallet,
+          comptrollerAddress: chains[ChainId.BSC_TESTNET].corePoolComptrollerContractAddress,
+        },
+        { ...wallet, comptrollerAddress: spokePools[0].comptrollerAddress },
+        wallet,
+      ],
+    });
+
+    const consoleError = vi.spyOn(console, 'error').mockImplementation(() => undefined);
+
+    renderComponent(
+      <WalletsTable
+        accountAddresses={[]}
+        marketAddresses={[]}
+        suppliedMarketAddresses={[]}
+        borrowedMarketAddresses={[]}
+        currentPage={0}
+        onPageChange={vi.fn()}
+        onResetFilters={vi.fn()}
+      />,
+    );
+
+    await waitFor(() =>
+      expect(screen.getAllByText(en.statsPage.risk.pools.corePool).length).toBeGreaterThan(0),
+    );
+    expect(getTableColumnTexts(en.statsPage.walletsTable.columns.pool)).toEqual([
+      en.statsPage.risk.pools.corePool,
+      spokePools[0].name,
+      PLACEHOLDER_KEY,
+    ]);
+    expect(consoleError.mock.calls.some(args => args.join(' ').includes('same key'))).toBe(false);
+  });
+
   it('shows the unavailable state when the request fails', async () => {
     (getRiskDashboardWallets as Mock).mockRejectedValue(new Error('fake error'));
 
@@ -271,11 +324,40 @@ describe('WalletsTable', () => {
         borrowedMarketAddresses={[]}
         currentPage={0}
         onPageChange={vi.fn()}
+        onResetFilters={vi.fn()}
       />,
     );
 
     await waitFor(() =>
       expect(screen.getByText(en.statsPage.walletsTable.unavailable)).toBeInTheDocument(),
     );
+  });
+
+  it('shows the time of the wallets snapshot', async () => {
+    const blockTimestamp = '2026-11-30T07:30:00.000Z';
+    (getRiskDashboardWallets as Mock).mockResolvedValue({
+      chainId: '56',
+      asOf: { blockNumber: '1', blockTimestamp },
+      page: 1,
+      limit: 50,
+      total: 0,
+      wallets: [],
+    });
+
+    renderComponent(
+      <WalletsTable
+        accountAddresses={[]}
+        marketAddresses={[]}
+        suppliedMarketAddresses={[]}
+        borrowedMarketAddresses={[]}
+        currentPage={0}
+        onPageChange={vi.fn()}
+        onResetFilters={vi.fn()}
+      />,
+    );
+
+    expect(
+      await screen.findByText(t('statsPage.updatedAt', { date: new Date(blockTimestamp) })),
+    ).toBeInTheDocument();
   });
 });

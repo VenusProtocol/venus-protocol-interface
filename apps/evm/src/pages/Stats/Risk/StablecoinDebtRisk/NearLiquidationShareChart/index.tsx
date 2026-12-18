@@ -10,7 +10,9 @@ import {
   YAxis,
 } from 'recharts';
 import { formatPercentageToReadableValue } from 'utilities';
+import { MarketLabelAxisTick } from '../../../MarketLabelAxisTick';
 import { BAR_ROW_HEIGHT_PX, X_AXIS_HEIGHT_PX } from '../../../constants';
+import { useMarketLabelAxisWidth } from '../../../useMarketLabelAxisWidth';
 import type { StablecoinDebtRow } from '../types';
 import { ShareTooltip } from './ShareTooltip';
 
@@ -19,6 +21,7 @@ export interface NearLiquidationShareChartProps {
 }
 
 export const NearLiquidationShareChart: React.FC<NearLiquidationShareChartProps> = ({ rows }) => {
+  const marketLabelAxisWidthPx = useMarketLabelAxisWidth();
   const sortedRows = useMemo(
     () => [...rows].sort((a, b) => b.nearLiquidationShare - a.nearLiquidationShare),
     [rows],
@@ -54,7 +57,8 @@ export const NearLiquidationShareChart: React.FC<NearLiquidationShareChartProps>
             axisLine={false}
             tickLine={false}
             tickMargin={8}
-            width={88}
+            width={marketLabelAxisWidthPx}
+            tick={<MarketLabelAxisTick />}
             interval={0}
             stroke={theme.colors.grey}
             className="text-xs"

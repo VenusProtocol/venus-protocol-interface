@@ -2548,7 +2548,7 @@
     },
     "subtitle": "พารามิเตอร์ความเสี่ยงล่าสุดสำหรับตลาด Venus Protocol",
     "supplyBorrows": {
-      "currentBreakdown": "รายละเอียดปัจจุบัน",
+      "currentBreakdown": "รายละเอียด ณ {{date, textualWithTime}}",
       "title": "การฝากและการยืม",
       "views": {
         "byAsset": "ตามสินทรัพย์",
@@ -2625,6 +2625,7 @@
         "eModeGroup": "กลุ่ม eMode",
         "healthFactor": "ค่าสุขภาพ",
         "liquidity": "สภาพคล่อง",
+        "pool": "พูล",
         "shortfall": "ส่วนขาด",
         "suppliedAssets": "สินทรัพย์ที่ฝาก",
         "supply": "ฝาก",
@@ -2633,6 +2634,7 @@
       },
       "filters": {
         "borrowedAssets": "สินทรัพย์ที่ยืม",
+        "fullAddressRequired": "ป้อนที่อยู่วอลเล็ตแบบเต็ม (0x ตามด้วย 40 ตัวอักษร)",
         "market": "ตลาด",
         "riskStatus": "สถานะความเสี่ยง",
         "searchPlaceholder": "ค้นหาด้วยที่อยู่วอลเล็ต",

@@ -205,7 +205,12 @@ export const HistoricalMarketChart: React.FC<HistoricalMarketChartProps> = ({
         </ChartContent>
       </div>
 
-      {view === 'total' && breakdownData.length > 0 && <CurrentBreakdown data={breakdownData} />}
+      {view === 'total' && breakdownData.length > 0 && (
+        <CurrentBreakdown
+          data={breakdownData}
+          blockTimestamp={series[series.length - 1].blockTimestamp}
+        />
+      )}
     </Card>
   );
 };

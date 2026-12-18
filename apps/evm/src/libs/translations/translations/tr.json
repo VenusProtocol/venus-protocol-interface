@@ -2550,7 +2550,7 @@
     },
     "subtitle": "Venus Protocol piyasaları için güncel risk parametreleri",
     "supplyBorrows": {
-      "currentBreakdown": "Güncel dağılım",
+      "currentBreakdown": "{{date, textualWithTime}} itibarıyla dağılım",
       "title": "Arz ve Borçlar",
       "views": {
         "byAsset": "Varlığa göre",
@@ -2627,6 +2627,7 @@
         "eModeGroup": "eMode grubu",
         "healthFactor": "Sağlık faktörü",
         "liquidity": "Likidite",
+        "pool": "Havuz",
         "shortfall": "Teminat açığı",
         "suppliedAssets": "Sağlanan varlıklar",
         "supply": "Arz",
@@ -2635,6 +2636,7 @@
       },
       "filters": {
         "borrowedAssets": "Borç alınan varlıklar",
+        "fullAddressRequired": "Tam bir cüzdan adresi girin (0x ve ardından 40 karakter).",
         "market": "Piyasa",
         "riskStatus": "Risk durumu",
         "searchPlaceholder": "Cüzdan adresine göre ara",

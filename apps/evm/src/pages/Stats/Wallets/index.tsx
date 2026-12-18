@@ -7,6 +7,8 @@ import { useUrlPagination } from 'hooks/useUrlPagination';
 import { useTranslation } from 'libs/translations';
 import { getAddress, isAddress } from 'viem';
 import { StatsSections } from '../StatsSections';
+import { useGetMarketLabel } from '../useGetMarketLabel';
+import { useGetSpokeMarkets } from '../useGetSpokeMarkets';
 import { AssetMultiSelect, type AssetMultiSelectOption } from './AssetMultiSelect';
 import { WALLETS_PAGE_PARAM_KEY, WalletsTable } from './WalletsTable';
 
@@ -31,22 +33,29 @@ export const Wallets: React.FC = () => {
   const [suppliedMarketAddresses, setSuppliedMarketAddresses] = useState<string[]>([]);
   const [borrowedMarketAddresses, setBorrowedMarketAddresses] = useState<string[]>([]);
 
-  // The wallets data covers the Core Pool only
+  // The wallets data covers the Core Pool and the spoke pools
   const { corePoolComptrollerContractAddress } = useChain();
   const { data: corePoolData } = useGetPool({
     poolComptrollerAddress: corePoolComptrollerContractAddress,
   });
-  const assetOptions = useMemo<AssetMultiSelectOption[]>(
-    () =>
-      (corePoolData?.pool?.assets ?? [])
-        .map(({ vToken }) => ({
-          value: getAddress(vToken.address),
-          label: vToken.underlyingToken.symbol,
-          iconSrc: vToken.underlyingToken.iconSrc,
-        }))
-        .sort((a, b) => a.label.localeCompare(b.label)),
-    [corePoolData],
-  );
+  const spokeMarkets = useGetSpokeMarkets();
+  const getMarketLabel = useGetMarketLabel();
+  const assetOptions = useMemo<AssetMultiSelectOption[]>(() => {
+    const corePoolOptions = (corePoolData?.pool?.assets ?? []).map(({ vToken }) => ({
+      value: getAddress(vToken.address),
+      label: vToken.underlyingToken.symbol,
+      iconSrc: vToken.underlyingToken.iconSrc,
+    }));
+    const spokeMarketOptions = Array.from(spokeMarkets, ([marketAddress, { token }]) => ({
+      value: marketAddress,
+      label: getMarketLabel(marketAddress),
+      iconSrc: token.iconSrc,
+    }));
+
+    return [...corePoolOptions, ...spokeMarketOptions].sort((a, b) =>
+      a.label.localeCompare(b.label),
+    );
+  }, [corePoolData, spokeMarkets, getMarketLabel]);
 
   const searchedAccountAddress = getSearchedAccountAddress(searchValue);
   const accountAddresses = searchedAccountAddress ? [searchedAccountAddress] : [];
@@ -77,6 +86,23 @@ export const Wallets: React.FC = () => {
 
   const handleSuppliedChange = (values: string[]) => {
     setSuppliedMarketAddresses(values);
+    setCurrentPage(0);
+  };
+
+  const hasActiveFilters =
+    riskStatus !== '' ||
+    searchValue !== '' ||
+    marketAddresses.length > 0 ||
+    suppliedMarketAddresses.length > 0 ||
+    borrowedMarketAddresses.length > 0 ||
+    currentPage !== 0;
+
+  const handleResetFilters = () => {
+    setRiskStatus('');
+    setSearchValue('');
+    setMarketAddresses([]);
+    setSuppliedMarketAddresses([]);
+    setBorrowedMarketAddresses([]);
     setCurrentPage(0);
   };
 
@@ -138,6 +164,13 @@ export const Wallets: React.FC = () => {
         />
       </div>
 
+      {/* The search matches full addresses only */}
+      {searchValue.trim() !== '' && !searchedAccountAddress && (
+        <p className="text-b2r text-secondary">
+          {t('statsPage.walletsTable.filters.fullAddressRequired')}
+        </p>
+      )}
+
       {/* Remount to reset the sort when the risk status changes */}
       <WalletsTable
         key={riskStatus}
@@ -148,6 +181,7 @@ export const Wallets: React.FC = () => {
         borrowedMarketAddresses={borrowedMarketAddresses}
         currentPage={currentPage}
         onPageChange={setCurrentPage}
+        onResetFilters={hasActiveFilters ? handleResetFilters : undefined}
       />
     </StatsSections>
   );

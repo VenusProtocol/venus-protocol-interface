@@ -7,7 +7,7 @@ import { useTranslation } from 'libs/translations';
 import { formatCentsToReadableValue } from 'utilities';
 import { UpdatedAtLabel } from '../../UpdatedAtLabel';
 import { formatInteger } from '../../formatInteger';
-import { useGetTokenByMarketAddress } from '../../useGetTokenByMarketAddress';
+import { useGetMarketLabel } from '../../useGetMarketLabel';
 import { BreakdownChart } from '../BreakdownChart';
 import { MarketSelect } from '../MarketSelect';
 import { buildBreakdownRows } from '../buildBreakdownRows';
@@ -18,7 +18,7 @@ import { pickMarketAddress } from '../pickMarketAddress';
 export const DebtSpotlight: React.FC = () => {
   const { t } = useTranslation();
   const { data, isLoading, isError } = useGetRiskDashboardCollateralAttribution();
-  const getTokenByMarketAddress = useGetTokenByMarketAddress();
+  const getMarketLabel = useGetMarketLabel();
   const [selectedMarketAddress, setSelectedMarketAddress] = useState<string>();
 
   const debtMarketAddresses = useMemo(
@@ -43,9 +43,9 @@ export const DebtSpotlight: React.FC = () => {
       buildBreakdownRows({
         entries: spotlight?.breakdownEntries ?? [],
         totalUsdCents: spotlight?.totalAttributedDebtUsdCents ?? '0',
-        getTokenByMarketAddress,
+        getMarketLabel,
       }),
-    [spotlight, getTokenByMarketAddress],
+    [spotlight, getMarketLabel],
   );
 
   const cells = spotlight

@@ -6,17 +6,16 @@ import { Spinner, Table, type TableColumn } from 'components';
 import { useTranslation } from 'libs/translations';
 import { useMemo } from 'react';
 import { formatCentsToReadableValue } from 'utilities';
-import { MarketToken } from '../MarketToken';
+import { useRenderMarketToken } from '../MarketToken';
 import { UpdatedAtLabel } from '../UpdatedAtLabel';
 import { formatInteger } from '../formatInteger';
 import { formatNullableUsdCents } from '../formatNullableFigure';
-import { useGetTokenByMarketAddress } from '../useGetTokenByMarketAddress';
 import { TOP_PAIRS_COUNT } from './constants';
 
 export const CollateralDebtPairsTable: React.FC = () => {
   const { t } = useTranslation();
   const { data, isLoading, isError } = useGetRiskDashboardCollateralAttribution();
-  const getTokenByMarketAddress = useGetTokenByMarketAddress();
+  const renderMarketToken = useRenderMarketToken();
 
   // The API sorts pairs by attributed debt, descending
   const topPairs = useMemo(() => (data?.pairs ?? []).slice(0, TOP_PAIRS_COUNT), [data]);
@@ -28,24 +27,14 @@ export const CollateralDebtPairsTable: React.FC = () => {
         label: t('statsPage.collateralDebtPairs.columns.collateral'),
         selectOptionLabel: t('statsPage.collateralDebtPairs.columns.collateral'),
         align: 'left',
-        renderCell: pair => (
-          <MarketToken
-            marketAddress={pair.collateralMarketAddress}
-            token={getTokenByMarketAddress(pair.collateralMarketAddress)}
-          />
-        ),
+        renderCell: pair => renderMarketToken(pair.collateralMarketAddress),
       },
       {
         key: 'borrowed',
         label: t('statsPage.collateralDebtPairs.columns.borrowed'),
         selectOptionLabel: t('statsPage.collateralDebtPairs.columns.borrowed'),
         align: 'left',
-        renderCell: pair => (
-          <MarketToken
-            marketAddress={pair.debtMarketAddress}
-            token={getTokenByMarketAddress(pair.debtMarketAddress)}
-          />
-        ),
+        renderCell: pair => renderMarketToken(pair.debtMarketAddress),
       },
       {
         key: 'users',
@@ -69,7 +58,7 @@ export const CollateralDebtPairsTable: React.FC = () => {
         renderCell: pair => formatNullableUsdCents(pair.attributedDebtWithinTenPercentDropUsdCents),
       },
     ],
-    [t, getTokenByMarketAddress],
+    [t, renderMarketToken],
   );
 
   if (isLoading) {

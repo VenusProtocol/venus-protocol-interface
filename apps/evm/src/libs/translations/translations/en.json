@@ -2550,7 +2550,7 @@
     },
     "subtitle": "Up-to-date risk parameters for Venus Protocol markets",
     "supplyBorrows": {
-      "currentBreakdown": "Current Breakdown",
+      "currentBreakdown": "Breakdown on {{date, textualWithTime}}",
       "title": "Supply & Borrows",
       "views": {
         "byAsset": "By Asset",
@@ -2627,6 +2627,7 @@
         "eModeGroup": "eMode Group",
         "healthFactor": "Health Factor",
         "liquidity": "Liquidity",
+        "pool": "Pool",
         "shortfall": "Shortfall",
         "suppliedAssets": "Supplied Assets",
         "supply": "Supply",
@@ -2635,6 +2636,7 @@
       },
       "filters": {
         "borrowedAssets": "Borrowed assets",
+        "fullAddressRequired": "Enter a full wallet address (0x followed by 40 characters).",
         "market": "Market",
         "riskStatus": "Risk status",
         "searchPlaceholder": "Search by wallet address",

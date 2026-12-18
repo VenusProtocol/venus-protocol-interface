@@ -20,6 +20,7 @@ export type RiskDashboardWalletsRiskStatus =
 
 export interface ApiRiskDashboardWallet {
   address: string;
+  comptrollerAddress?: string;
   totalSupplyUsdCents: string;
   totalCollateralUsdCents: string;
   totalBorrowUsdCents: string;

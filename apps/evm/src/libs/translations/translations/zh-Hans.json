@@ -2548,7 +2548,7 @@
     },
     "subtitle": "Venus Protocol 市场的最新风险参数",
     "supplyBorrows": {
-      "currentBreakdown": "当前构成",
+      "currentBreakdown": "{{date, textualWithTime}} 的构成",
       "title": "存款与借款",
       "views": {
         "byAsset": "按资产",
@@ -2625,6 +2625,7 @@
         "eModeGroup": "eMode 组",
         "healthFactor": "健康系数",
         "liquidity": "流动性",
+        "pool": "资金池",
         "shortfall": "缺口",
         "suppliedAssets": "存款资产",
         "supply": "存款",
@@ -2633,6 +2634,7 @@
       },
       "filters": {
         "borrowedAssets": "借入资产",
+        "fullAddressRequired": "请输入完整的钱包地址（0x 加 40 个字符）。",
         "market": "市场",
         "riskStatus": "风险状态",
         "searchPlaceholder": "按钱包地址搜索",
