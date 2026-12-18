@@ -20,6 +20,7 @@ import type { Token } from 'types';
 import { getAddress } from 'viem';
 import { UpdatedAtLabel } from '../../UpdatedAtLabel';
 import { WalletAddressLink } from '../../WalletAddressLink';
+import { convertHealthFactorMantissaToNumber } from '../../convertHealthFactorMantissaToNumber';
 import { formatBadDebtDuration } from './formatBadDebtDuration';
 import { formatUsdCents } from './formatUsdCents';
 import { isOrderByKey } from './isOrderByKey';
@@ -112,7 +113,10 @@ export const WalletsTable: React.FC<WalletsTableProps> = ({
       sortable: true,
       renderCell: wallet =>
         Number(wallet.totalBorrowUsdCents) > 0 ? (
-          <HealthFactorPill factor={Number(wallet.healthFactorMantissa) / 1e18} showLabel />
+          <HealthFactorPill
+            factor={convertHealthFactorMantissaToNumber(wallet.healthFactorMantissa)}
+            showLabel
+          />
         ) : (
           '-'
         ),
