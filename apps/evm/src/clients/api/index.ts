@@ -115,6 +115,9 @@ export * from './queries/getLiquidityHubHistory/useGetLiquidityHubHistory';
 
 export * from './queries/getSpokeInterestRateModelKinks';
 export * from './queries/getSpokeInterestRateModelKinks/useGetSpokeInterestRateModelKinks';
+export * from './queries/getLiquidityHubStress';
+export * from './queries/getLiquidityHubStress/useGetLiquidityHubStress';
+
 export * from './queries/getSpokePools';
 export * from './queries/getSpokePools/useGetSpokePools';
 

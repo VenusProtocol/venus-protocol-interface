@@ -1,8 +1,8 @@
 import { useGetRiskDashboardStablecoinRates } from 'clients/api';
 import { Card } from 'components';
+import { ChartContent } from 'containers/ChartContent';
 import { useTranslation } from 'libs/translations';
 import { useMemo } from 'react';
-import { ChartContent } from '../../ChartContent';
 import { SupplyBorrowApyLineChart } from '../SupplyBorrowApyLineChart';
 import { SupplyBorrowApyLegend } from '../SupplyBorrowApyLineChart/SupplyBorrowApyLegend';
 import { buildChartData } from './buildChartData';
