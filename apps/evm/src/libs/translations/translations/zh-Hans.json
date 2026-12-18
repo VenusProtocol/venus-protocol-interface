@@ -859,7 +859,7 @@
           "label": "迁移"
         },
         "stats": {
-          "description": "实时风险参数",
+          "description": "最新风险参数",
           "label": "统计"
         },
         "trade": {
@@ -1520,6 +1520,7 @@
         "label": "已借入 {{tokenSymbol}}"
       }
     },
+    "noPrimeMarkets": "该网络当前没有提供 Prime 奖励的市场。",
     "rewardDetails": {
       "fromBorrowedTokens": "来自借入 {{tokenSymbol}}",
       "fromSuppliedTokens": "来自存款 {{tokenSymbol}}",
@@ -2119,13 +2120,17 @@
         },
         "borrowed": "已借",
         "collateral": {
-          "selectOptionLabel": "抵押品",
           "title": "抵押品 <InfoIcon/>",
           "tooltip": "该资金池接受的抵押品及其最高抵押率。"
         },
         "liquidity": "流动性",
         "loanAsset": "借贷资产",
-        "totalBorrow": "总借款"
+        "totalBorrow": "总借款",
+        "utilizationRate": {
+          "selectOptionLabel": "利用率",
+          "title": "利用率 <InfoIcon/>",
+          "tooltip": "该市场已供应资产中被借出的比例。达到或超过利率模型的拐点（kink）时，进度条变为黄色，借款 APY 上升更快。"
+        }
       }
     }
   },
@@ -2142,10 +2147,118 @@
     "viewOnChain": "在链上查看白名单"
   },
   "statsPage": {
+    "historicalDominance": {
+      "borrows": {
+        "noData": "暂无历史快照。",
+        "ratioLabel": "借款 / 流动性",
+        "title": "借款占比走势",
+        "unavailable": "借款占比暂不可用。"
+      },
+      "supply": {
+        "noData": "暂无历史快照。",
+        "ratioLabel": "存款 / 流动性",
+        "title": "存款占比走势",
+        "unavailable": "存款占比暂不可用。"
+      }
+    },
+    "historicalLiquidity": {
+      "noData": "暂无历史快照。",
+      "title": "流动性走势",
+      "tooltipLabel": "流动性",
+      "unavailable": "历史流动性暂不可用。"
+    },
+    "historicalMarketChart": {
+      "borrows": {
+        "noData": "暂无历史快照。",
+        "title": "借款",
+        "unavailable": "历史借款暂不可用。"
+      },
+      "others": "其他",
+      "supply": {
+        "noData": "暂无历史快照。",
+        "title": "存款",
+        "unavailable": "历史存款暂不可用。"
+      }
+    },
+    "historyPeriod": {
+      "1y": "1年",
+      "30d": "30天",
+      "90d": "90天"
+    },
     "illustrationAlt": "统计插图",
-    "poweredBy": "由 <Link>{{provider}}</Link> 提供支持",
-    "subtitle": "Venus Protocol 市场的实时风险参数",
-    "title": "Venus 统计"
+    "marketKpis": {
+      "liquidity": "流动性",
+      "totalBorrows": "总借款",
+      "totalSupply": "总存款",
+      "unavailable": "市场数据暂不可用。",
+      "utilization": "利用率",
+      "vsLastMonth": "较上月"
+    },
+    "subtitle": "Venus Protocol 市场的最新风险参数",
+    "supplyBorrows": {
+      "currentBreakdown": "当前构成",
+      "title": "存款与借款",
+      "views": {
+        "byAsset": "按资产",
+        "total": "总计"
+      }
+    },
+    "tabs": {
+      "liquidations": "清算",
+      "markets": "市场",
+      "overview": "概览",
+      "wallets": "钱包"
+    },
+    "title": "Venus 统计",
+    "topAccounts": {
+      "columns": {
+        "debt": "债务",
+        "healthFactor": "健康系数",
+        "largestPosition": "最大仓位",
+        "markets": "市场",
+        "netEquity": "净资产",
+        "supply": "存款",
+        "wallet": "钱包"
+      }
+    },
+    "topCount": "前 {{topCount}}",
+    "topWallets": {
+      "noData": "暂无数据。",
+      "tooltip": {
+        "borrow": "借款",
+        "supply": "存款"
+      },
+      "topBorrowers": "主要借款人",
+      "topSuppliers": "主要存款人",
+      "unavailableBorrowers": "主要借款人数据暂不可用。",
+      "unavailableSuppliers": "主要存款人数据暂不可用。"
+    },
+    "transactionsVolume": {
+      "legend": {
+        "borrow": "借款",
+        "liquidate": "清算",
+        "mint": "铸造",
+        "redeem": "赎回",
+        "repay": "还款"
+      },
+      "subtitle": "最近 {{days}} 天 · {{total}}",
+      "title": "交易量",
+      "tooltipTotal": "总计",
+      "unavailable": "交易量暂不可用。"
+    },
+    "updatedAt": "更新于 {{date, textualWithTime}}",
+    "walletKpis": {
+      "borrowersWithPositionAboveMinUsdValue": "借款人 > $10",
+      "eligibleForLiquidation": "可被清算的钱包",
+      "suppliersWithPositionAboveMinUsdValue": "存款人 > $10",
+      "totalBadDebt": "坏账总额",
+      "totalBorrowers": "借款人总数",
+      "totalCollateralAtRisk": "风险抵押品总额",
+      "totalSuppliers": "存款人总数",
+      "unavailable": "钱包数据暂不可用。",
+      "valueEligibleForLiquidation": "可被清算的价值",
+      "walletsAtRisk": "风险钱包"
+    }
   },
   "swap": {
     "errors": {
@@ -2555,6 +2668,12 @@
     }
   },
   "vault": {
+    "borrowerForm": {
+      "button": "申请金库",
+      "fallback": "表单无法加载？<Link>在新标签页中打开</Link>",
+      "iframeTitle": "借款人申请表",
+      "modalTitle": "借款人申请"
+    },
     "card": {
       "apr": "APR",
       "blockingPendingWithdrawalsWarning": "您必须先完成待处理的提款才能与此金库互动。",

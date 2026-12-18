@@ -86,6 +86,7 @@ export { default as pending } from './pending';
 export { default as pendingOutline } from './pendingOutline';
 export { default as pendle } from './pendle';
 export { default as person } from './person';
+export { default as plus } from './plus';
 export { default as predictions } from './predictions';
 export { default as protectionShield } from './protectionShield';
 export { default as resilientOracle } from './resilientOracle';

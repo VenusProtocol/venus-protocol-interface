@@ -92,10 +92,12 @@ export async function restService<D>({
 
       let data: undefined;
 
-      try {
-        data = await response.json();
-      } catch (err) {
-        logError(err);
+      if (response.headers.get('content-type')?.includes('application/json')) {
+        try {
+          data = await response.json();
+        } catch (err) {
+          logError(err);
+        }
       }
 
       if (shouldNotifyServiceIssue && status >= 500 && status < 600) {

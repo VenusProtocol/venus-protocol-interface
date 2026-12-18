@@ -51,7 +51,7 @@ export const Tooltip = ({
         <TooltipContent
           onPointerDownOutside={e => e.preventDefault()}
           className={cn(
-            'block overflow-visible p-3 z-99999',
+            'block overflow-visible p-3 z-100002',
             !hasHoverPointer && 'hidden',
             contentClassName,
           )}

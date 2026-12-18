@@ -859,7 +859,7 @@
           "label": "端口"
         },
         "stats": {
-          "description": "即時風險參數",
+          "description": "最新風險參數",
           "label": "統計"
         },
         "trade": {
@@ -1520,6 +1520,7 @@
         "label": "已借入 {{tokenSymbol}}"
       }
     },
+    "noPrimeMarkets": "該網路目前沒有提供 Prime 獎勵的市場。",
     "rewardDetails": {
       "fromBorrowedTokens": "來自借入 {{tokenSymbol}}",
       "fromSuppliedTokens": "來自供應 {{tokenSymbol}}",
@@ -2119,13 +2120,17 @@
         },
         "borrowed": "已借",
         "collateral": {
-          "selectOptionLabel": "抵押品",
           "title": "抵押品 <InfoIcon/>",
           "tooltip": "該資金池接受的抵押品及其最高抵押率。"
         },
         "liquidity": "流動性",
         "loanAsset": "借貸資產",
-        "totalBorrow": "總借款"
+        "totalBorrow": "總借款",
+        "utilizationRate": {
+          "selectOptionLabel": "利用率",
+          "title": "利用率 <InfoIcon/>",
+          "tooltip": "該市場已供應資產中被借出的比例。達到或超過利率模型的拐點（kink）時，進度條變為黃色，借款 APY 上升更快。"
+        }
       }
     }
   },
@@ -2142,10 +2147,118 @@
     "viewOnChain": "在鏈上查看白名單"
   },
   "statsPage": {
+    "historicalDominance": {
+      "borrows": {
+        "noData": "暫無歷史快照。",
+        "ratioLabel": "借款 / 流動性",
+        "title": "借款佔比走勢",
+        "unavailable": "借款佔比暫時無法取得。"
+      },
+      "supply": {
+        "noData": "暫無歷史快照。",
+        "ratioLabel": "供應 / 流動性",
+        "title": "供應佔比走勢",
+        "unavailable": "供應佔比暫時無法取得。"
+      }
+    },
+    "historicalLiquidity": {
+      "noData": "暫無歷史快照。",
+      "title": "流動性走勢",
+      "tooltipLabel": "流動性",
+      "unavailable": "歷史流動性暫時無法取得。"
+    },
+    "historicalMarketChart": {
+      "borrows": {
+        "noData": "暫無歷史快照。",
+        "title": "借款",
+        "unavailable": "歷史借款暫時無法取得。"
+      },
+      "others": "其他",
+      "supply": {
+        "noData": "暫無歷史快照。",
+        "title": "供應",
+        "unavailable": "歷史供應暫時無法取得。"
+      }
+    },
+    "historyPeriod": {
+      "1y": "1年",
+      "30d": "30天",
+      "90d": "90天"
+    },
     "illustrationAlt": "統計插圖",
-    "poweredBy": "由 <Link>{{provider}}</Link> 提供支持",
-    "subtitle": "Venus Protocol 市場的即時風險參數",
-    "title": "Venus 統計"
+    "marketKpis": {
+      "liquidity": "流動性",
+      "totalBorrows": "總借款",
+      "totalSupply": "總供應",
+      "unavailable": "市場資料暫時無法取得。",
+      "utilization": "利用率",
+      "vsLastMonth": "較上月"
+    },
+    "subtitle": "Venus Protocol 市場的最新風險參數",
+    "supplyBorrows": {
+      "currentBreakdown": "目前構成",
+      "title": "供應與借款",
+      "views": {
+        "byAsset": "按資產",
+        "total": "總計"
+      }
+    },
+    "tabs": {
+      "liquidations": "清算",
+      "markets": "市場",
+      "overview": "概覽",
+      "wallets": "錢包"
+    },
+    "title": "Venus 統計",
+    "topAccounts": {
+      "columns": {
+        "debt": "債務",
+        "healthFactor": "健康係數",
+        "largestPosition": "最大倉位",
+        "markets": "市場",
+        "netEquity": "淨資產",
+        "supply": "供應",
+        "wallet": "錢包"
+      }
+    },
+    "topCount": "前 {{topCount}}",
+    "topWallets": {
+      "noData": "暫無資料。",
+      "tooltip": {
+        "borrow": "借款",
+        "supply": "供應"
+      },
+      "topBorrowers": "主要借款人",
+      "topSuppliers": "主要供應人",
+      "unavailableBorrowers": "主要借款人資料暫時無法取得。",
+      "unavailableSuppliers": "主要供應人資料暫時無法取得。"
+    },
+    "transactionsVolume": {
+      "legend": {
+        "borrow": "借款",
+        "liquidate": "清算",
+        "mint": "鑄造",
+        "redeem": "贖回",
+        "repay": "還款"
+      },
+      "subtitle": "最近 {{days}} 天 · {{total}}",
+      "title": "交易量",
+      "tooltipTotal": "總計",
+      "unavailable": "交易量暫時無法取得。"
+    },
+    "updatedAt": "更新於 {{date, textualWithTime}}",
+    "walletKpis": {
+      "borrowersWithPositionAboveMinUsdValue": "借款人 > $10",
+      "eligibleForLiquidation": "可被清算的錢包",
+      "suppliersWithPositionAboveMinUsdValue": "供應人 > $10",
+      "totalBadDebt": "壞帳總額",
+      "totalBorrowers": "借款人總數",
+      "totalCollateralAtRisk": "風險抵押品總額",
+      "totalSuppliers": "供應人總數",
+      "unavailable": "錢包資料暫時無法取得。",
+      "valueEligibleForLiquidation": "可被清算的價值",
+      "walletsAtRisk": "風險錢包"
+    }
   },
   "swap": {
     "errors": {
@@ -2555,6 +2668,12 @@
     }
   },
   "vault": {
+    "borrowerForm": {
+      "button": "申請金庫",
+      "fallback": "表單無法載入？<Link>在新分頁中開啟</Link>",
+      "iframeTitle": "借款人申請表",
+      "modalTitle": "借款人申請"
+    },
     "card": {
       "apr": "APR",
       "blockingPendingWithdrawalsWarning": "您必須先完成待處理的提款才能與此金庫互動。",

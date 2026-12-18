@@ -63,6 +63,21 @@ describe('getVaultStatus', () => {
     ).toBe(VaultStatus.Pending);
   });
 
+  it('returns Inactive when the vault was closed before fundraising opened', () => {
+    expect(
+      getStatus({
+        loanVaultDetail: {
+          ...baseLoanVaultDetail,
+          openStartTime: undefined,
+          openEndTime: undefined,
+          lockEndTime: undefined,
+          settlementDeadline: undefined,
+          vaultState: 10,
+        } as unknown as LoanVaultDetail,
+      }),
+    ).toBe(VaultStatus.Inactive);
+  });
+
   it.each([
     {
       vaultState: 7,

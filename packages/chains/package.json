@@ -54,7 +54,7 @@
     "tsdown": "^0.19.0",
     "tsx": "^4.20.5",
     "typescript": "^5.1.6",
-    "viem": "^2.23.1",
+    "viem": "2.39.3",
     "vitest": "^4.1.12"
   },
   "dependencies": {

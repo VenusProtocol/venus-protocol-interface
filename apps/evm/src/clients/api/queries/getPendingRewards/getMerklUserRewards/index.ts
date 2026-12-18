@@ -1,3 +1,4 @@
+import config from 'config';
 import { VError } from 'libs/errors';
 import type { ChainId, MerklDistribution } from 'types';
 import { restService } from 'utilities';
@@ -51,6 +52,7 @@ export const getMerklUserRewards = async ({
     method: 'GET',
     params: {
       chainId,
+      ...(config.environment !== 'production' && { test: true }),
     },
   });
 

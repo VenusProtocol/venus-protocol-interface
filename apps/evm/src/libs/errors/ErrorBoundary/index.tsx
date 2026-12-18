@@ -1,6 +1,5 @@
 import * as Sentry from '@sentry/react';
 import { useGetLatestAppVersion } from 'clients/api';
-import { compareVersions } from 'compare-versions';
 
 import config from 'config';
 import { version as APP_VERSION } from 'constants/version';
@@ -31,7 +30,7 @@ export const ErrorBoundary: React.FC<ErrorBoundaryProps> = ({ children }) => {
     <Sentry.ErrorBoundary
       onError={e => {
         // Prevent sending errors from old releases
-        if (latestAppVersion && compareVersions(latestAppVersion, APP_VERSION)) {
+        if (latestAppVersion && latestAppVersion !== APP_VERSION) {
           return undefined;
         }
 

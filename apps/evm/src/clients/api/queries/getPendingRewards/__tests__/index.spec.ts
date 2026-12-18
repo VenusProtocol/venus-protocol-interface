@@ -204,6 +204,7 @@ describe('getPendingRewards', () => {
       method: 'GET',
       params: {
         chainId: ChainId.BSC_TESTNET,
+        test: true,
       },
     });
 

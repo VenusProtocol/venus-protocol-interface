@@ -19,6 +19,7 @@ import venusProtocolBscMainnetDeployments from '@venusprotocol/venus-protocol/de
 import venusProtocolBscTestnetDeployments from '@venusprotocol/venus-protocol/deployments/bsctestnet_addresses.json';
 import type { Address } from 'viem';
 
+import { viemChains } from '../../chains/viemChains';
 import { ChainId } from '../../types';
 import { getVTokenAddresses } from './getVTokenAddresses';
 import type { PoolConfig, TokenFile } from './types';
@@ -224,7 +225,20 @@ const poolConfigs: PoolConfig[] = [
 const generateVTokens = async () => {
   // Fetch vToken addresses on all chains
   const vTokenAddresses = await Promise.all(
-    poolConfigs.map(poolConfig => getVTokenAddresses({ poolConfig })),
+    poolConfigs.map(poolConfig =>
+      getVTokenAddresses({ poolConfig }).catch(error => {
+        if (!viemChains[poolConfig.chainId].testnet) {
+          throw error;
+        }
+
+        console.warn(
+          `Could not fetch the vTokens of ${poolConfig.tokenFileName}, generating an empty list instead`,
+          error,
+        );
+
+        return { vTokenAddresses: [] };
+      }),
+    ),
   );
 
   const tokenFiles: TokenFile[] = poolConfigs.map((config, i) => ({
