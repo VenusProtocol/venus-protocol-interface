@@ -10,6 +10,18 @@ export interface DrawdownControlsProps {
   onDrawdownPercentageChange: (drawdownPercentage: number) => void;
 }
 
+export const useScenarioLabels = (): Record<ApiRiskDashboardScenario, string> => {
+  const { t } = useTranslation();
+
+  return {
+    all: t('drawdownControls.scenarios.all'),
+    bnb: t('drawdownControls.scenarios.bnb'),
+    btc: t('drawdownControls.scenarios.btc'),
+    eth: t('drawdownControls.scenarios.eth'),
+    stablecoin: t('drawdownControls.scenarios.stablecoin'),
+  };
+};
+
 export const DrawdownControls: React.FC<DrawdownControlsProps> = ({
   scenario,
   onScenarioChange,
@@ -17,14 +29,7 @@ export const DrawdownControls: React.FC<DrawdownControlsProps> = ({
   onDrawdownPercentageChange,
 }) => {
   const { t } = useTranslation();
-
-  const scenarioLabels = {
-    all: t('drawdownControls.scenarios.all'),
-    bnb: t('drawdownControls.scenarios.bnb'),
-    btc: t('drawdownControls.scenarios.btc'),
-    eth: t('drawdownControls.scenarios.eth'),
-    stablecoin: t('drawdownControls.scenarios.stablecoin'),
-  };
+  const scenarioLabels = useScenarioLabels();
 
   return (
     <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:gap-8">

@@ -96,6 +96,24 @@ export const useGetRiskDashboardAffectedWallets = vi.fn((input: unknown) =>
   }),
 );
 
+export const getRiskDashboardPoolDrawdownCurve = vi.fn();
+export const useGetRiskDashboardPoolDrawdownCurve = vi.fn((input: unknown) =>
+  useQuery({
+    queryKey: [FunctionKey.GET_RISK_DASHBOARD_POOL_DRAWDOWN_CURVE, input],
+    queryFn: () => getRiskDashboardPoolDrawdownCurve(input),
+  }),
+);
+
+export const getRiskDashboardPriceShockStress = vi.fn();
+export const useGetRiskDashboardPriceShockStress = vi.fn(
+  (input: unknown, options?: { enabled?: boolean }) =>
+    useQuery({
+      queryKey: [FunctionKey.GET_RISK_DASHBOARD_PRICE_SHOCK_STRESS, input],
+      queryFn: () => getRiskDashboardPriceShockStress(input),
+      ...options,
+    }),
+);
+
 export const getProportionalCloseTolerancePercentage = vi.fn(() => ({
   proportionalCloseTolerancePercentage: 2,
 }));
