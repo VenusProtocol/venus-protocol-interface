@@ -10,6 +10,16 @@
       "description": "分離プールは完全に廃止されました。{{chainNames}} にまだポジションがあります。借入を返済し、資産を引き出してください。<LearnMore>詳細はこちら</LearnMore>"
     },
     "marketBreakdown": {
+      "hideDust": {
+        "allHidden": {
+          "description": "ここにあるすべての資産の価値は $0.01 未満です。表示するには「ダストを非表示」をオフにしてください。",
+          "title": "すべての資産が非表示です"
+        },
+        "borrowAriaLabel": "価値が $0.01 未満の借入資産を非表示",
+        "label": "ダストを非表示",
+        "supplyAriaLabel": "価値が $0.01 未満の供給資産を非表示",
+        "tooltip": "オンにすると、価値が $0.01 未満の資産は非表示になります。"
+      },
       "tables": {
         "borrowTableTitle": "借入",
         "eModeHeader": {

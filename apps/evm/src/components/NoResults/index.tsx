@@ -6,7 +6,7 @@ import { Icon, type IconName } from '../Icon';
 export interface NoResultsProps {
   title: string;
   description?: string;
-  iconName: IconName;
+  iconName?: IconName;
   onReset?: () => void;
 }
 
@@ -15,9 +15,11 @@ export const NoResults: React.FC<NoResultsProps> = ({ title, description, iconNa
 
   return (
     <div className="flex flex-col items-center justify-center gap-3 py-10 text-center">
-      <div className="bg-surface-4 flex size-10 items-center justify-center rounded-lg">
-        <Icon name={iconName} className="text-secondary size-6" />
-      </div>
+      {!!iconName && (
+        <div className="bg-surface-4 flex size-10 items-center justify-center rounded-lg">
+          <Icon name={iconName} className="text-secondary size-6" />
+        </div>
+      )}
 
       <div className="space-y-1">
         <p className="text-p3s">{title}</p>
