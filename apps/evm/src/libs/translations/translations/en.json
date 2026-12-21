@@ -15,7 +15,9 @@
           "description": "Every asset here is worth less than $0.01. Turn off Hide dust to see them.",
           "title": "All assets are hidden"
         },
+        "borrowAriaLabel": "Hide borrowed assets worth less than $0.01",
         "label": "Hide dust",
+        "supplyAriaLabel": "Hide supplied assets worth less than $0.01",
         "tooltip": "When on, assets worth less than $0.01 are hidden."
       },
       "tables": {

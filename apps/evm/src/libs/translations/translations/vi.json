@@ -15,7 +15,9 @@
           "description": "Mọi tài sản ở đây đều có giá trị dưới $0.01. Tắt Ẩn tài sản nhỏ lẻ để xem chúng.",
           "title": "Tất cả tài sản đã bị ẩn"
         },
+        "borrowAriaLabel": "Ẩn tài sản đi vay có giá trị dưới $0.01",
         "label": "Ẩn tài sản nhỏ lẻ",
+        "supplyAriaLabel": "Ẩn tài sản cung cấp có giá trị dưới $0.01",
         "tooltip": "Khi bật, các tài sản có giá trị dưới $0.01 sẽ bị ẩn."
       },
       "tables": {

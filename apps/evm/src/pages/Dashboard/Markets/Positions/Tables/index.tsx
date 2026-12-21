@@ -105,6 +105,7 @@ export const Tables: React.FC<TablesProps> = ({ pool }) => {
 
                 {supplyHideDust.hasDust && (
                   <HideDustToggle
+                    side="supply"
                     value={supplyHideDust.isDustHidden}
                     onChange={supplyHideDust.setIsDustHidden}
                   />
@@ -136,6 +137,7 @@ export const Tables: React.FC<TablesProps> = ({ pool }) => {
 
                 {borrowHideDust.hasDust && (
                   <HideDustToggle
+                    side="borrow"
                     value={borrowHideDust.isDustHidden}
                     onChange={borrowHideDust.setIsDustHidden}
                   />
@@ -157,6 +159,7 @@ export const Tables: React.FC<TablesProps> = ({ pool }) => {
 
               {activeHideDust.hasDust && (
                 <HideDustToggle
+                  side={activeTabIndex === 0 ? 'supply' : 'borrow'}
                   value={activeHideDust.isDustHidden}
                   onChange={activeHideDust.setIsDustHidden}
                 />

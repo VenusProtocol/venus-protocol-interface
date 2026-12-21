@@ -1,4 +1,4 @@
-import { fireEvent, screen, waitFor, within } from '@testing-library/react';
+import { fireEvent, screen, waitFor } from '@testing-library/react';
 import BigNumber from 'bignumber.js';
 
 import fakeAccountAddress from '__mocks__/models/address';
@@ -67,10 +67,12 @@ describe('Positions', () => {
       accountAddress: fakeAccountAddress,
     });
 
-    const hideDustLabel = await screen.findByText(en.account.marketBreakdown.hideDust.label);
+    const hideDustSwitch = await screen.findByRole('checkbox', {
+      name: en.account.marketBreakdown.hideDust.supplyAriaLabel,
+    });
     const symbolCount = screen.getAllByText(symbol).length;
 
-    fireEvent.click(within(hideDustLabel.parentElement as HTMLElement).getByRole('checkbox'));
+    fireEvent.click(hideDustSwitch);
 
     expect(screen.queryAllByText(symbol).length).toBeLessThan(symbolCount);
   });

@@ -68,6 +68,7 @@ export const SpokePositions: React.FC<SpokePositionsProps> = ({ spokePool }) => 
 
             {activeHideDust.hasDust && (
               <HideDustToggle
+                side={activeTabIndex === 0 ? 'supply' : 'borrow'}
                 value={activeHideDust.isDustHidden}
                 onChange={activeHideDust.setIsDustHidden}
               />
@@ -109,6 +110,7 @@ export const SpokePositions: React.FC<SpokePositionsProps> = ({ spokePool }) => 
 
                 {supplyHideDust.hasDust && (
                   <HideDustToggle
+                    side="supply"
                     value={supplyHideDust.isDustHidden}
                     onChange={supplyHideDust.setIsDustHidden}
                   />
@@ -127,6 +129,7 @@ export const SpokePositions: React.FC<SpokePositionsProps> = ({ spokePool }) => 
 
                 {borrowHideDust.hasDust && (
                   <HideDustToggle
+                    side="borrow"
                     value={borrowHideDust.isDustHidden}
                     onChange={borrowHideDust.setIsDustHidden}
                   />

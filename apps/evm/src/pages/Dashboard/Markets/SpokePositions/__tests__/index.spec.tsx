@@ -1,4 +1,4 @@
-import { fireEvent, screen, within } from '@testing-library/react';
+import { fireEvent, screen } from '@testing-library/react';
 import BigNumber from 'bignumber.js';
 import type { Mock } from 'vitest';
 
@@ -232,7 +232,7 @@ describe('SpokePositions', () => {
     const hideDustLabel = en.account.marketBreakdown.hideDust.label;
 
     const getHideDustSwitch = () =>
-      within(screen.getByText(hideDustLabel).parentElement as HTMLElement).getByRole('checkbox');
+      screen.getByRole('checkbox', { name: en.account.marketBreakdown.hideDust.supplyAriaLabel });
 
     const withSuppliedDust = ({ isUsdcDust = false }: { isUsdcDust?: boolean } = {}) => ({
       ...spokePool,

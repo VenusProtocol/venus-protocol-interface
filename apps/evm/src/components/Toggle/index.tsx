@@ -40,8 +40,8 @@ export const Toggle = ({
       onClick={event => event.stopPropagation()}
     >
       <input
-        {...otherProps}
         aria-label={switchAriaLabel}
+        {...otherProps}
         checked={value}
         className="peer sr-only"
         disabled={disabled}

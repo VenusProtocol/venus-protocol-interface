@@ -6,7 +6,6 @@ export const HiddenDustPlaceholder: React.FC = () => {
 
   return (
     <NoResults
-      iconName="dust"
       title={t('account.marketBreakdown.hideDust.allHidden.title')}
       description={t('account.marketBreakdown.hideDust.allHidden.description')}
     />
