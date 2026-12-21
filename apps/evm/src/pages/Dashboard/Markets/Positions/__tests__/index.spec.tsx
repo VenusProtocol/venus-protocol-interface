@@ -3,7 +3,6 @@ import BigNumber from 'bignumber.js';
 
 import fakeAccountAddress from '__mocks__/models/address';
 import { poolData } from '__mocks__/models/pools';
-import { useStore as useHideDustStore } from 'hooks/useHideDust/store';
 import { en } from 'libs/translations';
 import { renderComponent } from 'testUtils/render';
 
@@ -42,8 +41,6 @@ describe('Positions', () => {
   });
 
   it('counts zero-balance collaterals as dust and hides them when Hide dust is on', async () => {
-    useHideDustStore.setState({ settings: {} });
-
     const basePool = poolData[0];
     const zeroBalanceCollateral = basePool.assets.find(
       asset => asset.userSupplyBalanceTokens.isZero() && !asset.isCollateralOfUser,

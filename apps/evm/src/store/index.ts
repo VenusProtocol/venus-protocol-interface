@@ -24,6 +24,7 @@ export interface UserChainSettings {
   doNotShowGatedAssetModal: boolean;
   doNotShowVipModal: boolean;
   doNotShowFixedRateVaultsAdBanner: boolean;
+  hideDustByAccount: Record<string, Partial<Record<'supply' | 'borrow', boolean>>>;
 }
 
 type UserSettings = Partial<Record<ChainId, Partial<UserChainSettings>>>;

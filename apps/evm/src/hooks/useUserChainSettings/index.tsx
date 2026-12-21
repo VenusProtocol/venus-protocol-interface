@@ -16,6 +16,7 @@ export const defaultUserChainSettings: UserChainSettings = {
   doNotShowGatedAssetModal: false,
   doNotShowVipModal: false,
   doNotShowFixedRateVaultsAdBanner: true,
+  hideDustByAccount: {},
 };
 
 export const useUserChainSettings = () => {
