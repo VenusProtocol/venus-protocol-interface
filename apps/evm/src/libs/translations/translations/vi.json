@@ -10,6 +10,14 @@
       "description": "Các pool cô lập đã bị ngừng hoàn toàn. Bạn vẫn còn vị thế trên {{chainNames}}. Hãy trả hết khoản vay và rút tài sản của bạn. <LearnMore>Tìm hiểu thêm</LearnMore>"
     },
     "marketBreakdown": {
+      "hideDust": {
+        "allHidden": {
+          "description": "Mọi tài sản ở đây đều có giá trị dưới $0.01. Tắt Ẩn tài sản nhỏ lẻ để xem chúng.",
+          "title": "Tất cả tài sản đã bị ẩn"
+        },
+        "label": "Ẩn tài sản nhỏ lẻ",
+        "tooltip": "Khi bật, các tài sản có giá trị dưới $0.01 sẽ bị ẩn."
+      },
       "tables": {
         "borrowTableTitle": "Đã vay",
         "eModeHeader": {

@@ -1,4 +1,4 @@
-import { fireEvent, screen } from '@testing-library/react';
+import { fireEvent, screen, within } from '@testing-library/react';
 import BigNumber from 'bignumber.js';
 import type { Mock } from 'vitest';
 
@@ -7,6 +7,7 @@ import { spokePools } from '__mocks__/models/spokePools';
 import { fakeMerklCampaigns } from 'clients/api/queries/getPendingRewards/__testUtils__/fakeData';
 import { HIDDEN_BALANCE_KEY } from 'constants/placeholders';
 import { useIsSmDown } from 'hooks/responsive';
+import { useStore as useHideDustStore } from 'hooks/useHideDust/store';
 import { defaultUserChainSettings, useUserChainSettings } from 'hooks/useUserChainSettings';
 import { en } from 'libs/translations';
 import { renderComponent } from 'testUtils/render';
@@ -225,5 +226,124 @@ describe('SpokePositions', () => {
       ),
     ).not.toBeInTheDocument();
     expect(screen.getAllByText(HIDDEN_BALANCE_KEY).length).toBeGreaterThanOrEqual(3);
+  });
+
+  describe('hide dust', () => {
+    const hideDustLabel = en.account.marketBreakdown.hideDust.label;
+
+    const getHideDustSwitch = () =>
+      within(screen.getByText(hideDustLabel).parentElement as HTMLElement).getByRole('checkbox');
+
+    const withSuppliedDust = ({ isUsdcDust = false }: { isUsdcDust?: boolean } = {}) => ({
+      ...spokePool,
+      assets: spokePool.assets.map(asset => {
+        const { symbol } = asset.vToken.underlyingToken;
+
+        if (symbol === 'USDT') {
+          return {
+            ...asset,
+            userSupplyBalanceTokens: new BigNumber('0.001'),
+            userSupplyBalanceCents: new BigNumber('0.1'),
+          };
+        }
+
+        return symbol === 'USDC' && isUsdcDust
+          ? { ...asset, userSupplyBalanceCents: new BigNumber('0.5') }
+          : asset;
+      }),
+    });
+
+    beforeEach(() => {
+      useHideDustStore.setState({ settings: {} });
+    });
+
+    it('shows no toggle when no position is worth less than $0.01', () => {
+      renderComponent(<SpokePositions spokePool={spokePool} />, {
+        accountAddress: fakeAccountAddress,
+      });
+
+      expect(screen.queryByText(hideDustLabel)).not.toBeInTheDocument();
+    });
+
+    it('hides supplied rows worth less than $0.01 and keeps the toggle while on', () => {
+      const pool = withSuppliedDust();
+      const usdt = pool.assets.find(asset => asset.vToken.underlyingToken.symbol === 'USDT');
+
+      if (!usdt) {
+        throw new Error('Missing USDT in fake spoke pool');
+      }
+
+      const dustBalance = formatTokensToReadableValue({
+        value: usdt.userSupplyBalanceTokens,
+        token: usdt.vToken.underlyingToken,
+        addSymbol: false,
+      });
+
+      renderComponent(<SpokePositions spokePool={pool} />, {
+        accountAddress: fakeAccountAddress,
+      });
+
+      expect(screen.getAllByText(hideDustLabel)).toHaveLength(1);
+      expect(screen.getAllByText(dustBalance).length).toBeGreaterThan(0);
+
+      fireEvent.click(getHideDustSwitch());
+
+      expect(screen.queryByText(dustBalance)).not.toBeInTheDocument();
+      expect(screen.getAllByText('USDC').length).toBeGreaterThan(0);
+      expect(getHideDustSwitch()).toBeChecked();
+    });
+
+    it('shows the all hidden message when every supplied asset is dust', () => {
+      renderComponent(<SpokePositions spokePool={withSuppliedDust({ isUsdcDust: true })} />, {
+        accountAddress: fakeAccountAddress,
+      });
+
+      fireEvent.click(getHideDustSwitch());
+
+      expect(
+        screen.getByText(en.account.marketBreakdown.hideDust.allHidden.title),
+      ).toBeInTheDocument();
+      expect(screen.queryByText('USDC')).not.toBeInTheDocument();
+      expect(screen.getByText(hideDustLabel)).toBeInTheDocument();
+    });
+
+    it('remembers the setting per wallet address', () => {
+      const { unmount } = renderComponent(<SpokePositions spokePool={withSuppliedDust()} />, {
+        accountAddress: fakeAccountAddress,
+      });
+
+      fireEvent.click(getHideDustSwitch());
+      unmount();
+
+      const { unmount: unmountOtherAddress } = renderComponent(
+        <SpokePositions spokePool={withSuppliedDust()} />,
+        { accountAddress: '0x0000000000000000000000000000000000000001' },
+      );
+
+      expect(getHideDustSwitch()).not.toBeChecked();
+      unmountOtherAddress();
+
+      renderComponent(<SpokePositions spokePool={withSuppliedDust()} />, {
+        accountAddress: fakeAccountAddress,
+      });
+
+      expect(getHideDustSwitch()).toBeChecked();
+    });
+
+    it('shows the toggle of the open side below the sm breakpoint', () => {
+      (useIsSmDown as Mock).mockReturnValue(true);
+
+      renderComponent(<SpokePositions spokePool={withSuppliedDust()} />, {
+        accountAddress: fakeAccountAddress,
+      });
+
+      expect(screen.getByText(hideDustLabel)).toBeInTheDocument();
+
+      fireEvent.click(screen.getByText(en.account.marketBreakdown.tables.tabletBorrowTabTitle));
+
+      expect(screen.queryByText(hideDustLabel)).not.toBeInTheDocument();
+
+      (useIsSmDown as Mock).mockReturnValue(false);
+    });
   });
 });

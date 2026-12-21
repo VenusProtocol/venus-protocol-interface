@@ -2,10 +2,13 @@ import { useState } from 'react';
 
 import { ButtonGroup } from 'components';
 import { routes } from 'constants/routing';
+import { HiddenDustPlaceholder } from 'containers/HiddenDustPlaceholder';
+import { HideDustToggle } from 'containers/HideDustToggle';
 import { ModalDetailLink } from 'containers/ModalDetailLink';
 import { getSpokeMarketTo } from 'containers/ModalDetailLink/getSpokeMarketTo';
 import { SpokeFormModal } from 'containers/SpokeFormModal';
 import { useIsSmDown } from 'hooks/responsive';
+import { useHideDust } from 'hooks/useHideDust';
 import { useTranslation } from 'libs/translations';
 import { COLLATERAL_PARAM_KEY, POOL_PARAM_KEY } from 'pages/SpokePools/constants';
 import type { SpokeAsset, SpokePool, TokenAction } from 'types';
@@ -29,12 +32,17 @@ export const SpokePositions: React.FC<SpokePositionsProps> = ({ spokePool }) => 
   const [activeTabIndex, setActiveTabIndex] = useState(0);
   const isSmDown = useIsSmDown();
 
-  const collaterals = spokePool.assets.filter(asset =>
-    asset.userSupplyBalanceTokens.isGreaterThan(0),
-  );
-  const loanAssets = spokePool.assets.filter(asset =>
-    asset.userBorrowBalanceTokens.isGreaterThan(0),
-  );
+  const supplyHideDust = useHideDust({
+    assets: spokePool.assets.filter(asset => asset.userSupplyBalanceTokens.isGreaterThan(0)),
+    side: 'supply',
+  });
+
+  const borrowHideDust = useHideDust({
+    assets: spokePool.assets.filter(asset => asset.userBorrowBalanceTokens.isGreaterThan(0)),
+    side: 'borrow',
+  });
+
+  const activeHideDust = activeTabIndex === 0 ? supplyHideDust : borrowHideDust;
 
   const firstLoanAsset = spokePool.assets.find(({ isBorrowable }) => isBorrowable);
 
@@ -55,7 +63,16 @@ export const SpokePositions: React.FC<SpokePositionsProps> = ({ spokePool }) => 
 
       {isSmDown ? (
         <div className="space-y-4">
-          <h3 className="text-p2s">{t('account.marketBreakdown.tables.tabletTitle')}</h3>
+          <div className="flex items-center justify-between gap-x-2">
+            <h3 className="text-p2s">{t('account.marketBreakdown.tables.tabletTitle')}</h3>
+
+            {activeHideDust.hasDust && (
+              <HideDustToggle
+                value={activeHideDust.isDustHidden}
+                onChange={activeHideDust.setIsDustHidden}
+              />
+            )}
+          </div>
 
           <ButtonGroup
             fullWidth
@@ -70,13 +87,15 @@ export const SpokePositions: React.FC<SpokePositionsProps> = ({ spokePool }) => 
 
           {activeTabIndex === 0 ? (
             <SuppliedTable
-              collaterals={collaterals}
+              collaterals={supplyHideDust.visibleAssets}
+              placeholder={supplyHideDust.areAllAssetsHidden && <HiddenDustPlaceholder />}
               onRowClick={asset => setSelectedRow({ asset, isCollateral: true })}
             />
           ) : (
             <BorrowedTable
               spokePool={spokePool}
-              loanAssets={loanAssets}
+              loanAssets={borrowHideDust.visibleAssets}
+              placeholder={borrowHideDust.areAllAssetsHidden && <HiddenDustPlaceholder />}
               onRowClick={asset => setSelectedRow({ asset, isCollateral: false })}
             />
           )}
@@ -84,15 +103,39 @@ export const SpokePositions: React.FC<SpokePositionsProps> = ({ spokePool }) => 
       ) : (
         <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
           <SuppliedTable
-            title={t('account.spoke.supplied.title')}
-            collaterals={collaterals}
+            title={
+              <div className="flex h-full items-center justify-between">
+                {t('account.spoke.supplied.title')}
+
+                {supplyHideDust.hasDust && (
+                  <HideDustToggle
+                    value={supplyHideDust.isDustHidden}
+                    onChange={supplyHideDust.setIsDustHidden}
+                  />
+                )}
+              </div>
+            }
+            collaterals={supplyHideDust.visibleAssets}
+            placeholder={supplyHideDust.areAllAssetsHidden && <HiddenDustPlaceholder />}
             onRowClick={asset => setSelectedRow({ asset, isCollateral: true })}
           />
 
           <BorrowedTable
-            title={t('account.spoke.borrowed.title')}
+            title={
+              <div className="flex h-full items-center justify-between">
+                {t('account.spoke.borrowed.title')}
+
+                {borrowHideDust.hasDust && (
+                  <HideDustToggle
+                    value={borrowHideDust.isDustHidden}
+                    onChange={borrowHideDust.setIsDustHidden}
+                  />
+                )}
+              </div>
+            }
             spokePool={spokePool}
-            loanAssets={loanAssets}
+            loanAssets={borrowHideDust.visibleAssets}
+            placeholder={borrowHideDust.areAllAssetsHidden && <HiddenDustPlaceholder />}
             onRowClick={asset => setSelectedRow({ asset, isCollateral: false })}
           />
         </div>

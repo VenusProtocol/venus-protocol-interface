@@ -19,7 +19,8 @@ import {
 } from 'utilities';
 
 export interface BorrowedTableProps {
-  title?: string;
+  title?: React.ReactNode;
+  placeholder?: React.ReactNode;
   spokePool: SpokePool;
   loanAssets: SpokeAsset[];
   onRowClick: (asset: SpokeAsset) => void;
@@ -27,6 +28,7 @@ export interface BorrowedTableProps {
 
 export const BorrowedTable: React.FC<BorrowedTableProps> = ({
   title,
+  placeholder,
   spokePool,
   loanAssets,
   onRowClick,
@@ -135,6 +137,7 @@ export const BorrowedTable: React.FC<BorrowedTableProps> = ({
     <Table
       className="pt-4"
       title={title}
+      placeholder={placeholder}
       data={loanAssets}
       columns={columns}
       rowKeyExtractor={asset => asset.vToken.address}
