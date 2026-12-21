@@ -1,9 +1,8 @@
-import { useAccountAddress } from 'libs/wallet';
+import { useAccountAddress, useChainId } from 'libs/wallet';
+import { useStore } from 'store';
 import type { Asset } from 'types';
 
-import { type HideDustSide, useStore } from './store';
-
-export type { HideDustSide } from './store';
+export type HideDustSide = 'supply' | 'borrow';
 
 export interface UseHideDustInput<TAsset extends Asset> {
   assets: TAsset[];
@@ -11,12 +10,14 @@ export interface UseHideDustInput<TAsset extends Asset> {
 }
 
 export const useHideDust = <TAsset extends Asset>({ assets, side }: UseHideDustInput<TAsset>) => {
+  const { chainId } = useChainId();
   const { accountAddress } = useAccountAddress();
+  const accountKey = accountAddress?.toLowerCase();
 
-  const isDustHidden = useStore(
-    state => !!accountAddress && !!state.settings[accountAddress.toLowerCase()]?.[side],
-  );
-  const storeIsDustHidden = useStore(state => state.setIsDustHidden);
+  const hideDustByAccount = useStore(state => state.userSettings[chainId]?.hideDustByAccount);
+  const setUserSettings = useStore(state => state.setUserSettings);
+
+  const isDustHidden = !!accountKey && !!hideDustByAccount?.[accountKey]?.[side];
 
   const isDust = (asset: TAsset) =>
     (side === 'supply' ? asset.userSupplyBalanceCents : asset.userBorrowBalanceCents).isLessThan(1);
@@ -24,9 +25,19 @@ export const useHideDust = <TAsset extends Asset>({ assets, side }: UseHideDustI
   const visibleAssets = isDustHidden ? assets.filter(asset => !isDust(asset)) : assets;
 
   const setIsDustHidden = (newIsDustHidden: boolean) => {
-    if (accountAddress) {
-      storeIsDustHidden({ accountAddress, side, isDustHidden: newIsDustHidden });
+    if (!accountKey) {
+      return;
     }
+
+    setUserSettings({
+      chainIds: [chainId],
+      settings: {
+        hideDustByAccount: {
+          ...hideDustByAccount,
+          [accountKey]: { ...hideDustByAccount?.[accountKey], [side]: newIsDustHidden },
+        },
+      },
+    });
   };
 
   return {

@@ -7,7 +7,6 @@ import { spokePools } from '__mocks__/models/spokePools';
 import { fakeMerklCampaigns } from 'clients/api/queries/getPendingRewards/__testUtils__/fakeData';
 import { HIDDEN_BALANCE_KEY } from 'constants/placeholders';
 import { useIsSmDown } from 'hooks/responsive';
-import { useStore as useHideDustStore } from 'hooks/useHideDust/store';
 import { defaultUserChainSettings, useUserChainSettings } from 'hooks/useUserChainSettings';
 import { en } from 'libs/translations';
 import { renderComponent } from 'testUtils/render';
@@ -251,10 +250,6 @@ describe('SpokePositions', () => {
           ? { ...asset, userSupplyBalanceCents: new BigNumber('0.5') }
           : asset;
       }),
-    });
-
-    beforeEach(() => {
-      useHideDustStore.setState({ settings: {} });
     });
 
     it('shows no toggle when no position is worth less than $0.01', () => {
