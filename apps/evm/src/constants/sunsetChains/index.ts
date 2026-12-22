@@ -8,3 +8,6 @@ export const SUNSET_CHAIN_IDS: ChainId[] = [
   ChainId.ZKSYNC_MAINNET,
   ChainId.ZKSYNC_SEPOLIA,
 ];
+
+export const CHAIN_SUNSET_DATE = new Date(2027, 0, 18);
+export const CHAIN_SUNSET_NOTICE_END_DATE = new Date('2027-01-18T10:00:00Z');

@@ -37,7 +37,7 @@ describe('DashboardBanner', () => {
     expect(screen.getByRole('complementary')).toHaveAccessibleName(
       en.dashboard.banner.chainSunset.regionLabel,
     );
-    expect(screen.getByText('Support ends Jan 22, 2027')).toBeInTheDocument();
+    expect(screen.getByText('Support ends Jan 18, 2027')).toBeInTheDocument();
     expect(screen.getByText(en.dashboard.banner.chainSunset.description)).toBeInTheDocument();
 
     const link = screen.getByRole('link', { name: en.dashboard.banner.chainSunset.linkLabel });
@@ -143,8 +143,16 @@ describe('DashboardBanner', () => {
     });
   });
 
-  it('does not show the notice after the end date', async () => {
-    vi.setSystemTime(new Date('2027-01-23T00:00:00Z'));
+  it('still shows the notice right before the end time', async () => {
+    vi.setSystemTime(new Date('2027-01-18T09:59:00Z'));
+
+    renderComponent(<DashboardBanner />);
+
+    expect(await screen.findByText(en.dashboard.banner.chainSunset.title)).toBeInTheDocument();
+  });
+
+  it('does not show the notice from the end time', async () => {
+    vi.setSystemTime(new Date('2027-01-18T10:00:00Z'));
 
     renderComponent(<DashboardBanner />);
 
