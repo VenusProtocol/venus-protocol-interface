@@ -10,6 +10,16 @@
       "description": "Isolated pools have been fully deprecated. You still have positions on {{chainNames}}. Repay any borrows and withdraw your assets. <LearnMore>Learn more</LearnMore>"
     },
     "marketBreakdown": {
+      "hideDust": {
+        "allHidden": {
+          "description": "Every asset here is worth less than $0.01. Turn off Hide dust to see them.",
+          "title": "All assets are hidden"
+        },
+        "borrowAriaLabel": "Hide borrowed assets worth less than $0.01",
+        "label": "Hide dust",
+        "supplyAriaLabel": "Hide supplied assets worth less than $0.01",
+        "tooltip": "When on, assets worth less than $0.01 are hidden."
+      },
       "tables": {
         "borrowTableTitle": "Borrowed",
         "eModeHeader": {

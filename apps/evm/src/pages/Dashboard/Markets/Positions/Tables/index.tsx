@@ -5,8 +5,11 @@ import { useState } from 'react';
 import { ButtonGroup } from 'components';
 import { CoreBorrowModal } from 'containers/CoreBorrowModal';
 import { CoreSupplyModal } from 'containers/CoreSupplyModal';
+import { HiddenDustPlaceholder } from 'containers/HiddenDustPlaceholder';
+import { HideDustToggle } from 'containers/HideDustToggle';
 import { MarketTable, type MarketTableProps } from 'containers/MarketTable';
 import { useIsSmDown } from 'hooks/responsive';
+import { useHideDust } from 'hooks/useHideDust';
 import { useTranslation } from 'libs/translations';
 import type { Asset, Pool } from 'types';
 
@@ -27,14 +30,27 @@ export const Tables: React.FC<TablesProps> = ({ pool }) => {
 
   const isMobile = useIsSmDown();
 
+  const supplyHideDust = useHideDust({
+    assets: pool.assets.filter(
+      asset => asset.userSupplyBalanceTokens.isGreaterThan(0) || asset.isCollateralOfUser,
+    ),
+    side: 'supply',
+  });
+
+  const borrowHideDust = useHideDust({
+    assets: pool.assets.filter(asset => asset.userBorrowBalanceTokens.isGreaterThan(0)),
+    side: 'borrow',
+  });
+
+  const activeHideDust = activeTabIndex === 0 ? supplyHideDust : borrowHideDust;
+
   const marketTableProps: {
     supply: MarketTableProps;
     borrow: MarketTableProps;
   } = {
     supply: {
-      assets: pool.assets.filter(
-        asset => asset.userSupplyBalanceTokens.isGreaterThan(0) || asset.isCollateralOfUser,
-      ),
+      assets: supplyHideDust.visibleAssets,
+      placeholder: supplyHideDust.areAllAssetsHidden && <HiddenDustPlaceholder />,
       poolName: pool.name,
       poolComptrollerContractAddress: pool.comptrollerAddress,
       userEModeGroup: pool.userEModeGroup,
@@ -54,7 +70,8 @@ export const Tables: React.FC<TablesProps> = ({ pool }) => {
       variant: 'primary',
     },
     borrow: {
-      assets: pool.assets.filter(asset => asset.userBorrowBalanceTokens.isGreaterThan(0)),
+      assets: borrowHideDust.visibleAssets,
+      placeholder: borrowHideDust.areAllAssetsHidden && <HiddenDustPlaceholder />,
       poolName: pool.name,
       poolComptrollerContractAddress: pool.comptrollerAddress,
       userEModeGroup: pool.userEModeGroup,
@@ -82,27 +99,49 @@ export const Tables: React.FC<TablesProps> = ({ pool }) => {
         <div className="flex flex-col gap-6 xl:grid xl:grid-cols-2">
           <MarketTable
             {...marketTableProps.supply}
-            title={t('account.marketBreakdown.tables.supplyTableTitle')}
+            title={
+              <div className="flex h-full items-center justify-between">
+                {t('account.marketBreakdown.tables.supplyTableTitle')}
+
+                {supplyHideDust.hasDust && (
+                  <HideDustToggle
+                    side="supply"
+                    value={supplyHideDust.isDustHidden}
+                    onChange={supplyHideDust.setIsDustHidden}
+                  />
+                )}
+              </div>
+            }
           />
 
           <MarketTable
             {...marketTableProps.borrow}
             title={
-              <div className="flex gap-x-2">
-                {t('account.marketBreakdown.tables.borrowTableTitle')}
+              <div className="flex h-full items-center justify-between">
+                <div className="flex gap-x-2">
+                  {t('account.marketBreakdown.tables.borrowTableTitle')}
 
-                {pool.userEModeGroup &&
-                  (pool.userEModeGroup.isIsolated ? (
-                    <IsolatedModeHeader
-                      groupName={pool.userEModeGroup.name}
-                      poolComptrollerContractAddress={pool.comptrollerAddress}
-                    />
-                  ) : (
-                    <EModeHeader
-                      eModeGroupName={pool.userEModeGroup.name}
-                      poolComptrollerContractAddress={pool.comptrollerAddress}
-                    />
-                  ))}
+                  {pool.userEModeGroup &&
+                    (pool.userEModeGroup.isIsolated ? (
+                      <IsolatedModeHeader
+                        groupName={pool.userEModeGroup.name}
+                        poolComptrollerContractAddress={pool.comptrollerAddress}
+                      />
+                    ) : (
+                      <EModeHeader
+                        eModeGroupName={pool.userEModeGroup.name}
+                        poolComptrollerContractAddress={pool.comptrollerAddress}
+                      />
+                    ))}
+                </div>
+
+                {borrowHideDust.hasDust && (
+                  <HideDustToggle
+                    side="borrow"
+                    value={borrowHideDust.isDustHidden}
+                    onChange={borrowHideDust.setIsDustHidden}
+                  />
+                )}
               </div>
             }
           />
@@ -110,10 +149,21 @@ export const Tables: React.FC<TablesProps> = ({ pool }) => {
       ) : (
         <Card css={[styles.tabletContainer]} className="border-0">
           <div css={styles.tabletHeader}>
-            <div className="items-center gap-x-2">
-              <Typography variant="h4" css={styles.tabletHeaderTitle}>
+            <div
+              css={styles.tabletHeaderTitle}
+              className="flex items-center justify-between gap-x-2"
+            >
+              <Typography variant="h4">
                 {t('account.marketBreakdown.tables.tabletTitle')}
               </Typography>
+
+              {activeHideDust.hasDust && (
+                <HideDustToggle
+                  side={activeTabIndex === 0 ? 'supply' : 'borrow'}
+                  value={activeHideDust.isDustHidden}
+                  onChange={activeHideDust.setIsDustHidden}
+                />
+              )}
             </div>
 
             <ButtonGroup

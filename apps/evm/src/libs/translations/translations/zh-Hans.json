@@ -10,6 +10,16 @@
       "description": "隔离池已完全弃用。您在 {{chainNames}} 上仍有仓位。请偿还所有借款并提取您的资产。<LearnMore>了解更多</LearnMore>"
     },
     "marketBreakdown": {
+      "hideDust": {
+        "allHidden": {
+          "description": "这里的每项资产价值都低于 $0.01。关闭“隐藏零头”即可查看。",
+          "title": "所有资产已隐藏"
+        },
+        "borrowAriaLabel": "隐藏价值低于 $0.01 的借款资产",
+        "label": "隐藏零头",
+        "supplyAriaLabel": "隐藏价值低于 $0.01 的供应资产",
+        "tooltip": "开启后，价值低于 $0.01 的资产将被隐藏。"
+      },
       "tables": {
         "borrowTableTitle": "已借入",
         "eModeHeader": {

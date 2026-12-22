@@ -10,6 +10,16 @@
       "description": "İzole havuzlar tamamen kullanımdan kaldırıldı. {{chainNames}} üzerinde hâlâ pozisyonlarınız var. Borçlarınızı ödeyin ve varlıklarınızı çekin. <LearnMore>Daha fazla bilgi</LearnMore>"
     },
     "marketBreakdown": {
+      "hideDust": {
+        "allHidden": {
+          "description": "Buradaki her varlığın değeri $0.01 altında. Görmek için Tozu gizle seçeneğini kapatın.",
+          "title": "Tüm varlıklar gizlendi"
+        },
+        "borrowAriaLabel": "Değeri $0.01 altındaki borç alınan varlıkları gizle",
+        "label": "Tozu gizle",
+        "supplyAriaLabel": "Değeri $0.01 altındaki tedarik edilen varlıkları gizle",
+        "tooltip": "Açıkken, değeri $0.01 altındaki varlıklar gizlenir."
+      },
       "tables": {
         "borrowTableTitle": "Borçlanılan",
         "eModeHeader": {
