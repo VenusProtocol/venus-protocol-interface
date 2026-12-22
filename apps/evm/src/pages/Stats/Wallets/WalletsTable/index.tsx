@@ -4,7 +4,6 @@ import {
   type ApiRiskDashboardWallet,
   type RiskDashboardWalletsOrderBy,
   type RiskDashboardWalletsRiskStatus,
-  useGetRiskDashboardEModePools,
   useGetRiskDashboardWallets,
 } from 'clients/api';
 import {
@@ -25,6 +24,7 @@ import { getAddress } from 'viem';
 import { UpdatedAtLabel } from '../../UpdatedAtLabel';
 import { WalletAddressLink } from '../../WalletAddressLink';
 import { convertHealthFactorMantissaToNumber } from '../../convertHealthFactorMantissaToNumber';
+import { NO_EMODE_GROUP_ID, useGetEModeGroupLabels } from '../../useGetEModeGroupLabels';
 import { formatBadDebtDuration } from './formatBadDebtDuration';
 import { formatBorrowUsdCents } from './formatBorrowUsdCents';
 import { formatUsdCents } from './formatUsdCents';
@@ -34,7 +34,6 @@ import { isOrderByKey } from './isOrderByKey';
 
 export const WALLETS_PAGE_PARAM_KEY = 'walletsPage';
 const ITEMS_PER_PAGE = 50;
-const NO_EMODE_GROUP_ID = '0';
 
 const formatNullableUsdCents = (usdCents?: string | null) =>
   usdCents === undefined || usdCents === null ? PLACEHOLDER_KEY : formatUsdCents(usdCents);
@@ -110,11 +109,7 @@ export const WalletsTable: React.FC<WalletsTableProps> = ({
       .filter(position => Number(position[usdCentsKey]) > 0)
       .map(position => marketUnderlyingTokenByAddress[getAddress(position.marketAddress)]);
 
-  const { data: eModePoolsData } = useGetRiskDashboardEModePools();
-  const eModeGroupLabelById = useMemo(
-    () => new Map(eModePoolsData?.settings.map(setting => [setting.poolId, setting.label])),
-    [eModePoolsData],
-  );
+  const eModeGroupLabelById = useGetEModeGroupLabels();
 
   const columns: TableColumn<ApiRiskDashboardWallet>[] = [
     {
