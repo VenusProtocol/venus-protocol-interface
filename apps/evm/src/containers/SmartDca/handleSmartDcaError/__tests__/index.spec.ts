@@ -1,5 +1,6 @@
 import type { ReactElement } from 'react';
 import {
+  type ContractErrorName,
   ContractFunctionExecutionError,
   ContractFunctionRevertedError,
   type Hex,
@@ -132,7 +133,7 @@ describe('handleSmartDcaError', () => {
     );
   });
 
-  it.each<[string, string]>([
+  it.each<[ContractErrorName<typeof smartDcaAbi>, string]>([
     ['PlanNotMatured', 'The last buy is still settling. Claim again once it settles.'],
     [
       'NotPlanOwner',
