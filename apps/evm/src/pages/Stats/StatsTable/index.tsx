@@ -10,6 +10,7 @@ export type StatsTableProps<R> = Omit<
 >;
 
 export function StatsTable<R>({
+  data,
   columns,
   cardColumns,
   title,
@@ -21,6 +22,7 @@ export function StatsTable<R>({
   const fittingColumnCount = useFittingColumnCount({
     containerRef,
     columnCount: columns.length,
+    rows: data,
   });
 
   return (
@@ -29,6 +31,7 @@ export function StatsTable<R>({
         variant="secondary"
         breakpoint="md"
         tableLayout="auto"
+        data={data}
         title={title}
         header={header}
         columns={columns.slice(0, fittingColumnCount)}

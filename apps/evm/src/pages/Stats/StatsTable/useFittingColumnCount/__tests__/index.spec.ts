@@ -3,6 +3,9 @@ import { act, renderHook } from '@testing-library/react';
 import { useFittingColumnCount } from '..';
 
 const COLUMN_WIDTH_PX = 100;
+const WIDE_COLUMN_WIDTH_PX = 150;
+const SHORT_ROWS = [{ label: 'BNB' }];
+const WIDE_ROWS = [{ label: 'PT-clisBNB-25JUN2026' }];
 const COLUMN_COUNT = 10;
 
 let resizeCallback: ResizeObserverCallback | undefined;
@@ -10,9 +13,11 @@ let resizeCallback: ResizeObserverCallback | undefined;
 const createContainer = ({
   getTableContainerWidth,
   getRenderedColumnCount,
+  getColumnWidth,
 }: {
   getTableContainerWidth: () => number;
   getRenderedColumnCount: () => number;
+  getColumnWidth: () => number;
 }) => {
   const container = document.createElement('div');
   const tableContainer = document.createElement('div');
@@ -20,7 +25,7 @@ const createContainer = ({
 
   Object.defineProperty(tableContainer, 'clientWidth', { get: getTableContainerWidth });
   Object.defineProperty(table, 'scrollWidth', {
-    get: () => getRenderedColumnCount() * COLUMN_WIDTH_PX,
+    get: () => getRenderedColumnCount() * getColumnWidth(),
   });
 
   tableContainer.appendChild(table);
@@ -29,20 +34,37 @@ const createContainer = ({
   return container;
 };
 
-const renderFittingColumnCount = (initialTableContainerWidth: number) => {
+const renderFittingColumnCount = (
+  initialTableContainerWidth: number,
+  initialRows: { label: string }[] = SHORT_ROWS,
+) => {
   let tableContainerWidth = initialTableContainerWidth;
   let renderedColumnCount = COLUMN_COUNT;
+  let columnWidth = initialRows === WIDE_ROWS ? WIDE_COLUMN_WIDTH_PX : COLUMN_WIDTH_PX;
   const containerRef = {
     current: createContainer({
       getTableContainerWidth: () => tableContainerWidth,
       getRenderedColumnCount: () => renderedColumnCount,
+      getColumnWidth: () => columnWidth,
     }),
   };
 
-  const { result } = renderHook(() => {
-    renderedColumnCount = useFittingColumnCount({ containerRef, columnCount: COLUMN_COUNT });
-    return renderedColumnCount;
-  });
+  const { result, rerender } = renderHook(
+    ({ rows }) => {
+      renderedColumnCount = useFittingColumnCount({
+        containerRef,
+        columnCount: COLUMN_COUNT,
+        rows,
+      });
+      return renderedColumnCount;
+    },
+    { initialProps: { rows: initialRows } },
+  );
+
+  const changeRows = (rows: { label: string }[]) => {
+    columnWidth = rows === WIDE_ROWS ? WIDE_COLUMN_WIDTH_PX : COLUMN_WIDTH_PX;
+    rerender({ rows });
+  };
 
   const resize = (newTableContainerWidth: number) => {
     tableContainerWidth = newTableContainerWidth;
@@ -54,7 +76,7 @@ const renderFittingColumnCount = (initialTableContainerWidth: number) => {
     );
   };
 
-  return { result, resize };
+  return { result, resize, changeRows };
 };
 
 describe('useFittingColumnCount', () => {
@@ -96,6 +118,18 @@ describe('useFittingColumnCount', () => {
     expect(result.current).toBe(8);
 
     resize(310);
+    expect(result.current).toBe(3);
+  });
+
+  it('shows the hidden columns again when shorter rows are displayed', () => {
+    const { result, changeRows } = renderFittingColumnCount(550, WIDE_ROWS);
+
+    expect(result.current).toBe(3);
+
+    changeRows(SHORT_ROWS);
+    expect(result.current).toBe(5);
+
+    changeRows(WIDE_ROWS);
     expect(result.current).toBe(3);
   });
 

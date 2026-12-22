@@ -1,7 +1,4 @@
-const FALLBACK_CHARACTER_WIDTH_PX = 7;
-
-const estimateLabelsWidthPx = (labels: string[]) =>
-  Math.max(0, ...labels.map(label => label.length * FALLBACK_CHARACTER_WIDTH_PX));
+import { estimateLabelsWidthPx } from '../estimateLabelsWidthPx';
 
 export const measureLabelsWidthPx = (labels: string[]) => {
   if (typeof OffscreenCanvas === 'undefined') {
