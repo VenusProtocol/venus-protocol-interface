@@ -1,4 +1,4 @@
-## Jira ticket(s)
+## Ticket(s)
 
 VPD-XXX
 

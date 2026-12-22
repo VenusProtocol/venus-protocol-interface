@@ -1,6 +1,5 @@
 import type { ExtensionAPI, ExtensionContext } from '@earendil-works/pi-coding-agent';
 import { GitHubIntegration } from '../GitHubIntegration';
-import { JiraIntegration } from '../JiraIntegration';
 import { NotionIntegration } from '../NotionIntegration';
 import { SetupStorage } from '../SetupStorage';
 import type { ProviderMetadata, ProviderName, SetupState } from '../types';
@@ -10,7 +9,6 @@ export class SetupExtension {
   private storage = new SetupStorage();
   private github = new GitHubIntegration(this.storage);
   private notion = new NotionIntegration();
-  private jira = new JiraIntegration(this.storage);
 
   constructor(private pi: ExtensionAPI) {}
 
@@ -44,7 +42,6 @@ export class SetupExtension {
 
     this.github.registerTools(this.pi);
     this.notion.registerTools(this.pi);
-    this.jira.registerTools(this.pi);
   }
 
   private async runStartupCheck(ctx: ExtensionContext) {
@@ -59,7 +56,7 @@ export class SetupExtension {
 
     const shouldSetup = await ctx.ui.confirm(
       'Optional setup',
-      'Set up optional read-only GitHub, Notion, and Jira context integrations?',
+      'Set up optional read-only GitHub and Notion context integrations?',
     );
 
     if (!shouldSetup) {
@@ -77,7 +74,7 @@ export class SetupExtension {
     }
 
     ctx.ui.notify(
-      'Setup is optional. GitHub auth uses gh, Notion auth uses ntn, and Jira uses Atlassian Rovo MCP browser auth. Tokens are stored locally for read-only tools.',
+      'Setup is optional. GitHub auth uses gh and Notion auth uses ntn. Tokens are stored locally for read-only tools.',
       'info',
     );
 
@@ -106,17 +103,6 @@ export class SetupExtension {
       ctx.ui.notify(`Notion setup failed: ${errorMessage(error)}`, 'error');
     }
 
-    try {
-      if (await ctx.ui.confirm('Jira', 'Connect Jira with browser login?')) {
-        const metadata = await this.jira.setup(ctx, credentials);
-        if (metadata) {
-          state = this.withProvider(state, 'jira', metadata);
-        }
-      }
-    } catch (error) {
-      ctx.ui.notify(`Jira setup failed: ${errorMessage(error)}`, 'error');
-    }
-
     await this.storage.writeCredentials(credentials);
     await this.storage.writeState({ ...state, promptDismissed: true });
     ctx.ui.notify(await this.buildStatusMessage(), 'info');
@@ -124,11 +110,7 @@ export class SetupExtension {
 
   private async buildStatusMessage() {
     const state = await this.storage.readState();
-    const lines = [
-      await this.github.statusLine(state),
-      await this.notion.statusLine(state),
-      await this.jira.statusLine(state),
-    ];
+    const lines = [await this.github.statusLine(state), await this.notion.statusLine(state)];
 
     return `AI integrations:\n${lines.join('\n')}`;
   }
@@ -148,6 +130,6 @@ export class SetupExtension {
   }
 
   private hasConnectedProvider(state: SetupState) {
-    return Boolean(state.providers.github || state.providers.notion || state.providers.jira);
+    return Boolean(state.providers.github || state.providers.notion);
   }
 }
