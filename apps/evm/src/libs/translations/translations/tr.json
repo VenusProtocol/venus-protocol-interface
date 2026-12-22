@@ -524,7 +524,6 @@
     "hubCapacityExceeded": "Bu Likidite Merkezi dolu. Çekimler yapılana veya arz üst sınırı artırılana kadar daha fazla arz sağlayamazsınız.",
     "insufficientCollateral": "Bu işlem için yeterli teminat yok.",
     "insufficientLiquidity": "Bu işlem için yeterli likidite mevcut değil.",
-    "notPlanOwner": "Bu plan artık bu cüzdana ait değil. Güncel planlarınızı görmek için sayfayı yenileyin.",
     "notice": {
       "copyDetails": "Ayrıntıları kopyala",
       "errorLabel": "Hata",
@@ -532,6 +531,7 @@
       "hideRawError": "Ham hatayı gizle",
       "showRawError": "Ham hatayı göster"
     },
+    "notPlanOwner": "Bu plan artık bu cüzdana ait değil. Güncel planlarınızı görmek için sayfayı yenileyin.",
     "pairUnavailable": "Bu Smart DCA çifti şu anda yatırım kabul etmiyor.",
     "planInRunningRound": "Bu ayın alımı başladı. Bakiye ekleme ve iptal işlemleri uzlaşmadan sonra yeniden açılır.",
     "planMatured": "Bu plan tüm alımlarını tamamladı. Bunun yerine talep edin.",

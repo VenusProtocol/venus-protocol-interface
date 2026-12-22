@@ -523,7 +523,6 @@
     "hubCapacityExceeded": "Liquidity Hub này đã đầy. Bạn không thể cung cấp thêm cho đến khi có người rút hoặc giới hạn cung cấp được nâng lên.",
     "insufficientCollateral": "Không đủ tài sản thế chấp cho thao tác này.",
     "insufficientLiquidity": "Không đủ thanh khoản cho thao tác này.",
-    "notPlanOwner": "Kế hoạch này không còn thuộc về ví này. Hãy làm mới để xem các kế hoạch mới nhất.",
     "notice": {
       "copyDetails": "Sao chép chi tiết",
       "errorLabel": "Lỗi",
@@ -531,6 +530,7 @@
       "hideRawError": "Ẩn lỗi thô",
       "showRawError": "Hiện lỗi thô"
     },
+    "notPlanOwner": "Kế hoạch này không còn thuộc về ví này. Hãy làm mới để xem các kế hoạch mới nhất.",
     "pairUnavailable": "Cặp Smart DCA này hiện không nhận tiền gửi.",
     "planInRunningRound": "Lần mua của tháng này đã bắt đầu. Nạp thêm và hủy sẽ mở lại sau khi quyết toán.",
     "planMatured": "Kế hoạch này đã hoàn tất mọi lần mua. Hãy nhận tiền thay vào đó.",

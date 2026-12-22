@@ -523,7 +523,6 @@
     "hubCapacityExceeded": "この流動性ハブは上限に達しています。引き出しが行われるか供給上限が引き上げられるまで、これ以上供給できません。",
     "insufficientCollateral": "この操作に必要な担保が不足しています。",
     "insufficientLiquidity": "この操作に必要な流動性が不足しています。",
-    "notPlanOwner": "このプランはこのウォレットのものではなくなりました。更新して最新のプランを確認してください。",
     "notice": {
       "copyDetails": "詳細をコピー",
       "errorLabel": "エラー",
@@ -531,6 +530,7 @@
       "hideRawError": "元のエラーを非表示",
       "showRawError": "元のエラーを表示"
     },
+    "notPlanOwner": "このプランはこのウォレットのものではなくなりました。更新して最新のプランを確認してください。",
     "pairUnavailable": "この Smart DCA ペアは現在入金を受け付けていません。",
     "planInRunningRound": "今月の購入が開始されました。追加入金とキャンセルは決済後に再開されます。",
     "planMatured": "このプランはすべての購入を完了しました。代わりに請求してください。",
