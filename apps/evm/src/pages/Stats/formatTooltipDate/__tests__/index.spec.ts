@@ -22,4 +22,12 @@ describe('formatTooltipDate', () => {
 
     expect(formatTooltipDate({ timestampMs, languageTag: 'en' })).toBe('Dec 14, 2026');
   });
+
+  it('adds the UTC time when asked', () => {
+    const afternoonTimestampMs = Date.UTC(2026, 11, 1, 16);
+
+    expect(
+      formatTooltipDate({ timestampMs: afternoonTimestampMs, languageTag: 'en', withTime: true }),
+    ).toBe('Dec 1, 2026, 16:00 UTC');
+  });
 });

@@ -1,11 +1,11 @@
 import { ONE_DAY_MS } from 'constants/time';
 
-export interface FilterSeriesByDaysInput<TPoint extends { blockTimestamp: string }> {
+export interface FilterSeriesByDaysInput<TPoint extends { blockTimestamp: string | number }> {
   series: TPoint[];
   days: number;
 }
 
-export const filterSeriesByDays = <TPoint extends { blockTimestamp: string }>({
+export const filterSeriesByDays = <TPoint extends { blockTimestamp: string | number }>({
   series,
   days,
 }: FilterSeriesByDaysInput<TPoint>) => {
