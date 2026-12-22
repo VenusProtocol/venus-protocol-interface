@@ -1,3 +1,4 @@
+import { useQuery } from '@tanstack/react-query';
 import { act, fireEvent, screen, waitFor } from '@testing-library/react';
 import type { Mock } from 'vitest';
 
@@ -12,6 +13,11 @@ import { DashboardBanner } from '..';
 import { dashboardBanner } from '../config';
 
 const captureAnalyticEventMock = vi.fn();
+
+const PendingRequest: React.FC = () => {
+  useQuery({ queryKey: ['pending-request'], queryFn: () => new Promise<string>(() => {}) });
+  return null;
+};
 
 describe('DashboardBanner', () => {
   beforeEach(() => {
@@ -141,6 +147,27 @@ describe('DashboardBanner', () => {
       productPromoted: dashboardBanner.id,
       ctaUrl: dashboardBanner.href,
     });
+  });
+
+  it('stops waiting for a request that gets no answer after 10 seconds', async () => {
+    vi.useFakeTimers({
+      toFake: ['Date', 'setTimeout', 'clearTimeout'],
+      now: new Date('2026-12-22T00:00:00Z'),
+    });
+
+    renderComponent(
+      <>
+        <PendingRequest />
+        <DashboardBanner />
+      </>,
+    );
+
+    await act(() => vi.advanceTimersByTimeAsync(9900));
+    expect(screen.queryByText(en.dashboard.banner.chainSunset.title)).not.toBeInTheDocument();
+
+    await act(() => vi.advanceTimersByTimeAsync(100));
+    await act(() => vi.advanceTimersByTimeAsync(800));
+    expect(screen.getByText(en.dashboard.banner.chainSunset.title)).toBeInTheDocument();
   });
 
   it('still shows the notice right before the end time', async () => {
