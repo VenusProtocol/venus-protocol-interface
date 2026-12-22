@@ -88,6 +88,19 @@ describe('Vaults', () => {
     expect(getByText('XVS', { selector: titleSelector })).toBeInTheDocument();
   });
 
+  it('opens the borrower application from the request a vault button', () => {
+    renderComponent(<VaultsPage />, {
+      routerInitialEntries: ['/?category=governance&venue=institution'],
+    });
+
+    expect(screen.queryByText(en.vault.borrowerForm.modalTitle)).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: en.vault.borrowerForm.button }));
+
+    expect(screen.getByText(en.vault.borrowerForm.modalTitle)).toBeInTheDocument();
+    expect(screen.getByTitle(en.vault.borrowerForm.iframeTitle)).toBeInTheDocument();
+  });
+
   it('renders vaults in priority order', () => {
     const [vaiVault, xvsVault] = venusVaults;
 
@@ -613,6 +626,18 @@ describe('Vaults', () => {
         { ...defaultUserChainSettings, showArchivedVaults: true },
         mockSetUserChainSettings,
       ]);
+      (useGetVaults as Mock).mockImplementation(() => ({
+        data: [
+          {
+            ...closedVault,
+            status: VaultStatus.Claim,
+            settlementDate: new Date('2025-01-01T00:00:00.000Z'),
+          },
+          ...venusVaults,
+        ],
+        isLoading: false,
+        dataUpdatedAt: Date.now(),
+      }));
 
       const { getByRole, getByText } = renderComponent(<VaultsPage />);
 
@@ -622,7 +647,18 @@ describe('Vaults', () => {
       expect(getByText(closedVaultTitle, { selector: titleSelector })).toBeInTheDocument();
     });
 
-    it('keeps a closed vault visible when the user balances could not be loaded', () => {
+    it('hides an inactive vault even when the saved setting is on', () => {
+      (useUserChainSettings as Mock).mockReturnValue([
+        { ...defaultUserChainSettings, showArchivedVaults: true },
+        mockSetUserChainSettings,
+      ]);
+
+      const { queryByText } = renderComponent(<VaultsPage />);
+
+      expect(queryByText(closedVaultTitle, { selector: titleSelector })).not.toBeInTheDocument();
+    });
+
+    it('hides an inactive vault when the user balances could not be loaded', () => {
       (useGetVaults as Mock).mockImplementation(() => ({
         data: [closedVault, ...venusVaults],
         isLoading: false,
@@ -630,9 +666,9 @@ describe('Vaults', () => {
         isUserDataUnavailable: true,
       }));
 
-      const { getByText } = renderComponent(<VaultsPage />);
+      const { queryByText } = renderComponent(<VaultsPage />);
 
-      expect(getByText(closedVaultTitle, { selector: titleSelector })).toBeInTheDocument();
+      expect(queryByText(closedVaultTitle, { selector: titleSelector })).not.toBeInTheDocument();
     });
 
     it('re-evaluates the 90-day cutoff when the vault list data refreshes', () => {

@@ -33,8 +33,10 @@ export const Dropdown = ({
   const triggerRef = useRef<HTMLDivElement>(null);
   const [portalMenu, setPortalMenu] = useState<{
     container: Element;
+    isOpenUpward: boolean;
     style: React.CSSProperties;
   }>();
+  const [portalMenuElement, setPortalMenuElement] = useState<HTMLDivElement | null>(null);
   const isPortalMenuActive = renderMenuInPortal && isDropdownOpen && isMdOrUp;
 
   useLayoutEffect(() => {
@@ -48,11 +50,15 @@ export const Dropdown = ({
     const container = trigger.closest('[role="dialog"]') ?? document.body;
     const updatePosition = () => {
       const rect = trigger.getBoundingClientRect();
+      const menuHeight = portalMenuElement?.offsetHeight ?? 0;
+      const spaceBelow = window.innerHeight - rect.bottom;
+      const isOpenUpward = menuHeight > spaceBelow && rect.top > spaceBelow;
 
       setPortalMenu({
         container,
+        isOpenUpward,
         style: {
-          top: rect.bottom,
+          ...(isOpenUpward ? { bottom: window.innerHeight - rect.top } : { top: rect.bottom }),
           minWidth: rect.width,
           ...(menuPosition === 'right'
             ? { right: window.innerWidth - rect.right }
@@ -69,7 +75,7 @@ export const Dropdown = ({
       window.removeEventListener('resize', updatePosition);
       window.removeEventListener('scroll', updatePosition, true);
     };
-  }, [isPortalMenuActive, menuPosition]);
+  }, [isPortalMenuActive, menuPosition, portalMenuElement]);
 
   const menuDom = (
     <div
@@ -110,7 +116,7 @@ export const Dropdown = ({
           onMouseLeave={triggerOnHover && isMdOrUp ? () => setIsDropdownOpen(false) : undefined}
         >
           {/* MD and up backdrop — click mode only */}
-          {isDropdownOpen && !triggerOnHover && (
+          {isDropdownOpen && !triggerOnHover && !renderMenuInPortal && (
             <div
               className="fixed bottom-0 left-0 right-0 top-0 hidden md:block z-50"
               onClick={() => setIsDropdownOpen(false)}
@@ -134,9 +140,19 @@ export const Dropdown = ({
 
       {portalMenu &&
         createPortal(
-          <div className="fixed z-100000 pt-2" style={portalMenu.style}>
-            {menuDom}
-          </div>,
+          <>
+            {!triggerOnHover && (
+              <div className="fixed inset-0 z-99999" onClick={() => setIsDropdownOpen(false)} />
+            )}
+
+            <div
+              ref={setPortalMenuElement}
+              className={cn('fixed z-100000', portalMenu.isOpenUpward ? 'pb-2' : 'pt-2')}
+              style={portalMenu.style}
+            >
+              {menuDom}
+            </div>
+          </>,
           portalMenu.container,
         )}
 

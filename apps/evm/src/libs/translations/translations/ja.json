@@ -859,7 +859,7 @@
           "label": "ポート"
         },
         "stats": {
-          "description": "リアルタイムリスクパラメータ",
+          "description": "最新のリスクパラメータ",
           "label": "統計"
         },
         "trade": {
@@ -1520,6 +1520,7 @@
         "label": "借入{{tokenSymbol}}"
       }
     },
+    "noPrimeMarkets": "現在このネットワークにはPrime報酬のあるマーケットがありません。",
     "rewardDetails": {
       "fromBorrowedTokens": "借入{{tokenSymbol}}から",
       "fromSuppliedTokens": "供給{{tokenSymbol}}から",
@@ -2119,13 +2120,17 @@
         },
         "borrowed": "借入額",
         "collateral": {
-          "selectOptionLabel": "担保",
           "title": "担保 <InfoIcon/>",
           "tooltip": "このプールが担保として受け入れる資産と最大LTVです。"
         },
         "liquidity": "流動性",
         "loanAsset": "借入資産",
-        "totalBorrow": "総借入額"
+        "totalBorrow": "総借入額",
+        "utilizationRate": {
+          "selectOptionLabel": "利用率",
+          "title": "利用率 <InfoIcon/>",
+          "tooltip": "このマーケットに供給された資産のうち、借り入れられている割合です。金利モデルのキンク以上になると、バーが黄色に変わり、借入APYの上昇が速くなります。"
+        }
       }
     }
   },
@@ -2142,10 +2147,119 @@
     "viewOnChain": "オンチェーンでホワイトリストを表示"
   },
   "statsPage": {
+    "historicalDominance": {
+      "borrows": {
+        "noData": "履歴スナップショットはまだありません。",
+        "ratioLabel": "借入 / 流動性",
+        "title": "借入占有率の推移",
+        "unavailable": "借入占有率を取得できません。"
+      },
+      "supply": {
+        "noData": "履歴スナップショットはまだありません。",
+        "ratioLabel": "供給 / 流動性",
+        "title": "供給占有率の推移",
+        "unavailable": "供給占有率を取得できません。"
+      }
+    },
+    "historicalLiquidity": {
+      "noData": "履歴スナップショットはまだありません。",
+      "title": "流動性の推移",
+      "tooltipLabel": "流動性",
+      "unavailable": "流動性の履歴を取得できません。"
+    },
+    "historicalMarketChart": {
+      "borrows": {
+        "noData": "履歴スナップショットはまだありません。",
+        "title": "借入",
+        "unavailable": "借入の履歴を取得できません。"
+      },
+      "others": "その他",
+      "supply": {
+        "noData": "履歴スナップショットはまだありません。",
+        "title": "供給",
+        "unavailable": "供給の履歴を取得できません。"
+      }
+    },
+    "historyPeriod": {
+      "1y": "1年",
+      "30d": "30日",
+      "90d": "90日"
+    },
     "illustrationAlt": "統計イラスト",
-    "poweredBy": "<Link>{{provider}}</Link> 提供",
-    "subtitle": "Venus Protocol マーケットのリアルタイムリスクパラメータ",
-    "title": "Venus 統計"
+    "marketKpis": {
+      "liquidity": "流動性",
+      "totalBorrows": "総借入",
+      "totalSupply": "総供給",
+      "unavailable": "マーケットデータを取得できません。",
+      "utilization": "利用率",
+      "vsLastMonth": "前月比"
+    },
+    "subtitle": "Venus Protocol マーケットの最新のリスクパラメータ",
+    "supplyBorrows": {
+      "currentBreakdown": "現在の内訳",
+      "title": "供給と借入",
+      "views": {
+        "byAsset": "資産別",
+        "total": "合計"
+      }
+    },
+    "tabs": {
+      "liquidations": "清算",
+      "markets": "マーケット",
+      "overview": "概要",
+      "wallets": "ウォレット"
+    },
+    "title": "Venus 統計",
+    "topAccounts": {
+      "columns": {
+        "debt": "負債",
+        "healthFactor": "ヘルスファクター",
+        "largestPosition": "最大ポジション",
+        "markets": "マーケット",
+        "netEquity": "純資産",
+        "supply": "供給",
+        "wallet": "ウォレット"
+      }
+    },
+    "topCount": "上位{{topCount}}",
+    "topWallets": {
+      "noData": "データはまだありません。",
+      "tooltip": {
+        "borrow": "借入",
+        "supply": "供給"
+      },
+      "topBorrowers": "上位借入者",
+      "topSuppliers": "上位供給者",
+      "unavailableBorrowers": "上位借入者を取得できません。",
+      "unavailableSuppliers": "上位供給者を取得できません。"
+    },
+    "transactionsVolume": {
+      "legend": {
+        "borrow": "借入",
+        "liquidate": "清算",
+        "mint": "ミント",
+        "redeem": "償還",
+        "repay": "返済"
+      },
+      "subtitle": "過去{{days}}日間 · {{total}}",
+      "title": "取引量",
+      "tooltipTotal": "合計",
+      "unavailable": "取引量を取得できません。"
+    },
+    "updatedAt": "更新日時: {{date, textualWithTime}}",
+    "walletKpis": {
+      "borrowersWithPositionAboveMinUsdValue": "借入者 > $10",
+      "eligibleForLiquidation": "清算対象のウォレット",
+      "suppliersWithPositionAboveMinUsdValue": "供給者 > $10",
+      "totalBadDebt": "不良債権の合計",
+      "totalBorrowers": "借入者の合計",
+      "totalCollateralAtRisk": "リスクのある担保の合計",
+      "totalCollateralAtRiskTooltip": "ヘルスファクターが1.0から1.2のポジションの担保。ポジションは1つのプールにある1つのウォレットです。清算対象のポジションは含みません。",
+      "totalSuppliers": "供給者の合計",
+      "unavailable": "ウォレットデータを取得できません。",
+      "valueEligibleForLiquidation": "清算対象の金額",
+      "walletsAtRisk": "リスクのあるウォレット"
+    }
   },
   "swap": {
     "errors": {
@@ -2555,6 +2669,12 @@
     }
   },
   "vault": {
+    "borrowerForm": {
+      "button": "ボールトをリクエスト",
+      "fallback": "フォームが読み込まれない場合は、<Link>新しいタブで開いてください</Link>",
+      "iframeTitle": "借り手申請フォーム",
+      "modalTitle": "借り手申請"
+    },
     "card": {
       "apr": "APR",
       "blockingPendingWithdrawalsWarning": "このボールトを操作するには、保留中の引き出しを完了する必要があります。",

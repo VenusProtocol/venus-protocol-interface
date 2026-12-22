@@ -113,6 +113,8 @@ export * from './queries/getLiquidityHub/useGetLiquidityHub';
 export * from './queries/getLiquidityHubHistory';
 export * from './queries/getLiquidityHubHistory/useGetLiquidityHubHistory';
 
+export * from './queries/getSpokeInterestRateModelKinks';
+export * from './queries/getSpokeInterestRateModelKinks/useGetSpokeInterestRateModelKinks';
 export * from './queries/getSpokePools';
 export * from './queries/getSpokePools/useGetSpokePools';
 
@@ -340,3 +342,14 @@ export * from './queries/getRawTradePositions/useGetRawTradePositions';
 
 export * from './queries/getTradeReduceSwapQuotes';
 export * from './queries/getTradeReduceSwapQuotes/useGetTradeReduceSwapQuotes';
+
+export * from './queries/getRiskDashboardMarketAggregates';
+export * from './queries/getRiskDashboardMarketAggregates/useGetRiskDashboardMarketAggregates';
+export * from './queries/getRiskDashboardMarketSnapshots';
+export * from './queries/getRiskDashboardMarketSnapshots/useGetRiskDashboardMarketSnapshots';
+export * from './queries/getRiskDashboardWalletAggregates';
+export * from './queries/getRiskDashboardWalletAggregates/useGetRiskDashboardWalletAggregates';
+export * from './queries/getRiskDashboardTopWallets';
+export * from './queries/getRiskDashboardTopWallets/useGetRiskDashboardTopWallets';
+export * from './queries/getRiskDashboardTransactionsVolume';
+export * from './queries/getRiskDashboardTransactionsVolume/useGetRiskDashboardTransactionsVolume';

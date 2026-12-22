@@ -1,14 +1,28 @@
-import { Page } from 'components';
+import { Page, Tabs } from 'components';
+import { useTranslation } from 'libs/translations';
 import { Header } from './Header';
-import { StatsIframe } from './StatsIframe';
+import { Overview } from './Overview';
 
-const Stats: React.FC = () => (
-  <Page>
-    <div className="flex flex-col gap-6">
+const Stats: React.FC = () => {
+  const { t } = useTranslation();
+
+  return (
+    <Page>
       <Header />
-      <StatsIframe />
-    </div>
-  </Page>
-);
+      <Tabs
+        className="mt-6"
+        headerClassName="overflow-x-auto scrollbar-hidden"
+        variant="tertiary"
+        navType="searchParam"
+        tabs={[
+          { id: 'overview', title: t('statsPage.tabs.overview'), content: <Overview /> },
+          { id: 'markets', title: t('statsPage.tabs.markets'), content: null },
+          { id: 'wallets', title: t('statsPage.tabs.wallets'), content: null },
+          { id: 'liquidations', title: t('statsPage.tabs.liquidations'), content: null },
+        ]}
+      />
+    </Page>
+  );
+};
 
 export default Stats;

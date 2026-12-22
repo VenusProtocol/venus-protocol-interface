@@ -1,3 +1,4 @@
+import { getBlockTimeByChainId } from '@venusprotocol/chains';
 import BigNumber from 'bignumber.js';
 
 import { NULL_ADDRESS } from 'constants/address';
@@ -10,17 +11,20 @@ import {
   convertMantissaToTokens,
   convertPercentageFromSmartContract,
   convertPriceMantissaToDollars,
+  formatApiRewardDistributors,
   getDisabledTokenActions,
 } from 'utilities';
 import type { Address } from 'viem';
 
 import type { ApiSpokeMarket, SpokeUserPosition } from '../types';
 import { getMarketRole } from './getMarketRole';
+import { getUtilizationRatePercentage } from './getUtilizationRatePercentage';
 
 export interface FormatToSpokeAssetInput {
   apiMarket: ApiSpokeMarket;
   chainId: ChainId;
   tokens: Token[];
+  currentBlockNumber: bigint;
   isUserConnected: boolean;
   priceOracleAddress?: Address;
   oraclePrice?: ApiTokenPrice;
@@ -33,6 +37,7 @@ export const formatToSpokeAsset = ({
   apiMarket,
   chainId,
   tokens,
+  currentBlockNumber,
   isUserConnected,
   priceOracleAddress,
   oraclePrice,
@@ -128,6 +133,15 @@ export const formatToSpokeAsset = ({
 
   const { isLiquiditySide, isInactive } = getMarketRole(apiMarket);
 
+  const utilizationRatePercentage = getUtilizationRatePercentage(apiMarket);
+
+  const { supplyTokenDistributions, borrowTokenDistributions } = formatApiRewardDistributors({
+    apiRewardDistributors: apiMarket.rewardsDistributors ?? [],
+    tokens,
+    blocksPerDay: getBlockTimeByChainId({ chainId })?.blocksPerDay,
+    currentBlockNumber,
+  });
+
   const spokeAsset: SpokeAsset = {
     vToken,
     tokenPriceCents,
@@ -163,8 +177,8 @@ export const formatToSpokeAsset = ({
     supplyBalanceCents: new BigNumber(apiMarket.totalSupplyUsdCents),
     borrowBalanceTokens,
     borrowBalanceCents: new BigNumber(apiMarket.totalBorrowsUsdCents),
-    supplyTokenDistributions: [],
-    borrowTokenDistributions: [],
+    supplyTokenDistributions,
+    borrowTokenDistributions,
     supplyPointDistributions: [],
     borrowPointDistributions: [],
     disabledTokenActions: getDisabledTokenActions({
@@ -189,6 +203,7 @@ export const formatToSpokeAsset = ({
     userBorrowLimitSharePercentage: 0,
     isBorrowableByUser: isLiquiditySide && !isInactive,
     isCollateralOfUser: !!userPosition?.isCollateral,
+    utilizationRatePercentage,
   };
 
   return spokeAsset;

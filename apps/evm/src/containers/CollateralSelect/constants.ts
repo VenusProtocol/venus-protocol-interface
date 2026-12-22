@@ -1,0 +1,1 @@
+export const MAX_VISIBLE_OPTION_COUNT = 6;

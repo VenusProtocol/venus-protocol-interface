@@ -10,6 +10,7 @@ import { useAccountAddress } from 'libs/wallet';
 import { AuthAnalyticVariantProvider } from '../context';
 import { useSuperProperties } from '../useSuperProperties';
 import { RouteChangeTracker } from './RouteChangeTracker';
+import { SecurityTelemetry } from './SecurityTelemetry';
 import { SuperPropertiesRegistrar } from './SuperPropertiesRegistrar';
 import { UserIdentifier } from './UserIdentifier';
 import { WalletAnalyticSender } from './WalletAnalyticSender';
@@ -79,6 +80,7 @@ export const AnalyticProvider: React.FC<AnalyticProviderProps> = ({ children }) 
 
       <RouteChangeTracker />
       <WalletAnalyticSender />
+      <SecurityTelemetry />
     </AuthAnalyticVariantProvider>
   );
 };
