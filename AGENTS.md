@@ -44,8 +44,8 @@ Keep changes small, focused, and aligned with existing code patterns.
 When relevant, use connected read-only project knowledge sources if the user has configured them:
 
 - GitHub: look up related issues, pull requests, discussions, and upstream repository files.
-- Notion: look up product specs, architecture notes, operational docs, and project documentation.
-- Jira: look up feature tickets, requirements, acceptance criteria, and implementation context.
+- Notion: look up product specs, architecture notes, operational docs, and project documentation, as
+  well as feature tickets (`VPD-XXX`), requirements, acceptance criteria, and implementation context.
 
 Use these sources when working on features, answering project questions, investigating how contracts
 or protocol flows work, or clarifying historical decisions. Prefer local repository code as the

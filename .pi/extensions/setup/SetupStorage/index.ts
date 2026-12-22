@@ -51,7 +51,6 @@ export class SetupStorage {
       const parsed = JSON.parse(content) as Partial<StoredCredentials>;
       return {
         github: parsed.github,
-        jira: parsed.jira,
       };
     } catch {
       return {};

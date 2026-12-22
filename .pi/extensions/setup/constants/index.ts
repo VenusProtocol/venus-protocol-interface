@@ -9,13 +9,5 @@ export const DEFAULT_MAX_LINES = 2000;
 
 export const GITHUB_CLI_INSTALL_URL = 'https://cli.github.com/';
 export const NOTION_CLI_INSTALL_COMMAND = 'curl -fsSL https://ntn.dev | bash';
-
-export const JIRA_MCP_SERVER_URL = 'https://mcp.atlassian.com/v1/mcp/authv2';
-export const JIRA_MCP_RESOURCE_URL = JIRA_MCP_SERVER_URL;
-export const JIRA_MCP_AUTHORIZATION_METADATA_URL =
-  'https://auth.atlassian.com/VCeDsk8ZHncYF1g234fKtc4lNipbBhu3/.well-known/oauth-authorization-server';
-export const JIRA_MCP_SCOPE = 'read:me read:account read:jira-work offline_access';
-export const JIRA_OAUTH_CALLBACK_PORT = 39172;
-export const JIRA_OAUTH_CALLBACK_PATH = '/oauth/jira/callback';
-export const VENUS_PROTOCOL_JIRA_PROJECT_KEY = 'VPD';
-export const MCP_PROTOCOL_VERSION = '2025-06-18';
+export const NOTION_ISSUES_DATA_SOURCE_NAME = 'Issues';
+export const NOTION_ISSUE_ID_PREFIX = 'VPD';
