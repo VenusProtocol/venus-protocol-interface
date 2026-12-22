@@ -11,6 +11,7 @@ import { useStore } from 'store';
 
 import { SunsetHorizon } from './SunsetHorizon';
 import { dashboardBanner } from './config';
+import { useFooterInset } from './useFooterInset';
 import { useIsPageReady } from './useIsPageReady';
 
 const LEAVE_MS = 200;
@@ -31,6 +32,8 @@ export const DashboardBanner: React.FC = () => {
   const isDismissed = dismissedDashboardBannerIds.includes(banner.id);
   const isPageReady = useIsPageReady({ enabled: isLive && !isDismissed });
   const isVisible = isLive && !isDismissed && isPageReady;
+
+  const bannerRef = useFooterInset();
 
   const analyticProps = { productPromoted: banner.id, ctaUrl: banner.href };
 
@@ -72,6 +75,7 @@ export const DashboardBanner: React.FC = () => {
 
   return createPortal(
     <aside
+      ref={bannerRef}
       aria-label={t('dashboard.banner.chainSunset.regionLabel')}
       className={cn(
         'fixed bottom-4 left-4 z-50 w-72 max-sm:right-4 max-sm:w-auto',
