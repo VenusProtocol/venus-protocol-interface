@@ -1,6 +1,7 @@
 import { Page, Tabs } from 'components';
 import { useTranslation } from 'libs/translations';
 import { Header } from './Header';
+import { Liquidations } from './Liquidations';
 import { Markets } from './Markets';
 import { Overview } from './Overview';
 
@@ -19,7 +20,11 @@ const Stats: React.FC = () => {
           { id: 'overview', title: t('statsPage.tabs.overview'), content: <Overview /> },
           { id: 'markets', title: t('statsPage.tabs.markets'), content: <Markets /> },
           { id: 'wallets', title: t('statsPage.tabs.wallets'), content: null },
-          { id: 'liquidations', title: t('statsPage.tabs.liquidations'), content: null },
+          {
+            id: 'liquidations',
+            title: t('statsPage.tabs.liquidations'),
+            content: <Liquidations />,
+          },
         ]}
       />
     </Page>
