@@ -1,4 +1,4 @@
-import { fireEvent, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, screen, waitFor } from '@testing-library/react';
 import type { Mock } from 'vitest';
 
 import { defaultUserChainSettings, useUserChainSettings } from 'hooks/useUserChainSettings';
@@ -15,12 +15,16 @@ const captureAnalyticEventMock = vi.fn();
 
 describe('DashboardBanner', () => {
   beforeEach(() => {
-    vi.useRealTimers();
+    vi.useFakeTimers({ toFake: ['Date'], now: new Date('2026-12-22T00:00:00Z') });
     captureAnalyticEventMock.mockClear();
     (useAnalytics as Mock).mockImplementation(() => ({
       captureAnalyticEvent: captureAnalyticEventMock,
     }));
     (useUserChainSettings as Mock).mockImplementation(() => [defaultUserChainSettings, vi.fn()]);
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
   });
 
   it('shows the notice with the date, the copy and the announcement link', async () => {
@@ -110,12 +114,41 @@ describe('DashboardBanner', () => {
     expect(screen.queryByText(en.dashboard.banner.chainSunset.title)).not.toBeInTheDocument();
   });
 
+  it('reports views with the latest analytics callback when the notice shows again', async () => {
+    renderComponent(<DashboardBanner />);
+
+    await screen.findByText(en.dashboard.banner.chainSunset.title);
+
+    const latestCaptureAnalyticEventMock = vi.fn();
+    (useAnalytics as Mock).mockImplementation(() => ({
+      captureAnalyticEvent: latestCaptureAnalyticEventMock,
+    }));
+
+    const dialog = document.createElement('div');
+    dialog.setAttribute('role', 'dialog');
+    act(() => {
+      document.body.appendChild(dialog);
+    });
+    await waitFor(() =>
+      expect(screen.queryByText(en.dashboard.banner.chainSunset.title)).not.toBeInTheDocument(),
+    );
+
+    act(() => dialog.remove());
+    await screen.findByText(en.dashboard.banner.chainSunset.title, undefined, { timeout: 2000 });
+
+    expect(captureAnalyticEventMock).toHaveBeenCalledTimes(1);
+    expect(latestCaptureAnalyticEventMock).toHaveBeenCalledWith('promo_banner_viewed', {
+      productPromoted: dashboardBanner.id,
+      ctaUrl: dashboardBanner.href,
+    });
+  });
+
   it('does not show the notice after the end date', async () => {
-    vi.useFakeTimers({ shouldAdvanceTime: true, now: new Date('2027-01-23T00:00:00Z') });
+    vi.setSystemTime(new Date('2027-01-23T00:00:00Z'));
 
     renderComponent(<DashboardBanner />);
 
-    await vi.advanceTimersByTimeAsync(1000);
+    await new Promise(resolve => setTimeout(resolve, 1000));
 
     expect(screen.queryByText(en.dashboard.banner.chainSunset.title)).not.toBeInTheDocument();
   });

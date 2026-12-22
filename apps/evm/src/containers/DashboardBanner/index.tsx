@@ -39,6 +39,10 @@ export const DashboardBanner: React.FC = () => {
   }, []);
 
   useEffect(() => {
+    captureAnalyticEventRef.current = captureAnalyticEvent;
+  });
+
+  useEffect(() => {
     if (isVisible) {
       captureAnalyticEventRef.current('promo_banner_viewed', {
         productPromoted: banner.id,
