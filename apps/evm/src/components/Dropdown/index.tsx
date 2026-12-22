@@ -116,7 +116,7 @@ export const Dropdown = ({
           onMouseLeave={triggerOnHover && isMdOrUp ? () => setIsDropdownOpen(false) : undefined}
         >
           {/* MD and up backdrop — click mode only */}
-          {isDropdownOpen && !triggerOnHover && (
+          {isDropdownOpen && !triggerOnHover && !renderMenuInPortal && (
             <div
               className="fixed bottom-0 left-0 right-0 top-0 hidden md:block z-50"
               onClick={() => setIsDropdownOpen(false)}
@@ -140,13 +140,19 @@ export const Dropdown = ({
 
       {portalMenu &&
         createPortal(
-          <div
-            ref={setPortalMenuElement}
-            className={cn('fixed z-100000', portalMenu.isOpenUpward ? 'pb-2' : 'pt-2')}
-            style={portalMenu.style}
-          >
-            {menuDom}
-          </div>,
+          <>
+            {!triggerOnHover && (
+              <div className="fixed inset-0 z-99999" onClick={() => setIsDropdownOpen(false)} />
+            )}
+
+            <div
+              ref={setPortalMenuElement}
+              className={cn('fixed z-100000', portalMenu.isOpenUpward ? 'pb-2' : 'pt-2')}
+              style={portalMenu.style}
+            >
+              {menuDom}
+            </div>
+          </>,
           portalMenu.container,
         )}
 
