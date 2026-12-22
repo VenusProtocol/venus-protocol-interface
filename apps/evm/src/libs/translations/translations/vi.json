@@ -535,6 +535,16 @@
     }
   },
   "dashboard": {
+    "banner": {
+      "chainSunset": {
+        "dateLabel": "Ngừng hỗ trợ vào {{date, textual}}",
+        "description": "Hãy đóng các vị thế của bạn trên các mạng này và rút tiền trước thời điểm đó.",
+        "linkLabel": "Đọc thông báo",
+        "regionLabel": "Thông báo quan trọng",
+        "title": "Venus sắp ngừng hỗ trợ Arbitrum, Base và ZKsync"
+      },
+      "minimizeButtonLabel": "Thu nhỏ"
+    },
     "hubs": {
       "apy": "APY",
       "dailyEarnings": "Thu nhập hàng ngày",

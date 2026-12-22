@@ -17,6 +17,7 @@ export const defaultUserChainSettings: UserChainSettings = {
   doNotShowVipModal: false,
   doNotShowFixedRateVaultsAdBanner: true,
   hideDustByAccount: {},
+  dismissedDashboardBannerIds: [],
 };
 
 export const useUserChainSettings = () => {

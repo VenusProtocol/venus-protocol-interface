@@ -536,6 +536,16 @@
     }
   },
   "dashboard": {
+    "banner": {
+      "chainSunset": {
+        "dateLabel": "Destek {{date, textual}} tarihinde sona eriyor",
+        "description": "Bu tarihten önce bu ağlardaki pozisyonlarınızı kapatın ve fonlarınızı çekin.",
+        "linkLabel": "Duyuruyu oku",
+        "regionLabel": "Önemli duyuru",
+        "title": "Venus, Arbitrum, Base ve ZKsync desteğini sonlandırıyor"
+      },
+      "minimizeButtonLabel": "Küçült"
+    },
     "hubs": {
       "apy": "APY",
       "dailyEarnings": "Günlük kazançlar",
