@@ -48,6 +48,22 @@ export const useGetVaiTreasuryPercentage = vi.fn(() =>
   }),
 );
 
+export const getRiskDashboardCollateralAttribution = vi.fn();
+export const useGetRiskDashboardCollateralAttribution = vi.fn(() =>
+  useQuery({
+    queryKey: [FunctionKey.GET_RISK_DASHBOARD_COLLATERAL_ATTRIBUTION],
+    queryFn: getRiskDashboardCollateralAttribution,
+  }),
+);
+
+export const getRiskDashboardMarkets = vi.fn();
+export const useGetRiskDashboardMarkets = vi.fn(() =>
+  useQuery({
+    queryKey: [FunctionKey.GET_RISK_DASHBOARD_MARKETS],
+    queryFn: getRiskDashboardMarkets,
+  }),
+);
+
 export const getProportionalCloseTolerancePercentage = vi.fn(() => ({
   proportionalCloseTolerancePercentage: 2,
 }));
