@@ -13,11 +13,11 @@ import {
   YAxis,
 } from 'recharts';
 import { ChartContent } from '../ChartContent';
+import { BAR_ROW_HEIGHT_PX, X_AXIS_HEIGHT_PX } from '../constants';
 import { formatDollarsToReadableValue } from '../formatDollarsToReadableValue';
 import { useGetTokenByMarketAddress } from '../useGetTokenByMarketAddress';
 import { DebtTooltip } from './DebtTooltip';
 import { buildChartData } from './buildChartData';
-import { BAR_ROW_HEIGHT_PX, X_AXIS_HEIGHT_PX } from './constants';
 
 export const DebtByBorrowedAssetChart: React.FC = () => {
   const { t } = useTranslation();

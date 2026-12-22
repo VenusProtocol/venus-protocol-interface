@@ -1,7 +1,7 @@
 import type { ApiRiskDashboardAttributedDebtMarket } from 'clients/api';
 import type { Token } from 'types';
-import { truncateAddress } from 'utilities';
 import { convertCentsToDollars } from '../../convertCentsToDollars';
+import { formatMarketLabel } from '../../formatMarketLabel';
 import type { DebtByBorrowedAssetDatum } from '../types';
 
 export interface BuildChartDataInput {
@@ -15,9 +15,10 @@ export const buildChartData = ({
 }: BuildChartDataInput): DebtByBorrowedAssetDatum[] =>
   debtMarkets.map(debtMarket => ({
     marketAddress: debtMarket.marketAddress,
-    label:
-      getTokenByMarketAddress(debtMarket.marketAddress)?.symbol ??
-      truncateAddress(debtMarket.marketAddress),
+    label: formatMarketLabel({
+      marketAddress: debtMarket.marketAddress,
+      token: getTokenByMarketAddress(debtMarket.marketAddress),
+    }),
     attributedDebtUsdCents: debtMarket.attributedDebtUsdCents,
     attributedDebtDollars: convertCentsToDollars(debtMarket.attributedDebtUsdCents),
   }));
