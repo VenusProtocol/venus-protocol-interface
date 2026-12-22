@@ -5,6 +5,7 @@ import { Liquidations } from './Liquidations';
 import { Markets } from './Markets';
 import { Overview } from './Overview';
 import { Rates } from './Rates';
+import { Wallets } from './Wallets';
 
 const Stats: React.FC = () => {
   const { t } = useTranslation();
@@ -20,7 +21,7 @@ const Stats: React.FC = () => {
         tabs={[
           { id: 'overview', title: t('statsPage.tabs.overview'), content: <Overview /> },
           { id: 'markets', title: t('statsPage.tabs.markets'), content: <Markets /> },
-          { id: 'wallets', title: t('statsPage.tabs.wallets'), content: null },
+          { id: 'wallets', title: t('statsPage.tabs.wallets'), content: <Wallets /> },
           {
             id: 'liquidations',
             title: t('statsPage.tabs.liquidations'),
