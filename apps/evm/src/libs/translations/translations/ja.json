@@ -2534,6 +2534,7 @@
         "shareOfTotal": "全体に占める割合",
         "stablecoinDebt": "ステーブルコイン負債",
         "title": "ステーブルコイン負債リスク",
+        "topOfCount": "{{totalCount}}件の担保中上位{{topCount}}",
         "withinTenPercentOfLiquidationDebt": "清算まで10%以内の負債"
       },
       "unavailable": "リスクデータを取得できません。"
@@ -2645,19 +2646,16 @@
         "borrowedAssets": "借入資産",
         "fullAddressRequired": "完全なウォレットアドレス（0xに続く40文字）を入力してください。",
         "market": "マーケット",
-        "riskStatus": "リスク状態",
+        "nBorrowedAssets_other": "{{count}} 件の借入資産",
+        "nMarkets_other": "{{count}} 件のマーケット",
+        "nSuppliedAssets_other": "{{count}} 件の供給資産",
+        "reset": "リセット",
+        "searchAsset": "資産を検索",
         "searchPlaceholder": "ウォレットアドレスで検索",
         "suppliedAssets": "供給資産"
       },
       "noData": "選択したフィルターに一致するウォレットはありません。",
       "oneRowPerWalletAndPool": "ウォレットとプールごとに1行",
-      "riskStatus": {
-        "all": "すべて",
-        "atRisk": "リスクあり",
-        "badDebt": "不良債権",
-        "eligibleForLiquidation": "清算対象",
-        "noRisk": "リスクなし"
-      },
       "unavailable": "ウォレットを取得できません。"
     }
   },

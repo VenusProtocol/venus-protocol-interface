@@ -10,6 +10,7 @@ export interface TextFieldProps extends Omit<InputHTMLAttributes<HTMLInputElemen
   className?: string;
   inputContainerClassName?: string;
   inputClassName?: string;
+  labelClassName?: string;
   label?: string;
   description?: string | React.ReactElement;
   hasError?: boolean;
@@ -27,6 +28,7 @@ export const TextField: React.FC<TextFieldProps> = forwardRef<HTMLInputElement, 
       className,
       inputContainerClassName,
       inputClassName,
+      labelClassName,
       label,
       description,
       hasError = false,
@@ -76,7 +78,10 @@ export const TextField: React.FC<TextFieldProps> = forwardRef<HTMLInputElement, 
         {(!!label || topRightAdornment) && (
           <div className="flex items-center justify-between">
             {!!label && (
-              <label className="text-b1r text-secondary block" htmlFor={inputProps.id}>
+              <label
+                className={cn('text-b1r text-secondary block', labelClassName)}
+                htmlFor={inputProps.id}
+              >
                 {label}
               </label>
             )}

@@ -1,10 +1,11 @@
 import { type RiskDashboardTopWalletsKind, useGetRiskDashboardTopWallets } from 'clients/api';
-import { HealthFactorPill, Table, type TableColumn, TokenIconWithSymbol } from 'components';
+import { HealthFactorPill, type TableColumn, TokenIconWithSymbol } from 'components';
 import { PLACEHOLDER_KEY } from 'constants/placeholders';
 import { useTranslation } from 'libs/translations';
 import { useMemo } from 'react';
 import { formatCentsToReadableValue } from 'utilities';
 import { useGetPoolLabel } from '../../Risk/useGetPoolLabel';
+import { StatsTable } from '../../StatsTable';
 import { WalletAddressLink } from '../../WalletAddressLink';
 import { formatRoundedUsdCents } from '../../formatRoundedUsdCents';
 import { useGetTokenByMarketAddress } from '../../useGetTokenByMarketAddress';
@@ -94,11 +95,8 @@ export const TopAccountsTable: React.FC<TopAccountsTableProps> = ({ kind, limit 
   ];
 
   return (
-    <Table
+    <StatsTable
       className="mt-4"
-      variant="primary"
-      minWidth="1000px"
-      tableLayout="auto"
       columns={columns}
       data={rows}
       rowKeyExtractor={row => `top-accounts-${kind}-${row.address}-${row.comptrollerAddress ?? ''}`}

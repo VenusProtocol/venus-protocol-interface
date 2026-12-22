@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 
-import { Pagination, Table, type TableColumn } from 'components';
+import { Pagination, type TableColumn } from 'components';
+import { StatsTable } from '../../StatsTable';
 import { RISK_WALLETS_PER_PAGE } from '../constants';
 import type { RiskWallet } from '../useRiskWalletColumns';
 
@@ -38,10 +39,7 @@ export const RiskWalletsTable = <TWallet extends RiskWallet>({
 
   return (
     <div ref={containerRef} className="flex flex-col">
-      <Table
-        variant="primary"
-        minWidth="1200px"
-        tableLayout="auto"
+      <StatsTable
         columns={columns}
         data={wallets}
         isFetching={isLoading}
@@ -57,6 +55,7 @@ export const RiskWalletsTable = <TWallet extends RiskWallet>({
         paramKey={pageParamKey}
         onChange={onPageChange}
         scrollToRef={containerRef}
+        className="[&>*:last-child]:mr-0"
       />
     </div>
   );

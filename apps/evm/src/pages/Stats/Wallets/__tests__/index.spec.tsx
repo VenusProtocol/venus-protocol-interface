@@ -11,49 +11,37 @@ import { renderComponent } from 'testUtils/render';
 import { getAddress } from 'viem';
 import { Wallets } from '..';
 
-vi.mock('../WalletsTable', async () => {
-  const { useState } = await import('react');
-
-  return {
-    WALLETS_PAGE_PARAM_KEY: 'walletsPage',
-    WalletsTable: ({
-      riskStatus,
-      accountAddresses,
-      marketAddresses,
-      suppliedMarketAddresses,
-      borrowedMarketAddresses,
-      currentPage,
-      onResetFilters,
-    }: {
-      riskStatus?: string;
-      accountAddresses: string[];
-      marketAddresses: string[];
-      suppliedMarketAddresses: string[];
-      borrowedMarketAddresses: string[];
-      currentPage: number;
-      onResetFilters?: () => void;
-    }) => {
-      const [mountRiskStatus] = useState(riskStatus);
-
-      return (
-        <div
-          data-testid="wallets-table"
-          data-has-reset={String(!!onResetFilters)}
-          onClick={onResetFilters}
-          data-props={JSON.stringify({
-            riskStatus,
-            mountRiskStatus,
-            accountAddresses,
-            marketAddresses,
-            suppliedMarketAddresses,
-            borrowedMarketAddresses,
-            currentPage,
-          })}
-        />
-      );
-    },
-  };
-});
+vi.mock('../WalletsTable', () => ({
+  WALLETS_PAGE_PARAM_KEY: 'walletsPage',
+  WalletsTable: ({
+    accountAddresses,
+    marketAddresses,
+    suppliedMarketAddresses,
+    borrowedMarketAddresses,
+    currentPage,
+    onResetFilters,
+  }: {
+    accountAddresses: string[];
+    marketAddresses: string[];
+    suppliedMarketAddresses: string[];
+    borrowedMarketAddresses: string[];
+    currentPage: number;
+    onResetFilters?: () => void;
+  }) => (
+    <div
+      data-testid="wallets-table"
+      data-has-reset={String(!!onResetFilters)}
+      onClick={onResetFilters}
+      data-props={JSON.stringify({
+        accountAddresses,
+        marketAddresses,
+        suppliedMarketAddresses,
+        borrowedMarketAddresses,
+        currentPage,
+      })}
+    />
+  ),
+}));
 
 const badChecksumAddress = '0x7546966122e636A601A3EA4497D3509F160771D8';
 
@@ -62,9 +50,12 @@ const getWalletsTableProps = () =>
 
 // The menu renders twice (desktop and mobile), so read the first menu only
 const getOpenFilterOptionLabels = () => {
-  const firstMenu = screen.getAllByText('XVS')[0].closest('label')?.parentElement;
-  return Array.from(firstMenu?.children ?? []).map(optionLabel => optionLabel.textContent);
+  const firstMenu = screen.getAllByText('XVS')[0].closest('button')?.parentElement;
+  return Array.from(firstMenu?.children ?? []).map(option => option.textContent);
 };
+
+const clickFilterOption = (optionLabel: string) =>
+  fireEvent.click(screen.getAllByText(optionLabel)[0].closest('button') as HTMLButtonElement);
 
 describe('pages/Stats/Wallets', () => {
   it('renders the table without filters by default', () => {
@@ -77,26 +68,6 @@ describe('pages/Stats/Wallets', () => {
       borrowedMarketAddresses: [],
       currentPage: 0,
     });
-  });
-
-  it('passes the selected risk status to the table and resets the page', () => {
-    renderComponent(<Wallets />, { routerInitialEntries: ['/?walletsPage=3'] });
-    expect(getWalletsTableProps().currentPage).toBe(2);
-
-    fireEvent.click(screen.getByText('All'));
-    fireEvent.click(screen.getAllByText('At risk')[0]);
-
-    expect(getWalletsTableProps().riskStatus).toBe('at_risk');
-    expect(getWalletsTableProps().currentPage).toBe(0);
-  });
-
-  it('passes the no risk status to the table', () => {
-    renderComponent(<Wallets />);
-
-    fireEvent.click(screen.getByText('All'));
-    fireEvent.click(screen.getAllByText('No risk')[0]);
-
-    expect(getWalletsTableProps().riskStatus).toBe('no_risk');
   });
 
   it('searches a valid address in lowercase and resets the page only when the search changes', () => {
@@ -138,8 +109,8 @@ describe('pages/Stats/Wallets', () => {
     renderComponent(<Wallets />, { routerInitialEntries: ['/?walletsPage=3'] });
     const getTable = () => screen.getByTestId('wallets-table');
 
-    fireEvent.click(screen.getByText('All'));
-    fireEvent.click(screen.getAllByText('At risk')[0]);
+    fireEvent.click(screen.getByText('Market'));
+    clickFilterOption('XVS');
     fireEvent.change(
       screen.getByPlaceholderText(en.statsPage.walletsTable.filters.searchPlaceholder),
       { target: { value: badChecksumAddress } },
@@ -156,15 +127,6 @@ describe('pages/Stats/Wallets', () => {
       currentPage: 0,
     });
     expect(getTable().getAttribute('data-has-reset')).toBe('false');
-  });
-
-  it('remounts the table when the risk status changes, so the sort resets', () => {
-    renderComponent(<Wallets />);
-
-    fireEvent.click(screen.getByText('All'));
-    fireEvent.click(screen.getAllByText('Eligible for liquidation')[0]);
-
-    expect(getWalletsTableProps().mountRiskStatus).toBe('eligible_for_liquidation');
   });
 
   it.each(['Market', 'Supplied assets', 'Borrowed assets'])(
@@ -211,10 +173,7 @@ describe('pages/Stats/Wallets', () => {
     const [asset] = pool.assets;
 
     fireEvent.click(screen.getByText('Borrowed assets'));
-    const spokeOption = screen
-      .getAllByText(`${asset.vToken.underlyingToken.symbol} (${pool.name})`)[0]
-      .closest('label');
-    fireEvent.click(spokeOption?.querySelector('input') as HTMLInputElement);
+    clickFilterOption(`${asset.vToken.underlyingToken.symbol} (${pool.name})`);
 
     expect(getWalletsTableProps().borrowedMarketAddresses).toEqual([
       getAddress(asset.vToken.address),
@@ -232,8 +191,7 @@ describe('pages/Stats/Wallets', () => {
       expect(getWalletsTableProps().currentPage).toBe(2);
 
       fireEvent.click(screen.getByText(filterLabel));
-      const xvsOption = screen.getAllByText('XVS')[0].closest('label');
-      fireEvent.click(xvsOption?.querySelector('input') as HTMLInputElement);
+      clickFilterOption('XVS');
 
       expect(getWalletsTableProps()[propName]).toEqual([getAddress(vXvs.address)]);
       expect(getWalletsTableProps().currentPage).toBe(0);

@@ -1,8 +1,9 @@
 import { type LiquidatorLeaderboardRow, useGetLiquidatorsLeaderboard } from 'clients/api';
-import { Card, Spinner, Table, type TableColumn } from 'components';
+import { Card, Spinner, type TableColumn } from 'components';
 import { PLACEHOLDER_KEY } from 'constants/placeholders';
 import { useTranslation } from 'libs/translations';
 import { formatCentsToReadableValue } from 'utilities';
+import { StatsTable } from '../../StatsTable';
 import { WalletAddressLink } from '../../WalletAddressLink';
 import { formatInteger } from '../../formatInteger';
 import { formatEventTime } from '../formatEventTime';
@@ -88,6 +89,21 @@ export const LiquidatorsLeaderboard: React.FC<LiquidatorsLeaderboardProps> = ({ 
     },
   ];
 
+  const [, liquidatorColumn, ...statColumns] = columns;
+
+  const cardColumns: TableColumn<LiquidatorLeaderboardRow>[] = [
+    {
+      ...liquidatorColumn,
+      renderCell: (row, rowIndex) => (
+        <div className="flex items-center gap-x-2">
+          <span>#{rowIndex + 1}</span>
+          {liquidatorColumn.renderCell(row, rowIndex)}
+        </div>
+      ),
+    },
+    ...statColumns,
+  ];
+
   if (isLoading) {
     return (
       <Card className="p-4 sm:p-6 flex justify-center">
@@ -101,18 +117,15 @@ export const LiquidatorsLeaderboard: React.FC<LiquidatorsLeaderboardProps> = ({ 
   }
 
   return (
-    <Table
-      className="pt-4"
+    <StatsTable
       title={t('statsPage.liquidations.leaderboard.title')}
       header={
-        <p className="px-4 text-b2r text-secondary">
+        <p className="text-b1r text-secondary">
           {t('statsPage.liquidations.leaderboard.rankedBy')}
         </p>
       }
-      variant="primary"
-      minWidth="1200px"
-      tableLayout="auto"
       columns={columns}
+      cardColumns={cardColumns}
       data={data}
       rowKeyExtractor={row => row.liquidatorAddress}
       placeholder={

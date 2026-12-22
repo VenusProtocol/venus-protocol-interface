@@ -1,7 +1,7 @@
 import type { LiquidationsDistributionRow } from 'clients/api';
 import { OTHERS_KEY } from '../../../HistoricalMarketChart/constants';
+import { TOP_ASSET_COUNT } from '../../../constants';
 import { convertCentsToDollars } from '../../../convertCentsToDollars';
-import { TOP_ASSET_COUNT } from '../constants';
 import type { ChartDatum } from '../types';
 
 export interface BuildChartDataInput {

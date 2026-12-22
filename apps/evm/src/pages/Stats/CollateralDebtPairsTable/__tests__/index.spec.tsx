@@ -14,6 +14,7 @@ import { getTableColumnTexts } from 'testUtils/getTableColumnTexts';
 import { renderComponent } from 'testUtils/render';
 import { truncateAddress } from 'utilities';
 import { CollateralDebtPairsTable } from '..';
+import { ROWS_PER_PAGE } from '../../PaginatedStatsTable/constants';
 import { TOP_PAIRS_COUNT } from '../constants';
 
 const XVS_MARKET_ADDRESS = '0x6d6F697e34145Bb95c54E77482d97cc261Dc237E';
@@ -68,8 +69,8 @@ describe('CollateralDebtPairsTable', () => {
     );
   });
 
-  it('renders only the first pairs, in the API order', async () => {
-    // Pair N has N accounts, so the last pair shows a unique count
+  it('pages through the first pairs, in the API order', async () => {
+    // Pair N has N accounts, so each pair shows a unique count
     const pairs = Array.from({ length: TOP_PAIRS_COUNT + 1 }, (_, index) => makePair(index + 1));
     (getRiskDashboardCollateralAttribution as Mock).mockResolvedValue(makeResponse(pairs));
 
@@ -79,12 +80,20 @@ describe('CollateralDebtPairsTable', () => {
 
     // The first row is the header
     const bodyRows = within(screen.getByRole('table')).getAllByRole('row').slice(1);
-    expect(bodyRows).toHaveLength(TOP_PAIRS_COUNT);
+    expect(bodyRows).toHaveLength(ROWS_PER_PAGE);
     expect(within(bodyRows[0]).getByText('1')).toBeInTheDocument();
     expect(
-      within(bodyRows[TOP_PAIRS_COUNT - 1]).getByText(String(TOP_PAIRS_COUNT)),
+      within(bodyRows[ROWS_PER_PAGE - 1]).getByText(String(ROWS_PER_PAGE)),
     ).toBeInTheDocument();
-    expect(screen.queryAllByText(String(TOP_PAIRS_COUNT + 1))).toHaveLength(0);
+    expect(
+      screen.getByText(
+        t('pagination.itemsOf', {
+          firstItemNumber: 1,
+          currentPageLastIndex: ROWS_PER_PAGE,
+          itemsCount: TOP_PAIRS_COUNT,
+        }),
+      ),
+    ).toBeInTheDocument();
     expect(screen.getByText(en.statsPage.collateralDebtPairs.note)).toBeInTheDocument();
   });
 

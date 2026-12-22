@@ -6,6 +6,7 @@ import { TokenIcon, type TokenIconProps } from '../TokenIcon';
 export interface TokenIconWithSymbolProps extends TokenIconProps {
   tokenIconClassName?: string;
   symbolClassName?: string;
+  label?: string;
 }
 
 export const TokenIconWithSymbol: React.FC<TokenIconWithSymbolProps> = ({
@@ -14,6 +15,7 @@ export const TokenIconWithSymbol: React.FC<TokenIconWithSymbolProps> = ({
   displayChain = false,
   size = 'md',
   symbolClassName,
+  label,
   ...otherProps
 }) => {
   const chain = chains[token.chainId];
@@ -39,7 +41,7 @@ export const TokenIconWithSymbol: React.FC<TokenIconWithSymbolProps> = ({
             symbolClassName,
           )}
         >
-          {token.symbol}
+          {label ?? token.symbol}
         </p>
 
         {displayChain && (

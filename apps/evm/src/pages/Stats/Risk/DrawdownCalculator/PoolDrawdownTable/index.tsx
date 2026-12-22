@@ -1,11 +1,13 @@
 import { useMemo } from 'react';
 
 import { type ApiRiskDashboardScenario, useGetRiskDashboardPoolDrawdownCurve } from 'clients/api';
-import { Table, type TableColumn } from 'components';
+import type { TableColumn } from 'components';
 import { useTranslation } from 'libs/translations';
+import { PaginatedStatsTable } from '../../../PaginatedStatsTable';
 import { compareNullable } from '../../../compareNullable';
 import { convertNullableCentsToNumber } from '../../../convertNullableCentsToNumber';
 import { formatNullableCount, formatNullableUsdCents } from '../../../formatNullableFigure';
+import { POOL_DRAWDOWN_PAGE_PARAM_KEY } from '../../constants';
 import {
   type DrawdownFigures,
   type RiskDefinition,
@@ -114,16 +116,14 @@ export const PoolDrawdownTable: React.FC<PoolDrawdownTableProps> = ({
   }
 
   return (
-    <Table
-      variant="primary"
-      minWidth="1000px"
-      tableLayout="auto"
+    <PaginatedStatsTable
       columns={columns}
       data={rows}
       isFetching={isLoading}
       rowKeyExtractor={row => `pool-drawdown-table-row-${row.key}`}
       initialOrder={{ orderBy: collateralAtRiskColumn, orderDirection: 'desc' }}
       placeholder={placeholder}
+      pageParamKey={POOL_DRAWDOWN_PAGE_PARAM_KEY}
     />
   );
 };

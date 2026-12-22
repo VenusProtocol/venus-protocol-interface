@@ -1,5 +1,6 @@
 import { theme } from '@venusprotocol/ui';
 import { type RiskDashboardTopWalletsKind, useGetRiskDashboardTopWallets } from 'clients/api';
+import { ChartYAxisTick } from 'components';
 import { ChartContent } from 'containers/ChartContent';
 import { useTranslation } from 'libs/translations';
 import { useMemo } from 'react';
@@ -14,6 +15,7 @@ import {
   YAxis,
 } from 'recharts';
 import { truncateAddress } from 'utilities';
+import { ChartLegend } from '../../ChartLegend';
 import { useGetMarketTokens } from '../../useGetMarketTokens';
 import { useGetVaiMarketAddress } from '../../useGetVaiMarketAddress';
 import { useMarketColors } from '../../useMarketColors';
@@ -86,9 +88,18 @@ export const TopWalletsTable: React.FC<TopWalletsTableProps> = ({ kind, limit })
         isEmpty={data?.wallets.length === 0}
         noDataMessage={t('statsPage.topWallets.noData')}
       >
-        <div className="w-full h-full flex gap-4">
-          <div className="flex-1 min-w-0">
-            <ResponsiveContainer>
+        <div className="w-full h-full flex flex-col">
+          <ChartLegend
+            className="mb-4"
+            items={marketsBySizeDesc.map(market => ({
+              key: market,
+              label: marketMetaByAddress[market]?.symbol ?? truncateAddress(market),
+              color: colorByMarket[market] ?? theme.colors.grey,
+            }))}
+          />
+
+          <div className="flex-1 min-h-0">
+            <ResponsiveContainer className="[&_.recharts-surface]:overflow-visible">
               <RCBarChart
                 data={chartData}
                 margin={{ top: 16, left: 0, right: 8, bottom: 0 }}
@@ -110,7 +121,7 @@ export const TopWalletsTable: React.FC<TopWalletsTableProps> = ({ kind, limit })
                   angle={-30}
                   textAnchor="end"
                   height={56}
-                  tick={{ fill: theme.colors.white, fontSize: 11, fontFamily: 'monospace' }}
+                  className="text-xs"
                 />
 
                 <YAxis
@@ -121,18 +132,10 @@ export const TopWalletsTable: React.FC<TopWalletsTableProps> = ({ kind, limit })
                   stroke={theme.colors.grey}
                   domain={yAxisDomain.domain}
                   ticks={yAxisDomain.ticks}
-                  tick={({ payload, x, y }) => (
-                    <text
-                      x={x}
-                      y={y}
-                      dy={4}
-                      textAnchor="end"
-                      fill={theme.colors.grey}
-                      fontSize={12}
-                    >
-                      {formatYAxisTick(payload.value)}
-                    </text>
+                  tick={({ payload, y }) => (
+                    <ChartYAxisTick value={formatYAxisTick(payload.value)} y={y} />
                   )}
+                  className="text-xs"
                 />
 
                 <Tooltip
@@ -168,24 +171,6 @@ export const TopWalletsTable: React.FC<TopWalletsTableProps> = ({ kind, limit })
                 })}
               </RCBarChart>
             </ResponsiveContainer>
-          </div>
-
-          <div className="flex flex-col gap-2 overflow-y-auto py-2 pr-1 shrink-0">
-            {marketsBySizeDesc.map(market => {
-              const meta = marketMetaByAddress[market];
-              const label = meta?.symbol ?? truncateAddress(market);
-              const bgColor = colorByMarket[market] ?? theme.colors.grey;
-
-              return (
-                <div key={market} className="flex items-center gap-2">
-                  <span
-                    className="inline-block w-3 h-3 rounded-sm shrink-0"
-                    style={{ backgroundColor: `${bgColor}` }}
-                  />
-                  <span className="text-b2r text-secondary whitespace-nowrap">{label}</span>
-                </div>
-              );
-            })}
           </div>
         </div>
       </ChartContent>

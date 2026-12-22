@@ -2534,6 +2534,7 @@
         "shareOfTotal": "Tỷ trọng trên tổng",
         "stablecoinDebt": "Nợ stablecoin",
         "title": "Rủi ro nợ stablecoin",
+        "topOfCount": "Top {{topCount}} trên {{totalCount}} tài sản thế chấp",
         "withinTenPercentOfLiquidationDebt": "Nợ cách thanh lý trong 10%"
       },
       "unavailable": "Không tải được dữ liệu rủi ro."
@@ -2645,19 +2646,16 @@
         "borrowedAssets": "Tài sản đã vay",
         "fullAddressRequired": "Nhập đầy đủ địa chỉ ví (0x và 40 ký tự).",
         "market": "Thị trường",
-        "riskStatus": "Trạng thái rủi ro",
+        "nBorrowedAssets_other": "{{count}} tài sản đã vay",
+        "nMarkets_other": "{{count}} thị trường",
+        "nSuppliedAssets_other": "{{count}} tài sản đã cung cấp",
+        "reset": "Đặt lại",
+        "searchAsset": "Tìm tài sản",
         "searchPlaceholder": "Tìm theo địa chỉ ví",
         "suppliedAssets": "Tài sản đã cung cấp"
       },
       "noData": "Không có ví nào khớp với bộ lọc đã chọn.",
       "oneRowPerWalletAndPool": "Mỗi ví và nhóm một dòng",
-      "riskStatus": {
-        "all": "Tất cả",
-        "atRisk": "Có rủi ro",
-        "badDebt": "Nợ xấu",
-        "eligibleForLiquidation": "Đủ điều kiện thanh lý",
-        "noRisk": "Không rủi ro"
-      },
       "unavailable": "Không tải được ví."
     }
   },

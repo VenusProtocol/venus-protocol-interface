@@ -94,7 +94,7 @@ export const DebtSpotlight: React.FC = () => {
               onChange={setSelectedMarketAddress}
             />
 
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 sm:gap-6">
+            <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-6">
               {cells.map(({ id, ...cell }) => (
                 <Cell key={id} className="min-w-0 whitespace-normal" {...cell} />
               ))}

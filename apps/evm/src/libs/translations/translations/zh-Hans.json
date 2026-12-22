@@ -2534,6 +2534,7 @@
         "shareOfTotal": "占总额比例",
         "stablecoinDebt": "稳定币债务",
         "title": "稳定币债务风险",
+        "topOfCount": "{{totalCount}} 种抵押品中的前 {{topCount}}",
         "withinTenPercentOfLiquidationDebt": "距清算 10% 以内的债务"
       },
       "unavailable": "风险数据暂不可用。"
@@ -2645,19 +2646,16 @@
         "borrowedAssets": "借入资产",
         "fullAddressRequired": "请输入完整的钱包地址（0x 加 40 个字符）。",
         "market": "市场",
-        "riskStatus": "风险状态",
+        "nBorrowedAssets_other": "{{count}} 个借入资产",
+        "nMarkets_other": "{{count}} 个市场",
+        "nSuppliedAssets_other": "{{count}} 个存款资产",
+        "reset": "重置",
+        "searchAsset": "搜索资产",
         "searchPlaceholder": "按钱包地址搜索",
         "suppliedAssets": "存款资产"
       },
       "noData": "没有符合所选筛选条件的钱包。",
       "oneRowPerWalletAndPool": "每个钱包和资金池一行",
-      "riskStatus": {
-        "all": "全部",
-        "atRisk": "有风险",
-        "badDebt": "坏账",
-        "eligibleForLiquidation": "可被清算",
-        "noRisk": "无风险"
-      },
       "unavailable": "钱包暂不可用。"
     }
   },

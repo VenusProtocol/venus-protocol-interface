@@ -17,14 +17,14 @@ import {
 import { OTHERS_KEY } from '../HistoricalMarketChart/constants';
 import { MarketLabelAxisTick } from '../MarketLabelAxisTick';
 import { UpdatedAtLabel } from '../UpdatedAtLabel';
-import { BAR_ROW_HEIGHT_PX, X_AXIS_HEIGHT_PX } from '../constants';
+import { BAR_CHART_MARGIN, TOP_ASSET_COUNT } from '../constants';
 import { formatDollarsToReadableValue } from '../formatDollarsToReadableValue';
+import { useBarChartHeightPx } from '../useBarChartHeightPx';
 import { useBarTooltipPosition } from '../useBarTooltipPosition';
 import { useGetMarketLabel } from '../useGetMarketLabel';
 import { useMarketLabelAxisWidth } from '../useMarketLabelAxisWidth';
 import { DebtTooltip } from './DebtTooltip';
 import { buildChartData } from './buildChartData';
-import { TOP_COLLATERAL_ASSET_COUNT } from './constants';
 import type { DebtByAssetSide } from './types';
 
 // t('statsPage.debtByBorrowedAsset.title')
@@ -43,7 +43,6 @@ export interface DebtByAssetChartProps {
 }
 
 export const DebtByAssetChart: React.FC<DebtByAssetChartProps> = ({ side }) => {
-  const marketLabelAxisWidthPx = useMarketLabelAxisWidth();
   const tooltipPosition = useBarTooltipPosition();
   const { t } = useTranslation();
   const { data, isLoading, isError } = useGetRiskDashboardCollateralAttribution();
@@ -58,12 +57,14 @@ export const DebtByAssetChart: React.FC<DebtByAssetChartProps> = ({ side }) => {
         markets: (side === 'borrowed' ? data?.debtMarkets : data?.collateralMarkets) ?? [],
         getMarketLabel,
         othersLabel,
-        topCount: side === 'collateral' ? TOP_COLLATERAL_ASSET_COUNT : undefined,
+        topCount: TOP_ASSET_COUNT,
       }),
     [data, side, getMarketLabel, othersLabel],
   );
 
-  const chartHeightPx = chartData.length * BAR_ROW_HEIGHT_PX + X_AXIS_HEIGHT_PX;
+  const labels = useMemo(() => chartData.map(datum => datum.label), [chartData]);
+  const marketLabelAxisWidthPx = useMarketLabelAxisWidth(labels);
+  const chartHeightPx = useBarChartHeightPx(labels);
 
   return (
     <Card className="p-4 sm:p-6">
@@ -84,12 +85,8 @@ export const DebtByAssetChart: React.FC<DebtByAssetChartProps> = ({ side }) => {
           isEmpty={chartData.length === 0}
           noDataMessage={t(`${translationKeyPrefix}.noData`)}
         >
-          <ResponsiveContainer>
-            <RCBarChart
-              data={chartData}
-              layout="vertical"
-              margin={{ top: 0, left: 0, right: 24, bottom: 0 }}
-            >
+          <ResponsiveContainer className="[&_.recharts-surface]:overflow-visible">
+            <RCBarChart data={chartData} layout="vertical" margin={BAR_CHART_MARGIN}>
               <CartesianGrid
                 stroke={theme.colors.lightGrey}
                 strokeOpacity={0.3}

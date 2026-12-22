@@ -122,7 +122,7 @@ export const PriceShockSimulator: React.FC = () => {
         <UpdatedAtLabel asOf={data?.asOf} />
       </div>
 
-      <div className="grid grid-cols-2 gap-4 sm:grid-cols-5">
+      <div className="grid grid-cols-2 gap-4 sm:grid-cols-5 sm:gap-6">
         {PRICE_SHOCK_ASSET_CLASSES.map(assetClass => (
           <TextField
             key={assetClass}
@@ -130,6 +130,7 @@ export const PriceShockSimulator: React.FC = () => {
             type="number"
             size="sm"
             label={assetClassLabels[assetClass]}
+            labelClassName="text-b1s"
             placeholder="0"
             value={priceChangePercentages[assetClass]}
             onChange={event => handlePriceChange(assetClass, event)}

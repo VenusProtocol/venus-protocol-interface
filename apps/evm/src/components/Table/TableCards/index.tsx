@@ -12,6 +12,7 @@ import { useVisibleCardsMaxHeight } from './useVisibleCardsMaxHeight';
 
 export function TableCards<R>({
   cardClassName,
+  cardTitleClassName,
   maxVisibleCardCount,
   data,
   isFetching,
@@ -102,7 +103,7 @@ export function TableCards<R>({
           const content = (
             <div className="space-y-4">
               <div className="flex items-center justify-between">
-                <div className="[&_p:first-child]:font-semibold">
+                <div className={cn('[&_p:first-child]:font-semibold', cardTitleClassName)}>
                   {titleColumn.renderCell(row, rowIndex)}
                 </div>
 

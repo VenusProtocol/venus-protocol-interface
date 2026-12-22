@@ -49,6 +49,7 @@ export const Liquidations: React.FC = () => {
         buttonLabels={PERIOD_OPTIONS.map(option => t(option.labelKey))}
         activeButtonIndex={activeIndex}
         onButtonClick={handlePeriodChange}
+        buttonSize="sm"
       />
       <LiquidationsKpis fromMs={fromMs} />
       <LiquidationsDailyChart fromMs={fromMs} />

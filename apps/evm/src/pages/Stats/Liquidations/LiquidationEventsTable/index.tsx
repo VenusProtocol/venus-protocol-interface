@@ -1,11 +1,12 @@
 import { type LiquidationEvent, useGetLiquidationEvents } from 'clients/api';
-import { Pagination, Spinner, Table, type TableColumn } from 'components';
+import { Pagination, Spinner, type TableColumn } from 'components';
 import { ChainExplorerLink } from 'containers/ChainExplorerLink';
 import { useTranslation } from 'libs/translations';
 import { useChainId } from 'libs/wallet';
 import { useRef } from 'react';
 import { formatCentsToReadableValue } from 'utilities';
 import { useRenderMarketToken } from '../../MarketToken';
+import { StatsTable } from '../../StatsTable';
 import { WalletAddressLink } from '../../WalletAddressLink';
 import { formatEventTime } from '../formatEventTime';
 import { EVENTS_PER_PAGE, LIQUIDATION_EVENTS_PAGE_PARAM_KEY } from './constants';
@@ -43,13 +44,17 @@ export const LiquidationEventsTable: React.FC<LiquidationEventsTableProps> = ({
       key: 'borrower',
       label: t('statsPage.liquidations.events.columns.borrower'),
       selectOptionLabel: t('statsPage.liquidations.events.columns.borrower'),
-      renderCell: event => <WalletAddressLink address={event.borrowerAddress} />,
+      renderCell: event => (
+        <WalletAddressLink address={event.borrowerAddress} className="text-b1s" />
+      ),
     },
     {
       key: 'liquidator',
       label: t('statsPage.liquidations.events.columns.liquidator'),
       selectOptionLabel: t('statsPage.liquidations.events.columns.liquidator'),
-      renderCell: event => <WalletAddressLink address={event.liquidatorAddress} />,
+      renderCell: event => (
+        <WalletAddressLink address={event.liquidatorAddress} className="text-b1s" />
+      ),
     },
     {
       key: 'debtAsset',
@@ -104,12 +109,8 @@ export const LiquidationEventsTable: React.FC<LiquidationEventsTableProps> = ({
 
   return (
     <div ref={containerRef} className="flex flex-col">
-      <Table
-        className="pt-4"
+      <StatsTable
         title={t('statsPage.liquidations.events.title')}
-        variant="primary"
-        minWidth="1200px"
-        tableLayout="auto"
         columns={columns}
         data={data.events}
         rowKeyExtractor={event => `${event.txHash}-${event.logIndex}`}
@@ -124,6 +125,7 @@ export const LiquidationEventsTable: React.FC<LiquidationEventsTableProps> = ({
         paramKey={LIQUIDATION_EVENTS_PAGE_PARAM_KEY}
         onChange={onPageChange}
         scrollToRef={containerRef}
+        className="[&>*:last-child]:mr-0"
       />
     </div>
   );

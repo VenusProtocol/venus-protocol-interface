@@ -84,9 +84,9 @@ describe('pages/Stats/Liquidations', () => {
   });
 
   it.each([
-    ['24h', 1],
-    ['7d', 7],
-    ['30d', 30],
+    ['24H', 1],
+    ['7D', 7],
+    ['30D', 30],
   ])('passes the start of the %s period to every section', (periodLabel, days) => {
     renderComponent(<Liquidations />);
 
@@ -109,7 +109,7 @@ describe('pages/Stats/Liquidations', () => {
     fireEvent.click(screen.getByText('next page'));
     expect(screen.getByTestId('liquidation-events-page')).toHaveTextContent('2');
 
-    fireEvent.click(screen.getByText('7d'));
+    fireEvent.click(screen.getByText('7D'));
     expect(screen.getByTestId('liquidation-events-page')).toHaveTextContent('0');
   });
 });

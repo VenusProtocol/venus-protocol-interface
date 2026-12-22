@@ -13,7 +13,6 @@ import {
   NoResults,
   type Order,
   Pagination,
-  Table,
   type TableColumn,
 } from 'components';
 import { PLACEHOLDER_KEY } from 'constants/placeholders';
@@ -22,6 +21,7 @@ import { useTranslation } from 'libs/translations';
 import type { Token } from 'types';
 import { getAddress } from 'viem';
 import { useGetPoolLabel } from '../../Risk/useGetPoolLabel';
+import { StatsTable } from '../../StatsTable';
 import { UpdatedAtLabel } from '../../UpdatedAtLabel';
 import { WalletAddressLink } from '../../WalletAddressLink';
 import { convertHealthFactorMantissaToNumber } from '../../convertHealthFactorMantissaToNumber';
@@ -36,7 +36,7 @@ import { hasVaiDebt } from './hasVaiDebt';
 import { isOrderByKey } from './isOrderByKey';
 
 export const WALLETS_PAGE_PARAM_KEY = 'walletsPage';
-const ITEMS_PER_PAGE = 50;
+const ITEMS_PER_PAGE = 10;
 
 const renderTokenIcons = (tokens: (Token | undefined)[]) => {
   const tokenImgs = tokens
@@ -274,12 +274,9 @@ export const WalletsTable: React.FC<WalletsTableProps> = ({
 
   return (
     <div ref={containerRef} className="flex flex-1 flex-col justify-between">
-      <Table
-        variant="primary"
-        minWidth="1200px"
-        tableLayout="auto"
+      <StatsTable
         header={
-          <div className="flex flex-wrap items-center justify-between gap-x-4 px-4 pt-4">
+          <div className="flex flex-wrap items-center justify-between gap-x-4">
             {data?.asOf && <UpdatedAtLabel asOf={data.asOf} />}
             <p className="text-b2r text-secondary">
               {t('statsPage.walletsTable.oneRowPerWalletAndPool')}
@@ -303,6 +300,7 @@ export const WalletsTable: React.FC<WalletsTableProps> = ({
         paramKey={WALLETS_PAGE_PARAM_KEY}
         onChange={onPageChange}
         scrollToRef={containerRef}
+        className="[&>*:last-child]:mr-0"
       />
     </div>
   );

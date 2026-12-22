@@ -1,5 +1,5 @@
 import { type ApiRiskDashboardMarket, useGetRiskDashboardMarkets } from 'clients/api';
-import { Spinner, Table, type TableColumn } from 'components';
+import { Spinner, type TableColumn } from 'components';
 import { PLACEHOLDER_KEY } from 'constants/placeholders';
 import { useTranslation } from 'libs/translations';
 import { useMemo } from 'react';
@@ -12,9 +12,11 @@ import {
   formatPercentageToReadableValue,
 } from 'utilities';
 import { MarketToken } from '../MarketToken';
+import { PaginatedStatsTable } from '../PaginatedStatsTable';
 import { UpdatedAtLabel } from '../UpdatedAtLabel';
 import { sortByMantissa } from '../sortByMantissa';
 import { useGetMarketLookups } from '../useGetMarketLabel';
+import { RISK_PARAMETERS_PAGE_PARAM_KEY } from './constants';
 
 interface RiskRow extends ApiRiskDashboardMarket {
   label: string;
@@ -77,7 +79,6 @@ export const RiskParametersTable: React.FC = () => {
             : formatCentsToReadableValue({
                 value: row.priceCents,
                 shorten: false,
-                maxDecimalPlaces: 6,
               }),
       },
       {
@@ -172,15 +173,13 @@ export const RiskParametersTable: React.FC = () => {
   }
 
   return (
-    <Table
-      className="pt-4"
+    <PaginatedStatsTable
       title={t('statsPage.riskParametersTable.title')}
-      header={data.asOf && <UpdatedAtLabel asOf={data.asOf} className="px-4" />}
+      header={data.asOf && <UpdatedAtLabel asOf={data.asOf} />}
       data={rows}
       columns={columns}
       rowKeyExtractor={row => row.marketAddress}
-      minWidth="1200px"
-      tableLayout="auto"
+      pageParamKey={RISK_PARAMETERS_PAGE_PARAM_KEY}
     />
   );
 };

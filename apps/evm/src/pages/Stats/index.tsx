@@ -17,7 +17,8 @@ const Stats: React.FC = () => {
       <Header />
       <Tabs
         className="mt-6"
-        headerClassName="overflow-x-auto scrollbar-hidden"
+        headerClassName="overflow-x-auto scrollbar-hidden scroll-px-4 md:gap-x-5"
+        scrollActiveTabIntoView
         variant="tertiary"
         navType="searchParam"
         tabs={[

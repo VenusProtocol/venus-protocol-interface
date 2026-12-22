@@ -52,11 +52,11 @@ describe('RiskParametersTable', () => {
     expect(getTableColumnTexts(columns.asset)).toEqual(['XVS', 'XVS (Spoke Pool)']);
   });
 
-  it('shows the price with up to six decimals and $0 for a cap of 0', async () => {
+  it('shows the price with two decimals and $0 for a cap of 0', async () => {
     (getRiskDashboardMarkets as Mock).mockResolvedValue({
       chainId: '97',
       asOf: null,
-      markets: [{ ...riskDashboardXvsMarket, priceMantissa: '20246000000000000' }],
+      markets: [{ ...riskDashboardXvsMarket, priceMantissa: '45629911248000000000000' }],
     });
 
     renderComponent(<RiskParametersTable />);
@@ -65,7 +65,7 @@ describe('RiskParametersTable', () => {
       expect(screen.getByText(en.statsPage.riskParametersTable.title)).toBeInTheDocument(),
     );
     const { columns } = en.statsPage.riskParametersTable;
-    expect(getTableColumnTexts(columns.price)).toEqual(['$0.020246']);
+    expect(getTableColumnTexts(columns.price)).toEqual(['$45,629.91']);
     expect(getTableColumnTexts(columns.supplyCap)).toEqual(['$12.5K']);
     expect(getTableColumnTexts(columns.borrowCap)).toEqual(['$0']);
   });

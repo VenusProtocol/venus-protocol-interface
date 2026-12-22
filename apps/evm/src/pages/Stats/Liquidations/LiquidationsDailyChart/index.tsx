@@ -1,6 +1,6 @@
 import { theme } from '@venusprotocol/ui';
 import { useGetLiquidationsDaily } from 'clients/api';
-import { Card } from 'components';
+import { Card, ChartYAxisTick } from 'components';
 import { ChartContent } from 'containers/ChartContent';
 import { useTranslation } from 'libs/translations';
 import { useMemo } from 'react';
@@ -43,7 +43,7 @@ export const LiquidationsDailyChart: React.FC<LiquidationsDailyChartProps> = ({ 
           isEmpty={chartData.length === 0}
           noDataMessage={t('statsPage.liquidations.dailyChart.noData')}
         >
-          <ResponsiveContainer>
+          <ResponsiveContainer className="[&_.recharts-surface]:overflow-visible">
             <RCBarChart data={chartData} margin={{ top: 20, left: 0, right: 8, bottom: 0 }}>
               <CartesianGrid stroke={theme.colors.lightGrey} strokeOpacity={0.3} vertical={false} />
 
@@ -58,17 +58,21 @@ export const LiquidationsDailyChart: React.FC<LiquidationsDailyChartProps> = ({ 
                 stroke={theme.colors.grey}
                 tickMargin={8}
                 minTickGap={48}
+                className="text-xs"
               />
 
               <YAxis
                 axisLine={false}
                 tickLine={false}
                 tickMargin={8}
-                width={64}
+                width={72}
                 stroke={theme.colors.grey}
                 domain={[0, roundUpToScale]}
                 allowDecimals={false}
-                tickFormatter={formatInteger}
+                tick={({ payload, y }) => (
+                  <ChartYAxisTick value={formatInteger(payload.value)} y={y} />
+                )}
+                className="text-xs"
               />
 
               <Tooltip
