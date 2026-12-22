@@ -2,7 +2,6 @@ import { useTranslation } from 'libs/translations';
 
 import { Icon, type IconName, cn } from 'components';
 import {
-  VENUS_COMMUNITY_URL,
   VENUS_DOC_URL,
   VENUS_GITHUB_URL,
   VENUS_TELEGRAM_URL,
@@ -30,10 +29,6 @@ export const Footer = forwardRef<HTMLDivElement>((_, ref) => {
   const isDashboard = !!matchPath(routes.dashboard.path, pathname);
 
   const socialLinks: SocialLink[] = [
-    {
-      iconName: 'venus',
-      href: VENUS_COMMUNITY_URL,
-    },
     {
       iconName: 'telegram',
       href: VENUS_TELEGRAM_URL,

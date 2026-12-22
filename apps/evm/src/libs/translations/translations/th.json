@@ -535,6 +535,16 @@
     }
   },
   "dashboard": {
+    "banner": {
+      "chainSunset": {
+        "dateLabel": "สิ้นสุดการรองรับ {{date, textual}}",
+        "description": "โปรดปิดสถานะของคุณบนเครือข่ายเหล่านี้และถอนเงินทุนก่อนวันดังกล่าว",
+        "linkLabel": "อ่านประกาศ",
+        "regionLabel": "ประกาศสำคัญ",
+        "title": "Venus กำลังยุติการรองรับ Arbitrum, Base และ ZKsync"
+      },
+      "minimizeButtonLabel": "ย่อ"
+    },
     "hubs": {
       "apy": "APY",
       "dailyEarnings": "รายได้รายวัน",

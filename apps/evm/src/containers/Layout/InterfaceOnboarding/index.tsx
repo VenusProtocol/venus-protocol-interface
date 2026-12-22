@@ -13,6 +13,7 @@ import { useTranslation } from 'libs/translations';
 import { useAccountAddress } from 'libs/wallet';
 import { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router';
+import { isAnotherDialogOpen } from 'utilities/isAnotherDialogOpen';
 
 import { getOnboardingVariant } from './getOnboardingVariant';
 import { hasSeenOnboarding, markOnboardingSeen } from './storage';
@@ -32,18 +33,6 @@ interface CardPosition {
 
 const getModeSwitch = () =>
   document.querySelector<HTMLButtonElement>('[data-interface-mode-switch]');
-
-const isAnotherDialogOpen = () =>
-  Array.from(document.querySelectorAll<HTMLElement>('[role="dialog"], dialog[open]')).some(
-    element => {
-      if (element.closest('[data-interface-onboarding]') || element.hidden) {
-        return false;
-      }
-
-      const style = getComputedStyle(element);
-      return style.display !== 'none' && style.visibility !== 'hidden';
-    },
-  );
 
 const getCardPosition = (): CardPosition => {
   const viewportWidth = window.innerWidth;
@@ -113,7 +102,8 @@ export const InterfaceOnboarding: React.FC = () => {
       return;
     }
 
-    const updatePageClear = () => setIsPageClear(!!getModeSwitch() && !isAnotherDialogOpen());
+    const updatePageClear = () =>
+      setIsPageClear(!!getModeSwitch() && !isAnotherDialogOpen('[data-interface-onboarding]'));
 
     const observer = new MutationObserver(updatePageClear);
     observer.observe(document.body, {

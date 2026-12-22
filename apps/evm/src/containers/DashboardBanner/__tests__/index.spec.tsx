@@ -1,0 +1,122 @@
+import { fireEvent, screen, waitFor } from '@testing-library/react';
+import type { Mock } from 'vitest';
+
+import { defaultUserChainSettings, useUserChainSettings } from 'hooks/useUserChainSettings';
+import { useAnalytics } from 'libs/analytics';
+import { en } from 'libs/translations';
+import { useStore } from 'store';
+import { renderComponent } from 'testUtils/render';
+import { ChainId } from 'types';
+
+import { DashboardBanner } from '..';
+import { dashboardBanner } from '../config';
+
+const captureAnalyticEventMock = vi.fn();
+
+describe('DashboardBanner', () => {
+  beforeEach(() => {
+    vi.useRealTimers();
+    captureAnalyticEventMock.mockClear();
+    (useAnalytics as Mock).mockImplementation(() => ({
+      captureAnalyticEvent: captureAnalyticEventMock,
+    }));
+    (useUserChainSettings as Mock).mockImplementation(() => [defaultUserChainSettings, vi.fn()]);
+  });
+
+  it('shows the notice with the date, the copy and the announcement link', async () => {
+    renderComponent(<DashboardBanner />);
+
+    await waitFor(() =>
+      expect(screen.getByText(en.dashboard.banner.chainSunset.title)).toBeInTheDocument(),
+    );
+
+    expect(screen.getByRole('complementary')).toHaveAccessibleName(
+      en.dashboard.banner.chainSunset.regionLabel,
+    );
+    expect(screen.getByText('Support ends Jan 22, 2027')).toBeInTheDocument();
+    expect(screen.getByText(en.dashboard.banner.chainSunset.description)).toBeInTheDocument();
+
+    const link = screen.getByRole('link', { name: en.dashboard.banner.chainSunset.linkLabel });
+    expect(link).toHaveAttribute('href', dashboardBanner.href);
+    expect(link).toHaveAttribute('target', '_blank');
+
+    expect(captureAnalyticEventMock).toHaveBeenCalledWith('promo_banner_viewed', {
+      productPromoted: dashboardBanner.id,
+      ctaUrl: dashboardBanner.href,
+    });
+  });
+
+  it('keeps the notice open when the announcement link is clicked', async () => {
+    renderComponent(<DashboardBanner />);
+
+    const link = await screen.findByRole('link', {
+      name: en.dashboard.banner.chainSunset.linkLabel,
+    });
+    fireEvent.click(link);
+
+    expect(captureAnalyticEventMock).toHaveBeenCalledWith('promo_banner_cta_click', {
+      productPromoted: dashboardBanner.id,
+      ctaUrl: dashboardBanner.href,
+    });
+    expect(screen.getByText(en.dashboard.banner.chainSunset.title)).toBeInTheDocument();
+  });
+
+  it('hides the notice on every chain when the minimize button is pressed', async () => {
+    renderComponent(<DashboardBanner />);
+
+    fireEvent.click(
+      await screen.findByRole('button', { name: en.dashboard.banner.minimizeButtonLabel }),
+    );
+
+    expect(captureAnalyticEventMock).toHaveBeenCalledWith('promo_banner_dismissed', {
+      productPromoted: dashboardBanner.id,
+      ctaUrl: dashboardBanner.href,
+    });
+
+    await waitFor(() =>
+      expect(
+        useStore.getState().userSettings[ChainId.BSC_MAINNET]?.dismissedDashboardBannerIds,
+      ).toEqual([dashboardBanner.id]),
+    );
+    expect(
+      useStore.getState().userSettings[ChainId.ARBITRUM_ONE]?.dismissedDashboardBannerIds,
+    ).toEqual([dashboardBanner.id]);
+  });
+
+  it('does not show a notice that was already hidden', async () => {
+    (useUserChainSettings as Mock).mockImplementation(() => [
+      { ...defaultUserChainSettings, dismissedDashboardBannerIds: [dashboardBanner.id] },
+      vi.fn(),
+    ]);
+
+    renderComponent(<DashboardBanner />);
+
+    await new Promise(resolve => setTimeout(resolve, 1000));
+
+    expect(screen.queryByText(en.dashboard.banner.chainSunset.title)).not.toBeInTheDocument();
+    expect(captureAnalyticEventMock).not.toHaveBeenCalled();
+  });
+
+  it('waits until no other dialog is open', async () => {
+    renderComponent(
+      <>
+        <div role="dialog">VIP</div>
+        <DashboardBanner />
+      </>,
+    );
+
+    await new Promise(resolve => setTimeout(resolve, 1000));
+
+    expect(screen.queryByText(en.dashboard.banner.chainSunset.title)).not.toBeInTheDocument();
+  });
+
+  it('does not show the notice after the end date', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true, now: new Date('2027-01-23T00:00:00Z') });
+
+    renderComponent(<DashboardBanner />);
+
+    await vi.advanceTimersByTimeAsync(1000);
+
+    expect(screen.queryByText(en.dashboard.banner.chainSunset.title)).not.toBeInTheDocument();
+  });
+});

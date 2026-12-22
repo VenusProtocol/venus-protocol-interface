@@ -535,6 +535,16 @@
     }
   },
   "dashboard": {
+    "banner": {
+      "chainSunset": {
+        "dateLabel": "サポート終了日: {{date, textual}}",
+        "description": "それまでにこれらのネットワーク上のポジションを解消し、資産を引き出してください。",
+        "linkLabel": "お知らせを読む",
+        "regionLabel": "重要なお知らせ",
+        "title": "Venus は Arbitrum、Base、ZKsync でのサポートを終了します"
+      },
+      "minimizeButtonLabel": "最小化"
+    },
     "hubs": {
       "apy": "APY",
       "dailyEarnings": "日次収益",
