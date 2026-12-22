@@ -15,6 +15,7 @@ export interface ApiRiskDashboardTopWallet {
   address: string;
   totalSupplyUsdCents: string;
   totalBorrowUsdCents: string;
+  vaiDebtUsdCents?: string;
   healthFactorMantissa: string;
   positions: ApiRiskDashboardTopWalletPosition[];
 }

@@ -49,7 +49,6 @@ export const HistoricalMarketChart: React.FC<HistoricalMarketChartProps> = ({
 }) => {
   const { t, language } = useTranslation();
   const { data, isLoading, isError } = useGetRiskDashboardMarketSnapshots({ kind: 'year' });
-  const { colorByMarket } = useMarketColors();
   const getMarketLabel = useGetMarketLabel();
   const isSmOrUp = useBreakpointUp('sm');
   const isPhoneTooltipWide =
@@ -70,6 +69,7 @@ export const HistoricalMarketChart: React.FC<HistoricalMarketChartProps> = ({
     () => topMarkets.map(market => market.marketAddress),
     [topMarkets],
   );
+  const { colorByMarket } = useMarketColors(topMarketAddresses);
 
   const chartData = useMemo(() => {
     const topMarketAddressSet = new Set<string>(topMarketAddresses);

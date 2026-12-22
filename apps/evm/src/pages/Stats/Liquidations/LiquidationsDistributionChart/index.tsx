@@ -33,7 +33,6 @@ export const LiquidationsDistributionChart: React.FC<LiquidationsDistributionCha
 }) => {
   const { t } = useTranslation();
   const { data, isLoading, isError } = useGetLiquidationsDistribution({ by, fromMs });
-  const { colorByMarket } = useMarketColors();
   const getMarketLabel = useGetMarketLabel();
   const othersLabel = t('statsPage.historicalMarketChart.others');
 
@@ -41,6 +40,11 @@ export const LiquidationsDistributionChart: React.FC<LiquidationsDistributionCha
     () => (data ? buildChartData({ rows: data.rows, getMarketLabel, othersLabel }) : []),
     [data, getMarketLabel, othersLabel],
   );
+  const chartMarketAddresses = useMemo(
+    () => chartData.map(datum => datum.marketAddress),
+    [chartData],
+  );
+  const { colorByMarket } = useMarketColors(chartMarketAddresses);
 
   // t('statsPage.liquidations.distributionChart.byCollateralTitle')
   // t('statsPage.liquidations.distributionChart.byDebtTitle')

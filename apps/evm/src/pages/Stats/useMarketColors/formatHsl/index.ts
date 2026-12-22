@@ -1,5 +1,6 @@
-const CHART_COLOR_SATURATION_PERCENT = 70;
-const CHART_COLOR_LIGHTNESS_PERCENT = 55;
+import type { ColorSlot } from '../types';
 
-export const formatHsl = (hue: number) =>
-  `hsl(${hue.toFixed(2)} ${CHART_COLOR_SATURATION_PERCENT}% ${CHART_COLOR_LIGHTNESS_PERCENT}%)`;
+const CHART_COLOR_SATURATION_PERCENT = 70;
+
+export const formatHsl = ({ hue, lightnessPercentage }: ColorSlot) =>
+  `hsl(${hue.toFixed(2)} ${CHART_COLOR_SATURATION_PERCENT}% ${lightnessPercentage}%)`;

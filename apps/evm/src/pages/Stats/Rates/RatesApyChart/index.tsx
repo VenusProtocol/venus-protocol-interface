@@ -30,14 +30,13 @@ export interface RatesApyChartProps {
 export const RatesApyChart: React.FC<RatesApyChartProps> = ({ metric }) => {
   const { t, language } = useTranslation();
   const { data, isLoading, isError } = useGetRiskDashboardRatesHistory({ topTokens: true });
-  const { colorByMarket } = useMarketColors();
-
   const getMarketLabel = useGetMarketLabel();
 
   const markets = useMemo(
     () => (data ? collectMarketsByLatestApy(data.series, metric) : []),
     [data, metric],
   );
+  const { colorByMarket } = useMarketColors(markets);
 
   const chartData = useMemo(
     () => (data ? buildChartData(data.series, metric) : []),

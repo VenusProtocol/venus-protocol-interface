@@ -1,9 +1,9 @@
 import { useGetRiskDashboardMarketSnapshots } from 'clients/api';
 import { useImageAccentColors } from 'hooks/useImageAccentColors';
-import { useGetVTokens } from 'libs/tokens/hooks/useGetVTokens';
 import { useMemo } from 'react';
-import { getAddress } from 'viem';
-import { assignHues } from './assignHues';
+import { getAddress, isAddress } from 'viem';
+import { useGetMarketTokens } from '../useGetMarketTokens';
+import { assignColorSlots } from './assignColorSlots';
 import { formatHsl } from './formatHsl';
 import { getHueFromHexColor } from './getHueFromHexColor';
 
@@ -11,25 +11,36 @@ export interface MarketColors {
   colorByMarket: Record<string, string>;
 }
 
-export const useMarketColors = (): MarketColors => {
-  const vTokens = useGetVTokens();
+// Colours are set for the markets of one chart, so the markets of a chart stay far apart
+export const useMarketColors = (chartMarketAddresses: string[]): MarketColors => {
+  const tokenByMarketAddress = useGetMarketTokens();
   const { data: snapshots } = useGetRiskDashboardMarketSnapshots({ kind: 'day' });
 
+  // Chart keys that are not market addresses, such as an others key, get no colour
+  const checksumAddressByChartAddress = useMemo(
+    () =>
+      new Map(
+        chartMarketAddresses
+          .filter(marketAddress => isAddress(marketAddress, { strict: false }))
+          .map(marketAddress => [marketAddress, getAddress(marketAddress)]),
+      ),
+    [chartMarketAddresses],
+  );
+
   const marketAddresses = useMemo(
-    () => vTokens.map(vToken => getAddress(vToken.address)),
-    [vTokens],
+    () => [...new Set(checksumAddressByChartAddress.values())],
+    [checksumAddressByChartAddress],
   );
 
   const iconByMarket = useMemo(() => {
     const map: Record<string, string> = {};
-    for (const vToken of vTokens) {
-      const iconSrc = vToken.underlyingToken.iconSrc;
-      if (iconSrc) {
-        map[getAddress(vToken.address)] = iconSrc;
+    for (const [marketAddress, token] of tokenByMarketAddress) {
+      if (token.iconSrc) {
+        map[marketAddress] = token.iconSrc;
       }
     }
     return map;
-  }, [vTokens]);
+  }, [tokenByMarketAddress]);
 
   const iconPaths = useMemo(() => Object.values(iconByMarket), [iconByMarket]);
   const colorsByIcon = useImageAccentColors(iconPaths);
@@ -61,26 +72,29 @@ export const useMarketColors = (): MarketColors => {
         supplyByMarket.set(getAddress(point.marketAddress), Number(point.supplyUsdCents));
       }
     }
+    // Same markets, same order: the address breaks ties
     return [...marketAddresses].sort(
-      (marketA, marketB) => (supplyByMarket.get(marketB) ?? 0) - (supplyByMarket.get(marketA) ?? 0),
+      (marketA, marketB) =>
+        (supplyByMarket.get(marketB) ?? 0) - (supplyByMarket.get(marketA) ?? 0) ||
+        (marketA < marketB ? -1 : 1),
     );
   }, [marketAddresses, snapshots]);
 
-  const hueByMarket = useMemo(
-    () => assignHues(marketsBySizeDesc, preferredHueByMarket),
+  const slotByMarket = useMemo(
+    () => assignColorSlots(marketsBySizeDesc, preferredHueByMarket),
     [marketsBySizeDesc, preferredHueByMarket],
   );
 
   const colorByMarket = useMemo(() => {
     const colors: Record<string, string> = {};
-    for (const market of marketAddresses) {
-      const hue = hueByMarket[market];
-      if (hue !== undefined) {
-        colors[market] = formatHsl(hue);
+    for (const [chartMarketAddress, marketAddress] of checksumAddressByChartAddress) {
+      const slot = slotByMarket[marketAddress];
+      if (slot) {
+        colors[chartMarketAddress] = formatHsl(slot);
       }
     }
     return colors;
-  }, [marketAddresses, hueByMarket]);
+  }, [checksumAddressByChartAddress, slotByMarket]);
 
   return { colorByMarket };
 };
