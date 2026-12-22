@@ -39,6 +39,7 @@ export { default as dots } from './dots';
 export { default as doubleChevronLeft } from './doubleChevronLeft';
 export { default as doubleChevronRight } from './doubleChevronRight';
 export { default as download } from './download';
+export { default as dust } from './dust';
 export { default as eMode } from './eMode';
 export { default as ensLogo } from './ensLogo';
 export { default as eth } from './eth';

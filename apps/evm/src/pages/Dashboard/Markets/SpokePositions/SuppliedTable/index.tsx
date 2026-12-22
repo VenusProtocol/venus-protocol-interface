@@ -16,12 +16,18 @@ import {
 } from 'utilities';
 
 export interface SuppliedTableProps {
-  title?: string;
+  title?: React.ReactNode;
+  placeholder?: React.ReactNode;
   collaterals: SpokeAsset[];
   onRowClick: (asset: SpokeAsset) => void;
 }
 
-export const SuppliedTable: React.FC<SuppliedTableProps> = ({ title, collaterals, onRowClick }) => {
+export const SuppliedTable: React.FC<SuppliedTableProps> = ({
+  title,
+  placeholder,
+  collaterals,
+  onRowClick,
+}) => {
   const { t } = useTranslation();
 
   const columns: TableColumn<SpokeAsset>[] = [
@@ -88,6 +94,7 @@ export const SuppliedTable: React.FC<SuppliedTableProps> = ({ title, collaterals
     <Table
       className="pt-4"
       title={title}
+      placeholder={placeholder}
       data={collaterals}
       columns={columns}
       rowKeyExtractor={asset => asset.vToken.address}
