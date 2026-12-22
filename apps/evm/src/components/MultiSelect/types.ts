@@ -18,6 +18,7 @@ export interface MultiSelectProps {
   searchPlaceholder: string;
   noResultsLabel: React.ReactNode;
   size?: 'xs' | 'sm';
+  menuPosition?: 'left' | 'right';
   className?: string;
   buttonClassName?: string;
 }

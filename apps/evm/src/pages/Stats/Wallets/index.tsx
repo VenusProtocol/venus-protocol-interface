@@ -57,8 +57,8 @@ export const Wallets: React.FC = () => {
         searchText,
         label: (
           <span className="flex items-center gap-x-2">
-            <img alt="" src={iconSrc} className="size-5" />
-            {searchText}
+            <img alt="" src={iconSrc} className="size-5 shrink-0" />
+            <span className="truncate">{searchText}</span>
           </span>
         ),
       }));
@@ -121,6 +121,7 @@ export const Wallets: React.FC = () => {
           searchPlaceholder={t('statsPage.walletsTable.filters.searchAsset')}
           noResultsLabel={t('multiSelect.noResults')}
           size="xs"
+          menuPosition="left"
           className="w-full sm:w-48"
         />
 
@@ -135,6 +136,7 @@ export const Wallets: React.FC = () => {
           searchPlaceholder={t('statsPage.walletsTable.filters.searchAsset')}
           noResultsLabel={t('multiSelect.noResults')}
           size="xs"
+          menuPosition="left"
           className="w-full sm:w-48"
         />
 
@@ -149,6 +151,7 @@ export const Wallets: React.FC = () => {
           searchPlaceholder={t('statsPage.walletsTable.filters.searchAsset')}
           noResultsLabel={t('multiSelect.noResults')}
           size="xs"
+          menuPosition="left"
           className="w-full sm:w-48"
         />
 
