@@ -1,10 +1,23 @@
-import { screen, waitFor } from '@testing-library/react';
+import { screen, waitFor, within } from '@testing-library/react';
 import type { Mock } from 'vitest';
 
-import { getRiskDashboardWallets } from 'clients/api';
+import { vUsdc, vXvs } from '__mocks__/models/vTokens';
+import { getRiskDashboardEModePools, getRiskDashboardWallets } from 'clients/api';
+import { PLACEHOLDER_KEY } from 'constants/placeholders';
 import en from 'libs/translations/translations/en.json';
+import { getTableColumnCells, getTableColumnTexts } from 'testUtils/getTableColumnTexts';
 import { renderComponent } from 'testUtils/render';
 import { WalletsTable } from '..';
+import { formatUsdCents } from '../formatUsdCents';
+
+const searchedAddress = '0x7546966122e636a601a3ea4497d3509f160771d8';
+
+const getTableColumnIconAlts = (columnLabel: string) =>
+  getTableColumnCells(columnLabel).map(cell =>
+    within(cell)
+      .queryAllByRole('img')
+      .map(img => img.getAttribute('alt')),
+  );
 
 const makeWallet = (address: string, vaiDebtUsdCents: string) => ({
   address,
@@ -37,6 +50,7 @@ describe('WalletsTable', () => {
     renderComponent(
       <WalletsTable
         riskStatus={riskStatus}
+        accountAddresses={[]}
         marketAddresses={[]}
         suppliedMarketAddresses={[]}
         borrowedMarketAddresses={[]}
@@ -67,6 +81,7 @@ describe('WalletsTable', () => {
 
     renderComponent(
       <WalletsTable
+        accountAddresses={[]}
         marketAddresses={[]}
         suppliedMarketAddresses={[]}
         borrowedMarketAddresses={[]}
@@ -81,5 +96,186 @@ describe('WalletsTable', () => {
       ),
     );
     expect(screen.getAllByText('$123.45').length).toBeGreaterThan(0);
+  });
+
+  it('links each wallet to its DeBank profile', async () => {
+    (getRiskDashboardWallets as Mock).mockResolvedValue({
+      chainId: '56',
+      asOf: null,
+      page: 1,
+      limit: 50,
+      total: 1,
+      wallets: [makeWallet(searchedAddress, '0')],
+    });
+
+    renderComponent(
+      <WalletsTable
+        accountAddresses={[]}
+        marketAddresses={[]}
+        suppliedMarketAddresses={[]}
+        borrowedMarketAddresses={[]}
+        currentPage={0}
+        onPageChange={vi.fn()}
+      />,
+    );
+
+    await waitFor(() => expect(screen.getAllByRole('link').length).toBeGreaterThan(0));
+    const walletLinks = getTableColumnCells(en.statsPage.walletsTable.columns.wallet).map(cell =>
+      within(cell).getByRole('link').getAttribute('href'),
+    );
+    expect(walletLinks).toEqual([
+      'https://debank.com/profile/0x7546966122E636A601a3eA4497d3509F160771d8',
+    ]);
+  });
+
+  it('shows the supplied and borrowed assets of each wallet, with VAI when it has VAI debt', async () => {
+    (getRiskDashboardWallets as Mock).mockResolvedValue({
+      chainId: '56',
+      asOf: null,
+      page: 1,
+      limit: 50,
+      total: 3,
+      wallets: [
+        {
+          ...makeWallet('0x7546966122E636A601a3eA4497d3509F160771d8', '12345'),
+          positions: [
+            {
+              marketAddress: vXvs.address,
+              supplyUsdCents: '100000',
+              borrowUsdCents: '0',
+              isCollateral: true,
+            },
+            {
+              marketAddress: vUsdc.address,
+              supplyUsdCents: '0',
+              borrowUsdCents: '50000',
+              isCollateral: false,
+            },
+          ],
+        },
+        {
+          ...makeWallet('0x2A6CB4C9d2fA4d4cB4f05f37a0d6C6D3E5F8a1b2', '12345'),
+          positions: [
+            {
+              marketAddress: vXvs.address,
+              supplyUsdCents: '100000',
+              borrowUsdCents: '0',
+              isCollateral: true,
+            },
+          ],
+        },
+        makeWallet('0x0870793286aaDa55D39CE7f82fb2766e8004cF43', '0'),
+      ],
+    });
+
+    renderComponent(
+      <WalletsTable
+        accountAddresses={[]}
+        marketAddresses={[]}
+        suppliedMarketAddresses={[]}
+        borrowedMarketAddresses={[]}
+        currentPage={0}
+        onPageChange={vi.fn()}
+      />,
+    );
+
+    await waitFor(() => expect(screen.getAllByRole('row').length).toBeGreaterThan(3));
+    expect(getTableColumnIconAlts(en.statsPage.walletsTable.columns.suppliedAssets)).toEqual([
+      ['XVS'],
+      ['XVS'],
+      [],
+    ]);
+    expect(getTableColumnIconAlts(en.statsPage.walletsTable.columns.borrowedAssets)).toEqual([
+      ['USDC', 'VAI'],
+      ['VAI'],
+      [],
+    ]);
+    expect(getTableColumnTexts(en.statsPage.walletsTable.columns.borrowedAssets)).toEqual([
+      '',
+      '',
+      PLACEHOLDER_KEY,
+    ]);
+  });
+
+  it('sends the searched addresses and shows the eMode group, liquidity and shortfall', async () => {
+    (getRiskDashboardEModePools as Mock).mockResolvedValue({
+      chainId: '56',
+      settings: [{ poolId: '1', label: 'Stablecoins' }],
+    });
+    (getRiskDashboardWallets as Mock).mockResolvedValue({
+      chainId: '56',
+      asOf: null,
+      page: 1,
+      limit: 50,
+      total: 3,
+      wallets: [
+        {
+          ...makeWallet('0x7546966122E636A601a3eA4497d3509F160771d8', '12345'),
+          emodeGroupId: '1',
+          liquidityUsdCents: '67890',
+          shortfallUsdCents: null,
+        },
+        {
+          ...makeWallet('0x2A6CB4C9d2fA4d4cB4f05f37a0d6C6D3E5F8a1b2', '12345'),
+          emodeGroupId: '0',
+          liquidityUsdCents: null,
+          shortfallUsdCents: '0',
+        },
+        {
+          ...makeWallet('0x0870793286aaDa55D39CE7f82fb2766e8004cF43', '12345'),
+          emodeGroupId: '7',
+        },
+      ],
+    });
+
+    renderComponent(
+      <WalletsTable
+        accountAddresses={[searchedAddress]}
+        marketAddresses={[]}
+        suppliedMarketAddresses={[]}
+        borrowedMarketAddresses={[]}
+        currentPage={0}
+        onPageChange={vi.fn()}
+      />,
+    );
+
+    await waitFor(() => expect(screen.getAllByText('Stablecoins').length).toBeGreaterThan(0));
+    expect(getRiskDashboardWallets).toHaveBeenCalledWith(
+      expect.objectContaining({ accountAddresses: [searchedAddress] }),
+    );
+    expect(getTableColumnTexts(en.statsPage.walletsTable.columns.eModeGroup)).toEqual([
+      'Stablecoins',
+      PLACEHOLDER_KEY,
+      '7',
+    ]);
+    expect(getTableColumnTexts(en.statsPage.walletsTable.columns.liquidity)).toEqual([
+      formatUsdCents('67890'),
+      PLACEHOLDER_KEY,
+      PLACEHOLDER_KEY,
+    ]);
+    expect(getTableColumnTexts(en.statsPage.walletsTable.columns.shortfall)).toEqual([
+      PLACEHOLDER_KEY,
+      formatUsdCents('0'),
+      PLACEHOLDER_KEY,
+    ]);
+  });
+
+  it('shows the unavailable state when the request fails', async () => {
+    (getRiskDashboardWallets as Mock).mockRejectedValue(new Error('fake error'));
+
+    renderComponent(
+      <WalletsTable
+        accountAddresses={[]}
+        marketAddresses={[]}
+        suppliedMarketAddresses={[]}
+        borrowedMarketAddresses={[]}
+        currentPage={0}
+        onPageChange={vi.fn()}
+      />,
+    );
+
+    await waitFor(() =>
+      expect(screen.getByText(en.statsPage.walletsTable.unavailable)).toBeInTheDocument(),
+    );
   });
 });

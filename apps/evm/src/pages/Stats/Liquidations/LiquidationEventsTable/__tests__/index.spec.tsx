@@ -10,7 +10,7 @@ import en from 'libs/translations/translations/en.json';
 import { getTableColumnCells, getTableColumnTexts } from 'testUtils/getTableColumnTexts';
 import { renderComponent } from 'testUtils/render';
 import { LiquidationEventsTable } from '..';
-import { formatEventTime } from '../formatEventTime';
+import { formatEventTime } from '../../formatEventTime';
 
 vi.mock('../../../useGetTokenByMarketAddress', () => ({
   useGetTokenByMarketAddress: () => (marketAddress: string) =>
