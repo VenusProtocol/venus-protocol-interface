@@ -54,7 +54,11 @@ export const getMarketHistory = async ({
     });
   }
 
+  if (!payload) {
+    throw new VError({ type: 'unexpected', code: 'somethingWentWrong' });
+  }
+
   return {
-    marketSnapshots: formatApiMarketHistory(payload?.result?.data ?? []),
+    marketSnapshots: formatApiMarketHistory(payload.result?.data ?? []),
   };
 };
