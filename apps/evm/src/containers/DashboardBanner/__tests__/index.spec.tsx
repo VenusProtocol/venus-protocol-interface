@@ -130,15 +130,33 @@ describe('DashboardBanner', () => {
     expect(screen.queryByText(en.dashboard.banner.chainSunset.title)).not.toBeInTheDocument();
   });
 
-  it('reports views with the latest analytics callback when the notice shows again', async () => {
-    renderComponent(<DashboardBanner />);
+  it('reports the view with the latest analytics callback', async () => {
+    const dialog = document.createElement('div');
+    dialog.setAttribute('role', 'dialog');
+    document.body.appendChild(dialog);
 
-    await screen.findByText(en.dashboard.banner.chainSunset.title);
+    const { rerender } = renderComponent(<DashboardBanner />);
 
     const latestCaptureAnalyticEventMock = vi.fn();
     (useAnalytics as Mock).mockImplementation(() => ({
       captureAnalyticEvent: latestCaptureAnalyticEventMock,
     }));
+    rerender(<DashboardBanner />);
+
+    act(() => dialog.remove());
+    await screen.findByText(en.dashboard.banner.chainSunset.title, undefined, { timeout: 2000 });
+
+    expect(captureAnalyticEventMock).not.toHaveBeenCalled();
+    expect(latestCaptureAnalyticEventMock).toHaveBeenCalledWith('promo_banner_viewed', {
+      productPromoted: dashboardBanner.id,
+      ctaUrl: dashboardBanner.href,
+    });
+  });
+
+  it('reports one view per visit, even when the notice shows again after a dialog closes', async () => {
+    const { unmount } = renderComponent(<DashboardBanner />);
+
+    await screen.findByText(en.dashboard.banner.chainSunset.title);
 
     const dialog = document.createElement('div');
     dialog.setAttribute('role', 'dialog');
@@ -153,10 +171,12 @@ describe('DashboardBanner', () => {
     await screen.findByText(en.dashboard.banner.chainSunset.title, undefined, { timeout: 2000 });
 
     expect(captureAnalyticEventMock).toHaveBeenCalledTimes(1);
-    expect(latestCaptureAnalyticEventMock).toHaveBeenCalledWith('promo_banner_viewed', {
-      productPromoted: dashboardBanner.id,
-      ctaUrl: dashboardBanner.href,
-    });
+
+    unmount();
+    renderComponent(<DashboardBanner />);
+    await screen.findByText(en.dashboard.banner.chainSunset.title);
+
+    expect(captureAnalyticEventMock).toHaveBeenCalledTimes(2);
   });
 
   it('stops waiting for a request that gets no answer after 10 seconds', async () => {
