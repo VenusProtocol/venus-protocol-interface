@@ -1,11 +1,13 @@
 vi.unmock('zustand');
 
-import { fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import { useState } from 'react';
 import { MemoryRouter, Route, Routes, useNavigate } from 'react-router';
 
 import { BODY_PORTAL_ID, PAGE_CONTAINER_ID } from 'constants/layout';
 import { Layout } from '..';
+import { useStore } from '../store';
+import TEST_IDS from '../testIds';
 
 vi.mock('../NavBar', () => ({
   NavBar: () => <nav>Navigation</nav>,
@@ -101,5 +103,25 @@ describe('Layout', () => {
     fireEvent.click(screen.getByText('open wizard'));
 
     expect(screen.getByText('wizard open')).toBeInTheDocument();
+  });
+
+  it('adds free space under the footer when an inset is set', () => {
+    render(
+      <MemoryRouter initialEntries={['/dashboard']}>
+        <Routes>
+          <Route element={<Layout />}>
+            <Route path="/dashboard" element={<main>Dashboard outlet</main>} />
+          </Route>
+        </Routes>
+      </MemoryRouter>,
+    );
+
+    expect(screen.queryByTestId(TEST_IDS.footerInset)).not.toBeInTheDocument();
+
+    act(() => useStore.getState().setFooterInsetPx(302));
+    expect(screen.getByTestId(TEST_IDS.footerInset)).toHaveStyle({ height: '302px' });
+
+    act(() => useStore.getState().setFooterInsetPx(0));
+    expect(screen.queryByTestId(TEST_IDS.footerInset)).not.toBeInTheDocument();
   });
 });

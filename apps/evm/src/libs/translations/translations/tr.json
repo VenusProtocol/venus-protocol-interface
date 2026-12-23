@@ -918,8 +918,8 @@
       "title": "Ayarlar"
     },
     "sunsetModal": {
-      "description": "Bu zincir kapatıldı. Lütfen tüm borçlarınızı geri ödeyin ve mevduatınızı çekin.",
-      "title": "Kapatıldı"
+      "description": "Bu zincir için destek {{date, textual}} tarihinde sona eriyor. Lütfen bu tarihten önce tüm borçlarınızı geri ödeyin ve mevduatınızı çekin.",
+      "title": "Destek sona eriyor"
     },
     "testEnvWarning": "Bu bir test ortamıdır. Test dışında herhangi bir amaçla etkileşime girmeyin. <Link>Resmi Venus Protocol web sitesine gidin</Link>"
   },

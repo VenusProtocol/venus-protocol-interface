@@ -1,6 +1,8 @@
+import { useQuery } from '@tanstack/react-query';
 import { act, fireEvent, screen, waitFor } from '@testing-library/react';
 import type { Mock } from 'vitest';
 
+import { useStore as useLayoutStore } from 'containers/Layout/store';
 import { defaultUserChainSettings, useUserChainSettings } from 'hooks/useUserChainSettings';
 import { useAnalytics } from 'libs/analytics';
 import { en } from 'libs/translations';
@@ -13,9 +15,21 @@ import { dashboardBanner } from '../config';
 
 const captureAnalyticEventMock = vi.fn();
 
+const PendingRequest: React.FC = () => {
+  useQuery({ queryKey: ['pending-request'], queryFn: () => new Promise<string>(() => {}) });
+  return null;
+};
+
 describe('DashboardBanner', () => {
   beforeEach(() => {
     vi.useFakeTimers({ toFake: ['Date'], now: new Date('2026-12-22T00:00:00Z') });
+    vi.stubGlobal(
+      'ResizeObserver',
+      class {
+        observe = vi.fn();
+        disconnect = vi.fn();
+      },
+    );
     captureAnalyticEventMock.mockClear();
     (useAnalytics as Mock).mockImplementation(() => ({
       captureAnalyticEvent: captureAnalyticEventMock,
@@ -25,6 +39,8 @@ describe('DashboardBanner', () => {
 
   afterEach(() => {
     vi.useRealTimers();
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
   });
 
   it('shows the notice with the date, the copy and the announcement link', async () => {
@@ -37,7 +53,7 @@ describe('DashboardBanner', () => {
     expect(screen.getByRole('complementary')).toHaveAccessibleName(
       en.dashboard.banner.chainSunset.regionLabel,
     );
-    expect(screen.getByText('Support ends Jan 22, 2027')).toBeInTheDocument();
+    expect(screen.getByText('Support ends Jan 18, 2027')).toBeInTheDocument();
     expect(screen.getByText(en.dashboard.banner.chainSunset.description)).toBeInTheDocument();
 
     const link = screen.getByRole('link', { name: en.dashboard.banner.chainSunset.linkLabel });
@@ -143,8 +159,51 @@ describe('DashboardBanner', () => {
     });
   });
 
-  it('does not show the notice after the end date', async () => {
-    vi.setSystemTime(new Date('2027-01-23T00:00:00Z'));
+  it('stops waiting for a request that gets no answer after 10 seconds', async () => {
+    vi.useFakeTimers({
+      toFake: ['Date', 'setTimeout', 'clearTimeout'],
+      now: new Date('2026-12-22T00:00:00Z'),
+    });
+
+    renderComponent(
+      <>
+        <PendingRequest />
+        <DashboardBanner />
+      </>,
+    );
+
+    await act(() => vi.advanceTimersByTimeAsync(9900));
+    expect(screen.queryByText(en.dashboard.banner.chainSunset.title)).not.toBeInTheDocument();
+
+    await act(() => vi.advanceTimersByTimeAsync(100));
+    await act(() => vi.advanceTimersByTimeAsync(800));
+    expect(screen.getByText(en.dashboard.banner.chainSunset.title)).toBeInTheDocument();
+  });
+
+  it('reserves space under the footer only while the notice shows', async () => {
+    vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockReturnValue(270);
+
+    const { unmount } = renderComponent(<DashboardBanner />);
+
+    expect(useLayoutStore.getState().footerInsetPx).toBe(0);
+
+    await screen.findByText(en.dashboard.banner.chainSunset.title);
+    expect(useLayoutStore.getState().footerInsetPx).toBe(302);
+
+    unmount();
+    expect(useLayoutStore.getState().footerInsetPx).toBe(0);
+  });
+
+  it('still shows the notice right before the end time', async () => {
+    vi.setSystemTime(new Date('2027-01-18T09:59:00Z'));
+
+    renderComponent(<DashboardBanner />);
+
+    expect(await screen.findByText(en.dashboard.banner.chainSunset.title)).toBeInTheDocument();
+  });
+
+  it('does not show the notice from the end time', async () => {
+    vi.setSystemTime(new Date('2027-01-18T10:00:00Z'));
 
     renderComponent(<DashboardBanner />);
 
