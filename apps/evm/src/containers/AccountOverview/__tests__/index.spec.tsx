@@ -234,6 +234,36 @@ describe('AccountOverview', () => {
     await waitFor(() => expect(queryByText('$1.24M')).toBeInTheDocument());
   });
 
+  it('counts the VAI debt only once in the net worth', async () => {
+    (useGetPool as Mock).mockImplementation(() => ({
+      isLoading: false,
+      data: {
+        pool: {
+          ...poolData[0],
+          userSupplyBalanceCents: new BigNumber(34_464),
+          userBorrowBalanceCents: new BigNumber(27_539),
+          vai: { ...poolData[0].vai!, userBorrowBalanceCents: new BigNumber(27_539) },
+        },
+      },
+    }));
+    (useGetVaults as Mock).mockImplementation(() => ({ isLoading: false, data: [] }));
+    (useGetLiquidityHubs as Mock).mockImplementation(() => ({
+      isLoading: false,
+      data: { liquidityHubs: [] },
+    }));
+
+    const { container, queryByTestId } = renderComponent(
+      <AccountOverview accountAddress={fakeAccountAddress} />,
+      {
+        accountAddress: fakeAccountAddress,
+      },
+    );
+
+    await waitFor(() => expect(queryByTestId(testIds.performanceChartPreview)).toBeInTheDocument());
+
+    expect(container.textContent).toContain(`${en.dashboard.overview.netWorth.label}$69.25`);
+  });
+
   it('counts only the wallet part of Liquidity Hub deposits in the net worth figure', async () => {
     const hubSupplyCents = new BigNumber(50000);
 
