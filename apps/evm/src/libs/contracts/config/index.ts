@@ -739,6 +739,7 @@ export const contracts: ContractConfig[] = [
     name: 'SmartDca',
     abi: smartDcaAbi as Abi,
     address: {
+      [ChainId.BSC_MAINNET]: '0x70693408E501ad31D5F6015039404434e293C240',
       // QA copy with 10-minute rounds
       [ChainId.BSC_TESTNET]: '0x61d9216E92272B44E7E6683F2737A6227CB5E1dB',
     },
