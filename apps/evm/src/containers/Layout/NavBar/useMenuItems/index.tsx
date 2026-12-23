@@ -23,6 +23,7 @@ export const useMenuItems = () => {
   const primeLeaderboardEnabled = useIsFeatureEnabled({ name: 'primeLeaderboard' });
   const liquidityHubEnabled = useIsFeatureEnabled({ name: 'liquidityHub' });
   const spokeEnabled = useIsFeatureEnabled({ name: 'spoke' });
+  const importPositionsEnabled = useIsFeatureEnabled({ name: 'importPositions' });
   const { marketsPagePath } = useGetMarketsPagePath();
 
   const { data: getLiquidityHubsData } = useGetLiquidityHubs({ accountAddress });
@@ -133,7 +134,7 @@ export const useMenuItems = () => {
     });
   }
 
-  if (accountAddress) {
+  if (accountAddress && importPositionsEnabled) {
     othersSubMenuItems.push({
       to: routes.port.path,
       iconName: 'download',
