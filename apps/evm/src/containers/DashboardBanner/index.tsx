@@ -20,6 +20,7 @@ export const DashboardBanner: React.FC = () => {
   const { t } = useTranslation();
   const { captureAnalyticEvent } = useAnalytics();
   const captureAnalyticEventRef = useRef(captureAnalyticEvent);
+  const hasReportedViewRef = useRef(false);
   const [userChainSettings] = useUserChainSettings();
   const setUserSettings = useStore(state => state.setUserSettings);
 
@@ -46,7 +47,8 @@ export const DashboardBanner: React.FC = () => {
   });
 
   useEffect(() => {
-    if (isVisible) {
+    if (isVisible && !hasReportedViewRef.current) {
+      hasReportedViewRef.current = true;
       captureAnalyticEventRef.current('promo_banner_viewed', {
         productPromoted: banner.id,
         ctaUrl: banner.href,
