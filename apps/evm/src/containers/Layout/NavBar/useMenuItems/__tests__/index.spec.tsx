@@ -1,9 +1,11 @@
 import BigNumber from 'bignumber.js';
 import type { Mock } from 'vitest';
 
+import fakeAccountAddress from '__mocks__/models/address';
 import { liquidityHubs } from '__mocks__/models/liquidityHubs';
 import { useGetLiquidityHubs } from 'clients/api';
 import { VENUS_FLUX_URL } from 'constants/production';
+import { routes } from 'constants/routing';
 import { useIsFeatureEnabled } from 'hooks/useIsFeatureEnabled';
 import { useAnalytics } from 'libs/analytics';
 import { en } from 'libs/translations';
@@ -101,4 +103,23 @@ describe('useMenuItems', () => {
     expect(labels.slice(-2)).toEqual([en.layout.menu.flux.label, en.layout.menu.others.label]);
     expect(flux).toMatchObject({ href: VENUS_FLUX_URL });
   });
+
+  it.each([
+    { isEnabled: true, isListed: true },
+    { isEnabled: false, isListed: false },
+  ])(
+    'lists the Port page for a connected wallet only when importing positions is enabled: $isEnabled',
+    ({ isEnabled, isListed }) => {
+      (useIsFeatureEnabled as Mock).mockImplementation(
+        ({ name }) => name === 'importPositions' && isEnabled,
+      );
+
+      const { result } = renderHook(() => useMenuItems(), { accountAddress: fakeAccountAddress });
+      const othersMenu = findSubMenu(result.current, en.layout.menu.others.label);
+
+      expect(othersMenu.items.some(item => 'to' in item && item.to === routes.port.path)).toBe(
+        isListed,
+      );
+    },
+  );
 });

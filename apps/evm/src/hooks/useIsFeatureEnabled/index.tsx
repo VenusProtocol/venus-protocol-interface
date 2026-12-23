@@ -78,14 +78,7 @@ export const featureFlags = {
   gaslessTransactions: [] as ChainId[],
   web3DomainNames: [ChainId.BSC_MAINNET, ChainId.ETHEREUM, ChainId.ARBITRUM_ONE],
   burnedWBnbButton: [ChainId.BSC_MAINNET],
-  importPositions: [
-    ChainId.BSC_MAINNET,
-    ChainId.BSC_TESTNET,
-    ChainId.ETHEREUM,
-    ChainId.SEPOLIA,
-    ChainId.BASE_MAINNET,
-    ChainId.BASE_SEPOLIA,
-  ],
+  importPositions: [] as ChainId[],
   importAavePositions: [
     ChainId.BSC_MAINNET,
     ChainId.BSC_TESTNET,

@@ -83,6 +83,7 @@ const enabledFeatureNames = [
   'primeLeaderboard',
   'liquidityHub',
   'liteMode',
+  'importPositions',
 ];
 
 const renderRoutes = (path: string) =>
@@ -103,7 +104,6 @@ describe('AppRoutes', () => {
   it.each([
     ['/', 'Lite page'],
     [routes.dashboard.path, 'Dashboard page'],
-    [routes.port.path, 'Port page'],
     ['/markets/0x0000000000000000000000000000000000000001', 'Markets page'],
     [
       '/markets/0x0000000000000000000000000000000000000001/0x0000000000000000000000000000000000000002',
@@ -126,6 +126,7 @@ describe('AppRoutes', () => {
   });
 
   it.each([
+    [routes.port.path, 'Port page'],
     [routes.vai.path, 'VAI page'],
     [routes.bridge.path, 'Bridge page'],
     [routes.trade.path, 'Trade page'],
@@ -141,6 +142,7 @@ describe('AppRoutes', () => {
   });
 
   it.each([
+    [routes.port.path, 'importPositions'],
     [routes.vai.path, 'vaiRoute'],
     [routes.bridge.path, 'bridgeRoute'],
     [routes.trade.path, 'trade'],
