@@ -32,7 +32,7 @@ export const handleError = ({ error }: HandleErrorInput) => {
     return;
   }
 
-  let message = unexpectedErrorPhrases.somethingWentWrong;
+  let message = unexpectedErrorPhrases.somethingWentWrong();
 
   if (
     typeof error === 'object' &&
