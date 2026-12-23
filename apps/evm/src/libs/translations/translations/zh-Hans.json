@@ -535,6 +535,16 @@
     }
   },
   "dashboard": {
+    "banner": {
+      "chainSunset": {
+        "dateLabel": "支持将于 {{date, textual}} 结束",
+        "description": "请在此之前关闭您在这些网络上的仓位并提取资金。",
+        "linkLabel": "阅读公告",
+        "regionLabel": "重要通知",
+        "title": "Venus 即将停止支持 Arbitrum、Base 和 ZKsync"
+      },
+      "minimizeButtonLabel": "最小化"
+    },
     "hubs": {
       "apy": "APY",
       "dailyEarnings": "每日收益",
@@ -907,8 +917,8 @@
       "title": "设置"
     },
     "sunsetModal": {
-      "description": "该链已下线。请偿还您的借款并提取已存入的资金。",
-      "title": "已下线"
+      "description": "对该链的支持将于 {{date, textual}} 结束。请在此之前偿还您的借款并提取已存入的资金。",
+      "title": "即将停止支持"
     },
     "testEnvWarning": "这是测试环境。除测试外请勿进行任何交互。<Link>前往 Venus Protocol 官方网站</Link>"
   },

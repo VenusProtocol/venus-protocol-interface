@@ -15,6 +15,7 @@ import ScrollToTop from './ScrollToTop';
 import { Starfield } from './Starfield';
 import { TestEnvWarning } from './TestEnvWarning';
 import { useStore } from './store';
+import TEST_IDS from './testIds';
 
 const NO_WRAPPER_PATHNAMES = [Subdirectory.LANDING, routes.markets.path] as string[];
 
@@ -32,6 +33,7 @@ export const Layout: React.FC = () => {
   const setIsCloseToBottom = useStore(state => state.setIsCloseToBottom);
   const setScrollToTopVisible = useStore(state => state.setScrollToTopVisible);
   const isScrollToTopVisible = useStore(state => state.isScrollToTopVisible);
+  const footerInsetPx = useStore(state => state.footerInsetPx);
   const viewportHeight = window.innerHeight;
 
   const handleScroll = (event: React.UIEvent<HTMLDivElement>) => {
@@ -110,6 +112,15 @@ export const Layout: React.FC = () => {
               </WrapperComp>
 
               <Footer ref={footerRef} />
+
+              {footerInsetPx > 0 && (
+                <div
+                  aria-hidden="true"
+                  className="shrink-0"
+                  data-testid={TEST_IDS.footerInset}
+                  style={{ height: `${footerInsetPx}px` }}
+                />
+              )}
             </div>
           </div>
         </div>

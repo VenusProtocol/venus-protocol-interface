@@ -535,6 +535,16 @@
     }
   },
   "dashboard": {
+    "banner": {
+      "chainSunset": {
+        "dateLabel": "Ngừng hỗ trợ vào {{date, textual}}",
+        "description": "Hãy đóng các vị thế của bạn trên các mạng này và rút tiền trước thời điểm đó.",
+        "linkLabel": "Đọc thông báo",
+        "regionLabel": "Thông báo quan trọng",
+        "title": "Venus sắp ngừng hỗ trợ Arbitrum, Base và ZKsync"
+      },
+      "minimizeButtonLabel": "Thu nhỏ"
+    },
     "hubs": {
       "apy": "APY",
       "dailyEarnings": "Thu nhập hàng ngày",
@@ -907,8 +917,8 @@
       "title": "Cài đặt"
     },
     "sunsetModal": {
-      "description": "Chain này đã ngừng hoạt động. Vui lòng hoàn trả các khoản vay và rút tiền đã gửi của bạn.",
-      "title": "Ngừng hoạt động"
+      "description": "Chain này sẽ ngừng được hỗ trợ vào {{date, textual}}. Vui lòng hoàn trả các khoản vay và rút tiền đã gửi của bạn trước thời điểm đó.",
+      "title": "Ngừng hỗ trợ"
     },
     "testEnvWarning": "Đây là môi trường thử nghiệm. Không tương tác vì bất kỳ mục đích nào khác ngoài thử nghiệm. <Link>Truy cập trang web chính thức của Venus Protocol</Link>"
   },

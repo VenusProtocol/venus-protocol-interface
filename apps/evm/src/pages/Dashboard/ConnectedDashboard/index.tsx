@@ -1,6 +1,7 @@
 import { useGetLiquidityHubs, useGetPool, useGetVaults } from 'clients/api';
 import { Delimiter, Page, SectionErrorBoundary } from 'components';
 import { AccountOverview } from 'containers/AccountOverview';
+import { DashboardBanner } from 'containers/DashboardBanner';
 import { useChain } from 'hooks/useChain';
 import { useIsFeatureEnabled } from 'hooks/useIsFeatureEnabled';
 import { PAGE_PARAM_DEFAULT_KEY } from 'hooks/useUrlPagination';
@@ -66,6 +67,8 @@ export const ConnectedDashboard: React.FC = () => {
 
   return (
     <Page>
+      <DashboardBanner />
+
       <div className="flex flex-col gap-6">
         <section
           aria-label={t('dashboard.overview.summary.title')}
