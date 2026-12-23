@@ -24,6 +24,7 @@ export const useMenuItems = () => {
   const liquidityHubEnabled = useIsFeatureEnabled({ name: 'liquidityHub' });
   const spokeEnabled = useIsFeatureEnabled({ name: 'spoke' });
   const smartDcaEnabled = useIsFeatureEnabled({ name: 'smartDca' });
+  const importPositionsEnabled = useIsFeatureEnabled({ name: 'importPositions' });
   const { marketsPagePath } = useGetMarketsPagePath();
 
   const { data: getLiquidityHubsData } = useGetLiquidityHubs({ accountAddress });
@@ -142,7 +143,7 @@ export const useMenuItems = () => {
     });
   }
 
-  if (accountAddress) {
+  if (accountAddress && importPositionsEnabled) {
     othersSubMenuItems.push({
       to: routes.port.path,
       iconName: 'download',

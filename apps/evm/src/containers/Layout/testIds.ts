@@ -7,4 +7,5 @@ export default {
   claimRewardExternalRewards: 'layout-claim-reward-external-rewards',
   navBarMenu: 'layout-nav-bar-menu',
   navBarActions: 'layout-nav-bar-actions',
+  footerInset: 'layout-footer-inset',
 };

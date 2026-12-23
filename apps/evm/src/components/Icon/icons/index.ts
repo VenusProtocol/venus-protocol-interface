@@ -80,6 +80,7 @@ export { default as market } from './market';
 export { default as mask } from './mask';
 export { default as matrixdock } from './matrixdock';
 export { default as medal } from './medal';
+export { default as minus } from './minus';
 export { default as moon } from './moon';
 export { default as notice } from './notice';
 export { default as open } from './open';

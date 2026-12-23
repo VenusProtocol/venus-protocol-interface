@@ -1,8 +1,15 @@
 import type { ExtensionAPI, ExtensionContext } from '@earendil-works/pi-coding-agent';
 import { Type } from 'typebox';
-import { NOTION_CLI_INSTALL_COMMAND } from '../constants';
+import {
+  NOTION_CLI_INSTALL_COMMAND,
+  NOTION_ISSUES_DATA_SOURCE_NAME,
+  NOTION_ISSUE_ID_PREFIX,
+} from '../constants';
 import type {
   NotionCliApiResult,
+  NotionDataSourceQueryResponse,
+  NotionDataSourceSearchResponse,
+  NotionReadIssueParams,
   NotionReadPageParams,
   NotionSearchPagesParams,
   NotionUserMeResponse,
@@ -44,6 +51,18 @@ export class NotionIntegration {
         pageId: Type.String({ description: 'Notion page ID' }),
       }),
       execute: async (_toolCallId, params) => this.readPage(params),
+    });
+
+    pi.registerTool({
+      name: 'notion_read_issue',
+      label: 'Notion Read Issue',
+      description: 'Read a Venus Protocol issue by its key using the connected Notion CLI session.',
+      promptSnippet: 'Read Venus Protocol issues from Notion with read-only access',
+      promptGuidelines: ['Use notion_read_issue to look up a ticket when you have its VPD key.'],
+      parameters: Type.Object({
+        issueKey: Type.String({ description: 'Issue key, for example VPD-123' }),
+      }),
+      execute: async (_toolCallId, params) => this.readIssue(params),
     });
   }
 
@@ -191,5 +210,75 @@ export class NotionIntegration {
         JSON.stringify({ page: pageResult.payload, blocks: blocksResult.payload }, undefined, 2),
       ),
     );
+  }
+
+  private async readIssue(params: NotionReadIssueParams) {
+    const issueNumber = params.issueKey
+      .trim()
+      .match(new RegExp(`^${NOTION_ISSUE_ID_PREFIX}-(\\d+)$`, 'i'))?.[1];
+    if (!issueNumber) {
+      return textResult(
+        `Invalid issue key: ${params.issueKey}. Expected ${NOTION_ISSUE_ID_PREFIX}-<number>.`,
+      );
+    }
+
+    const searchResult = await this.runCliApi(
+      'v1/search',
+      [
+        '--data',
+        JSON.stringify({
+          query: NOTION_ISSUES_DATA_SOURCE_NAME,
+          page_size: 100,
+          filter: { property: 'object', value: 'data_source' },
+        }),
+      ],
+      'Notion issues search',
+    );
+    if (searchResult.ok === false) {
+      return textResult(`Notion CLI request failed: ${searchResult.message}`);
+    }
+
+    const issuesSource = this.findIssuesSource(
+      searchResult.payload as NotionDataSourceSearchResponse,
+    );
+    if (!issuesSource) {
+      return textResult('The Notion issues database was not found or is not accessible.');
+    }
+
+    const queryResult = await this.runCliApi(
+      `v1/data_sources/${issuesSource.id}/query`,
+      [
+        '--data',
+        JSON.stringify({
+          page_size: 1,
+          filter: {
+            property: issuesSource.idProperty,
+            unique_id: { equals: Number(issueNumber) },
+          },
+        }),
+      ],
+      'Notion issue query',
+    );
+    if (queryResult.ok === false) {
+      return textResult(`Notion CLI request failed: ${queryResult.message}`);
+    }
+
+    const [issue] = (queryResult.payload as NotionDataSourceQueryResponse).results;
+    if (!issue) {
+      return textResult(`Issue ${params.issueKey} was not found in Notion.`);
+    }
+
+    return this.readPage({ pageId: issue.id });
+  }
+
+  private findIssuesSource(response: NotionDataSourceSearchResponse) {
+    return response.results
+      .map(({ id, properties }) => ({
+        id,
+        idProperty: Object.keys(properties).find(
+          name => properties[name].unique_id?.prefix === NOTION_ISSUE_ID_PREFIX,
+        ),
+      }))
+      .find(source => source.idProperty);
   }
 }

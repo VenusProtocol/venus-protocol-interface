@@ -560,6 +560,16 @@
     }
   },
   "dashboard": {
+    "banner": {
+      "chainSunset": {
+        "dateLabel": "Support ends {{date, textual}}",
+        "description": "Close your positions on these networks and withdraw your funds before then.",
+        "linkLabel": "Read the announcement",
+        "regionLabel": "Important notice",
+        "title": "Venus is closing on Arbitrum, Base and ZKsync"
+      },
+      "minimizeButtonLabel": "Minimize"
+    },
     "hubs": {
       "apy": "APY",
       "dailyEarnings": "Daily earnings",
@@ -935,7 +945,7 @@
       "title": "Settings"
     },
     "sunsetModal": {
-      "description": "This chain has been sunsetted. Please repay any borrows and withdraw your deposited funds.",
+      "description": "Support for this chain ends on {{date, textual}}. Please repay any borrows and withdraw your deposited funds before then.",
       "title": "Sunset"
     },
     "testEnvWarning": "This is a test environment. Do not interact with it for any purpose other than testing. <Link>Go to the official Venus Protocol website</Link>"

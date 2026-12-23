@@ -51,6 +51,7 @@ const AppRoutes = () => {
   const liquidityHubEnabled = useIsFeatureEnabled({ name: 'liquidityHub' });
   const spokeEnabled = useIsFeatureEnabled({ name: 'spoke' });
   const smartDcaEnabled = useIsFeatureEnabled({ name: 'smartDca' });
+  const importPositionsEnabled = useIsFeatureEnabled({ name: 'importPositions' });
 
   // Scroll to the top of the page on route change
   // biome-ignore lint/correctness/useExhaustiveDependencies:
@@ -82,14 +83,16 @@ const AppRoutes = () => {
           }
         />
 
-        <Route
-          path={Subdirectory.PORT}
-          element={
-            <PageSuspense>
-              <Port />
-            </PageSuspense>
-          }
-        />
+        {importPositionsEnabled && (
+          <Route
+            path={Subdirectory.PORT}
+            element={
+              <PageSuspense>
+                <Port />
+              </PageSuspense>
+            }
+          />
+        )}
 
         <Route path={Subdirectory.MARKETS}>
           <Route
