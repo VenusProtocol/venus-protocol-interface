@@ -8,6 +8,7 @@ import { DEFAULT_DRAWDOWN_PERCENTAGE } from 'containers/DrawdownControls/constan
 import useDebounceValue from 'hooks/useDebounceValue';
 import { useTranslation } from 'libs/translations';
 import { formatCentsToReadableValue } from 'utilities';
+import { UpdatedAtLabel } from '../../UpdatedAtLabel';
 import { formatNullableCount, formatNullableUsdCents } from '../../formatNullableFigure';
 import { CollateralAtRiskCurve } from '../CollateralAtRiskCurve';
 import { AFFECTED_WALLETS_PAGE_PARAM_KEY } from '../constants';
@@ -37,10 +38,6 @@ export const DrawdownCalculator: React.FC = () => {
   const isCalibrated = definition === 'calibrated';
   const deprecatedBadDebtUsdCents = figures?.deprecatedBadDebtUsdCents;
   const hasDeprecatedBadDebt = !!deprecatedBadDebtUsdCents && Number(deprecatedBadDebtUsdCents) > 0;
-  // Old slots have no calibrated figures
-  const hasCurveFigures = (data?.points ?? []).some(
-    curvePoint => getDrawdownFigures(curvePoint, definition).collateralAtRiskUsdCents !== null,
-  );
 
   const cells = [
     {
@@ -58,6 +55,9 @@ export const DrawdownCalculator: React.FC = () => {
     {
       id: 'collateralAtRisk',
       label: t('statsPage.risk.collateralAtRisk'),
+      tooltip: isCalibrated
+        ? t('statsPage.risk.calculator.calibratedCollateralAtRiskTooltip')
+        : t('statsPage.risk.calculator.collateralAtRiskTooltip'),
       value: formatNullableUsdCents(figures?.collateralAtRiskUsdCents),
     },
     {
@@ -93,6 +93,7 @@ export const DrawdownCalculator: React.FC = () => {
         <div>
           <h2 className="text-lg">{t('statsPage.risk.calculator.title')}</h2>
           <p className="text-b1r text-secondary">{t('statsPage.risk.calculator.description')}</p>
+          <UpdatedAtLabel asOf={data?.asOf} />
         </div>
 
         <div className="flex items-center gap-2">
@@ -127,7 +128,7 @@ export const DrawdownCalculator: React.FC = () => {
           isLoading={isLoading}
           isUnavailable={isError || !data}
           unavailableMessage={t('statsPage.risk.unavailable')}
-          isEmpty={!hasCurveFigures}
+          isEmpty={data?.points.length === 0}
           noDataMessage={t('statsPage.risk.noData')}
         >
           <CollateralAtRiskCurve
