@@ -3,7 +3,7 @@ import { useMemo, useRef, useState } from 'react';
 import { type Order, Pagination } from 'components';
 import { useUrlPagination } from 'hooks/useUrlPagination';
 import { StatsTable, type StatsTableProps } from '../StatsTable';
-import { ROWS_PER_PAGE } from './constants';
+import { ROWS_PER_PAGE } from '../constants';
 
 export interface PaginatedStatsTableProps<R>
   extends Omit<StatsTableProps<R>, 'order' | 'onOrderChange'> {

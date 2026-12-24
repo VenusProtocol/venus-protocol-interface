@@ -11,8 +11,9 @@ import useDebounceValue from 'hooks/useDebounceValue';
 import { useTranslation } from 'libs/translations';
 import { formatCentsToReadableValue } from 'utilities';
 import { UpdatedAtLabel } from '../../UpdatedAtLabel';
+import { ROWS_PER_PAGE } from '../../constants';
 import { formatInteger } from '../../formatInteger';
-import { PRICE_SHOCK_WALLETS_PAGE_PARAM_KEY, RISK_WALLETS_PER_PAGE } from '../constants';
+import { PRICE_SHOCK_WALLETS_PAGE_PARAM_KEY } from '../constants';
 import { sumCollateralAtRiskUsdCents } from '../sumCollateralAtRiskUsdCents';
 import { useRiskWalletsPagination } from '../useRiskWalletsPagination';
 import { PriceShockWalletsTable } from './PriceShockWalletsTable';
@@ -53,7 +54,7 @@ export const PriceShockSimulator: React.FC = () => {
       shocks,
       includeNearMiss,
       page: currentPage + 1,
-      limit: RISK_WALLETS_PER_PAGE,
+      limit: ROWS_PER_PAGE,
     },
     {
       enabled: shocks.length > 0 && !hasPendingInvalidPriceChange,

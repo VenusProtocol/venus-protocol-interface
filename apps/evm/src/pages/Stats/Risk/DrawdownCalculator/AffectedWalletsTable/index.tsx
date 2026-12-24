@@ -8,10 +8,11 @@ import { HealthFactorPill, type TableColumn } from 'components';
 import { PLACEHOLDER_KEY } from 'constants/placeholders';
 import { useTranslation } from 'libs/translations';
 import { formatPercentageToReadableValue } from 'utilities';
+import { ROWS_PER_PAGE } from '../../../constants';
 import { convertHealthFactorMantissaToNumber } from '../../../convertHealthFactorMantissaToNumber';
 import { formatNullableUsdCents } from '../../../formatNullableFigure';
 import { RiskWalletsTable } from '../../RiskWalletsTable';
-import { AFFECTED_WALLETS_PAGE_PARAM_KEY, RISK_WALLETS_PER_PAGE } from '../../constants';
+import { AFFECTED_WALLETS_PAGE_PARAM_KEY } from '../../constants';
 import type { RiskDefinition } from '../../getDrawdownFigures';
 import { useRiskWalletColumns } from '../../useRiskWalletColumns';
 
@@ -39,7 +40,7 @@ export const AffectedWalletsTable: React.FC<AffectedWalletsTableProps> = ({
     drawdownRatio,
     includeNearMiss,
     page: currentPage + 1,
-    limit: RISK_WALLETS_PER_PAGE,
+    limit: ROWS_PER_PAGE,
   });
   const wallets = data?.wallets ?? [];
   const { leadingColumns, badDebtColumn } = useRiskWalletColumns<ApiRiskDashboardAffectedWallet>({

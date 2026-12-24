@@ -8,8 +8,9 @@ import { formatCentsToReadableValue } from 'utilities';
 import { useRenderMarketToken } from '../../MarketToken';
 import { StatsTable } from '../../StatsTable';
 import { WalletAddressLink } from '../../WalletAddressLink';
+import { ROWS_PER_PAGE } from '../../constants';
 import { formatEventTime } from '../formatEventTime';
-import { EVENTS_PER_PAGE, LIQUIDATION_EVENTS_PAGE_PARAM_KEY } from './constants';
+import { LIQUIDATION_EVENTS_PAGE_PARAM_KEY } from './constants';
 
 export interface LiquidationEventsTableProps {
   currentPage: number;
@@ -27,7 +28,7 @@ export const LiquidationEventsTable: React.FC<LiquidationEventsTableProps> = ({
   const containerRef = useRef<HTMLDivElement>(null);
   const { data, isLoading, isError } = useGetLiquidationEvents({
     page: currentPage + 1,
-    limit: EVENTS_PER_PAGE,
+    limit: ROWS_PER_PAGE,
     fromMs,
   });
 
@@ -121,7 +122,7 @@ export const LiquidationEventsTable: React.FC<LiquidationEventsTableProps> = ({
 
       <Pagination
         itemsCount={data.count}
-        itemsPerPageCount={EVENTS_PER_PAGE}
+        itemsPerPageCount={ROWS_PER_PAGE}
         paramKey={LIQUIDATION_EVENTS_PAGE_PARAM_KEY}
         onChange={onPageChange}
         scrollToRef={containerRef}

@@ -5,7 +5,7 @@ import { t } from 'libs/translations';
 import { getTableColumnTexts } from 'testUtils/getTableColumnTexts';
 import { renderComponent } from 'testUtils/render';
 import { PaginatedStatsTable } from '..';
-import { ROWS_PER_PAGE } from '../constants';
+import { ROWS_PER_PAGE } from '../../constants';
 
 interface Row {
   id: string;

@@ -2,7 +2,7 @@ import { useRef } from 'react';
 
 import { Pagination, type TableColumn } from 'components';
 import { StatsTable } from '../../StatsTable';
-import { RISK_WALLETS_PER_PAGE } from '../constants';
+import { ROWS_PER_PAGE } from '../../constants';
 import type { RiskWallet } from '../useRiskWalletColumns';
 
 export interface RiskWalletsTableProps<TWallet extends RiskWallet> {
@@ -51,7 +51,7 @@ export const RiskWalletsTable = <TWallet extends RiskWallet>({
 
       <Pagination
         itemsCount={total}
-        itemsPerPageCount={RISK_WALLETS_PER_PAGE}
+        itemsPerPageCount={ROWS_PER_PAGE}
         paramKey={pageParamKey}
         onChange={onPageChange}
         scrollToRef={containerRef}

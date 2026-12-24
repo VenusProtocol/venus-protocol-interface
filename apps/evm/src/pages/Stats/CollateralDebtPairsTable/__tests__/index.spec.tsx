@@ -14,7 +14,7 @@ import { getTableColumnTexts } from 'testUtils/getTableColumnTexts';
 import { renderComponent } from 'testUtils/render';
 import { truncateAddress } from 'utilities';
 import { CollateralDebtPairsTable } from '..';
-import { ROWS_PER_PAGE } from '../../PaginatedStatsTable/constants';
+import { ROWS_PER_PAGE } from '../../constants';
 import { TOP_PAIRS_COUNT } from '../constants';
 
 const XVS_MARKET_ADDRESS = '0x6d6F697e34145Bb95c54E77482d97cc261Dc237E';
