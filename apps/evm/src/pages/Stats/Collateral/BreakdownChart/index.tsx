@@ -24,7 +24,7 @@ import { BreakdownTooltip } from './BreakdownTooltip';
 import { ShareLabel } from './ShareLabel';
 import { groupBreakdownRows } from './groupBreakdownRows';
 
-const SHARE_LABEL_SPACE_PX = 40;
+const SHARE_LABEL_SPACE_PX = 32;
 
 export interface BreakdownChartProps {
   rows: BreakdownRow[];
