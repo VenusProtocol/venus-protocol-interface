@@ -52,6 +52,8 @@ export function Table<R>({
   getRowClassName,
   tableHeaderClassName,
   tableContainerClassName,
+  titleClassName,
+  headerClassName,
   ...otherProps
 }: TableProps<R>) {
   const { formatTo } = useFormatTo();
@@ -137,6 +139,7 @@ export function Table<R>({
             breakpoint === 'xl' && 'xl:px-4',
             breakpoint === '2xl' && '2xl:px-4',
             size === 'compact' && 'md:px-6',
+            titleClassName,
           )}
         >
           {title}
@@ -154,6 +157,7 @@ export function Table<R>({
             breakpoint === 'lg' && 'lg:mb-0 lg:p-4',
             breakpoint === 'xl' && 'xl:mb-0 xl:p-4',
             breakpoint === '2xl' && '2xl:mb-0 2xl:p-4',
+            headerClassName,
           )}
         >
           {header}

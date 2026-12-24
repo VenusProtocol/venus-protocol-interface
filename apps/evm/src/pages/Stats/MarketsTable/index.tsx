@@ -5,9 +5,10 @@ import {
   useGetRiskDashboardMarkets,
   useGetSpokePools,
 } from 'clients/api';
-import { Cell, InfoIcon, NoResults, Spinner, Table, type TableColumn, TextField } from 'components';
+import { Cell, InfoIcon, NoResults, Spinner, type TableColumn, TextField } from 'components';
 import { PLACEHOLDER_KEY } from 'constants/placeholders';
 import { useChain } from 'hooks/useChain';
+import { useUrlPagination } from 'hooks/useUrlPagination';
 import { useTranslation } from 'libs/translations';
 import { useChainId } from 'libs/wallet';
 import { useMemo, useState } from 'react';
@@ -15,6 +16,7 @@ import type { Token } from 'types';
 import { formatPercentageToReadableValue } from 'utilities';
 import { getAddress } from 'viem';
 import { MarketToken } from '../MarketToken';
+import { PaginatedStatsTable } from '../PaginatedStatsTable';
 import { UpdatedAtLabel } from '../UpdatedAtLabel';
 import { calculateRatio } from '../calculateRatio';
 import { compareNullable } from '../compareNullable';
@@ -26,6 +28,7 @@ import { calculateApyPercentage } from './calculateApyPercentage';
 import {
   CAP_FILLED_DANGER_FRACTION,
   CAP_FILLED_WARNING_FRACTION,
+  MARKETS_PAGE_PARAM_KEY,
   UTILIZATION_DANGER_FRACTION,
   UTILIZATION_WARNING_FRACTION,
 } from './constants';
@@ -64,6 +67,15 @@ export const MarketsTable: React.FC = () => {
   });
   const { data: spokePoolsData } = useGetSpokePools();
   const [searchValue, setSearchValue] = useState('');
+  const { currentPage, setCurrentPage } = useUrlPagination({ paramKey: MARKETS_PAGE_PARAM_KEY });
+
+  const updateSearchValue = (newSearchValue: string) => {
+    setSearchValue(newSearchValue);
+
+    if (currentPage !== 0) {
+      setCurrentPage(0);
+    }
+  };
 
   const blocksPerDay = getBlockTimeByChainId({ chainId })?.blocksPerDay;
 
@@ -385,11 +397,10 @@ export const MarketsTable: React.FC = () => {
   const totalSupplyColumn = columns.find(col => col.key === 'totalSupplyUsdCents');
 
   return (
-    <Table
-      className="pt-4"
+    <PaginatedStatsTable
       title={t('statsPage.marketsTable.title')}
       header={
-        <div className="flex flex-col gap-4 px-4">
+        <div className="flex flex-col gap-4">
           <UpdatedAtLabel asOf={getOldestAsOf([data.asOf, data.riskAsOf])} />
 
           <div className="flex flex-wrap items-end justify-between gap-4">
@@ -398,7 +409,7 @@ export const MarketsTable: React.FC = () => {
             <TextField
               size="xs"
               value={searchValue}
-              onChange={event => setSearchValue(event.currentTarget.value)}
+              onChange={event => updateSearchValue(event.currentTarget.value)}
               placeholder={t('statsPage.marketsTable.searchPlaceholder')}
               leftIconSrc="magnifier"
               className="w-full sm:w-60"
@@ -410,14 +421,13 @@ export const MarketsTable: React.FC = () => {
         <NoResults
           iconName="market"
           title={t('statsPage.marketsTable.noMatch')}
-          onReset={() => setSearchValue('')}
+          onReset={() => updateSearchValue('')}
         />
       }
       data={filteredRows}
       columns={columns}
       rowKeyExtractor={row => row.marketAddress}
-      minWidth="1600px"
-      tableLayout="auto"
+      pageParamKey={MARKETS_PAGE_PARAM_KEY}
       initialOrder={
         totalSupplyColumn ? { orderBy: totalSupplyColumn, orderDirection: 'desc' } : undefined
       }

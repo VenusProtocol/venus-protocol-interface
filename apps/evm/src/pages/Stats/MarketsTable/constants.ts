@@ -10,3 +10,5 @@ export const DEPRECATED_SYMBOL_ALIASES: Record<string, string> = {
   TUSDOLD: 'TUSD',
   TRXOLD: 'TRX',
 };
+
+export const MARKETS_PAGE_PARAM_KEY = 'marketsPage';

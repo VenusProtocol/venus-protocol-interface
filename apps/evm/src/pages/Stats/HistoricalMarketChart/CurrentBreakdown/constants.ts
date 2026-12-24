@@ -1,3 +1,0 @@
-export const BREAKDOWN_ROW_HEIGHT_PX = 28;
-
-export const BREAKDOWN_X_AXIS_HEIGHT_PX = 40;

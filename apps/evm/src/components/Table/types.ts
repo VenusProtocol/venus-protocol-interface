@@ -46,6 +46,8 @@ export interface TableProps<R> extends Omit<CardProps, 'title' | 'variant'> {
   getRowClassName?: (row: R) => string | undefined;
   tableHeaderClassName?: string;
   tableContainerClassName?: string;
+  titleClassName?: string;
+  headerClassName?: string;
   isFetching?: boolean;
   rowOnClick?: (e: React.MouseEvent<HTMLDivElement>, row: R) => void;
   renderRowFooter?: (row: R, rowIndex: number) => React.ReactNode | string;

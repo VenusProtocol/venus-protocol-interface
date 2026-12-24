@@ -4,6 +4,7 @@ import { formatCentsToReadableValue } from 'utilities';
 import { formatDayWithYear } from '../../../formatDayWithYear';
 import { formatInteger } from '../../../formatInteger';
 import { type TooltipViewBox, useTooltipWidthStyle } from '../../../useTooltipWidthStyle';
+import { formatPeriod } from '../formatPeriod';
 import type { ChartDatum } from '../types';
 
 interface TooltipPayloadItem {
@@ -14,9 +15,15 @@ export interface DailyTooltipProps {
   active?: boolean;
   payload?: TooltipPayloadItem[];
   viewBox?: TooltipViewBox;
+  withTime?: boolean;
 }
 
-export const DailyTooltip: React.FC<DailyTooltipProps> = ({ active, payload, viewBox }) => {
+export const DailyTooltip: React.FC<DailyTooltipProps> = ({
+  active,
+  payload,
+  viewBox,
+  withTime = false,
+}) => {
   const { t, language } = useTranslation();
   const { ref: tooltipRef, style: tooltipStyle } = useTooltipWidthStyle({
     minWidthPx: 200,
@@ -31,7 +38,9 @@ export const DailyTooltip: React.FC<DailyTooltipProps> = ({ active, payload, vie
   return (
     <div className={chartTooltipContainerClassName} ref={tooltipRef} style={tooltipStyle}>
       <p className="text-b2s text-secondary mb-2">
-        {formatDayWithYear({ day: datum.day, languageTag: language.bcp47Tag })}
+        {withTime
+          ? formatPeriod({ startsAt: datum.day, languageTag: language.bcp47Tag })
+          : formatDayWithYear({ day: datum.day, languageTag: language.bcp47Tag })}
       </p>
       <div className="flex items-center justify-between gap-3">
         <span className="text-b2r text-secondary">

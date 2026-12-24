@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 
-import { type RiskDashboardWalletsRiskStatus, useGetPool } from 'clients/api';
-import { Select, TextField } from 'components';
+import { useGetPool } from 'clients/api';
+import { MultiSelect, type MultiSelectOption, TextField } from 'components';
 import { useChain } from 'hooks/useChain';
 import { useUrlPagination } from 'hooks/useUrlPagination';
 import { useTranslation } from 'libs/translations';
@@ -9,7 +9,6 @@ import { getAddress, isAddress } from 'viem';
 import { StatsSections } from '../StatsSections';
 import { useGetMarketLabel } from '../useGetMarketLabel';
 import { useGetSpokeMarkets } from '../useGetSpokeMarkets';
-import { AssetMultiSelect, type AssetMultiSelectOption } from './AssetMultiSelect';
 import { WALLETS_PAGE_PARAM_KEY, WalletsTable } from './WalletsTable';
 
 const ADDRESS_LENGTH = 42;
@@ -27,7 +26,6 @@ export const Wallets: React.FC = () => {
     paramKey: WALLETS_PAGE_PARAM_KEY,
   });
 
-  const [riskStatus, setRiskStatus] = useState<RiskDashboardWalletsRiskStatus | ''>('');
   const [searchValue, setSearchValue] = useState('');
   const [marketAddresses, setMarketAddresses] = useState<string[]>([]);
   const [suppliedMarketAddresses, setSuppliedMarketAddresses] = useState<string[]>([]);
@@ -40,34 +38,34 @@ export const Wallets: React.FC = () => {
   });
   const spokeMarkets = useGetSpokeMarkets();
   const getMarketLabel = useGetMarketLabel();
-  const assetOptions = useMemo<AssetMultiSelectOption[]>(() => {
+  const assetOptions = useMemo<MultiSelectOption[]>(() => {
     const corePoolOptions = (corePoolData?.pool?.assets ?? []).map(({ vToken }) => ({
       value: getAddress(vToken.address),
-      label: vToken.underlyingToken.symbol,
+      searchText: vToken.underlyingToken.symbol,
       iconSrc: vToken.underlyingToken.iconSrc,
     }));
     const spokeMarketOptions = Array.from(spokeMarkets, ([marketAddress, { token }]) => ({
       value: marketAddress,
-      label: getMarketLabel(marketAddress),
+      searchText: getMarketLabel(marketAddress),
       iconSrc: token.iconSrc,
     }));
 
-    return [...corePoolOptions, ...spokeMarketOptions].sort((a, b) =>
-      a.label.localeCompare(b.label),
-    );
+    return [...corePoolOptions, ...spokeMarketOptions]
+      .sort((a, b) => a.searchText.localeCompare(b.searchText))
+      .map(({ value, searchText, iconSrc }) => ({
+        value,
+        searchText,
+        label: (
+          <span className="flex items-center gap-x-2">
+            <img alt="" src={iconSrc} className="size-5 shrink-0" />
+            <span className="truncate">{searchText}</span>
+          </span>
+        ),
+      }));
   }, [corePoolData, spokeMarkets, getMarketLabel]);
 
   const searchedAccountAddress = getSearchedAccountAddress(searchValue);
   const accountAddresses = searchedAccountAddress ? [searchedAccountAddress] : [];
-
-  const handleRiskStatusChange = (value: string | number) => {
-    const selectedOption = riskStatusOptions.find(option => option.value === value);
-    if (!selectedOption) {
-      return;
-    }
-    setRiskStatus(selectedOption.value);
-    setCurrentPage(0);
-  };
 
   const handleSearchChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const newSearchValue = event.currentTarget.value;
@@ -90,7 +88,6 @@ export const Wallets: React.FC = () => {
   };
 
   const hasActiveFilters =
-    riskStatus !== '' ||
     searchValue !== '' ||
     marketAddresses.length > 0 ||
     suppliedMarketAddresses.length > 0 ||
@@ -98,7 +95,6 @@ export const Wallets: React.FC = () => {
     currentPage !== 0;
 
   const handleResetFilters = () => {
-    setRiskStatus('');
     setSearchValue('');
     setMarketAddresses([]);
     setSuppliedMarketAddresses([]);
@@ -111,46 +107,52 @@ export const Wallets: React.FC = () => {
     setCurrentPage(0);
   };
 
-  const riskStatusOptions: { value: RiskDashboardWalletsRiskStatus | ''; label: string }[] = [
-    { value: '', label: t('statsPage.walletsTable.riskStatus.all') },
-    { value: 'no_risk', label: t('statsPage.walletsTable.riskStatus.noRisk') },
-    { value: 'at_risk', label: t('statsPage.walletsTable.riskStatus.atRisk') },
-    {
-      value: 'eligible_for_liquidation',
-      label: t('statsPage.walletsTable.riskStatus.eligibleForLiquidation'),
-    },
-    { value: 'bad_debt', label: t('statsPage.walletsTable.riskStatus.badDebt') },
-  ];
-
   return (
     <StatsSections>
-      <div className="flex flex-wrap items-end gap-3">
-        <Select
-          label={t('statsPage.walletsTable.filters.riskStatus')}
-          value={riskStatus}
-          options={riskStatusOptions}
-          onChange={handleRiskStatusChange}
-        />
-
-        <AssetMultiSelect
-          label={t('statsPage.walletsTable.filters.market')}
+      <div className="flex flex-wrap items-center gap-3">
+        <MultiSelect
           options={assetOptions}
-          selectedValues={marketAddresses}
+          value={marketAddresses}
           onChange={handleMarketChange}
+          placeholder={t('statsPage.walletsTable.filters.market')}
+          renderCount={count => t('statsPage.walletsTable.filters.nMarkets', { count })}
+          title={t('statsPage.walletsTable.filters.market')}
+          resetLabel={t('statsPage.walletsTable.filters.reset')}
+          searchPlaceholder={t('statsPage.walletsTable.filters.searchAsset')}
+          noResultsLabel={t('multiSelect.noResults')}
+          size="xs"
+          menuPosition="left"
+          className="w-full sm:w-48"
         />
 
-        <AssetMultiSelect
-          label={t('statsPage.walletsTable.filters.suppliedAssets')}
+        <MultiSelect
           options={assetOptions}
-          selectedValues={suppliedMarketAddresses}
+          value={suppliedMarketAddresses}
           onChange={handleSuppliedChange}
+          placeholder={t('statsPage.walletsTable.filters.suppliedAssets')}
+          renderCount={count => t('statsPage.walletsTable.filters.nSuppliedAssets', { count })}
+          title={t('statsPage.walletsTable.filters.suppliedAssets')}
+          resetLabel={t('statsPage.walletsTable.filters.reset')}
+          searchPlaceholder={t('statsPage.walletsTable.filters.searchAsset')}
+          noResultsLabel={t('multiSelect.noResults')}
+          size="xs"
+          menuPosition="left"
+          className="w-full sm:w-48"
         />
 
-        <AssetMultiSelect
-          label={t('statsPage.walletsTable.filters.borrowedAssets')}
+        <MultiSelect
           options={assetOptions}
-          selectedValues={borrowedMarketAddresses}
+          value={borrowedMarketAddresses}
           onChange={handleBorrowedChange}
+          placeholder={t('statsPage.walletsTable.filters.borrowedAssets')}
+          renderCount={count => t('statsPage.walletsTable.filters.nBorrowedAssets', { count })}
+          title={t('statsPage.walletsTable.filters.borrowedAssets')}
+          resetLabel={t('statsPage.walletsTable.filters.reset')}
+          searchPlaceholder={t('statsPage.walletsTable.filters.searchAsset')}
+          noResultsLabel={t('multiSelect.noResults')}
+          size="xs"
+          menuPosition="left"
+          className="w-full sm:w-48"
         />
 
         <TextField
@@ -171,10 +173,7 @@ export const Wallets: React.FC = () => {
         </p>
       )}
 
-      {/* Remount to reset the sort when the risk status changes */}
       <WalletsTable
-        key={riskStatus}
-        riskStatus={riskStatus === '' ? undefined : riskStatus}
         accountAddresses={accountAddresses}
         marketAddresses={marketAddresses}
         suppliedMarketAddresses={suppliedMarketAddresses}

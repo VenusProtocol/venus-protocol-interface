@@ -1,9 +1,12 @@
 import type { ChainId } from 'types';
 import { fetchRiskDashboard } from '../fetchRiskDashboard';
 
+export type LiquidationsInterval = '4h';
+
 export interface GetLiquidationsDailyInput {
   chainId: ChainId;
   fromMs?: number;
+  interval?: LiquidationsInterval;
 }
 
 export interface ApiLiquidationsDailyDay {
@@ -22,12 +25,17 @@ export interface GetLiquidationsDailyResponse {
 export const getLiquidationsDaily = async ({
   chainId,
   fromMs,
+  interval,
 }: GetLiquidationsDailyInput): Promise<GetLiquidationsDailyResponse> => {
   const payload = await fetchRiskDashboard<GetLiquidationsDailyResponse>({
     endpoint: '/liquidations/daily',
     chainId,
-    params: { fromMs },
+    params: { fromMs, ...(interval && { interval }) },
   });
+
+  if (interval) {
+    return payload;
+  }
 
   return {
     ...payload,

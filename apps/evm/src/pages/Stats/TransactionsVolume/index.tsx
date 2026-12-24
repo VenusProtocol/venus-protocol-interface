@@ -1,6 +1,6 @@
 import { theme } from '@venusprotocol/ui';
 import { useGetRiskDashboardTransactionsVolume } from 'clients/api';
-import { Card } from 'components';
+import { Card, ChartYAxisTick } from 'components';
 import { ChartContent } from 'containers/ChartContent';
 import { useTranslation } from 'libs/translations';
 import {
@@ -60,7 +60,7 @@ export const TransactionsVolume: React.FC<TransactionsVolumeProps> = ({ days = 3
           isUnavailable={isError || !data}
           unavailableMessage={t('statsPage.transactionsVolume.unavailable')}
         >
-          <ResponsiveContainer>
+          <ResponsiveContainer className="[&_.recharts-surface]:overflow-visible">
             <RCBarChart data={chartData} margin={{ top: 20, left: 0, right: 8, bottom: 0 }}>
               <CartesianGrid stroke={theme.colors.lightGrey} strokeOpacity={0.3} vertical={false} />
 
@@ -80,14 +80,13 @@ export const TransactionsVolume: React.FC<TransactionsVolumeProps> = ({ days = 3
                 axisLine={false}
                 tickLine={false}
                 tickMargin={8}
-                width={56}
+                width={72}
                 stroke={theme.colors.grey}
                 domain={[0, roundUpToScale]}
-                tick={({ payload, x, y }) => (
-                  <text x={x} y={y} dy={4} textAnchor="end" fill={theme.colors.grey} fontSize={12}>
-                    {formatDollarsToReadableValue(payload.value)}
-                  </text>
+                tick={({ payload, y }) => (
+                  <ChartYAxisTick value={formatDollarsToReadableValue(payload.value)} y={y} />
                 )}
+                className="text-xs"
               />
 
               <Tooltip

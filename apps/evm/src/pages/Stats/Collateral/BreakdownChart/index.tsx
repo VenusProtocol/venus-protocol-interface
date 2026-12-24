@@ -1,7 +1,10 @@
 import { theme } from '@venusprotocol/ui';
+import { useTranslation } from 'libs/translations';
+import { useMemo } from 'react';
 import {
   Bar,
   CartesianGrid,
+  Cell,
   LabelList,
   BarChart as RCBarChart,
   ResponsiveContainer,
@@ -10,30 +13,39 @@ import {
   YAxis,
 } from 'recharts';
 import { formatPercentageToReadableValue } from 'utilities';
+import { OTHERS_KEY } from '../../HistoricalMarketChart/constants';
 import { MarketLabelAxisTick } from '../../MarketLabelAxisTick';
-import { BAR_ROW_HEIGHT_PX, X_AXIS_HEIGHT_PX } from '../../constants';
+import { BAR_CHART_MARGIN } from '../../constants';
+import { useBarChartHeightPx } from '../../useBarChartHeightPx';
 import { useBarTooltipPosition } from '../../useBarTooltipPosition';
 import { useMarketLabelAxisWidth } from '../../useMarketLabelAxisWidth';
 import type { BreakdownRow } from '../types';
 import { BreakdownTooltip } from './BreakdownTooltip';
 import { ShareLabel } from './ShareLabel';
+import { groupBreakdownRows } from './groupBreakdownRows';
+
+const SHARE_LABEL_SPACE_PX = 32;
 
 export interface BreakdownChartProps {
   rows: BreakdownRow[];
 }
 
 export const BreakdownChart: React.FC<BreakdownChartProps> = ({ rows }) => {
-  const marketLabelAxisWidthPx = useMarketLabelAxisWidth();
+  const { t } = useTranslation();
+  const othersLabel = t('statsPage.historicalMarketChart.others');
+  const chartRows = useMemo(() => groupBreakdownRows({ rows, othersLabel }), [rows, othersLabel]);
+  const labels = useMemo(() => chartRows.map(row => row.label), [chartRows]);
+  const marketLabelAxisWidthPx = useMarketLabelAxisWidth(labels);
+  const chartHeightPx = useBarChartHeightPx(labels);
   const tooltipPosition = useBarTooltipPosition();
-  const chartHeightPx = rows.length * BAR_ROW_HEIGHT_PX + X_AXIS_HEIGHT_PX;
 
   return (
     <div className="w-full" style={{ height: `${chartHeightPx}px` }}>
-      <ResponsiveContainer>
+      <ResponsiveContainer className="[&_.recharts-surface]:overflow-visible">
         <RCBarChart
-          data={rows}
+          data={chartRows}
           layout="vertical"
-          margin={{ top: 0, left: 0, right: 56, bottom: 0 }}
+          margin={{ ...BAR_CHART_MARGIN, right: BAR_CHART_MARGIN.right + SHARE_LABEL_SPACE_PX }}
         >
           <CartesianGrid stroke={theme.colors.lightGrey} strokeOpacity={0.3} horizontal={false} />
 
@@ -69,7 +81,13 @@ export const BreakdownChart: React.FC<BreakdownChartProps> = ({ rows }) => {
             content={<BreakdownTooltip />}
           />
 
-          <Bar dataKey="share" fill={theme.colors.blue} radius={[0, 4, 4, 0]}>
+          <Bar dataKey="share" radius={[0, 4, 4, 0]}>
+            {chartRows.map(row => (
+              <Cell
+                key={row.marketAddress}
+                fill={row.marketAddress === OTHERS_KEY ? theme.colors.grey : theme.colors.blue}
+              />
+            ))}
             <LabelList dataKey="share" content={<ShareLabel />} />
           </Bar>
         </RCBarChart>

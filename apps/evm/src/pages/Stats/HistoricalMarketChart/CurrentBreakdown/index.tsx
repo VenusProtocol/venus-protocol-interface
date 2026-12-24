@@ -1,5 +1,6 @@
 import { theme } from '@venusprotocol/ui';
 import { useTranslation } from 'libs/translations';
+import { useMemo } from 'react';
 import {
   Bar,
   CartesianGrid,
@@ -11,12 +12,13 @@ import {
   YAxis,
 } from 'recharts';
 import { MarketLabelAxisTick } from '../../MarketLabelAxisTick';
+import { BAR_CHART_MARGIN } from '../../constants';
 import { formatAbsoluteDollarsToReadableValue } from '../../formatAbsoluteDollarsToReadableValue';
+import { useBarChartHeightPx } from '../../useBarChartHeightPx';
 import { useBarTooltipPosition } from '../../useBarTooltipPosition';
 import { useMarketLabelAxisWidth } from '../../useMarketLabelAxisWidth';
 import type { BreakdownDatum } from '../types';
 import { BreakdownTooltip } from './BreakdownTooltip';
-import { BREAKDOWN_ROW_HEIGHT_PX, BREAKDOWN_X_AXIS_HEIGHT_PX } from './constants';
 
 export interface CurrentBreakdownProps {
   data: BreakdownDatum[];
@@ -25,24 +27,21 @@ export interface CurrentBreakdownProps {
 }
 
 export const CurrentBreakdown: React.FC<CurrentBreakdownProps> = ({ data, blockTimestamp }) => {
-  const marketLabelAxisWidthPx = useMarketLabelAxisWidth();
+  const labels = useMemo(() => data.map(datum => datum.label), [data]);
+  const marketLabelAxisWidthPx = useMarketLabelAxisWidth(labels);
+  const chartHeightPx = useBarChartHeightPx(labels);
   const tooltipPosition = useBarTooltipPosition();
   const { t } = useTranslation();
-  const chartHeightPx = data.length * BREAKDOWN_ROW_HEIGHT_PX + BREAKDOWN_X_AXIS_HEIGHT_PX;
 
   return (
     <div className="mt-4">
-      <p className="text-b2r text-secondary mb-2">
+      <h3 className="text-b1s mb-2">
         {t('statsPage.supplyBorrows.currentBreakdown', { date: new Date(blockTimestamp) })}
-      </p>
+      </h3>
 
       <div className="w-full" style={{ height: `${chartHeightPx}px` }}>
-        <ResponsiveContainer>
-          <RCBarChart
-            data={data}
-            layout="vertical"
-            margin={{ top: 0, left: 0, right: 24, bottom: 0 }}
-          >
+        <ResponsiveContainer className="[&_.recharts-surface]:overflow-visible">
+          <RCBarChart data={data} layout="vertical" margin={BAR_CHART_MARGIN}>
             <CartesianGrid stroke={theme.colors.lightGrey} strokeOpacity={0.3} horizontal={false} />
 
             <XAxis

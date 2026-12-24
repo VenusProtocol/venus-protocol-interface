@@ -20,6 +20,7 @@ export const MultiSelect: React.FC<MultiSelectProps> = ({
   searchPlaceholder,
   noResultsLabel,
   size = 'sm',
+  menuPosition = 'right',
   className,
   buttonClassName,
 }) => {
@@ -35,7 +36,7 @@ export const MultiSelect: React.FC<MultiSelectProps> = ({
   return (
     <Dropdown
       className={className}
-      menuPosition="right"
+      menuPosition={menuPosition}
       // Clip the options to the menu's rounded corners, so the hover highlight of the last
       // option does not bleed past the border
       menuClassName="venus-multiselect-menu overflow-hidden"

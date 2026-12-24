@@ -131,7 +131,7 @@ export const MultiSelectPanel: React.FC<MultiSelectPanelProps> = ({
         className={cn(
           'overscroll-contain',
           // Fixed height, so the menu keeps its size while the results change.
-          isSearchEnabled && 'min-h-0 h-72 overflow-y-auto',
+          isSearchEnabled && 'min-h-0 h-72 overflow-y-auto [scrollbar-gutter:stable]',
         )}
       >
         {visibleOptions.length === 0 ? (
@@ -144,9 +144,9 @@ export const MultiSelectPanel: React.FC<MultiSelectPanelProps> = ({
               key={option.value}
               type="button"
               onClick={() => toggle(option.value)}
-              className="hover:bg-surface-dropdown-item-hover active:bg-surface-dropdown-item-hover flex h-12 w-full cursor-pointer items-center justify-between px-4 py-3 text-left"
+              className="hover:bg-surface-dropdown-item-hover active:bg-surface-dropdown-item-hover flex h-12 w-full cursor-pointer items-center justify-between gap-x-3 px-4 py-3 text-left"
             >
-              <span className="text-b1r whitespace-nowrap text-primary">{option.label}</span>
+              <span className="text-b1r min-w-0 truncate text-primary">{option.label}</span>
 
               <Icon
                 name={value.includes(option.value) ? 'checked' : 'checkboxBorder'}

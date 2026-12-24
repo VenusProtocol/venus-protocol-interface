@@ -2307,9 +2307,9 @@
       "events": {
         "columns": {
           "borrower": "Borrower",
-          "collateralAsset": "Collateral asset",
+          "collateralAsset": "Collateral Asset",
           "collateralSeized": "Collateral Seized",
-          "debtAsset": "Debt asset",
+          "debtAsset": "Debt Asset",
           "debtRepaid": "Debt Repaid",
           "liquidator": "Liquidator",
           "time": "Time",
@@ -2348,9 +2348,9 @@
         "unavailable": "Liquidator leaderboard unavailable."
       },
       "period": {
-        "24h": "24h",
-        "30d": "30d",
-        "7d": "7d",
+        "24h": "24H",
+        "30d": "30D",
+        "7d": "7D",
         "all": "All"
       }
     },
@@ -2536,6 +2536,7 @@
         "shareOfTotal": "Share of total",
         "stablecoinDebt": "Stablecoin debt",
         "title": "Stablecoin Debt Risk",
+        "topOfCount": "Top {{topCount}} of {{totalCount}} collaterals",
         "withinTenPercentOfLiquidationDebt": "Debt within 10% of liquidation"
       },
       "unavailable": "Risk data unavailable."
@@ -2647,19 +2648,19 @@
         "borrowedAssets": "Borrowed assets",
         "fullAddressRequired": "Enter a full wallet address (0x followed by 40 characters).",
         "market": "Market",
-        "riskStatus": "Risk status",
+        "nBorrowedAssets_one": "{{count}} borrowed asset",
+        "nBorrowedAssets_other": "{{count}} borrowed assets",
+        "nMarkets_one": "{{count}} market",
+        "nMarkets_other": "{{count}} markets",
+        "nSuppliedAssets_one": "{{count}} supplied asset",
+        "nSuppliedAssets_other": "{{count}} supplied assets",
+        "reset": "Reset",
+        "searchAsset": "Search asset",
         "searchPlaceholder": "Search by wallet address",
         "suppliedAssets": "Supplied assets"
       },
       "noData": "No wallets match the selected filters.",
       "oneRowPerWalletAndPool": "One row for each wallet and pool",
-      "riskStatus": {
-        "all": "All",
-        "atRisk": "At risk",
-        "badDebt": "Bad debt",
-        "eligibleForLiquidation": "Eligible for liquidation",
-        "noRisk": "No risk"
-      },
       "unavailable": "Wallets unavailable."
     }
   },

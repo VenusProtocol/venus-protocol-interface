@@ -2,15 +2,16 @@ import {
   type ApiRiskDashboardCollateralDebtPair,
   useGetRiskDashboardCollateralAttribution,
 } from 'clients/api';
-import { Spinner, Table, type TableColumn } from 'components';
+import { Spinner, type TableColumn } from 'components';
 import { useTranslation } from 'libs/translations';
 import { useMemo } from 'react';
 import { formatCentsToReadableValue } from 'utilities';
 import { useRenderMarketToken } from '../MarketToken';
+import { PaginatedStatsTable } from '../PaginatedStatsTable';
 import { UpdatedAtLabel } from '../UpdatedAtLabel';
 import { formatInteger } from '../formatInteger';
 import { formatNullableUsdCents } from '../formatNullableFigure';
-import { TOP_PAIRS_COUNT } from './constants';
+import { COLLATERAL_DEBT_PAIRS_PAGE_PARAM_KEY, TOP_PAIRS_COUNT } from './constants';
 
 export const CollateralDebtPairsTable: React.FC = () => {
   const { t } = useTranslation();
@@ -78,11 +79,10 @@ export const CollateralDebtPairsTable: React.FC = () => {
   }
 
   return (
-    <Table
-      className="pt-4"
+    <PaginatedStatsTable
       title={t('statsPage.collateralDebtPairs.title', { limit: TOP_PAIRS_COUNT })}
       header={
-        <div className="px-4">
+        <div>
           <p className="text-b1r text-secondary">{t('statsPage.collateralDebtPairs.note')}</p>
           <UpdatedAtLabel asOf={data.asOf} />
         </div>
@@ -90,7 +90,7 @@ export const CollateralDebtPairsTable: React.FC = () => {
       data={topPairs}
       columns={columns}
       rowKeyExtractor={pair => `${pair.collateralMarketAddress}-${pair.debtMarketAddress}`}
-      tableLayout="auto"
+      pageParamKey={COLLATERAL_DEBT_PAIRS_PAGE_PARAM_KEY}
     />
   );
 };

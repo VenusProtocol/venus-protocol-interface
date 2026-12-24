@@ -23,6 +23,16 @@ describe('selectDayTickFormatter', () => {
     expect(selectDayTickFormatter({ series: [], languageTag: 'en' })('2026-12-01')).toBe('Dec 1');
   });
 
+  it('labels days with their time when asked to', () => {
+    const formatTick = selectDayTickFormatter({
+      series: [{ day: '2026-12-01T04:00:00.000Z' }],
+      languageTag: 'en',
+      withTime: true,
+    });
+
+    expect(formatTick('2026-12-01T04:00:00.000Z')).toBe('Dec 1, 04:00');
+  });
+
   it('uses the given language', () => {
     const formatTick = selectDayTickFormatter({
       series: [{ day: '2026-12-01' }],

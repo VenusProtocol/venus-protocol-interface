@@ -106,6 +106,7 @@ export const DrawdownCalculator: React.FC = () => {
             activeButtonIndex={RISK_DEFINITIONS.indexOf(definition)}
             onButtonClick={index => setDefinition(RISK_DEFINITIONS[index])}
             ariaLabel={t('statsPage.risk.definitions.label')}
+            buttonSize="sm"
           />
         </div>
       </div>

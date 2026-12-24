@@ -1,5 +1,5 @@
 import type { ApiRiskDashboardScenario } from 'clients/api';
-import { ButtonGroup, Slider } from 'components';
+import { ButtonGroup, Select, Slider } from 'components';
 import { useTranslation } from 'libs/translations';
 import { MAX_DRAWDOWN_PERCENTAGE, SCENARIOS } from './constants';
 
@@ -31,12 +31,33 @@ export const DrawdownControls: React.FC<DrawdownControlsProps> = ({
   const { t } = useTranslation();
   const scenarioLabels = useScenarioLabels();
 
+  const handleScenarioSelectChange = (value: string | number) => {
+    const selectedScenario = SCENARIOS.find(scenarioKey => scenarioKey === value);
+
+    if (selectedScenario) {
+      onScenarioChange(selectedScenario);
+    }
+  };
+
   return (
-    <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:gap-8">
+    <div className="flex flex-col gap-4 lg:flex-row lg:gap-8">
       <div className="flex flex-col gap-2">
-        <span className="text-b2r text-secondary">{t('drawdownControls.assetClass')}</span>
+        <span className="text-b1s text-secondary">{t('drawdownControls.assetClass')}</span>
+
+        <Select
+          className="sm:hidden"
+          size="small"
+          value={scenario}
+          options={SCENARIOS.map(scenarioKey => ({
+            value: scenarioKey,
+            label: scenarioLabels[scenarioKey],
+          }))}
+          onChange={handleScenarioSelectChange}
+        />
+
         <ButtonGroup
-          className="max-w-full overflow-x-auto scrollbar-hidden"
+          className="hidden max-w-full overflow-x-auto scrollbar-hidden sm:flex"
+          buttonSize="sm"
           buttonLabels={SCENARIOS.map(scenarioKey => scenarioLabels[scenarioKey])}
           activeButtonIndex={SCENARIOS.indexOf(scenario)}
           onButtonClick={index => onScenarioChange(SCENARIOS[index])}
@@ -44,18 +65,21 @@ export const DrawdownControls: React.FC<DrawdownControlsProps> = ({
         />
       </div>
 
-      <div className="flex flex-1 flex-col gap-3">
-        <div className="flex justify-between text-b2r text-secondary">
-          <span>{t('drawdownControls.drawdown')}</span>
-          <span className="text-b1s text-primary">{drawdownPercentage}%</span>
+      <div className="flex flex-1 flex-col gap-2">
+        <div className="flex justify-between text-b1s">
+          <span className="text-secondary">{t('drawdownControls.drawdown')}</span>
+          <span className="text-primary">{drawdownPercentage}%</span>
         </div>
-        <Slider
-          value={drawdownPercentage}
-          onChange={onDrawdownPercentageChange}
-          max={MAX_DRAWDOWN_PERCENTAGE}
-          step={1}
-          valueIndicatorLabel={`${drawdownPercentage}%`}
-        />
+
+        <div className="flex h-9 items-center">
+          <Slider
+            value={drawdownPercentage}
+            onChange={onDrawdownPercentageChange}
+            max={MAX_DRAWDOWN_PERCENTAGE}
+            step={1}
+            valueIndicatorLabel={`${drawdownPercentage}%`}
+          />
+        </div>
       </div>
     </div>
   );

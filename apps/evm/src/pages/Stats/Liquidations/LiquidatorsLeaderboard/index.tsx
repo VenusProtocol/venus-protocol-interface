@@ -1,8 +1,9 @@
 import { type LiquidatorLeaderboardRow, useGetLiquidatorsLeaderboard } from 'clients/api';
-import { Card, Spinner, Table, type TableColumn } from 'components';
+import { Card, Spinner, type TableColumn } from 'components';
 import { PLACEHOLDER_KEY } from 'constants/placeholders';
 import { useTranslation } from 'libs/translations';
 import { formatCentsToReadableValue } from 'utilities';
+import { StatsTable } from '../../StatsTable';
 import { WalletAddressLink } from '../../WalletAddressLink';
 import { formatInteger } from '../../formatInteger';
 import { formatEventTime } from '../formatEventTime';
@@ -101,17 +102,13 @@ export const LiquidatorsLeaderboard: React.FC<LiquidatorsLeaderboardProps> = ({ 
   }
 
   return (
-    <Table
-      className="pt-4"
+    <StatsTable
       title={t('statsPage.liquidations.leaderboard.title')}
       header={
-        <p className="px-4 text-b2r text-secondary">
+        <p className="text-b1r text-secondary">
           {t('statsPage.liquidations.leaderboard.rankedBy')}
         </p>
       }
-      variant="primary"
-      minWidth="1200px"
-      tableLayout="auto"
       columns={columns}
       data={data}
       rowKeyExtractor={row => row.liquidatorAddress}

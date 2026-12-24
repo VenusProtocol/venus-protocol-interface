@@ -52,7 +52,7 @@ describe('RiskParametersTable', () => {
     expect(getTableColumnTexts(columns.asset)).toEqual(['XVS', 'XVS (Spoke Pool)']);
   });
 
-  it('shows the price with up to six decimals and $0 for a cap of 0', async () => {
+  it('shows a price under $1 with up to six decimals and $0 for a cap of 0', async () => {
     (getRiskDashboardMarkets as Mock).mockResolvedValue({
       chainId: '97',
       asOf: null,
@@ -83,5 +83,21 @@ describe('RiskParametersTable', () => {
     expect(
       await screen.findByText(t('statsPage.updatedAt', { date: new Date(blockTimestamp) })),
     ).toBeInTheDocument();
+  });
+
+  it('shows a price of $1 or more with two decimals', async () => {
+    (getRiskDashboardMarkets as Mock).mockResolvedValue({
+      chainId: '97',
+      asOf: null,
+      markets: [{ ...riskDashboardXvsMarket, priceMantissa: '45629911248000000000000' }],
+    });
+
+    renderComponent(<RiskParametersTable />);
+
+    await waitFor(() =>
+      expect(getTableColumnTexts(en.statsPage.riskParametersTable.columns.price)).toEqual([
+        '$45,629.91',
+      ]),
+    );
   });
 });
