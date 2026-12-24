@@ -1,5 +1,6 @@
 import BigNumber from 'bignumber.js';
 
+import { TRANSACTION_BUFFER_PERCENTAGE } from 'constants/fullRepaymentBuffer';
 import { useTranslation } from 'libs/translations';
 import type { AssetBalanceMutation, Pool, SwapQuote } from 'types';
 import type { TxFormError } from 'types';
@@ -75,10 +76,15 @@ export const useFormValidation = ({
       };
     }
 
+    const isRepayingFullLoanWithoutSwap = !isUsingSwap && formValues.fixedRepayPercentage === 100;
+    const requiredSpendingLimitTokens = isRepayingFullLoanWithoutSwap
+      ? fromTokenAmountTokens.multipliedBy(1 + TRANSACTION_BUFFER_PERCENTAGE / 100)
+      : fromTokenAmountTokens;
+
     if (
       isFromTokenApproved &&
       fromTokenWalletSpendingLimitTokens &&
-      fromTokenAmountTokens?.isGreaterThan(fromTokenWalletSpendingLimitTokens)
+      requiredSpendingLimitTokens.isGreaterThan(fromTokenWalletSpendingLimitTokens)
     ) {
       return {
         code: 'HIGHER_THAN_WALLET_SPENDING_LIMIT',
