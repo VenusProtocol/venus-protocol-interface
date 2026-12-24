@@ -24,7 +24,6 @@ export function Table<R>({
   columns,
   columnWidths,
   cardClassName,
-  cardTitleClassName,
   maxVisibleCardCount,
   cardColumns,
   data,
@@ -311,7 +310,6 @@ export function Table<R>({
           <TableCards
             controls={cardControls ?? controls}
             cardClassName={cardClassName}
-            cardTitleClassName={cardTitleClassName}
             maxVisibleCardCount={maxVisibleCardCount}
             selectVariant={selectVariant}
             data={sortedData}

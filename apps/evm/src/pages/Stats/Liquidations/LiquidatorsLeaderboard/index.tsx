@@ -89,22 +89,6 @@ export const LiquidatorsLeaderboard: React.FC<LiquidatorsLeaderboardProps> = ({ 
     },
   ];
 
-  const cardColumns = columns
-    .filter(column => column.key !== 'rank')
-    .map(column =>
-      column.key === 'liquidator'
-        ? {
-            ...column,
-            renderCell: (row: LiquidatorLeaderboardRow, rowIndex: number) => (
-              <div className="flex items-center gap-x-2">
-                <span>#{rowIndex + 1}</span>
-                {column.renderCell(row, rowIndex)}
-              </div>
-            ),
-          }
-        : column,
-    );
-
   if (isLoading) {
     return (
       <Card className="p-4 sm:p-6 flex justify-center">
@@ -126,7 +110,6 @@ export const LiquidatorsLeaderboard: React.FC<LiquidatorsLeaderboardProps> = ({ 
         </p>
       }
       columns={columns}
-      cardColumns={cardColumns}
       data={data}
       rowKeyExtractor={row => row.liquidatorAddress}
       placeholder={
