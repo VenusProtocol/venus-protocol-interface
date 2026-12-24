@@ -28,15 +28,9 @@ export const getRpcUrls = ({
       `https://eth-mainnet.g.alchemy.com/v2/${alchemyApiKey}`,
     ],
     [ChainId.SEPOLIA]: [`https://eth-sepolia.nodereal.io/v1/${nodeRealApiKey}`],
-    [ChainId.ARBITRUM_ONE]: [
-      `https://open-platform.nodereal.io/${nodeRealApiKey}/arbitrum-nitro`,
-      `https://arb-mainnet.g.alchemy.com/v2/${alchemyApiKey}`,
-    ],
+    [ChainId.ARBITRUM_ONE]: [`https://arb-mainnet.g.alchemy.com/v2/${alchemyApiKey}`],
     [ChainId.ARBITRUM_SEPOLIA]: [`https://arb-sepolia.g.alchemy.com/v2/${alchemyApiKey}`],
-    [ChainId.ZKSYNC_MAINNET]: [
-      `https://open-platform.nodereal.io/${nodeRealApiKey}/zksync`,
-      `https://zksync-mainnet.g.alchemy.com/v2/${alchemyApiKey}`,
-    ],
+    [ChainId.ZKSYNC_MAINNET]: [`https://zksync-mainnet.g.alchemy.com/v2/${alchemyApiKey}`],
     [ChainId.ZKSYNC_SEPOLIA]: ['https://sepolia.era.zksync.dev'],
     [ChainId.OPTIMISM_MAINNET]: [
       `https://opt-mainnet.g.alchemy.com/v2/${alchemyApiKey}`,
@@ -46,10 +40,7 @@ export const getRpcUrls = ({
       `https://opt-sepolia.g.alchemy.com/v2/${alchemyApiKey}`,
       'https://sepolia.optimism.io',
     ],
-    [ChainId.BASE_MAINNET]: [
-      `https://base-mainnet.g.alchemy.com/v2/${alchemyApiKey}`,
-      `https://open-platform.nodereal.io/${nodeRealApiKey}/base`,
-    ],
+    [ChainId.BASE_MAINNET]: [`https://base-mainnet.g.alchemy.com/v2/${alchemyApiKey}`],
     [ChainId.BASE_SEPOLIA]: [
       `https://base-sepolia.g.alchemy.com/v2/${alchemyApiKey}`,
       'https://sepolia.base.org',

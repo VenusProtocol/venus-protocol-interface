@@ -7,5 +7,5 @@ import type { ChainId } from '../../types';
 export const createPublicClient = ({ chainId }: { chainId: ChainId }) =>
   createViemPublicClient({
     chain: viemChains[chainId],
-    transport: fallback(rpcUrls[chainId].map(url => http(url))),
+    transport: fallback([...rpcUrls[chainId].map(url => http(url)), http()]),
   });
