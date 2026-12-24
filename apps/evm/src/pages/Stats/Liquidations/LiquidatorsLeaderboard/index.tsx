@@ -89,20 +89,21 @@ export const LiquidatorsLeaderboard: React.FC<LiquidatorsLeaderboardProps> = ({ 
     },
   ];
 
-  const [, liquidatorColumn, ...statColumns] = columns;
-
-  const cardColumns: TableColumn<LiquidatorLeaderboardRow>[] = [
-    {
-      ...liquidatorColumn,
-      renderCell: (row, rowIndex) => (
-        <div className="flex items-center gap-x-2">
-          <span>#{rowIndex + 1}</span>
-          {liquidatorColumn.renderCell(row, rowIndex)}
-        </div>
-      ),
-    },
-    ...statColumns,
-  ];
+  const cardColumns = columns
+    .filter(column => column.key !== 'rank')
+    .map(column =>
+      column.key === 'liquidator'
+        ? {
+            ...column,
+            renderCell: (row: LiquidatorLeaderboardRow, rowIndex: number) => (
+              <div className="flex items-center gap-x-2">
+                <span>#{rowIndex + 1}</span>
+                {column.renderCell(row, rowIndex)}
+              </div>
+            ),
+          }
+        : column,
+    );
 
   if (isLoading) {
     return (
