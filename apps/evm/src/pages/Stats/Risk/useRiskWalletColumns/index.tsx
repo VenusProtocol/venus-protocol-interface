@@ -5,6 +5,8 @@ import { useTranslation } from 'libs/translations';
 import { formatCentsToReadableValue } from 'utilities';
 import { WalletAddressLink } from '../../WalletAddressLink';
 import { convertHealthFactorMantissaToNumber } from '../../convertHealthFactorMantissaToNumber';
+import { formatRoundedUsdCents } from '../../formatRoundedUsdCents';
+import { hasDebt } from '../../hasDebt';
 import { useGetPoolLabel } from '../useGetPoolLabel';
 
 export type RiskWallet = Pick<
@@ -52,8 +54,11 @@ export const useRiskWalletColumns = <TWallet extends RiskWallet>({
       key: 'pool',
       label: t('statsPage.risk.affectedWallets.columns.pool'),
       selectOptionLabel: t('statsPage.risk.affectedWallets.columns.pool'),
-      renderCell: wallet =>
-        wallet.comptrollerAddress ? getPoolLabel(wallet.comptrollerAddress) : PLACEHOLDER_KEY,
+      renderCell: wallet => (
+        <span className="whitespace-nowrap">
+          {wallet.comptrollerAddress ? getPoolLabel(wallet.comptrollerAddress) : PLACEHOLDER_KEY}
+        </span>
+      ),
     },
     ...(includeNearMiss ? [bucketColumn] : []),
     {
@@ -61,14 +66,20 @@ export const useRiskWalletColumns = <TWallet extends RiskWallet>({
       label: t('statsPage.risk.affectedWallets.columns.collateral'),
       selectOptionLabel: t('statsPage.risk.affectedWallets.columns.collateral'),
       align: 'right',
-      renderCell: wallet => formatCentsToReadableValue({ value: wallet.collateralUsdCents }),
+      renderCell: wallet =>
+        formatRoundedUsdCents({
+          usdCents: wallet.collateralUsdCents,
+          // A health factor above 0 with debt means some collateral
+          isAmountPositive: hasDebt(wallet) && wallet.healthFactorMantissa !== '0',
+        }),
     },
     {
       key: 'debt',
       label: t('statsPage.risk.affectedWallets.columns.debt'),
       selectOptionLabel: t('statsPage.risk.affectedWallets.columns.debt'),
       align: 'right',
-      renderCell: wallet => formatCentsToReadableValue({ value: wallet.debtUsdCents }),
+      renderCell: wallet =>
+        formatRoundedUsdCents({ usdCents: wallet.debtUsdCents, isAmountPositive: hasDebt(wallet) }),
     },
     {
       key: 'healthFactor',

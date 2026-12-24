@@ -24,6 +24,7 @@ export interface ApiRiskDashboardWallet {
   totalCollateralUsdCents: string;
   totalBorrowUsdCents: string;
   vaiDebtUsdCents?: string;
+  vaiDebtMantissa?: string | null;
   emodeGroupId?: string | null;
   liquidityUsdCents?: string | null;
   shortfallUsdCents?: string | null;

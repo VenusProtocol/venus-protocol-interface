@@ -13,6 +13,8 @@ export interface ApiRiskDashboardTopWalletPosition {
 
 export interface ApiRiskDashboardTopWallet {
   address: string;
+  // A wallet has one row per pool
+  comptrollerAddress?: string;
   totalSupplyUsdCents: string;
   totalBorrowUsdCents: string;
   vaiDebtUsdCents?: string;

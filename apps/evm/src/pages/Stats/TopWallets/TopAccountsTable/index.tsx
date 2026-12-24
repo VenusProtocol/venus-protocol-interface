@@ -1,12 +1,11 @@
 import { type RiskDashboardTopWalletsKind, useGetRiskDashboardTopWallets } from 'clients/api';
 import { HealthFactorPill, Table, type TableColumn, TokenIconWithSymbol } from 'components';
-import { useGetVTokens } from 'libs/tokens/hooks/useGetVTokens';
 import { useTranslation } from 'libs/translations';
 import { useMemo } from 'react';
-import type { Token } from 'types';
 import { formatCentsToReadableValue } from 'utilities';
-import { getAddress } from 'viem';
 import { WalletAddressLink } from '../../WalletAddressLink';
+import { formatRoundedUsdCents } from '../../formatRoundedUsdCents';
+import { useGetTokenByMarketAddress } from '../../useGetTokenByMarketAddress';
 import { buildAccountRows } from './buildAccountRows';
 import type { TopAccountRow } from './types';
 
@@ -18,15 +17,7 @@ export interface TopAccountsTableProps {
 export const TopAccountsTable: React.FC<TopAccountsTableProps> = ({ kind, limit }) => {
   const { t } = useTranslation();
   const { data } = useGetRiskDashboardTopWallets({ kind, limit });
-  const vTokens = useGetVTokens();
-
-  const underlyingTokenByMarketAddress = useMemo(() => {
-    const map: Record<string, Token> = {};
-    for (const vToken of vTokens) {
-      map[getAddress(vToken.address)] = vToken.underlyingToken;
-    }
-    return map;
-  }, [vTokens]);
+  const getTokenByMarketAddress = useGetTokenByMarketAddress();
 
   const rows = useMemo(() => buildAccountRows(data?.wallets ?? []), [data]);
 
@@ -53,7 +44,8 @@ export const TopAccountsTable: React.FC<TopAccountsTableProps> = ({ kind, limit 
       label: t('statsPage.topAccounts.columns.debt'),
       selectOptionLabel: t('statsPage.topAccounts.columns.debt'),
       align: 'right',
-      renderCell: row => formatCentsToReadableValue({ value: row.borrowUsdCents }),
+      renderCell: row =>
+        formatRoundedUsdCents({ usdCents: row.borrowUsdCents, isAmountPositive: row.hasDebt }),
     },
     {
       key: 'netEquity',
@@ -77,7 +69,7 @@ export const TopAccountsTable: React.FC<TopAccountsTableProps> = ({ kind, limit 
       renderCell: row => {
         const token =
           row.largestPositionMarketAddress &&
-          underlyingTokenByMarketAddress[row.largestPositionMarketAddress];
+          getTokenByMarketAddress(row.largestPositionMarketAddress);
 
         return token ? <TokenIconWithSymbol token={token} /> : '-';
       },
@@ -99,7 +91,7 @@ export const TopAccountsTable: React.FC<TopAccountsTableProps> = ({ kind, limit 
       tableLayout="auto"
       columns={columns}
       data={rows}
-      rowKeyExtractor={row => `top-accounts-${kind}-${row.address}`}
+      rowKeyExtractor={row => `top-accounts-${kind}-${row.address}-${row.comptrollerAddress ?? ''}`}
     />
   );
 };

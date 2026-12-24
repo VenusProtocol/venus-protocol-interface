@@ -2,7 +2,9 @@ import { screen, waitFor } from '@testing-library/react';
 import type { Mock } from 'vitest';
 
 import { getRiskDashboardTopWallets, useGetRiskDashboardTopWallets } from 'clients/api';
+import { PLACEHOLDER_KEY } from 'constants/placeholders';
 import en from 'libs/translations/translations/en.json';
+import { getTableColumnTexts } from 'testUtils/getTableColumnTexts';
 import { renderComponent } from 'testUtils/render';
 import { TopAccountsTable } from '..';
 
@@ -67,8 +69,26 @@ describe('TopAccountsTable', () => {
     expect(screen.getAllByText('$2K').length).toBeGreaterThan(0);
     expect(screen.getAllByText('1.75').length).toBeGreaterThan(0);
     expect(screen.getAllByText('USDT').length).toBeGreaterThan(0);
-    expect(screen.getAllByText('-').length).toBeGreaterThanOrEqual(2);
+    expect(getTableColumnTexts(en.statsPage.topAccounts.columns.healthFactor)).toEqual([
+      PLACEHOLDER_KEY,
+      '1.75',
+    ]);
+    expect(getTableColumnTexts(en.statsPage.topAccounts.columns.largestPosition)).toEqual([
+      PLACEHOLDER_KEY,
+      'USDT',
+    ]);
     expect(getRiskDashboardTopWallets).toHaveBeenCalledWith({ kind: 'suppliers', limit: 10 });
+  });
+
+  it('shows a debt below 1 cent as less than 1 cent', async () => {
+    mockTopWallets([
+      { ...borrower, totalBorrowUsdCents: '0', healthFactorMantissa: '981563366605741554024' },
+    ]);
+
+    renderComponent(<TopAccountsTable kind="suppliers" limit={10} />);
+
+    await waitForTopWallets();
+    expect(getTableColumnTexts(en.statsPage.topAccounts.columns.debt)).toEqual(['< $0.01']);
   });
 
   it('renders nothing when there is no wallet', async () => {

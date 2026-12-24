@@ -2,11 +2,13 @@ import BigNumber from 'bignumber.js';
 import type { ApiRiskDashboardTopWallet, ApiRiskDashboardTopWalletPosition } from 'clients/api';
 import { convertFactorFromSmartContract } from 'utilities';
 import { getAddress } from 'viem';
+import { hasDebt } from '../../../hasDebt';
 import { getPositionSizeUsdCents } from '../getPositionSizeUsdCents';
 import type { TopAccountRow } from '../types';
 
 export const buildAccountRows = (wallets: ApiRiskDashboardTopWallet[]): TopAccountRow[] =>
   wallets.map(wallet => {
+    const walletHasDebt = hasDebt(wallet);
     const activePositions = wallet.positions.filter(position =>
       getPositionSizeUsdCents(position).isGreaterThan(0),
     );
@@ -20,16 +22,16 @@ export const buildAccountRows = (wallets: ApiRiskDashboardTopWallet[]): TopAccou
       undefined,
     );
 
-    const hasDebt = new BigNumber(wallet.totalBorrowUsdCents).isGreaterThan(0);
-
     return {
       address: getAddress(wallet.address),
+      comptrollerAddress: wallet.comptrollerAddress,
       supplyUsdCents: wallet.totalSupplyUsdCents,
       borrowUsdCents: wallet.totalBorrowUsdCents,
       netEquityUsdCents: new BigNumber(wallet.totalSupplyUsdCents)
         .minus(wallet.totalBorrowUsdCents)
         .toFixed(),
-      healthFactor: hasDebt
+      hasDebt: walletHasDebt,
+      healthFactor: walletHasDebt
         ? convertFactorFromSmartContract({ factor: new BigNumber(wallet.healthFactorMantissa) })
         : undefined,
       largestPositionMarketAddress: largestPosition && getAddress(largestPosition.marketAddress),
