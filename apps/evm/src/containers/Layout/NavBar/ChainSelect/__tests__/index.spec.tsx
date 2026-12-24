@@ -83,6 +83,30 @@ describe('ChainSelect', () => {
       expect(screen.getAllByText(modalDescription)).toHaveLength(1);
     });
 
+    it('hides the tooltip as soon as the pointer leaves the icon', async () => {
+      vi.stubGlobal(
+        'ResizeObserver',
+        class {
+          observe() {}
+          unobserve() {}
+          disconnect() {}
+        },
+      );
+      (useHasHoverPointer as Mock).mockReturnValue(true);
+
+      renderComponent(<ChainSelect />);
+
+      const icon = getOption(ChainId.ARBITRUM_SEPOLIA).querySelector('svg') as SVGElement;
+
+      fireEvent.pointerMove(icon);
+
+      expect(await screen.findByRole('tooltip')).toBeInTheDocument();
+
+      fireEvent.pointerOut(icon);
+
+      expect(screen.queryByRole('tooltip')).not.toBeInTheDocument();
+    });
+
     it('only opens the pop-up on touch devices', () => {
       (useHasHoverPointer as Mock).mockReturnValue(false);
 

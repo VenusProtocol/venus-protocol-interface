@@ -33,6 +33,8 @@ export const SunsetIndicator: React.FC<SunsetIndicatorProps> = ({
   return (
     <Tooltip
       isHoverOnly
+      disableHoverableContent
+      contentClassName="pointer-events-none"
       className={cn('flex flex-none items-center justify-center', className)}
       content={t('layout.sunsetIndicator.tooltip', { date: CHAIN_SUNSET_DATE })}
     >
