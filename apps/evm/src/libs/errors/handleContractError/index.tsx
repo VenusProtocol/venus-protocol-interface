@@ -17,7 +17,7 @@ export const handleContractError = ({ error, parsed }: HandleContractErrorInput)
   const friendlyPhrase =
     parsed.errorName === 'Error' && typeof firstArg === 'string'
       ? firstArg
-      : customErrorPhrases[parsed.errorName];
+      : customErrorPhrases[parsed.errorName]?.();
 
   displayNotification({
     variant: 'error',

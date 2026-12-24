@@ -49,13 +49,12 @@ export const RepayForm: React.FC<RepayFormProps> = ({ spokePool, asset, onSubmit
     : availableTokens;
 
   const validateForm: UseFormValidationInput['validate'] = ({ formValues: { amountTokens } }) => {
-    if (
-      !!amountTokens &&
-      amountTokens === fullRepayAmountTokens &&
-      asset.userWalletBalanceTokens.isLessThan(
-        asset.userBorrowBalanceTokens.multipliedBy(1 + TRANSACTION_BUFFER_PERCENTAGE / 100),
-      )
-    ) {
+    const isFullRepayAmount = !!amountTokens && amountTokens === fullRepayAmountTokens;
+    const requiredTokens = isFullRepayAmount
+      ? asset.userBorrowBalanceTokens.multipliedBy(1 + TRANSACTION_BUFFER_PERCENTAGE / 100)
+      : new BigNumber(amountTokens);
+
+    if (isFullRepayAmount && asset.userWalletBalanceTokens.isLessThan(requiredTokens)) {
       return {
         code: 'HIGHER_THAN_WALLET_BALANCE',
         message: t('marketForm.error.higherThanWalletBalance', {
@@ -66,7 +65,7 @@ export const RepayForm: React.FC<RepayFormProps> = ({ spokePool, asset, onSubmit
 
     if (
       walletSpendingLimitTokens?.isGreaterThan(0) &&
-      new BigNumber(amountTokens).isGreaterThan(walletSpendingLimitTokens) &&
+      requiredTokens.isGreaterThan(walletSpendingLimitTokens) &&
       new BigNumber(amountTokens).isLessThanOrEqualTo(availableTokens)
     ) {
       return {

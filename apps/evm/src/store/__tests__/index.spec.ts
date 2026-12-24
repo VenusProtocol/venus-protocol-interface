@@ -5,7 +5,7 @@ import {
 } from 'constants/swap';
 import { ChainId } from 'types';
 import { extractEnumValues } from 'utilities/extractEnumValues';
-import { initialUserSettings, useStore } from '..';
+import { STORE_STORAGE_KEY, type UserChainSettings, initialUserSettings, useStore } from '..';
 
 const allChainIds = extractEnumValues(ChainId);
 
@@ -100,6 +100,43 @@ describe('store', () => {
         gaslessTransactions: false,
         slippageTolerancePercentage: String(MAXIMUM_SLIPPAGE_TOLERANCE_PERCENTAGE),
       });
+    });
+  });
+
+  describe('several tabs', () => {
+    const saveFromAnotherTab = (settings: Partial<UserChainSettings>) => {
+      localStorage.setItem(
+        STORE_STORAGE_KEY,
+        JSON.stringify({
+          state: { userSettings: { [ChainId.BSC_TESTNET]: settings } },
+          version: 0,
+        }),
+      );
+      window.dispatchEvent(new StorageEvent('storage', { key: STORE_STORAGE_KEY }));
+    };
+
+    it('keeps a setting saved in another tab when saving a different one', () => {
+      saveFromAnotherTab({ showArchivedVaults: true });
+
+      useStore.getState().setUserSettings({
+        settings: { showPausedAssets: true },
+        chainIds: [ChainId.BSC_TESTNET],
+      });
+
+      const { state } = JSON.parse(localStorage.getItem(STORE_STORAGE_KEY)!);
+      expect(state.userSettings[ChainId.BSC_TESTNET]).toMatchObject({
+        showArchivedVaults: true,
+        showPausedAssets: true,
+      });
+    });
+
+    it('does not duplicate dismissed banners when syncing', () => {
+      saveFromAnotherTab({ dismissedDashboardBannerIds: ['a'] });
+      saveFromAnotherTab({ dismissedDashboardBannerIds: ['a', 'b'] });
+
+      expect(
+        useStore.getState().userSettings[ChainId.BSC_TESTNET]?.dismissedDashboardBannerIds,
+      ).toEqual(['a', 'b']);
     });
   });
 });
