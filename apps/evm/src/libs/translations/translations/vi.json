@@ -916,6 +916,9 @@
     "settingsModal": {
       "title": "Cài đặt"
     },
+    "sunsetIndicator": {
+      "tooltip": "Chain này sẽ ngừng được hỗ trợ vào {{date, textual}}. Vui lòng đóng vị thế của bạn trước thời điểm đó."
+    },
     "sunsetModal": {
       "description": "Chain này sẽ ngừng được hỗ trợ vào {{date, textual}}. Vui lòng hoàn trả các khoản vay và rút tiền đã gửi của bạn trước thời điểm đó.",
       "title": "Ngừng hỗ trợ"
