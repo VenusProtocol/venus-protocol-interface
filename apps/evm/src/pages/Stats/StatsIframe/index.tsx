@@ -3,8 +3,7 @@ import { Link } from 'containers/Link';
 import { useTranslation } from 'libs/translations';
 import { useState } from 'react';
 
-const STATS_IFRAME_URL =
-  'https://app.hex.tech/10609151-106a-4740-8982-17a9a4e59699/app/Venus-032RSn52D8LeH6K6o73Edt/latest?embedded=true';
+const STATS_IFRAME_URL = 'https://allez.xyz/embed/venus';
 
 const ALLEZ_URL = 'https://allez.xyz/dashboards/venus/risk';
 

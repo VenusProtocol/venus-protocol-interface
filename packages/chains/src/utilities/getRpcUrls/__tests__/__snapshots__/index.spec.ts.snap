@@ -31,11 +31,9 @@ exports[`getRpcUrls > returns RPC URLs for all chains 1`] = `
     "https://sepolia.era.zksync.dev",
   ],
   "324": [
-    "https://open-platform.nodereal.io/fake-node-real-api-key/zksync",
     "https://zksync-mainnet.g.alchemy.com/v2/fake-alchemy-api-key",
   ],
   "42161": [
-    "https://open-platform.nodereal.io/fake-node-real-api-key/arbitrum-nitro",
     "https://arb-mainnet.g.alchemy.com/v2/fake-alchemy-api-key",
   ],
   "421614": [
@@ -51,7 +49,6 @@ exports[`getRpcUrls > returns RPC URLs for all chains 1`] = `
   ],
   "8453": [
     "https://base-mainnet.g.alchemy.com/v2/fake-alchemy-api-key",
-    "https://open-platform.nodereal.io/fake-node-real-api-key/base",
   ],
   "84532": [
     "https://base-sepolia.g.alchemy.com/v2/fake-alchemy-api-key",
