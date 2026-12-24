@@ -16,7 +16,7 @@ import { PaginatedStatsTable } from '../PaginatedStatsTable';
 import { UpdatedAtLabel } from '../UpdatedAtLabel';
 import { sortByMantissa } from '../sortByMantissa';
 import { useGetMarketLookups } from '../useGetMarketLabel';
-import { RISK_PARAMETERS_PAGE_PARAM_KEY } from './constants';
+import { RISK_PARAMETERS_PAGE_PARAM_KEY, SMALL_PRICE_MAX_DECIMAL_PLACES } from './constants';
 
 interface RiskRow extends ApiRiskDashboardMarket {
   label: string;
@@ -79,6 +79,7 @@ export const RiskParametersTable: React.FC = () => {
             : formatCentsToReadableValue({
                 value: row.priceCents,
                 shorten: false,
+                maxDecimalPlaces: row.priceCents < 100 ? SMALL_PRICE_MAX_DECIMAL_PLACES : undefined,
               }),
       },
       {
