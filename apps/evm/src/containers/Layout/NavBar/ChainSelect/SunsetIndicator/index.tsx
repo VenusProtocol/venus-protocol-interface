@@ -1,5 +1,8 @@
 import { cn } from '@venusprotocol/ui';
-import { Icon } from 'components';
+import { Icon, Tooltip } from 'components';
+import { CHAIN_SUNSET_DATE } from 'constants/sunsetChains';
+import { useHasHoverPointer } from 'hooks/responsive';
+import { useTranslation } from 'libs/translations';
 import { useSunsetModalStore } from '../sunsetModalStore';
 
 export { SunsetModal } from './SunsetModal';
@@ -13,31 +16,29 @@ export const SunsetIndicator: React.FC<SunsetIndicatorProps> = ({
   interactive = true,
   className,
 }) => {
+  const { t } = useTranslation();
+  const hasHoverPointer = useHasHoverPointer();
   const open = useSunsetModalStore(state => state.open);
 
   const handleClick = (e: React.MouseEvent) => {
-    if (!interactive) return;
+    if (hasHoverPointer || !interactive) {
+      return;
+    }
+
     e.preventDefault();
     e.stopPropagation();
     open();
   };
 
-  const handleMouseDown = (e: React.MouseEvent) => {
-    if (!interactive) return;
-    e.stopPropagation();
-  };
-
   return (
-    <span
-      onClick={handleClick}
-      onMouseDown={handleMouseDown}
-      className={cn(
-        'flex flex-none items-center justify-center',
-        interactive && 'cursor-pointer',
-        className,
-      )}
+    <Tooltip
+      isHoverOnly
+      className={cn('flex flex-none items-center justify-center', className)}
+      content={t('layout.sunsetIndicator.tooltip', { date: CHAIN_SUNSET_DATE })}
     >
-      <Icon name="sunset" className="size-5 text-caution" />
-    </span>
+      <span onClick={handleClick} className="flex">
+        <Icon name="sunset" className="size-5 text-caution" />
+      </span>
+    </Tooltip>
   );
 };

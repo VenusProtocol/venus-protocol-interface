@@ -917,6 +917,9 @@
     "settingsModal": {
       "title": "Settings"
     },
+    "sunsetIndicator": {
+      "tooltip": "Support for this chain ends on {{date, textual}}. Please close your position before then."
+    },
     "sunsetModal": {
       "description": "Support for this chain ends on {{date, textual}}. Please repay any borrows and withdraw your deposited funds before then.",
       "title": "Sunset"

@@ -916,6 +916,9 @@
     "settingsModal": {
       "title": "設定"
     },
+    "sunsetIndicator": {
+      "tooltip": "このチェーンのサポートは {{date, textual}} に終了します。それまでにポジションを解消してください。"
+    },
     "sunsetModal": {
       "description": "このチェーンのサポートは {{date, textual}} に終了します。それまでに借入金を返済し、預け入れ資金を引き出してください。",
       "title": "サポート終了"

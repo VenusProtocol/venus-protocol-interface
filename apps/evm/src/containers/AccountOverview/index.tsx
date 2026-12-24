@@ -204,7 +204,6 @@ export const AccountOverview: React.FC<AccountOverviewProps> = ({
           .plus(userTotalVaultStakeCents || 0)
           .plus(userLiquidityHubSupplyBalanceCents)
           .minus(totalBorrowCents)
-          .minus(pool?.vai?.userBorrowBalanceCents || 0)
           .toNumber()
       : undefined;
 

@@ -15,6 +15,7 @@ export interface TooltipProps extends TooltipPrimitiveProps {
   className?: string;
   contentClassName?: string;
   content: string | React.ReactNode;
+  isHoverOnly?: boolean;
 }
 
 export const Tooltip = ({
@@ -22,6 +23,7 @@ export const Tooltip = ({
   content,
   children,
   contentClassName,
+  isHoverOnly = false,
   ...props
 }: TooltipProps) => {
   const [isTooltipOpen, setIsTooltipOpen] = useState(false);
@@ -36,6 +38,10 @@ export const Tooltip = ({
           <div
             className={className}
             onClick={e => {
+              if (isHoverOnly) {
+                return;
+              }
+
               e.preventDefault();
               e.stopPropagation();
 
