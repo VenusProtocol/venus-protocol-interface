@@ -706,6 +706,7 @@
     "somethingWentWrongRetrievingVoterAccounts": "Đã xảy ra lỗi khi lấy tài khoản cử tri",
     "somethingWentWrongRetrievingVoterDetails": "Đã xảy ra lỗi khi lấy chi tiết cử tri",
     "somethingWentWrongRetrievingVoterHistory": "Đã xảy ra lỗi khi lấy lịch sử bỏ phiếu",
+    "transactionUnconfirmed": "Đã xảy ra lỗi. Hãy kiểm tra xem giao dịch của bạn đã được gửi hay chưa trước khi thử lại.",
     "undefinedAccountErrorMessage": "Tài khoản không xác định",
     "validationError": "Xác thực thất bại cho đề xuất đã nhập:",
     "walletNotConnected": "Ví chưa được kết nối"

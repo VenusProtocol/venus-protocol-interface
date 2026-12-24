@@ -706,6 +706,7 @@
     "somethingWentWrongRetrievingVoterAccounts": "获取投票账户时出错",
     "somethingWentWrongRetrievingVoterDetails": "获取投票者详情时出错",
     "somethingWentWrongRetrievingVoterHistory": "获取投票历史时出错",
+    "transactionUnconfirmed": "出了点问题。重试前，请先检查交易是否已发送。",
     "undefinedAccountErrorMessage": "账户未定义",
     "validationError": "导入的提案验证失败：",
     "walletNotConnected": "钱包未连接"

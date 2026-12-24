@@ -708,6 +708,7 @@
     "somethingWentWrongRetrievingVoterAccounts": "Oy veren hesaplar alınırken bir sorun oluştu",
     "somethingWentWrongRetrievingVoterDetails": "Oy veren detayları alınırken bir sorun oluştu",
     "somethingWentWrongRetrievingVoterHistory": "Oy geçmişi alınırken bir sorun oluştu",
+    "transactionUnconfirmed": "Bir şeyler ters gitti. Yeniden denemeden önce işleminizin gönderilip gönderilmediğini kontrol edin.",
     "undefinedAccountErrorMessage": "Hesap tanımsız",
     "validationError": "İçe aktarılan teklif doğrulanamadı:",
     "walletNotConnected": "Cüzdan bağlı değil"

@@ -204,7 +204,7 @@ describe('useSendTransaction', () => {
       const promise = result.current.mutateAsync(fakeMutationInput);
 
       if (shouldReject) {
-        await expect(promise).rejects.toBeInstanceOf(VError);
+        await expect(promise).rejects.toMatchObject({ code: 'transactionUnconfirmed' });
       } else {
         await expect(promise).resolves.toBeUndefined();
       }

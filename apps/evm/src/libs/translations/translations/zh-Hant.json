@@ -706,6 +706,7 @@
     "somethingWentWrongRetrievingVoterAccounts": "獲取投票賬戶時出錯",
     "somethingWentWrongRetrievingVoterDetails": "獲取投票者詳情時出錯",
     "somethingWentWrongRetrievingVoterHistory": "獲取投票歷史時出錯",
+    "transactionUnconfirmed": "出了點問題。重試前，請先檢查交易是否已送出。",
     "undefinedAccountErrorMessage": "賬戶未定義",
     "validationError": "導入的提案驗證失敗：",
     "walletNotConnected": "錢包未連接"

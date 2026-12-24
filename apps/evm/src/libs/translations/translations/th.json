@@ -706,6 +706,7 @@
     "somethingWentWrongRetrievingVoterAccounts": "เกิดข้อผิดพลาดในการดึงบัญชีผู้โหวต",
     "somethingWentWrongRetrievingVoterDetails": "เกิดข้อผิดพลาดในการดึงรายละเอียดผู้โหวต",
     "somethingWentWrongRetrievingVoterHistory": "เกิดข้อผิดพลาดในการดึงประวัติการโหวต",
+    "transactionUnconfirmed": "เกิดข้อผิดพลาดบางอย่าง โปรดตรวจสอบว่าธุรกรรมของคุณถูกส่งไปแล้วหรือไม่ก่อนลองอีกครั้ง",
     "undefinedAccountErrorMessage": "ไม่ได้ระบุบัญชี",
     "validationError": "การตรวจสอบล้มเหลวสำหรับข้อเสนอที่นำเข้า:",
     "walletNotConnected": "ไม่ได้เชื่อมต่อกระเป๋า"

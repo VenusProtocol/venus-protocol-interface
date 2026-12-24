@@ -176,7 +176,7 @@ export const useSendTransaction = <
         if (options.rejectUnconfirmed && !isConfirmed) {
           throw new VError({
             type: 'unexpected',
-            code: 'somethingWentWrong',
+            code: 'transactionUnconfirmed',
           });
         }
       }

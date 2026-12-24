@@ -16,4 +16,5 @@ export const unexpectedErrorPhrases = {
   gaslessTransactionNotAvailable: t('transactionErrors.gaslessTransactionNotAvailable'),
   gasEstimationFailed: t('transactionErrors.gasEstimationFailed'),
   importPositionUnavailable: t('errors.importPositionUnavailable'),
+  transactionUnconfirmed: t('errors.transactionUnconfirmed'),
 };

@@ -15,6 +15,7 @@ import type { Mock } from 'vitest';
 import { busd, xvs } from '__mocks__/models/tokens';
 import { invalidateSmartDcaQueryKeys } from 'clients/api/mutations/invalidateSmartDcaQueries/invalidateSmartDcaQueryKeys';
 import { isolatedPoolComptrollerAbi, liquidityHubAbi, smartDcaAbi } from 'libs/contracts';
+import { VError } from 'libs/errors';
 import { displayNotification } from 'libs/notifications';
 import type { SmartDcaPair } from 'types';
 
@@ -153,6 +154,20 @@ describe('handleSmartDcaError', () => {
     handleSmartDcaError({ error: buildRevert('0xf1291e8d'), action: 'deposit', pair });
 
     expect(getFriendlyPhrase()).toBe('Transaction failed');
+  });
+
+  it('asks to check the transaction when it could not be confirmed in time', () => {
+    handleSmartDcaError({
+      error: new VError({ type: 'unexpected', code: 'transactionUnconfirmed' }),
+      action: 'deposit',
+      pair,
+    });
+
+    expect(displayNotification).toHaveBeenCalledTimes(1);
+    expect(displayNotification).toHaveBeenCalledWith({
+      variant: 'error',
+      description: 'Something went wrong. Check whether your transaction was sent before retrying.',
+    });
   });
 
   it('ignores a rejected signature', () => {

@@ -708,6 +708,7 @@
     "somethingWentWrongRetrievingVoterAccounts": "Something went wrong retrieving voter accounts",
     "somethingWentWrongRetrievingVoterDetails": "Something went wrong retrieving voter details",
     "somethingWentWrongRetrievingVoterHistory": "Something went wrong retrieving voter history",
+    "transactionUnconfirmed": "Something went wrong. Check whether your transaction was sent before retrying.",
     "undefinedAccountErrorMessage": "Account undefined",
     "validationError": "Validation failed for imported proposal:",
     "walletNotConnected": "Wallet not connected"

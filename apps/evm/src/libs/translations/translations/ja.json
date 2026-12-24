@@ -706,6 +706,7 @@
     "somethingWentWrongRetrievingVoterAccounts": "投票者アカウントの取得中に問題が発生しました",
     "somethingWentWrongRetrievingVoterDetails": "投票者の詳細取得中に問題が発生しました",
     "somethingWentWrongRetrievingVoterHistory": "投票履歴の取得中に問題が発生しました",
+    "transactionUnconfirmed": "問題が発生しました。再試行する前に、取引が送信されたかどうかを確認してください。",
     "undefinedAccountErrorMessage": "アカウントが未定義です",
     "validationError": "インポートした提案の検証に失敗しました:",
     "walletNotConnected": "ウォレットが接続されていません"
