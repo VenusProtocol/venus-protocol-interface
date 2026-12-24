@@ -2369,10 +2369,12 @@
         "borrowCap": "借入上限",
         "borrowCapFilled": "借入上限 %",
         "borrowers": "借入者数",
+        "borrowersTooltip": "負債が$0.01未満のものを含め、この資産を借りているすべてのウォレット。",
         "liquidity": "流動性",
         "otherDebt": "その他の負債",
         "stablecoinDebt": "ステーブルコイン負債",
         "suppliers": "供給者数",
+        "suppliersTooltip": "残高が$0.01未満のものを含め、この資産を供給しているすべてのウォレット。",
         "supplyApy": "供給APY",
         "supplyCap": "供給上限",
         "supplyCapFilled": "供給上限 %",
@@ -2550,7 +2552,7 @@
     },
     "subtitle": "Venus Protocol マーケットの最新のリスクパラメータ",
     "supplyBorrows": {
-      "currentBreakdown": "現在の内訳",
+      "currentBreakdown": "{{date, textualWithTime}}時点の内訳",
       "title": "供給と借入",
       "views": {
         "byAsset": "資産別",
@@ -2628,6 +2630,7 @@
         "eModeGroup": "eModeグループ",
         "healthFactor": "ヘルスファクター",
         "liquidity": "流動性",
+        "pool": "プール",
         "shortfall": "不足額",
         "suppliedAssets": "供給資産",
         "supply": "供給",
@@ -2636,12 +2639,14 @@
       },
       "filters": {
         "borrowedAssets": "借入資産",
+        "fullAddressRequired": "完全なウォレットアドレス（0xに続く40文字）を入力してください。",
         "market": "マーケット",
         "riskStatus": "リスク状態",
         "searchPlaceholder": "ウォレットアドレスで検索",
         "suppliedAssets": "供給資産"
       },
       "noData": "選択したフィルターに一致するウォレットはありません。",
+      "oneRowPerWalletAndPool": "ウォレットとプールごとに1行",
       "riskStatus": {
         "all": "すべて",
         "atRisk": "リスクあり",

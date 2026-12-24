@@ -2371,10 +2371,12 @@
         "borrowCap": "Borç limiti",
         "borrowCapFilled": "Borç limiti %",
         "borrowers": "Borçlular",
+        "borrowersTooltip": "0,01 $'ın altındaki borçlar dahil, bu varlığı borç alan tüm cüzdanlar.",
         "liquidity": "Likidite",
         "otherDebt": "Diğer borçlar",
         "stablecoinDebt": "Stablecoin borcu",
         "suppliers": "Sağlayanlar",
+        "suppliersTooltip": "0,01 $'ın altındaki bakiyeler dahil, bu varlığı sağlayan tüm cüzdanlar.",
         "supplyApy": "Arz APY",
         "supplyCap": "Arz limiti",
         "supplyCapFilled": "Arz limiti %",
@@ -2552,7 +2554,7 @@
     },
     "subtitle": "Venus Protocol piyasaları için güncel risk parametreleri",
     "supplyBorrows": {
-      "currentBreakdown": "Güncel dağılım",
+      "currentBreakdown": "{{date, textualWithTime}} itibarıyla dağılım",
       "title": "Arz ve Borçlar",
       "views": {
         "byAsset": "Varlığa göre",
@@ -2630,6 +2632,7 @@
         "eModeGroup": "eMode grubu",
         "healthFactor": "Sağlık faktörü",
         "liquidity": "Likidite",
+        "pool": "Havuz",
         "shortfall": "Teminat açığı",
         "suppliedAssets": "Sağlanan varlıklar",
         "supply": "Arz",
@@ -2638,12 +2641,14 @@
       },
       "filters": {
         "borrowedAssets": "Borç alınan varlıklar",
+        "fullAddressRequired": "Tam bir cüzdan adresi girin (0x ve ardından 40 karakter).",
         "market": "Piyasa",
         "riskStatus": "Risk durumu",
         "searchPlaceholder": "Cüzdan adresine göre ara",
         "suppliedAssets": "Sağlanan varlıklar"
       },
       "noData": "Seçilen filtrelerle eşleşen cüzdan yok.",
+      "oneRowPerWalletAndPool": "Her cüzdan ve havuz için bir satır",
       "riskStatus": {
         "all": "Tümü",
         "atRisk": "Risk altında",

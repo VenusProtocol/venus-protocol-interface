@@ -9,7 +9,7 @@ import { formatCentsToReadableValue, formatPercentageToReadableValue } from 'uti
 import { UpdatedAtLabel } from '../../UpdatedAtLabel';
 import { formatInteger } from '../../formatInteger';
 import { getOldestAsOf } from '../../getOldestAsOf';
-import { useGetTokenByMarketAddress } from '../../useGetTokenByMarketAddress';
+import { useGetMarketLabel } from '../../useGetMarketLabel';
 import { BreakdownChart } from '../BreakdownChart';
 import { MarketSelect } from '../MarketSelect';
 import { buildBreakdownRows } from '../buildBreakdownRows';
@@ -21,7 +21,7 @@ export const CollateralDeepDive: React.FC = () => {
   const { t } = useTranslation();
   const attributionQuery = useGetRiskDashboardCollateralAttribution();
   const marketsQuery = useGetRiskDashboardMarkets();
-  const getTokenByMarketAddress = useGetTokenByMarketAddress();
+  const getMarketLabel = useGetMarketLabel();
   const [selectedMarketAddress, setSelectedMarketAddress] = useState<string>();
 
   const attribution = attributionQuery.data;
@@ -53,9 +53,9 @@ export const CollateralDeepDive: React.FC = () => {
       buildBreakdownRows({
         entries: deepDive?.breakdownEntries ?? [],
         totalUsdCents: deepDive?.debtSupportedUsdCents ?? '0',
-        getTokenByMarketAddress,
+        getMarketLabel,
       }),
-    [deepDive, getTokenByMarketAddress],
+    [deepDive, getMarketLabel],
   );
 
   const cells = deepDive

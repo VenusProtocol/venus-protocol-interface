@@ -2,7 +2,6 @@ import { theme } from '@venusprotocol/ui';
 import { useGetRiskDashboardMarketSnapshots } from 'clients/api';
 import { Card } from 'components';
 import { ChartContent } from 'containers/ChartContent';
-import { useBreakpointUp } from 'hooks/responsive';
 import { useTranslation } from 'libs/translations';
 import { useMemo } from 'react';
 import {
@@ -24,12 +23,7 @@ import { useMarketColors } from '../useMarketColors';
 import { CurrentBreakdown } from './CurrentBreakdown';
 import { HistoricalTooltip } from './HistoricalTooltip';
 import { buildChartData } from './buildChartData';
-import {
-  MAX_TOOLTIP_COLUMNS_ON_PHONE,
-  MAX_TOOLTIP_ROWS_PER_COLUMN,
-  OTHERS_KEY,
-  TOTAL_KEY,
-} from './constants';
+import { OTHERS_KEY, TOTAL_KEY } from './constants';
 import { removeLiquidityHubShareMarkets } from './removeLiquidityHubShareMarkets';
 import { selectTopMarkets } from './selectTopMarkets';
 import type { SupplyBorrowsView } from './types';
@@ -50,9 +44,6 @@ export const HistoricalMarketChart: React.FC<HistoricalMarketChartProps> = ({
   const { t, language } = useTranslation();
   const { data, isLoading, isError } = useGetRiskDashboardMarketSnapshots({ kind: 'year' });
   const getMarketLabel = useGetMarketLabel();
-  const isSmOrUp = useBreakpointUp('sm');
-  const isPhoneTooltipWide =
-    !isSmOrUp && view === 'byAsset' && marketCount >= MAX_TOOLTIP_ROWS_PER_COLUMN;
 
   const series = useMemo(
     () =>
@@ -152,14 +143,8 @@ export const HistoricalMarketChart: React.FC<HistoricalMarketChartProps> = ({
 
               <Tooltip
                 cursor={{ stroke: theme.colors.lightGrey, strokeOpacity: 0.5 }}
-                // On phones, keep the wide tooltip on the screen
-                position={isPhoneTooltipWide ? { x: 0 } : undefined}
                 content={
-                  <HistoricalTooltip
-                    getMarketLabel={getMarketLabel}
-                    othersLabel={othersLabel}
-                    maxColumnCount={isSmOrUp ? undefined : MAX_TOOLTIP_COLUMNS_ON_PHONE}
-                  />
+                  <HistoricalTooltip getMarketLabel={getMarketLabel} othersLabel={othersLabel} />
                 }
               />
 
@@ -205,7 +190,12 @@ export const HistoricalMarketChart: React.FC<HistoricalMarketChartProps> = ({
         </ChartContent>
       </div>
 
-      {view === 'total' && breakdownData.length > 0 && <CurrentBreakdown data={breakdownData} />}
+      {view === 'total' && breakdownData.length > 0 && (
+        <CurrentBreakdown
+          data={breakdownData}
+          blockTimestamp={series[series.length - 1].blockTimestamp}
+        />
+      )}
     </Card>
   );
 };

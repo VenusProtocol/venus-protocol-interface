@@ -2371,10 +2371,12 @@
         "borrowCap": "Borrow Cap",
         "borrowCapFilled": "Borrow Cap %",
         "borrowers": "Borrowers",
+        "borrowersTooltip": "All wallets that borrow this asset, including debts below $0.01.",
         "liquidity": "Liquidity",
         "otherDebt": "Other Debt",
         "stablecoinDebt": "Stablecoin Debt",
         "suppliers": "Suppliers",
+        "suppliersTooltip": "All wallets that supply this asset, including balances below $0.01.",
         "supplyApy": "Supply APY",
         "supplyCap": "Supply Cap",
         "supplyCapFilled": "Supply Cap %",
@@ -2552,7 +2554,7 @@
     },
     "subtitle": "Up-to-date risk parameters for Venus Protocol markets",
     "supplyBorrows": {
-      "currentBreakdown": "Current Breakdown",
+      "currentBreakdown": "Breakdown on {{date, textualWithTime}}",
       "title": "Supply & Borrows",
       "views": {
         "byAsset": "By Asset",
@@ -2630,6 +2632,7 @@
         "eModeGroup": "eMode Group",
         "healthFactor": "Health Factor",
         "liquidity": "Liquidity",
+        "pool": "Pool",
         "shortfall": "Shortfall",
         "suppliedAssets": "Supplied Assets",
         "supply": "Supply",
@@ -2638,12 +2641,14 @@
       },
       "filters": {
         "borrowedAssets": "Borrowed assets",
+        "fullAddressRequired": "Enter a full wallet address (0x followed by 40 characters).",
         "market": "Market",
         "riskStatus": "Risk status",
         "searchPlaceholder": "Search by wallet address",
         "suppliedAssets": "Supplied assets"
       },
       "noData": "No wallets match the selected filters.",
+      "oneRowPerWalletAndPool": "One row for each wallet and pool",
       "riskStatus": {
         "all": "All",
         "atRisk": "At risk",

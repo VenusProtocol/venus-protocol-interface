@@ -1,7 +1,12 @@
 import { screen, waitFor } from '@testing-library/react';
 import type { Mock } from 'vitest';
 
-import { getRiskDashboardTopWallets, useGetRiskDashboardTopWallets } from 'clients/api';
+import { spokePools } from '__mocks__/models/spokePools';
+import {
+  getRiskDashboardTopWallets,
+  useGetRiskDashboardTopWallets,
+  useGetSpokePools,
+} from 'clients/api';
 import { PLACEHOLDER_KEY } from 'constants/placeholders';
 import en from 'libs/translations/translations/en.json';
 import { getTableColumnTexts } from 'testUtils/getTableColumnTexts';
@@ -98,5 +103,30 @@ describe('TopAccountsTable', () => {
 
     await waitForTopWallets();
     expect(screen.queryByText(en.statsPage.topAccounts.columns.netEquity)).not.toBeInTheDocument();
+  });
+
+  it('shows the largest position of a spoke pool wallet, one row per pool', async () => {
+    (useGetSpokePools as Mock).mockReturnValue({ isLoading: false, data: { spokePools } });
+    const spokeAsset = spokePools[0].assets[0];
+    const spokeBorrower = {
+      ...borrower,
+      comptrollerAddress: spokePools[0].comptrollerAddress,
+      positions: [
+        {
+          marketAddress: spokeAsset.vToken.address.toLowerCase(),
+          supplyUsdCents: '300000',
+          borrowUsdCents: '0',
+          isCollateral: true,
+        },
+      ],
+    };
+    mockTopWallets([borrower, spokeBorrower]);
+
+    renderComponent(<TopAccountsTable kind="borrowers" limit={10} />);
+
+    await waitForTopWallets();
+    expect(screen.getAllByText(spokeAsset.vToken.underlyingToken.symbol).length).toBeGreaterThan(0);
+    expect(screen.getAllByText('$2K').length).toBeGreaterThanOrEqual(2);
+    expect(screen.getAllByText(spokePools[0].name).length).toBeGreaterThan(0);
   });
 });

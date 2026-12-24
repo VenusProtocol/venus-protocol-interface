@@ -2369,10 +2369,12 @@
         "borrowCap": "Hạn mức vay",
         "borrowCapFilled": "Hạn mức vay %",
         "borrowers": "Người vay",
+        "borrowersTooltip": "Tất cả các ví vay tài sản này, kể cả khoản nợ dưới $0,01.",
         "liquidity": "Thanh khoản",
         "otherDebt": "Nợ khác",
         "stablecoinDebt": "Nợ stablecoin",
         "suppliers": "Người cung cấp",
+        "suppliersTooltip": "Tất cả các ví cung cấp tài sản này, kể cả số dư dưới $0,01.",
         "supplyApy": "APY cung cấp",
         "supplyCap": "Hạn mức cung cấp",
         "supplyCapFilled": "Hạn mức cung cấp %",
@@ -2550,7 +2552,7 @@
     },
     "subtitle": "Thông số rủi ro cập nhật cho thị trường Venus Protocol",
     "supplyBorrows": {
-      "currentBreakdown": "Cơ cấu hiện tại",
+      "currentBreakdown": "Cơ cấu lúc {{date, textualWithTime}}",
       "title": "Cung cấp và Vay",
       "views": {
         "byAsset": "Theo tài sản",
@@ -2628,6 +2630,7 @@
         "eModeGroup": "Nhóm eMode",
         "healthFactor": "Chỉ số sức khỏe",
         "liquidity": "Thanh khoản",
+        "pool": "Nhóm",
         "shortfall": "Thiếu hụt",
         "suppliedAssets": "Tài sản đã cung cấp",
         "supply": "Cung cấp",
@@ -2636,12 +2639,14 @@
       },
       "filters": {
         "borrowedAssets": "Tài sản đã vay",
+        "fullAddressRequired": "Nhập đầy đủ địa chỉ ví (0x và 40 ký tự).",
         "market": "Thị trường",
         "riskStatus": "Trạng thái rủi ro",
         "searchPlaceholder": "Tìm theo địa chỉ ví",
         "suppliedAssets": "Tài sản đã cung cấp"
       },
       "noData": "Không có ví nào khớp với bộ lọc đã chọn.",
+      "oneRowPerWalletAndPool": "Mỗi ví và nhóm một dòng",
       "riskStatus": {
         "all": "Tất cả",
         "atRisk": "Có rủi ro",

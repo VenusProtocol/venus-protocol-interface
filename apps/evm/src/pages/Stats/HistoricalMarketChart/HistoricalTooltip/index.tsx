@@ -1,10 +1,13 @@
-import { cn } from '@venusprotocol/ui';
 import { chartTooltipContainerClassName } from 'components';
 import { useTranslation } from 'libs/translations';
 import { formatAbsoluteDollarsToReadableValue } from '../../formatAbsoluteDollarsToReadableValue';
 import { formatTooltipDate } from '../../formatTooltipDate';
+import { type TooltipViewBox, useTooltipWidthStyle } from '../../useTooltipWidthStyle';
 import { MAX_TOOLTIP_ROWS_PER_COLUMN, OTHERS_KEY, TOTAL_KEY } from '../constants';
 import type { ChartDatum } from '../types';
+
+const MIN_TOOLTIP_WIDTH_PX = 240;
+const MIN_TOOLTIP_COLUMN_WIDTH_PX = 200;
 
 interface TooltipPayloadItem {
   dataKey: unknown;
@@ -18,7 +21,7 @@ export interface HistoricalTooltipProps {
   payload?: TooltipPayloadItem[];
   getMarketLabel: (marketAddress: string) => string;
   othersLabel: string;
-  maxColumnCount?: number;
+  viewBox?: TooltipViewBox;
 }
 
 interface BreakdownItem {
@@ -59,9 +62,17 @@ export const HistoricalTooltip: React.FC<HistoricalTooltipProps> = ({
   payload,
   getMarketLabel,
   othersLabel,
-  maxColumnCount = Number.POSITIVE_INFINITY,
+  viewBox,
 }) => {
   const { language } = useTranslation();
+  const {
+    ref: tooltipRef,
+    style: tooltipStyle,
+    maxWidthPx: tooltipMaxWidthPx,
+  } = useTooltipWidthStyle({
+    minWidthPx: MIN_TOOLTIP_WIDTH_PX,
+    viewBox,
+  });
 
   if (!active || !payload || payload.length === 0) {
     return null;
@@ -85,6 +96,9 @@ export const HistoricalTooltip: React.FC<HistoricalTooltipProps> = ({
     .filter((item): item is BreakdownItem => !!item)
     .sort((itemA, itemB) => itemB.value - itemA.value);
 
+  const columnsWidthPx = tooltipMaxWidthPx ?? viewBox?.width ?? Number.POSITIVE_INFINITY;
+  const maxColumnCount = Math.max(Math.floor(columnsWidthPx / MIN_TOOLTIP_COLUMN_WIDTH_PX), 1);
+
   const breakdown = mergeRowsAboveLimit({
     items: sortedItems,
     maxRowCount: maxColumnCount * MAX_TOOLTIP_ROWS_PER_COLUMN,
@@ -97,7 +111,7 @@ export const HistoricalTooltip: React.FC<HistoricalTooltipProps> = ({
   const rowCount = Math.ceil(breakdown.length / columnCount);
 
   return (
-    <div className={cn(chartTooltipContainerClassName, 'min-w-[240px]')}>
+    <div className={chartTooltipContainerClassName} ref={tooltipRef} style={tooltipStyle}>
       <div className="flex items-center justify-between gap-3 mb-2 pb-2 border-b border-subtle">
         <span className="text-b2r text-secondary">
           {formatTooltipDate({ timestampMs: datum.timestamp, languageTag: language.bcp47Tag })}
@@ -110,7 +124,10 @@ export const HistoricalTooltip: React.FC<HistoricalTooltipProps> = ({
       {breakdown.length > 0 && (
         <div
           className="grid grid-flow-col gap-x-6"
-          style={{ gridTemplateRows: `repeat(${rowCount}, auto)` }}
+          style={{
+            gridTemplateRows: `repeat(${rowCount}, auto)`,
+            gridTemplateColumns: `repeat(${columnCount}, minmax(0, 1fr))`,
+          }}
         >
           {breakdown.map(item => {
             const label = item.key === OTHERS_KEY ? othersLabel : getMarketLabel(item.key);

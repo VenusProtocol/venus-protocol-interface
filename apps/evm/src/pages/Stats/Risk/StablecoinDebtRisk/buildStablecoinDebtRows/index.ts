@@ -1,19 +1,17 @@
 import type { ApiRiskDashboardAttributedCollateralMarket } from 'clients/api';
-import type { Token } from 'types';
 import { getAddress } from 'viem';
 import { calculateRatio } from '../../../calculateRatio';
 import { convertCentsToDollars } from '../../../convertCentsToDollars';
-import { formatMarketLabel } from '../../../formatMarketLabel';
 import type { StablecoinDebtRow } from '../types';
 
 export interface BuildStablecoinDebtRowsInput {
   collateralMarkets: ApiRiskDashboardAttributedCollateralMarket[];
-  getTokenByMarketAddress: (marketAddress: string) => Token | undefined;
+  getMarketLabel: (marketAddress: string) => string;
 }
 
 export const buildStablecoinDebtRows = ({
   collateralMarkets,
-  getTokenByMarketAddress,
+  getMarketLabel,
 }: BuildStablecoinDebtRowsInput): StablecoinDebtRow[] =>
   collateralMarkets.flatMap(collateralMarket => {
     const { stablecoinDebtUsdCents, stablecoinDebtNearLiquidationUsdCents } = collateralMarket;
@@ -39,7 +37,7 @@ export const buildStablecoinDebtRows = ({
     return [
       {
         marketAddress,
-        label: formatMarketLabel({ marketAddress, token: getTokenByMarketAddress(marketAddress) }),
+        label: getMarketLabel(marketAddress),
         stablecoinDebtUsdCents,
         stablecoinDebtDollars: convertCentsToDollars(stablecoinDebtUsdCents),
         nearLiquidationUsdCents: stablecoinDebtNearLiquidationUsdCents,

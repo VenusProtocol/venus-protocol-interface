@@ -67,7 +67,7 @@ describe('HistoricalTooltip', () => {
     ).toBe('repeat(17, auto)');
   });
 
-  it('adds the rows past the column limit into the others row', () => {
+  it('uses as many columns as fit in the chart and adds the other rows into the others row', () => {
     const payload = [
       ...Array.from({ length: 50 }, (_, index) => ({
         dataKey: `0x${index}`,
@@ -78,14 +78,17 @@ describe('HistoricalTooltip', () => {
       { dataKey: OTHERS_KEY, value: 1, color: '#000', payload: datum },
     ];
 
+    // The tooltip reads the position of the chart around it
     renderComponent(
-      <HistoricalTooltip
-        active
-        payload={payload}
-        getMarketLabel={marketAddress => marketAddress}
-        othersLabel="Others"
-        maxColumnCount={2}
-      />,
+      <div className="recharts-wrapper">
+        <HistoricalTooltip
+          active
+          payload={payload}
+          getMarketLabel={marketAddress => marketAddress}
+          othersLabel="Others"
+          viewBox={{ x: 0, width: 450 }}
+        />
+      </div>,
     );
 
     const rows = screen.getAllByText(/^0x\d+$/);
@@ -93,10 +96,73 @@ describe('HistoricalTooltip', () => {
     expect(
       rows[0].closest<HTMLElement>('[style*="grid-template-rows"]')?.style.gridTemplateRows,
     ).toBe('repeat(17, auto)');
+    expect(rows[0].closest<HTMLElement>('[style*="max-width"]')?.style.maxWidth).toBe('450px');
     // The 17 smallest markets (100 to 116) and the others row (1)
     const othersLabel = screen.getByText('Others');
     expect(othersLabel.parentElement?.nextSibling?.textContent).toBe('$1.83K');
     // Keeps the color of the others area
     expect((othersLabel.previousSibling as HTMLElement).style.backgroundColor).toBe('rgb(0, 0, 0)');
+  });
+
+  it('uses one column no wider than a narrow chart', () => {
+    const payload = Array.from({ length: 20 }, (_, index) => ({
+      dataKey: `0x${index}`,
+      value: 100 + index,
+      color: '#fff',
+      payload: datum,
+    }));
+
+    // The tooltip reads the position of the chart around it
+    renderComponent(
+      <div className="recharts-wrapper">
+        <HistoricalTooltip
+          active
+          payload={payload}
+          getMarketLabel={marketAddress => marketAddress}
+          othersLabel="Others"
+          viewBox={{ x: 0, width: 180 }}
+        />
+      </div>,
+    );
+
+    const grid = screen
+      .getAllByText(/^0x\d+$/)[0]
+      .closest<HTMLElement>('[style*="grid-template-columns"]');
+    expect(grid?.style.gridTemplateColumns).toBe('repeat(1, minmax(0, 1fr))');
+    const container = grid?.parentElement;
+    expect(container?.style.minWidth).toBe('180px');
+    expect(container?.style.maxWidth).toBe('180px');
+  });
+
+  it('uses the space up to the screen edge for its columns', () => {
+    const clientWidthSpy = vi
+      .spyOn(document.documentElement, 'clientWidth', 'get')
+      .mockReturnValue(500);
+    const payload = Array.from({ length: 30 }, (_, index) => ({
+      dataKey: `0x${index}`,
+      value: 100 + index,
+      color: '#fff',
+      payload: datum,
+    }));
+
+    renderComponent(
+      <div className="recharts-wrapper">
+        <HistoricalTooltip
+          active
+          payload={payload}
+          getMarketLabel={marketAddress => marketAddress}
+          othersLabel="Others"
+          viewBox={{ x: 0, width: 180 }}
+        />
+      </div>,
+    );
+
+    const grid = screen
+      .getAllByText(/^0x\d+$/)[0]
+      .closest<HTMLElement>('[style*="grid-template-columns"]');
+    expect(grid?.style.gridTemplateColumns).toBe('repeat(2, minmax(0, 1fr))');
+    expect(grid?.parentElement?.style.maxWidth).toBe('484px');
+
+    clientWidthSpy.mockRestore();
   });
 });

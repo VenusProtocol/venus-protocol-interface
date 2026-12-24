@@ -15,10 +15,13 @@ import {
   YAxis,
 } from 'recharts';
 import { OTHERS_KEY } from '../../HistoricalMarketChart/constants';
+import { MarketLabelAxisTick } from '../../MarketLabelAxisTick';
 import { formatDollarsToReadableValue } from '../../formatDollarsToReadableValue';
 import { roundUpToScale } from '../../roundUpToScale';
+import { useBarTooltipPosition } from '../../useBarTooltipPosition';
 import { useGetMarketLabel } from '../../useGetMarketLabel';
 import { useMarketColors } from '../../useMarketColors';
+import { useMarketLabelAxisWidth } from '../../useMarketLabelAxisWidth';
 import { DistributionTooltip } from './DistributionTooltip';
 import { buildChartData } from './buildChartData';
 
@@ -31,6 +34,8 @@ export const LiquidationsDistributionChart: React.FC<LiquidationsDistributionCha
   by,
   fromMs,
 }) => {
+  const marketLabelAxisWidthPx = useMarketLabelAxisWidth();
+  const tooltipPosition = useBarTooltipPosition();
   const { t } = useTranslation();
   const { data, isLoading, isError } = useGetLiquidationsDistribution({ by, fromMs });
   const getMarketLabel = useGetMarketLabel();
@@ -96,12 +101,13 @@ export const LiquidationsDistributionChart: React.FC<LiquidationsDistributionCha
                 axisLine={false}
                 tickLine={false}
                 tickMargin={8}
-                width={136}
-                stroke={theme.colors.grey}
-                tick={{ fill: theme.colors.white, fontSize: 12 }}
+                width={marketLabelAxisWidthPx}
+                tick={<MarketLabelAxisTick />}
+                stroke={theme.colors.white}
               />
 
               <Tooltip
+                position={tooltipPosition}
                 cursor={{ fill: theme.colors.lightGrey, fillOpacity: 0.1 }}
                 content={<DistributionTooltip />}
               />
