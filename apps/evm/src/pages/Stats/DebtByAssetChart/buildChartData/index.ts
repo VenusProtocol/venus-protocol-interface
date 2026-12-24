@@ -1,6 +1,7 @@
 import type { ApiRiskDashboardAttributedDebtMarket } from 'clients/api';
 import { OTHERS_KEY } from '../../HistoricalMarketChart/constants';
 import { convertCentsToDollars } from '../../convertCentsToDollars';
+import { groupTopRows } from '../../groupTopRows';
 import type { DebtByAssetDatum } from '../types';
 
 export interface BuildChartDataInput {
@@ -32,16 +33,18 @@ export const buildChartData = ({
     ),
   );
 
-  if (topCount === undefined || chartData.length <= topCount) {
+  if (topCount === undefined) {
     return chartData;
   }
 
-  const othersDebtUsdCents = chartData
-    .slice(topCount)
-    .reduce((total, datum) => total + Number(datum.attributedDebtUsdCents), 0);
-
-  return [
-    ...chartData.slice(0, topCount),
-    toDatum(OTHERS_KEY, othersLabel, String(othersDebtUsdCents)),
-  ];
+  return groupTopRows({
+    sortedRows: chartData,
+    topCount,
+    mergeOtherRows: otherRows =>
+      toDatum(
+        OTHERS_KEY,
+        othersLabel,
+        String(otherRows.reduce((total, datum) => total + Number(datum.attributedDebtUsdCents), 0)),
+      ),
+  });
 };

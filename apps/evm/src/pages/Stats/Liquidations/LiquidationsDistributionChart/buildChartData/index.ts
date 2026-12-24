@@ -2,6 +2,7 @@ import type { LiquidationsDistributionRow } from 'clients/api';
 import { OTHERS_KEY } from '../../../HistoricalMarketChart/constants';
 import { TOP_ASSET_COUNT } from '../../../constants';
 import { convertCentsToDollars } from '../../../convertCentsToDollars';
+import { groupTopRows } from '../../../groupTopRows';
 import type { ChartDatum } from '../types';
 
 export interface BuildChartDataInput {
@@ -60,18 +61,14 @@ export const buildChartData = ({
     });
 
   const assetTotals = [...totalBySymbol.values()].sort((a, b) => b.valueUsdCents - a.valueUsdCents);
-  const topAssetTotals = assetTotals.slice(0, TOP_ASSET_COUNT);
-  const otherAssetTotals = assetTotals.slice(TOP_ASSET_COUNT);
 
-  if (otherAssetTotals.length === 0) {
-    return topAssetTotals.map(toChartDatum);
-  }
-
-  const othersTotal: AssetTotal = {
-    ...otherAssetTotals.reduce(addAssetTotals),
-    marketAddress: OTHERS_KEY,
-    symbol: othersLabel,
-  };
-
-  return [...topAssetTotals, othersTotal].map(toChartDatum);
+  return groupTopRows({
+    sortedRows: assetTotals,
+    topCount: TOP_ASSET_COUNT,
+    mergeOtherRows: otherAssetTotals => ({
+      ...otherAssetTotals.reduce(addAssetTotals),
+      marketAddress: OTHERS_KEY,
+      symbol: othersLabel,
+    }),
+  }).map(toChartDatum);
 };
