@@ -1,5 +1,5 @@
 import { theme } from '@venusprotocol/ui';
-import { useGetLiquidationsDaily } from 'clients/api';
+import { type LiquidationsInterval, useGetLiquidationsDaily } from 'clients/api';
 import { Card, ChartYAxisTick } from 'components';
 import { ChartContent } from 'containers/ChartContent';
 import { useTranslation } from 'libs/translations';
@@ -21,14 +21,19 @@ import { selectDayTickFormatter } from './selectDayTickFormatter';
 
 export interface LiquidationsDailyChartProps {
   fromMs?: number;
+  interval?: LiquidationsInterval;
 }
 
-export const LiquidationsDailyChart: React.FC<LiquidationsDailyChartProps> = ({ fromMs }) => {
+export const LiquidationsDailyChart: React.FC<LiquidationsDailyChartProps> = ({
+  fromMs,
+  interval,
+}) => {
   const { t, language } = useTranslation();
-  const { data, isLoading, isError } = useGetLiquidationsDaily({ fromMs });
+  const { data, isLoading, isError } = useGetLiquidationsDaily({ fromMs, interval });
   const chartData = useMemo(
-    () => (data ? buildChartData({ series: data.series, fromMs, nowMs: Date.now() }) : []),
-    [data, fromMs],
+    () =>
+      data ? buildChartData({ series: data.series, fromMs, nowMs: Date.now(), interval }) : [],
+    [data, fromMs, interval],
   );
 
   return (
@@ -54,6 +59,7 @@ export const LiquidationsDailyChart: React.FC<LiquidationsDailyChartProps> = ({ 
                 tickFormatter={selectDayTickFormatter({
                   series: chartData,
                   languageTag: language.bcp47Tag,
+                  withTime: !!interval,
                 })}
                 stroke={theme.colors.grey}
                 tickMargin={8}
@@ -77,7 +83,7 @@ export const LiquidationsDailyChart: React.FC<LiquidationsDailyChartProps> = ({ 
 
               <Tooltip
                 cursor={{ fill: theme.colors.lightGrey, fillOpacity: 0.1 }}
-                content={<DailyTooltip />}
+                content={<DailyTooltip withTime={!!interval} />}
               />
 
               <Bar dataKey="count" fill={theme.colors.red} radius={[4, 4, 0, 0]} />

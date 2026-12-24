@@ -1,3 +1,4 @@
+import type { LiquidationsInterval } from 'clients/api';
 import { ButtonGroup } from 'components';
 import { useUrlPagination } from 'hooks/useUrlPagination';
 import { useTranslation } from 'libs/translations';
@@ -15,8 +16,12 @@ import { getPeriodStartMs } from './getPeriodStartMs';
 // t('statsPage.liquidations.period.7d')
 // t('statsPage.liquidations.period.30d')
 // t('statsPage.liquidations.period.all')
-const PERIOD_OPTIONS: { days?: number; labelKey: string }[] = [
-  { days: 1, labelKey: 'statsPage.liquidations.period.24h' },
+const PERIOD_OPTIONS: {
+  days?: number;
+  interval?: LiquidationsInterval;
+  labelKey: string;
+}[] = [
+  { days: 1, interval: '4h', labelKey: 'statsPage.liquidations.period.24h' },
   { days: 7, labelKey: 'statsPage.liquidations.period.7d' },
   { days: 30, labelKey: 'statsPage.liquidations.period.30d' },
   { labelKey: 'statsPage.liquidations.period.all' },
@@ -52,7 +57,7 @@ export const Liquidations: React.FC = () => {
         buttonSize="sm"
       />
       <LiquidationsKpis fromMs={fromMs} />
-      <LiquidationsDailyChart fromMs={fromMs} />
+      <LiquidationsDailyChart fromMs={fromMs} interval={PERIOD_OPTIONS[activeIndex].interval} />
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <LiquidationsDistributionChart fromMs={fromMs} by="collateral" />
         <LiquidationsDistributionChart fromMs={fromMs} by="debt" />

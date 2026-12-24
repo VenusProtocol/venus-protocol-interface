@@ -16,8 +16,10 @@ vi.mock('../LiquidationsKpis', () => ({
 }));
 
 vi.mock('../LiquidationsDailyChart', () => ({
-  LiquidationsDailyChart: ({ fromMs }: { fromMs?: number }) => (
-    <div data-testid="liquidations-daily-chart">{renderFromMs(fromMs)}</div>
+  LiquidationsDailyChart: ({ fromMs, interval }: { fromMs?: number; interval?: string }) => (
+    <div data-testid="liquidations-daily-chart" data-interval={interval}>
+      {renderFromMs(fromMs)}
+    </div>
   ),
 }));
 
@@ -93,6 +95,16 @@ describe('pages/Stats/Liquidations', () => {
     fireEvent.click(screen.getByText(periodLabel));
 
     expectFromMsInEverySection(`${NOW_MS - days * ONE_DAY_MS}`);
+  });
+
+  it('groups the activity chart by four hours only for the 24h period', () => {
+    renderComponent(<Liquidations />);
+
+    fireEvent.click(screen.getByText('24H'));
+    expect(screen.getByTestId('liquidations-daily-chart')).toHaveAttribute('data-interval', '4h');
+
+    fireEvent.click(screen.getByText('7D'));
+    expect(screen.getByTestId('liquidations-daily-chart')).not.toHaveAttribute('data-interval');
   });
 
   it('passes no start time for the whole history', () => {
