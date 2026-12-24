@@ -21,15 +21,16 @@ vi.unmock('zustand');
 
 const modalDescription = /^Support for this chain ends on/;
 
-const clickSunsetIcon = (chainId: ChainId) => {
+const getOption = (chainId: ChainId) => {
   fireEvent.click(screen.getAllByRole('button')[0]);
 
-  const option = screen
+  return screen
     .getAllByRole('button')
     .find(button => within(button).queryByText(chains[chainId].name)) as HTMLElement;
-
-  fireEvent.click(option.querySelector('svg') as SVGElement);
 };
+
+const clickSunsetIcon = (chainId: ChainId) =>
+  fireEvent.click(getOption(chainId).querySelector('svg') as SVGElement);
 
 describe('ChainSelect', () => {
   it('renders without crashing', () => {
@@ -65,7 +66,7 @@ describe('ChainSelect', () => {
       (useSwitchChain as Mock).mockImplementation(() => ({ switchChain: switchChainMock }));
     });
 
-    it('switches chain without opening the pop-up on devices that can hover', () => {
+    it('switches chain and opens the pop-up on devices that can hover', () => {
       (useHasHoverPointer as Mock).mockReturnValue(true);
 
       renderComponent(
@@ -79,10 +80,10 @@ describe('ChainSelect', () => {
 
       expect(switchChainMock).toHaveBeenCalledTimes(1);
       expect(switchChainMock).toHaveBeenCalledWith({ chainId: ChainId.ARBITRUM_SEPOLIA });
-      expect(screen.queryByText(modalDescription)).not.toBeInTheDocument();
+      expect(screen.getAllByText(modalDescription)).toHaveLength(1);
     });
 
-    it('switches chain and opens a single pop-up on touch devices', () => {
+    it('only opens the pop-up on touch devices', () => {
       (useHasHoverPointer as Mock).mockReturnValue(false);
 
       renderComponent(
@@ -93,6 +94,22 @@ describe('ChainSelect', () => {
       );
 
       clickSunsetIcon(ChainId.ARBITRUM_SEPOLIA);
+
+      expect(switchChainMock).not.toHaveBeenCalled();
+      expect(screen.getAllByText(modalDescription)).toHaveLength(1);
+    });
+
+    it('switches chain when the rest of the row is tapped on touch devices', () => {
+      (useHasHoverPointer as Mock).mockReturnValue(false);
+
+      renderComponent(
+        <>
+          <ChainSelect />
+          <SunsetModal />
+        </>,
+      );
+
+      fireEvent.click(getOption(ChainId.ARBITRUM_SEPOLIA));
 
       expect(switchChainMock).toHaveBeenCalledTimes(1);
       expect(switchChainMock).toHaveBeenCalledWith({ chainId: ChainId.ARBITRUM_SEPOLIA });

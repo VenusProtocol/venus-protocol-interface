@@ -2,7 +2,6 @@ import { chains as chainMetadata } from '@venusprotocol/chains';
 import { cn } from '@venusprotocol/ui';
 import { Select, type SelectOption, type SelectProps } from 'components';
 import config from 'config';
-import { useHasHoverPointer } from 'hooks/responsive';
 import { useTranslation } from 'libs/translations';
 import { chains, useChainId, useSwitchChain } from 'libs/wallet';
 import type { ChainId } from 'types';
@@ -23,12 +22,11 @@ export const ChainSelect: React.FC<ChainSelectProps> = ({ buttonClassName, ...pr
   const { t } = useTranslation();
   const { chainId } = useChainId();
   const { switchChain } = useSwitchChain();
-  const hasHoverPointer = useHasHoverPointer();
   const openSunsetModal = useSunsetModalStore(state => state.open);
 
   const handleChange = (newChainId: ChainId | string | number) => {
     const id = Number(newChainId) as ChainId;
-    if (!hasHoverPointer && isSunsetChain(id) && id !== chainId) {
+    if (isSunsetChain(id) && id !== chainId) {
       openSunsetModal();
     }
     switchChain({ chainId: id });
@@ -39,6 +37,7 @@ export const ChainSelect: React.FC<ChainSelectProps> = ({ buttonClassName, ...pr
       const optionChainId = chain.id as ChainId;
       const metadata = chainMetadata[optionChainId];
       const showSunsetIndicator = isSunsetChain(optionChainId);
+      const isActiveChain = optionChainId === chainId;
 
       return (
         <div className="flex items-center">
@@ -52,7 +51,7 @@ export const ChainSelect: React.FC<ChainSelectProps> = ({ buttonClassName, ...pr
             </span>
           )}
 
-          {showSunsetIndicator && <SunsetIndicator className="ml-2" />}
+          {showSunsetIndicator && <SunsetIndicator className="ml-2" interactive={!isActiveChain} />}
         </div>
       );
     },
