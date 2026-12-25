@@ -32,12 +32,19 @@ export const TX_TYPE_TO_API_FILTER: Record<TxType, number> = {
   hubSupply: 39,
   hubWithdraw: 40,
   hubSupplyFromCollateral: 41,
+  smartDcaCreate: 43,
+  smartDcaTopUp: 44,
+  smartDcaWithdraw: 45,
+  smartDcaClaim: 46,
+  smartDcaCancel: 47,
 };
 
 export const getAccountTransactionHistory = async ({
   chainId,
   accountAddress,
   contractAddress,
+  smartDcaPairId,
+  tokens = [],
   positionAccountAddress,
   pools,
   spokePools = [],
@@ -57,6 +64,7 @@ export const getAccountTransactionHistory = async ({
       contractAddress: contractAddress && isAddress(contractAddress) ? contractAddress : undefined,
       positionAccountAddress,
       poolType,
+      smartDcaPairId,
       page,
     },
   });
@@ -106,6 +114,7 @@ export const getAccountTransactionHistory = async ({
     const formattedTransaction = formatApiTransaction({
       vTokenAssetMapping,
       vhTokenMapping,
+      tokens,
       apiTransaction,
     });
 

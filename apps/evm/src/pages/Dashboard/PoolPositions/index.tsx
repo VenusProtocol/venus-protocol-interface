@@ -1,4 +1,4 @@
-import { useGetSpokePools } from 'clients/api';
+import { useGetSmartDcaPairs, useGetSmartDcaPlans, useGetSpokePools } from 'clients/api';
 import { Spinner } from 'components';
 import { routes } from 'constants/routing';
 import { useIsFeatureEnabled } from 'hooks/useIsFeatureEnabled';
@@ -12,10 +12,12 @@ import { PoolPills } from '../Markets/PoolPills';
 import { Positions } from '../Markets/Positions';
 import { SpokePositions } from '../Markets/SpokePositions';
 import { Placeholder } from '../Placeholder';
+import { SmartDca } from '../SmartDca';
 import { Vaults } from '../Vaults';
 
 const CORE_CHOICE_ID = 'core';
 const HUB_CHOICE_ID = 'hub';
+const SMART_DCA_CHOICE_ID = 'smart-dca';
 const VAULTS_CHOICE_ID = 'vaults';
 
 export interface PoolPositionsProps {
@@ -39,6 +41,7 @@ export const PoolPositions: React.FC<PoolPositionsProps> = ({
   const { accountAddress } = useAccountAddress();
   const isSpokeEnabled = useIsFeatureEnabled({ name: 'spoke' });
   const isLiquidityHubEnabled = useIsFeatureEnabled({ name: 'liquidityHub' });
+  const isSmartDcaEnabled = useIsFeatureEnabled({ name: 'smartDca' });
   const [selectedId, setSelectedId] = useState<string>();
 
   const {
@@ -46,6 +49,15 @@ export const PoolPositions: React.FC<PoolPositionsProps> = ({
     isLoading: isGetSpokePoolsLoading,
     errorUpdateCount: getSpokePoolsErrorCount,
   } = useGetSpokePools({ accountAddress }, { enabled: !!accountAddress });
+
+  const { data: getSmartDcaPairsData, isLoading: isGetSmartDcaPairsLoading } =
+    useGetSmartDcaPairs();
+  const { data: getSmartDcaPlansData, isLoading: isGetSmartDcaPlansLoading } = useGetSmartDcaPlans(
+    { accountAddress },
+    { enabled: isSmartDcaEnabled },
+  );
+  const isSmartDcaPlansLoading = isGetSmartDcaPairsLoading || isGetSmartDcaPlansLoading;
+  const smartDcaPlans = getSmartDcaPlansData?.plans ?? [];
 
   const isLoading = isPoolLoading || (isGetSpokePoolsLoading && getSpokePoolsErrorCount === 0);
 
@@ -123,6 +135,18 @@ export const PoolPositions: React.FC<PoolPositionsProps> = ({
       name: t('account.tabs.vaults'),
       healthFactor: undefined,
       content: isVaultsLoading ? <Spinner /> : <Vaults vaults={vaultsWithPositions} />,
+    });
+  }
+  if (isSmartDcaEnabled && (isSmartDcaPlansLoading || smartDcaPlans.length > 0)) {
+    choices.push({
+      id: SMART_DCA_CHOICE_ID,
+      name: t('account.tabs.smartDca'),
+      healthFactor: undefined,
+      content: isSmartDcaPlansLoading ? (
+        <Spinner />
+      ) : (
+        <SmartDca plans={smartDcaPlans} isPaused={!!getSmartDcaPairsData?.config.isPaused} />
+      ),
     });
   }
 

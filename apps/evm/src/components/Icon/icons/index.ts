@@ -10,6 +10,7 @@ export { default as bin } from './bin';
 export { default as blueArrowRight } from './blueArrowRight';
 export { default as bridge } from './bridge';
 export { default as burger } from './burger';
+export { default as calendar } from './calendar';
 export { default as check } from './check';
 export { default as checkInline } from './checkInline';
 export { default as checkInlineDotted } from './checkInlineDotted';

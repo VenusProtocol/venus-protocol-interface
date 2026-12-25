@@ -342,3 +342,17 @@ export * from './queries/getRawTradePositions/useGetRawTradePositions';
 
 export * from './queries/getTradeReduceSwapQuotes';
 export * from './queries/getTradeReduceSwapQuotes/useGetTradeReduceSwapQuotes';
+
+export * from './queries/getSmartDca';
+export * from './queries/getSmartDcaPairs';
+export * from './queries/getSmartDcaPairs/useGetSmartDcaPairs';
+export * from './queries/getSmartDcaPlans';
+export * from './queries/getSmartDcaPlans/useGetSmartDcaPlans';
+export * from './queries/getSmartDcaPlan';
+export * from './queries/getSmartDcaPlan/useGetSmartDcaPlan';
+
+export * from './mutations/useCreateSmartDcaPlan';
+export * from './mutations/useTopUpSmartDcaPlan';
+export * from './mutations/useWithdrawSmartDcaPlan';
+export * from './mutations/useCancelSmartDcaPlan';
+export * from './mutations/useClaimSmartDcaPlan';
