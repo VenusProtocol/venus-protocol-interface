@@ -66,6 +66,10 @@ describe('ChainSelect', () => {
       (useSwitchChain as Mock).mockImplementation(() => ({ switchChain: switchChainMock }));
     });
 
+    afterEach(() => {
+      vi.unstubAllGlobals();
+    });
+
     it('switches chain and opens the pop-up on devices that can hover', () => {
       (useHasHoverPointer as Mock).mockReturnValue(true);
 
