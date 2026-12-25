@@ -11,7 +11,7 @@ export const useHealthFactor = ({ value }: { value: number }) => {
 
   let borderClass = cn('border-danger');
   let bgClass = cn('bg-danger');
-  let onBgTextClass = cn('text-on-emphasis');
+  let onBgTextClass = cn('text-on-danger');
   let textClass = cn('text-danger');
   let bgSemiTransparentClass = cn('bg-danger/10');
   let label = t('healthFactor.label.liquidation');
@@ -22,6 +22,7 @@ export const useHealthFactor = ({ value }: { value: number }) => {
     textClass = cn('text-success');
     borderClass = cn('border-success');
     bgClass = cn('bg-success');
+    onBgTextClass = cn('text-on-emphasis');
     bgSemiTransparentClass = cn('bg-success/10');
     color = theme.colors.green;
   } else if (value >= HEALTH_FACTOR_MODERATE_THRESHOLD) {

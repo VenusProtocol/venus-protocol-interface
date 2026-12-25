@@ -129,6 +129,9 @@
         "full": "{{ date, textual }}",
         "time": "{{ date, time }}"
       },
+      "errorState": {
+        "failedToFetchMessage": "Không thể lấy lịch sử giao dịch"
+      },
       "placeholder": {
         "description": "Giao dịch của bạn sẽ hiển thị ở đây",
         "title": "Chưa có giao dịch"

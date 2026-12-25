@@ -129,6 +129,9 @@
         "full": "{{ date, textual }}",
         "time": "{{ date, time }}"
       },
+      "errorState": {
+        "failedToFetchMessage": "無法獲取交易歷史"
+      },
       "placeholder": {
         "description": "你的交易將顯示在此",
         "title": "尚無交易"

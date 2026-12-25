@@ -129,6 +129,9 @@
         "full": "{{ date, textual }}",
         "time": "{{ date, time }}"
       },
+      "errorState": {
+        "failedToFetchMessage": "Could not fetch transaction history"
+      },
       "placeholder": {
         "description": "Your transactions will appear here",
         "title": "No transactions yet"
