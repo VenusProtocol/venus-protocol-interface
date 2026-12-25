@@ -63,6 +63,27 @@ describe('containers/VaultCard/PendleVaultModal/OverviewTab', () => {
     );
   });
 
+  it('displays an error with a Retry button when the chart data fails to load', () => {
+    const mockRefetch = vi.fn();
+    (useGetMarketChartData as Mock).mockReturnValue({
+      data: { supplyChartData: [] },
+      error: new Error('Unexpected Server Error'),
+      isLoading: false,
+      refetch: mockRefetch,
+    });
+
+    renderComponent(<OverviewTab vault={vault} />);
+
+    expect(screen.queryByTestId('supply-chart')).not.toBeInTheDocument();
+    expect(screen.getByText(en.market.history.errorState.failedToFetchMessage)).toBeInTheDocument();
+
+    fireEvent.click(
+      screen.getByRole('button', { name: en.market.history.errorState.refetchButtonLabel }),
+    );
+
+    expect(mockRefetch).toHaveBeenCalledTimes(1);
+  });
+
   it('changes the total deposits chart period', () => {
     renderComponent(<OverviewTab vault={vault} />);
 

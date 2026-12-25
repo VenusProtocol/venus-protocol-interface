@@ -129,6 +129,9 @@
         "full": "{{ date, textual }}",
         "time": "{{ date, time }}"
       },
+      "errorState": {
+        "failedToFetchMessage": "取引履歴を取得できませんでした"
+      },
       "placeholder": {
         "description": "あなたの取引はここに表示されます",
         "title": "まだ取引はありません"
