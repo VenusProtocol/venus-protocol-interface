@@ -80,6 +80,7 @@ import tokenBridgeUnichainSepoliaDeployments from '@venusprotocol/token-bridge/d
 import tokenBridgeZkSyncMainnetDeployments from '@venusprotocol/token-bridge/deployments/zksyncmainnet_addresses.json';
 import tokenBridgeZkSyncSepoliaDeployments from '@venusprotocol/token-bridge/deployments/zksyncsepolia_addresses.json';
 import { abi as leverageManagerAbi } from '@venusprotocol/venus-periphery/artifacts/contracts/LeverageManager/LeverageStrategiesManager.sol/LeverageStrategiesManager.json';
+import { abi as smartDcaAbi } from '@venusprotocol/venus-periphery/artifacts/contracts/SmartDCA/SmartDCA.sol/SmartDCA.json';
 import venusPeripheryBscMainnetDeployments from '@venusprotocol/venus-periphery/deployments/bscmainnet_addresses.json';
 import venusPeripheryBscTestnetDeployments from '@venusprotocol/venus-periphery/deployments/bsctestnet_addresses.json';
 import { abi as legacyPoolComptrollerAbi } from '@venusprotocol/venus-protocol/artifacts/contracts/Comptroller/Diamond/DiamondConsolidated.sol/DiamondConsolidated.json';
@@ -136,7 +137,6 @@ import primeLeaderboardAbi from './externalAbis/PrimeLeaderboard.json';
 import primeV2Abi from './externalAbis/PrimeV2.json';
 import primeV2LensAbi from './externalAbis/PrimeV2Lens.json';
 import relativePositionManagerAbi from './externalAbis/RelativePositionManager.json';
-import smartDcaAbi from './externalAbis/SmartDca.json';
 import spokeComptrollerAbi from './externalAbis/SpokeComptroller.json';
 import spokeVTokenAbi from './externalAbis/SpokeVToken.json';
 import swapRouterV2Abi from './externalAbis/SwapRouterV2.json';
@@ -739,9 +739,10 @@ export const contracts: ContractConfig[] = [
     name: 'SmartDca',
     abi: smartDcaAbi as Abi,
     address: {
-      [ChainId.BSC_MAINNET]: '0x70693408E501ad31D5F6015039404434e293C240',
+      [ChainId.BSC_MAINNET]: venusPeripheryBscMainnetDeployments.addresses.SmartDCA as Address,
       // QA copy with 10-minute rounds
-      [ChainId.BSC_TESTNET]: '0x61d9216E92272B44E7E6683F2737A6227CB5E1dB',
+      [ChainId.BSC_TESTNET]: venusPeripheryBscTestnetDeployments.addresses
+        .SmartDCA_DCATest as Address,
     },
   },
   {
