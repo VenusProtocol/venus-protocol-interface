@@ -40,6 +40,8 @@ export interface State {
 
 const deepMerge = createDeepMerge({ all: true });
 
+export const STORE_STORAGE_KEY = 'venus-global-store';
+
 const allChainIds = extractEnumValues(ChainId);
 export const initialUserSettings: UserSettings = {
   [ChainId.ZKSYNC_MAINNET]: {
@@ -69,9 +71,12 @@ export const useStore = create<State>()(
         ),
     })),
     {
-      name: 'venus-global-store',
+      name: STORE_STORAGE_KEY,
       merge: (persisted, current) => {
-        const state = deepMerge(current, persisted) as State;
+        const state = deepMerge(
+          { ...current, userSettings: initialUserSettings },
+          persisted,
+        ) as State;
 
         const userSettings = Object.entries(state.userSettings).reduce<UserSettings>(
           (acc, [chainId, settings]) => {
@@ -102,3 +107,11 @@ export const useStore = create<State>()(
     },
   ),
 );
+
+if (typeof window !== 'undefined') {
+  window.addEventListener('storage', event => {
+    if (event.key === STORE_STORAGE_KEY) {
+      useStore.persist.rehydrate();
+    }
+  });
+}

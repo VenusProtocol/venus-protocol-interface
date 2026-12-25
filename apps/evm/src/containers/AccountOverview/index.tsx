@@ -236,7 +236,6 @@ export const AccountOverview: React.FC<AccountOverviewProps> = ({
           .plus(userLiquidityHubSupplyBalanceCents)
           .plus(userSmartDcaBalanceCents)
           .minus(totalBorrowCents)
-          .minus(pool?.vai?.userBorrowBalanceCents || 0)
           .toNumber()
       : undefined;
 

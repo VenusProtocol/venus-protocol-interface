@@ -7,7 +7,7 @@ import { chains, useChainId, useSwitchChain } from 'libs/wallet';
 import type { ChainId } from 'types';
 import { isSunsetChain } from 'utilities/isSunsetChain';
 import { GaslessStatus } from './GaslessStatus';
-import { SunsetIndicator, SunsetModal } from './SunsetIndicator';
+import { SunsetIndicator } from './SunsetIndicator';
 import { useSunsetModalStore } from './sunsetModalStore';
 
 export interface ChainSelectProps
@@ -59,21 +59,17 @@ export const ChainSelect: React.FC<ChainSelectProps> = ({ buttonClassName, ...pr
   }));
 
   return (
-    <>
-      <Select
-        // When running in Safe Wallet app, it is responsible for the active chain
-        disabled={config.isSafeApp}
-        value={chainId}
-        onChange={handleChange}
-        options={options}
-        menuPosition="right"
-        menuTitle={t('layout.chainSelect.label')}
-        variant="raised"
-        buttonClassName={cn('hover:no-underline', buttonClassName)}
-        {...props}
-      />
-
-      <SunsetModal />
-    </>
+    <Select
+      // When running in Safe Wallet app, it is responsible for the active chain
+      disabled={config.isSafeApp}
+      value={chainId}
+      onChange={handleChange}
+      options={options}
+      menuPosition="right"
+      menuTitle={t('layout.chainSelect.label')}
+      variant="raised"
+      buttonClassName={cn('hover:no-underline', buttonClassName)}
+      {...props}
+    />
   );
 };

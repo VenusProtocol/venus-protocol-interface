@@ -943,6 +943,9 @@
     "settingsModal": {
       "title": "設置"
     },
+    "sunsetIndicator": {
+      "tooltip": "對該鏈的支援將於 {{date, textual}} 結束。請在此之前關閉您的倉位。"
+    },
     "sunsetModal": {
       "description": "對該鏈的支援將於 {{date, textual}} 結束。請在此之前償還您的借款並提取已存入的資金。",
       "title": "即將停止支援"

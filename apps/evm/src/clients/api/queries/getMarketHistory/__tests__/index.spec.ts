@@ -56,4 +56,15 @@ describe('getMarketHistory', () => {
       method: 'GET',
     });
   });
+
+  it('throws when the server replies without a readable payload', async () => {
+    (restService as Mock).mockImplementation(async () => ({ status: 500, data: undefined }));
+
+    await expect(
+      getMarketHistory({
+        vToken: vBusdCorePool,
+        period: 'year',
+      }),
+    ).rejects.toMatchObject({ code: 'somethingWentWrong' });
+  });
 });

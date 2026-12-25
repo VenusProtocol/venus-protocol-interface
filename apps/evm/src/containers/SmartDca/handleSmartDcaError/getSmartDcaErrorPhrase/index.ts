@@ -36,7 +36,7 @@ export const getSmartDcaErrorPhrase = ({
   }
 
   if (SMART_DCA_ERROR_NAMES.includes(errorName) && customErrorPhrases[errorName]) {
-    return customErrorPhrases[errorName];
+    return customErrorPhrases[errorName]();
   }
 
   if (action === 'deposit' && DEPOSIT_UNAVAILABLE_ERROR_NAMES.includes(errorName)) {

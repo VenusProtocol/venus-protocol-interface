@@ -117,3 +117,49 @@ describe.each([
     await waitFor(() => expect(fakeRevokeWalletSpendingLimit).toHaveBeenCalled());
   });
 });
+
+describe('SpokeForm full repay spending limit', () => {
+  const debtTokens = loanAsset.userBorrowBalanceTokens;
+
+  it.each([
+    { label: 'equal to the debt', limitTokens: debtTokens, isBlocked: true },
+    {
+      label: 'below the interest margin',
+      limitTokens: debtTokens.multipliedBy(1.000005),
+      isBlocked: true,
+    },
+    {
+      label: 'covering the interest margin',
+      limitTokens: debtTokens.multipliedBy(1.00001),
+      isBlocked: false,
+    },
+  ])('handles a spending limit $label', async ({ limitTokens, isBlocked }) => {
+    const originalTokenApprovalOutput = useTokenApproval({
+      token: loanAsset.vToken.underlyingToken,
+      spenderAddress: loanAsset.vToken.address,
+      accountAddress: fakeAccountAddress,
+    });
+
+    (useTokenApproval as Mock).mockImplementation(() => ({
+      ...originalTokenApprovalOutput,
+      walletSpendingLimitTokens: limitTokens,
+    }));
+
+    const { getByText, queryByText } = renderComponent(
+      <SpokeForm
+        spokePool={pool}
+        asset={loanAsset}
+        initialActiveTabId="loan"
+        initialLoanTabId="repay"
+      />,
+      { accountAddress: fakeAccountAddress },
+    );
+
+    const input = await getAmountInput();
+    fireEvent.click(getByText('100%'));
+
+    await waitFor(() => expect(input.value).toBe(debtTokens.toFixed()));
+    await waitFor(() => expect(getSubmitButton().disabled).toBe(isBlocked));
+    expect(!!queryByText(en.marketForm.error.higherThanWalletSpendingLimit)).toBe(isBlocked);
+  });
+});

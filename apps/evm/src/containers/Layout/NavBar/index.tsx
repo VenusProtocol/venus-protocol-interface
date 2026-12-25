@@ -14,6 +14,7 @@ import { useEffect } from 'react';
 import { useStore } from '../store';
 import TEST_IDS from '../testIds';
 import { ChainSelect } from './ChainSelect';
+import { SunsetModal } from './ChainSelect/SunsetIndicator';
 import { ClaimRewardsButton } from './ClaimRewardsButton';
 import { ConnectButton } from './ConnectButton';
 import { InterfaceModeLabel } from './InterfaceModeLabel';
@@ -177,6 +178,8 @@ export const NavBar: React.FC<NavBarProps> = ({ className, ...containerProps }) 
           </>
         )}
       </div>
+
+      <SunsetModal />
     </nav>
   );
 };

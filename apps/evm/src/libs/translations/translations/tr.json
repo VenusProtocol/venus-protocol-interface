@@ -945,6 +945,9 @@
     "settingsModal": {
       "title": "Ayarlar"
     },
+    "sunsetIndicator": {
+      "tooltip": "Bu zincir için destek {{date, textual}} tarihinde sona eriyor. Lütfen bu tarihten önce pozisyonunuzu kapatın."
+    },
     "sunsetModal": {
       "description": "Bu zincir için destek {{date, textual}} tarihinde sona eriyor. Lütfen bu tarihten önce tüm borçlarınızı geri ödeyin ve mevduatınızı çekin.",
       "title": "Destek sona eriyor"
