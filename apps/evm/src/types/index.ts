@@ -525,7 +525,7 @@ export interface JsonProposal {
   type?: number;
   signatures?: string[];
   targets?: (string | number)[];
-  params?: (string | (string | number)[])[][];
+  params?: (string | number | boolean | (string | number | boolean)[])[][];
   values?: string[];
 }
 
