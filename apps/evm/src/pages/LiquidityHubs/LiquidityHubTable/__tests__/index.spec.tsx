@@ -1,5 +1,8 @@
 import { fireEvent, screen } from '@testing-library/react';
 import { liquidityHubs } from '__mocks__/models/liquidityHubs';
+import { poolData } from '__mocks__/models/pools';
+import BigNumber from 'bignumber.js';
+import { useGetPool } from 'clients/api';
 import { defaultUserChainSettings, useUserChainSettings } from 'hooks/useUserChainSettings';
 import { useAnalytics } from 'libs/analytics';
 import { renderComponent } from 'testUtils/render';
@@ -40,4 +43,48 @@ describe('LiquidityHubTable', () => {
       variant: 'liquidity_hubs_table',
     });
   });
+
+  it.each([
+    { label: 'keeps', userSupplyBalanceCents: new BigNumber(20_100), isShown: true },
+    { label: 'hides', userSupplyBalanceCents: new BigNumber(0), isShown: false },
+  ])(
+    '$label a hub with "My assets only" depending on the Core supply of its asset',
+    ({ userSupplyBalanceCents, isShown }) => {
+      const { underlyingToken } = liquidityHub.vhToken;
+
+      (useUserChainSettings as Mock).mockReturnValue([
+        { ...defaultUserChainSettings, showUserLiquidityHubAssetsOnly: true },
+        vi.fn(),
+      ]);
+      (useGetPool as Mock).mockImplementation(() => ({
+        isLoading: false,
+        data: {
+          pool: {
+            ...poolData[0],
+            assets: [
+              {
+                ...poolData[0].assets[0],
+                vToken: { ...poolData[0].assets[0].vToken, underlyingToken },
+                userSupplyBalanceCents,
+              },
+            ],
+          },
+        },
+      }));
+
+      renderComponent(
+        <LiquidityHubTable
+          data={[
+            {
+              ...liquidityHub,
+              userSupplyBalanceCents: new BigNumber(0),
+              userWalletBalanceCents: new BigNumber(0),
+            },
+          ]}
+        />,
+      );
+
+      expect(screen.queryAllByText(underlyingToken.symbol).length > 0).toBe(isShown);
+    },
+  );
 });
