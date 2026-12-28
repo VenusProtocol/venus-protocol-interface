@@ -1730,6 +1730,11 @@
     "label": "ป้องกันแล้ว",
     "pairTokenNames": "ทั้ง {{longToken}} และ {{shortToken}}"
   },
+  "readableActionSignature": {
+    "nativeTokenAmount": "(มูลค่า: {{amount}})",
+    "nativeTokenTransfer": "โอน {{amount}} ไปยัง <Recipient>{{recipient}}</Recipient>",
+    "unverifiedCall": "การเรียกที่ยังไม่ได้ยืนยัน: {{callData}}"
+  },
   "requestWithdrawalFromVestingVaultForm": {
     "withdrawalRequestList": {
       "approveToken": {

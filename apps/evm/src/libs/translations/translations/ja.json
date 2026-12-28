@@ -1730,6 +1730,11 @@
     "label": "保護中",
     "pairTokenNames": "{{longToken}} と {{shortToken}}"
   },
+  "readableActionSignature": {
+    "nativeTokenAmount": "（送金額: {{amount}}）",
+    "nativeTokenTransfer": "<Recipient>{{recipient}}</Recipient> に {{amount}} を送金",
+    "unverifiedCall": "未検証の呼び出し: {{callData}}"
+  },
   "requestWithdrawalFromVestingVaultForm": {
     "withdrawalRequestList": {
       "approveToken": {

@@ -98,7 +98,7 @@ const ProposalPreview: React.FC = () => {
 
         {actions.map((action, actionIndex) => (
           <ReadableActionSignature
-            key={`proposal-preview-readable-action-signature-${action.signature}-${action.target}-${action.callData}`}
+            key={`proposal-preview-readable-action-signature-${actionIndex}-${action.signature}-${action.target}-${action.callData}`}
             action={{
               ...action,
               callData: encodeCallData(action.signature, action.callData),

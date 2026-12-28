@@ -30,7 +30,7 @@ export const ActionsAccordion: React.FC<ActionsAccordionProps> = ({
         <div className="mt-1 break-all text-secondary md:pl-7">
           {proposalActions.map(action => (
             <ReadableActionSignature
-              key={`readable-action-signature-${action.signature}-${action.target}-${action.value}-${action.callData}`}
+              key={`readable-action-signature-${action.actionIndex}-${action.signature}-${action.target}-${action.value}-${action.callData}`}
               className="text-sm"
               action={action}
               chainId={chainId}
