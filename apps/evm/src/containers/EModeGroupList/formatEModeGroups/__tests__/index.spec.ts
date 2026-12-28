@@ -145,4 +145,68 @@ describe('formatEModeGroups', () => {
 
     expect(result.map(group => group.name)).toEqual([enableableGroup.name, blockedGroup.name]);
   });
+
+  it.each([
+    { poolCollateralFactor: 0.05, groupCollateralFactor: 0.5, userHasEnoughCollateral: false },
+    { poolCollateralFactor: 0.5, groupCollateralFactor: 0.05, userHasEnoughCollateral: true },
+  ])(
+    'uses the pool settings to tell if the enabled group can be disabled (pool factor: $poolCollateralFactor)',
+    ({ poolCollateralFactor, groupCollateralFactor, userHasEnoughCollateral }) => {
+      const asset = assetData[0];
+      const group = createEModeGroup({
+        id: 1,
+        name: 'Enabled group',
+        asset,
+        isBorrowable: true,
+        liquidationThresholdPercentage: 80,
+      });
+      const enabledGroup: EModeGroup = {
+        ...group,
+        isIsolated: true,
+        assetSettings: [{ ...group.assetSettings[0], collateralFactor: groupCollateralFactor }],
+      };
+      const pool = createPool({ groups: [enabledGroup], userEModeGroup: enabledGroup });
+
+      const [result] = formatEModeGroups({
+        pool: {
+          ...pool,
+          assets: pool.assets.map(poolAsset => ({
+            ...poolAsset,
+            collateralFactor: poolCollateralFactor,
+            isBorrowable: true,
+          })),
+        },
+        eModeGroups: [enabledGroup],
+        searchValue: '',
+        showUserAssetsOnly: false,
+        formatTo: vi.fn(({ to }) => to),
+      });
+
+      expect(result.userHasEnoughCollateral).toBe(userHasEnoughCollateral);
+    },
+  );
+
+  it('blocks disabling a group while borrowing an asset the pool does not let users borrow', () => {
+    const enabledGroup = createEModeGroup({
+      id: 1,
+      name: 'Enabled group',
+      asset: assetData[0],
+      isBorrowable: true,
+      liquidationThresholdPercentage: 80,
+    });
+    const pool = createPool({ groups: [enabledGroup], userEModeGroup: enabledGroup });
+
+    const [result] = formatEModeGroups({
+      pool: {
+        ...pool,
+        assets: pool.assets.map(asset => ({ ...asset, isBorrowable: false })),
+      },
+      eModeGroups: [enabledGroup],
+      searchValue: '',
+      showUserAssetsOnly: false,
+      formatTo: vi.fn(({ to }) => to),
+    });
+
+    expect(result.userBlockingBorrowPositions).toHaveLength(1);
+  });
 });

@@ -26,6 +26,8 @@ export const formatEModeGroups = ({ pool, formatTo, vai }: FormatEModeGroupsInpu
         return acc;
       }
 
+      const isEModeGroupEnabled = eModeGroup.id === pool.userEModeGroup?.id;
+
       // These values are used to determine if a user can enable the E-mode group if it's not
       // enabled already, or disable it if it's enabled
       const userBlockingBorrowPositions: BlockingBorrowPosition[] = [];
@@ -39,9 +41,12 @@ export const formatEModeGroups = ({ pool, formatTo, vai }: FormatEModeGroupsInpu
           pausedVTokenAddresses.push(asset.vToken.address.toLowerCase() as Address);
         }
 
-        const assetSettings = eModeGroup.assetSettings.find(settings =>
-          areTokensEqual(settings.vToken, asset.vToken),
-        );
+        // Disabling an E-mode group returns the user to the pool settings
+        const assetSettings = isEModeGroupEnabled
+          ? asset
+          : eModeGroup.assetSettings.find(settings =>
+              areTokensEqual(settings.vToken, asset.vToken),
+            );
 
         let fallbackLiquidationThresholdPercentage = asset.liquidationThresholdPercentage;
         let fallbackCollateralFactor = asset.collateralFactor;
