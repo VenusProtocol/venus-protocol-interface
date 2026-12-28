@@ -1,6 +1,7 @@
 import { fireEvent, screen, within } from '@testing-library/react';
 import type { Mock } from 'vitest';
 
+import fakeAccountAddress from '__mocks__/models/address';
 import { spokePools } from '__mocks__/models/spokePools';
 import { useBreakpointUp } from 'hooks/responsive';
 import { en } from 'libs/translations';
@@ -67,5 +68,18 @@ describe('SpokeMarket Content', () => {
     clickSupportedCollateralRow();
 
     expect(scrollIntoView).not.toHaveBeenCalled();
+  });
+
+  it('opens the Supply form when a collateral is clicked after landing on Withdraw', () => {
+    renderComponent(<Content spokePool={spokePool} asset={loanAsset} />, {
+      accountAddress: fakeAccountAddress,
+      routerInitialEntries: ['/?tab=collateral&subTab=withdraw'],
+    });
+
+    expect(screen.queryByText(en.spokeForm.supply.walletBalanceLabel)).not.toBeInTheDocument();
+
+    clickSupportedCollateralRow();
+
+    expect(screen.getByText(en.spokeForm.supply.walletBalanceLabel)).toBeInTheDocument();
   });
 });

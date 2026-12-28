@@ -158,7 +158,7 @@ export const SpokeForm: React.FC<SpokeFormProps> = ({
   const collateralTabsDom = (
     <Tabs
       // Remount on new preselection so the forms pick it up
-      key={initialCollateral?.vToken.address}
+      key={`${initialCollateral?.vToken.address}-${collateralTabId}`}
       tabs={collateralTabs}
       initialActiveTabId={collateralTabId}
       variant="primary"

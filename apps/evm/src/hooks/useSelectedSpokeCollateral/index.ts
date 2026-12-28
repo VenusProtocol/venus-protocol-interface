@@ -1,4 +1,4 @@
-import { TAB_PARAM_KEY } from 'hooks/useTabs';
+import { SUB_TAB_PARAM_KEY, TAB_PARAM_KEY } from 'hooks/useTabs';
 import { useSearchParams } from 'react-router';
 import type { SpokeAsset } from 'types';
 
@@ -30,6 +30,7 @@ export const useSelectedSpokeCollateral = ({
         const newSearchParams = new URLSearchParams(currentSearchParams);
         newSearchParams.set(COLLATERAL_PARAM_KEY, collateral.vToken.address);
         newSearchParams.set(TAB_PARAM_KEY, 'collateral');
+        newSearchParams.delete(SUB_TAB_PARAM_KEY);
 
         return newSearchParams;
       },
