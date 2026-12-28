@@ -63,7 +63,10 @@ const useGetGroups = ({ uncheckedGroupIds }: { uncheckedGroupIds: string[] }) =>
         const isVaultBalanceInsufficient =
           pendingRewardGroup.type === 'xvsVestingVault' &&
           pendingRewardGroup.isVaultBalanceInsufficient;
-        const isDisabled = pendingRewardGroup.isDisabled || isVaultBalanceInsufficient;
+        const hasOnlyOwedReward =
+          pendingRewardGroup.type === 'xvsVestingVault' && pendingRewardGroup.hasOnlyOwedReward;
+        const isDisabled =
+          pendingRewardGroup.isDisabled || isVaultBalanceInsufficient || hasOnlyOwedReward;
 
         const group: Group = {
           id,

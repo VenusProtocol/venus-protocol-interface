@@ -43,17 +43,25 @@ export const formatToVestingVaultPendingRewardGroups = ({
   owedRewardMantissa = 0n,
   storeBalanceMantissa,
 }: FormatToVestingVaultPendingRewardGroupsInput): XvsVestingVaultPendingRewardGroup[] => {
-  const owedRewardPoolIndex = pendingRewards.findIndex((pendingReward, poolIndex) => {
+  const isPoolClaimable = (poolIndex: number) =>
+    !!poolInfos[poolIndex] && pendingWithdrawalsBeforeUpgrade[poolIndex] === 0n;
+
+  const accruingPoolIndex = pendingRewards.findIndex(
+    (pendingReward, poolIndex) => isPoolClaimable(poolIndex) && !!pendingReward,
+  );
+
+  const stakedPoolIndex = pendingRewards.findIndex((pendingReward, poolIndex) => {
     const [stakedAmountMantissa = 0n, , requestedWithdrawalsMantissa = 0n] =
       userInfos[poolIndex] ?? [];
 
     return (
-      !!poolInfos[poolIndex] &&
+      isPoolClaimable(poolIndex) &&
       pendingReward !== undefined &&
-      pendingWithdrawalsBeforeUpgrade[poolIndex] === 0n &&
-      (pendingReward > 0n || stakedAmountMantissa > requestedWithdrawalsMantissa)
+      stakedAmountMantissa > requestedWithdrawalsMantissa
     );
   });
+
+  const owedRewardPoolIndex = accruingPoolIndex >= 0 ? accruingPoolIndex : stakedPoolIndex;
 
   const groups = pendingRewards.reduce<
     Omit<XvsVestingVaultPendingRewardGroup, 'isVaultBalanceInsufficient'>[]
@@ -84,7 +92,7 @@ export const formatToVestingVaultPendingRewardGroups = ({
       stakedTokenAddress,
     });
 
-    return group ? [...acc, group] : acc;
+    return group ? [...acc, { ...group, hasOnlyOwedReward: pendingReward === 0n }] : acc;
   }, []);
 
   const totalRewardMantissa = groups.reduce(

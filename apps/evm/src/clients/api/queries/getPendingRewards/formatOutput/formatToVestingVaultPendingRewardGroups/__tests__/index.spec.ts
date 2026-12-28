@@ -28,16 +28,19 @@ const format = (input: Partial<FormatToVestingVaultPendingRewardGroupsInput> = {
     poolIndex: group.poolIndex,
     amount: group.rewardAmountMantissa.toFixed(),
     isVaultBalanceInsufficient: group.isVaultBalanceInsufficient,
+    hasOnlyOwedReward: group.hasOnlyOwedReward,
   }));
 
 describe('formatToVestingVaultPendingRewardGroups', () => {
   it('adds the owed reward to the pending reward', () => {
-    expect(format()).toEqual([{ poolIndex: 0, amount: '820', isVaultBalanceInsufficient: false }]);
+    expect(format()).toEqual([
+      { poolIndex: 0, amount: '820', isVaultBalanceInsufficient: false, hasOnlyOwedReward: false },
+    ]);
   });
 
   it('flags the vault balance as insufficient when it is lower than the reward shown', () => {
     expect(format({ storeBalanceMantissa: 819n })).toEqual([
-      { poolIndex: 0, amount: '820', isVaultBalanceInsufficient: true },
+      { poolIndex: 0, amount: '820', isVaultBalanceInsufficient: true, hasOnlyOwedReward: false },
     ]);
   });
 
@@ -51,14 +54,27 @@ describe('formatToVestingVaultPendingRewardGroups', () => {
         storeBalanceMantissa: 829n,
       }),
     ).toEqual([
-      { poolIndex: 1, amount: '820', isVaultBalanceInsufficient: true },
-      { poolIndex: 2, amount: '10', isVaultBalanceInsufficient: true },
+      { poolIndex: 1, amount: '820', isVaultBalanceInsufficient: true, hasOnlyOwedReward: false },
+      { poolIndex: 2, amount: '10', isVaultBalanceInsufficient: true, hasOnlyOwedReward: false },
     ]);
   });
 
   it('keeps showing the owed reward right after a claim reset the pending reward to 0', () => {
     expect(format({ pendingRewards: [0n], storeBalanceMantissa: 0n })).toEqual([
-      { poolIndex: 0, amount: '774', isVaultBalanceInsufficient: true },
+      { poolIndex: 0, amount: '774', isVaultBalanceInsufficient: true, hasOnlyOwedReward: true },
+    ]);
+  });
+
+  it('adds the owed reward to a pool with a pending reward over a staked pool without one', () => {
+    expect(
+      format({
+        poolInfos: [poolInfo, poolInfo],
+        pendingRewards: [0n, 46n],
+        pendingWithdrawalsBeforeUpgrade: [0n, 0n],
+        userInfos: [stakedUserInfo, stakedUserInfo],
+      }),
+    ).toEqual([
+      { poolIndex: 1, amount: '820', isVaultBalanceInsufficient: false, hasOnlyOwedReward: false },
     ]);
   });
 
@@ -68,13 +84,13 @@ describe('formatToVestingVaultPendingRewardGroups', () => {
 
   it('shows the pending reward alone when the owed reward could not be fetched', () => {
     expect(format({ owedRewardMantissa: undefined })).toEqual([
-      { poolIndex: 0, amount: '46', isVaultBalanceInsufficient: false },
+      { poolIndex: 0, amount: '46', isVaultBalanceInsufficient: false, hasOnlyOwedReward: false },
     ]);
   });
 
   it('does not flag the vault balance as insufficient when it could not be fetched', () => {
     expect(format({ storeBalanceMantissa: undefined })).toEqual([
-      { poolIndex: 0, amount: '820', isVaultBalanceInsufficient: false },
+      { poolIndex: 0, amount: '820', isVaultBalanceInsufficient: false, hasOnlyOwedReward: false },
     ]);
   });
 });

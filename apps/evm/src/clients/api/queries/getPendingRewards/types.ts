@@ -103,6 +103,7 @@ export interface XvsVestingVaultPendingRewardGroup {
   type: 'xvsVestingVault';
   isDisabled: boolean;
   isVaultBalanceInsufficient: boolean;
+  hasOnlyOwedReward: boolean;
   poolIndex: number;
   stakedToken: Token;
   rewardToken: Token;

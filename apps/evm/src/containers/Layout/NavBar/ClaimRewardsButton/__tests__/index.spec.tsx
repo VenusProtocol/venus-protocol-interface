@@ -313,6 +313,25 @@ describe('ClaimRewardsButton', () => {
     await waitFor(() => expect(queryByTestId(TEST_IDS.claimExternalRewardBreakdown)).toBeNull());
   });
 
+  it('shows the XVS vesting vault reward without a checkbox when it only consists of an owed reward', async () => {
+    (getPendingRewards as Mock).mockImplementation(() => ({
+      pendingRewardGroups: fakePendingRewardGroups
+        .filter(group => group.type === 'xvsVestingVault')
+        .map(group => ({ ...group, hasOnlyOwedReward: true })),
+    }));
+
+    const { findByTestId, getByTestId } = renderComponent(<ClaimRewardsButton />, {
+      accountAddress: fakeAddress,
+    });
+
+    fireEvent.click(await findByTestId(TEST_IDS.claimRewardOpenModalButton));
+
+    const breakdown = getByTestId(TEST_IDS.claimRewardBreakdown);
+    expect(breakdown).toHaveTextContent('XVS vesting vault');
+    expect(within(breakdown).queryByRole('checkbox')).toBeNull();
+    expect(getByTestId(TEST_IDS.claimRewardSubmitButton).closest('button')).toBeDisabled();
+  });
+
   describe('when the XVS vault balance is insufficient', () => {
     beforeEach(() => {
       vi.stubGlobal(
@@ -355,8 +374,11 @@ describe('ClaimRewardsButton', () => {
       expect(disabledCheckboxes[0]).not.toBeChecked();
       expect(getByTestId(TEST_IDS.claimRewardSelectAllCheckbox)).toBeChecked();
 
-      const tooltipTrigger = breakdown.querySelector('[data-state]') as Element;
-      fireEvent.focus(tooltipTrigger);
+      within(breakdown)
+        .getByRole('button', {
+          name: en.claimReward.modal.vestingVaultGroup.insufficientBalanceTooltip,
+        })
+        .focus();
 
       expect(
         (await findAllByText(en.claimReward.modal.vestingVaultGroup.insufficientBalanceTooltip))

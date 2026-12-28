@@ -18,7 +18,9 @@ export const InternalRewardGroup: React.FC<RewardGroupProps> = ({ group, onCheck
         rightTitleComponent={
           <div className="flex items-center gap-x-2">
             <Tooltip className="inline-flex" content={group.disabledTooltip}>
-              <Icon name="attention" className="size-5 text-caution" />
+              <button type="button" className="inline-flex" aria-label={group.disabledTooltip}>
+                <Icon name="attention" className="size-5 text-caution" />
+              </button>
             </Tooltip>
 
             <div>
