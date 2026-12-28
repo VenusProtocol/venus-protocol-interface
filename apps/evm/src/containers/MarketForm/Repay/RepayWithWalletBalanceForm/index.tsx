@@ -79,7 +79,9 @@ const RepayWithWalletBalanceForm: React.FC<RepayWithWalletBalanceFormProps> = ({
   });
 
   const canWrapNativeToken =
-    isWrapUnwrapNativeTokenEnabled && !!asset.vToken.underlyingToken.tokenWrapped;
+    isWrapUnwrapNativeTokenEnabled &&
+    !!nativeTokenGatewayContractAddress &&
+    !!asset.vToken.underlyingToken.tokenWrapped;
 
   const { tokenBalances, userWalletNativeTokenBalanceTokens } = useGetOperationFormTokenBalances({
     poolComptrollerContractAddress: pool.comptrollerAddress,

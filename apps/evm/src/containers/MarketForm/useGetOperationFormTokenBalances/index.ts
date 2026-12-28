@@ -1,10 +1,14 @@
 import type BigNumber from 'bignumber.js';
-import { useGetPool } from 'clients/api';
-import type { OptionalTokenBalance } from 'containers/TokenListWrapper';
-
-import type { Token, TokenAction } from 'types';
-import { areTokensEqual, convertTokensToMantissa } from 'utilities';
 import type { Address } from 'viem';
+
+import { useGetBalanceOf, useGetPool } from 'clients/api';
+import { NULL_ADDRESS } from 'constants/address';
+import type { OptionalTokenBalance } from 'containers/TokenListWrapper';
+import type { Token, TokenAction } from 'types';
+import { areTokensEqual, convertMantissaToTokens, convertTokensToMantissa } from 'utilities';
+import { generatePseudoRandomRefetchInterval } from 'utilities/generatePseudoRandomRefetchInterval';
+
+const refetchInterval = generatePseudoRandomRefetchInterval();
 
 export interface UseGetOperationFormTokenBalancesInput {
   poolComptrollerContractAddress: Address;
@@ -36,6 +40,23 @@ export const useGetOperationFormTokenBalances = ({
   const assets = getPoolData?.pool.assets || [];
 
   const wrappedUnderlyingToken = underlyingToken.tokenWrapped;
+
+  const isNativeTokenMissingFromPool =
+    canWrapNativeToken &&
+    !!getPoolData &&
+    !!wrappedUnderlyingToken &&
+    !assets.some(asset => areTokensEqual(asset.vToken.underlyingToken, wrappedUnderlyingToken));
+
+  const { data: getNativeTokenBalanceData } = useGetBalanceOf(
+    {
+      accountAddress: accountAddress || NULL_ADDRESS,
+      token: wrappedUnderlyingToken,
+    },
+    {
+      enabled: isNativeTokenMissingFromPool && !!accountAddress,
+      refetchInterval,
+    },
+  );
 
   let userWalletNativeTokenBalanceTokens: BigNumber | undefined;
   const tokenBalances: OptionalTokenBalance[] = [];
@@ -72,6 +93,16 @@ export const useGetOperationFormTokenBalances = ({
       userWalletNativeTokenBalanceTokens = asset.userWalletBalanceTokens;
     }
   });
+
+  if (isNativeTokenMissingFromPool && wrappedUnderlyingToken) {
+    const balanceMantissa = accountAddress ? getNativeTokenBalanceData?.balanceMantissa : undefined;
+
+    tokenBalances.push({ token: wrappedUnderlyingToken, balanceMantissa });
+
+    userWalletNativeTokenBalanceTokens =
+      balanceMantissa &&
+      convertMantissaToTokens({ value: balanceMantissa, token: wrappedUnderlyingToken });
+  }
 
   return {
     tokenBalances,
