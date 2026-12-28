@@ -86,7 +86,7 @@ export const WithdrawForm: React.FC<WithdrawFormProps> = ({ vault, onClose }) =>
   const { userSlippageTolerancePercentage } = useGetUserSlippageTolerance();
 
   const {
-    data: swapQuote,
+    data: getSwapQuoteData,
     error: swapQuoteError,
     isLoading: isGetSwapQuoteLoading,
   } = useGetPendleSwapQuote(
@@ -103,6 +103,9 @@ export const WithdrawForm: React.FC<WithdrawFormProps> = ({ vault, onClose }) =>
         fromAmountTokens.lte(moderateRiskMaxTokens),
     },
   );
+
+  const isAmountPending = !hasMatured && fromAmountTokensFieldValue !== debouncedFromAmountTokens;
+  const swapQuote = isAmountPending ? undefined : getSwapQuoteData;
 
   const { mutateAsync: withdraw } = useWithdrawFromPendleVault({
     pendleMarketAddress: swapQuote?.pendleMarketAddress ?? NULL_ADDRESS,
@@ -217,7 +220,9 @@ export const WithdrawForm: React.FC<WithdrawFormProps> = ({ vault, onClose }) =>
         swapQuoteError={swapQuoteError ?? undefined}
         swapFromToken={actionMode !== 'redeemAtMaturity' ? fromToken : undefined}
         swapToToken={actionMode !== 'redeemAtMaturity' ? toToken : undefined}
-        isLoading={isGetSwapQuoteLoading || (hasMatured && isGetVTokenBalanceLoading)}
+        isLoading={
+          isAmountPending || isGetSwapQuoteLoading || (hasMatured && isGetVTokenBalanceLoading)
+        }
         delegateeAddress={pendlePtVaultAddress}
         vaultPoolComptrollerContractAddress={vault.poolComptrollerContractAddress}
         footer={

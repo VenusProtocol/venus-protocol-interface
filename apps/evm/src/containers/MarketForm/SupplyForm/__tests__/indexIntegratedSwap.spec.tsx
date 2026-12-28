@@ -92,7 +92,7 @@ describe('SupplyForm - Feature flag enabled: integratedSwap', () => {
       ({ name }: UseIsFeatureEnabledInput) => name === 'integratedSwap',
     );
 
-    (useGetSwapQuote as Mock).mockImplementation(() => (input: GetExactInSwapQuoteInput) => ({
+    (useGetSwapQuote as Mock).mockImplementation((input: GetExactInSwapQuoteInput) => ({
       isLoading: false,
       data: {
         swapQuote: {
