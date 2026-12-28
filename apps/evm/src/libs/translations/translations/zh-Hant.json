@@ -2656,6 +2656,13 @@
       },
       "noData": "沒有符合所選篩選條件的錢包。",
       "oneRowPerWalletAndPool": "每個錢包和資金池一行",
+      "riskStatus": {
+        "all": "全部風險狀態",
+        "atRisk": "有風險",
+        "badDebt": "壞帳",
+        "eligibleForLiquidation": "可被清算",
+        "noRisk": "無風險"
+      },
       "unavailable": "錢包暫時無法取得。"
     }
   },

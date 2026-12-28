@@ -2661,6 +2661,13 @@
       },
       "noData": "Seçilen filtrelerle eşleşen cüzdan yok.",
       "oneRowPerWalletAndPool": "Her cüzdan ve havuz için bir satır",
+      "riskStatus": {
+        "all": "Tüm risk durumları",
+        "atRisk": "Risk altında",
+        "badDebt": "Kötü borç",
+        "eligibleForLiquidation": "Likidasyona uygun",
+        "noRisk": "Risk yok"
+      },
       "unavailable": "Cüzdanlar alınamıyor."
     }
   },

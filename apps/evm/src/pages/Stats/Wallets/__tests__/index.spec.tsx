@@ -14,6 +14,7 @@ import { Wallets } from '..';
 vi.mock('../WalletsTable', () => ({
   WALLETS_PAGE_PARAM_KEY: 'walletsPage',
   WalletsTable: ({
+    riskStatus,
     accountAddresses,
     marketAddresses,
     suppliedMarketAddresses,
@@ -21,6 +22,7 @@ vi.mock('../WalletsTable', () => ({
     currentPage,
     onResetFilters,
   }: {
+    riskStatus?: string;
     accountAddresses: string[];
     marketAddresses: string[];
     suppliedMarketAddresses: string[];
@@ -33,6 +35,7 @@ vi.mock('../WalletsTable', () => ({
       data-has-reset={String(!!onResetFilters)}
       onClick={onResetFilters}
       data-props={JSON.stringify({
+        riskStatus,
         accountAddresses,
         marketAddresses,
         suppliedMarketAddresses,
@@ -68,6 +71,37 @@ describe('pages/Stats/Wallets', () => {
       borrowedMarketAddresses: [],
       currentPage: 0,
     });
+  });
+
+  it.each([
+    ['No risk', 'no_risk'],
+    ['At risk', 'at_risk'],
+    ['Eligible for liquidation', 'eligible_for_liquidation'],
+    ['Bad debt', 'bad_debt'],
+  ])('passes the "%s" status to the table and resets the page', (label, riskStatus) => {
+    renderComponent(<Wallets />, { routerInitialEntries: ['/?walletsPage=3'] });
+    expect(getWalletsTableProps().riskStatus).toBeUndefined();
+    expect(getWalletsTableProps().currentPage).toBe(2);
+
+    fireEvent.click(screen.getByText(en.statsPage.walletsTable.riskStatus.all));
+    fireEvent.click(screen.getAllByText(label)[0]);
+
+    expect(getWalletsTableProps().riskStatus).toBe(riskStatus);
+    expect(getWalletsTableProps().currentPage).toBe(0);
+  });
+
+  it('clears the risk status with the reset', () => {
+    renderComponent(<Wallets />);
+    const getTable = () => screen.getByTestId('wallets-table');
+    expect(getTable().getAttribute('data-has-reset')).toBe('false');
+
+    fireEvent.click(screen.getByText(en.statsPage.walletsTable.riskStatus.all));
+    fireEvent.click(screen.getAllByText('At risk')[0]);
+    expect(getTable().getAttribute('data-has-reset')).toBe('true');
+
+    fireEvent.click(getTable());
+    expect(getWalletsTableProps().riskStatus).toBeUndefined();
+    expect(getTable().getAttribute('data-has-reset')).toBe('false');
   });
 
   it('searches a valid address in lowercase and resets the page only when the search changes', () => {

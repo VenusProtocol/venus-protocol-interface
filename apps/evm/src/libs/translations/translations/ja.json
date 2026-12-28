@@ -2656,6 +2656,13 @@
       },
       "noData": "選択したフィルターに一致するウォレットはありません。",
       "oneRowPerWalletAndPool": "ウォレットとプールごとに1行",
+      "riskStatus": {
+        "all": "すべてのリスク状態",
+        "atRisk": "リスクあり",
+        "badDebt": "不良債権",
+        "eligibleForLiquidation": "清算対象",
+        "noRisk": "リスクなし"
+      },
       "unavailable": "ウォレットを取得できません。"
     }
   },

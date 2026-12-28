@@ -2661,6 +2661,13 @@
       },
       "noData": "No wallets match the selected filters.",
       "oneRowPerWalletAndPool": "One row for each wallet and pool",
+      "riskStatus": {
+        "all": "All risk status",
+        "atRisk": "At risk",
+        "badDebt": "Bad debt",
+        "eligibleForLiquidation": "Eligible for liquidation",
+        "noRisk": "No risk"
+      },
       "unavailable": "Wallets unavailable."
     }
   },

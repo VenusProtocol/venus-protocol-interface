@@ -1,7 +1,14 @@
+import { cn } from '@venusprotocol/ui';
 import { useMemo, useState } from 'react';
 
-import { useGetPool } from 'clients/api';
-import { MultiSelect, type MultiSelectOption, TextField } from 'components';
+import { type RiskDashboardWalletsRiskStatus, useGetPool } from 'clients/api';
+import {
+  MultiSelect,
+  type MultiSelectOption,
+  Select,
+  type SelectOption,
+  TextField,
+} from 'components';
 import { useChain } from 'hooks/useChain';
 import { useUrlPagination } from 'hooks/useUrlPagination';
 import { useTranslation } from 'libs/translations';
@@ -26,6 +33,7 @@ export const Wallets: React.FC = () => {
     paramKey: WALLETS_PAGE_PARAM_KEY,
   });
 
+  const [riskStatus, setRiskStatus] = useState<RiskDashboardWalletsRiskStatus | ''>('');
   const [searchValue, setSearchValue] = useState('');
   const [marketAddresses, setMarketAddresses] = useState<string[]>([]);
   const [suppliedMarketAddresses, setSuppliedMarketAddresses] = useState<string[]>([]);
@@ -77,6 +85,28 @@ export const Wallets: React.FC = () => {
     }
   };
 
+  const riskStatusOptions: SelectOption<RiskDashboardWalletsRiskStatus | ''>[] = [
+    { value: '', label: t('statsPage.walletsTable.riskStatus.all') },
+    { value: 'no_risk', label: t('statsPage.walletsTable.riskStatus.noRisk') },
+    { value: 'at_risk', label: t('statsPage.walletsTable.riskStatus.atRisk') },
+    {
+      value: 'eligible_for_liquidation',
+      label: t('statsPage.walletsTable.riskStatus.eligibleForLiquidation'),
+    },
+    { value: 'bad_debt', label: t('statsPage.walletsTable.riskStatus.badDebt') },
+  ];
+
+  const handleRiskStatusChange = (value: string | number) => {
+    const selectedOption = riskStatusOptions.find(option => option.value === value);
+
+    if (!selectedOption) {
+      return;
+    }
+
+    setRiskStatus(selectedOption.value);
+    setCurrentPage(0);
+  };
+
   const handleMarketChange = (values: string[]) => {
     setMarketAddresses(values);
     setCurrentPage(0);
@@ -88,6 +118,7 @@ export const Wallets: React.FC = () => {
   };
 
   const hasActiveFilters =
+    riskStatus !== '' ||
     searchValue !== '' ||
     marketAddresses.length > 0 ||
     suppliedMarketAddresses.length > 0 ||
@@ -95,6 +126,7 @@ export const Wallets: React.FC = () => {
     currentPage !== 0;
 
   const handleResetFilters = () => {
+    setRiskStatus('');
     setSearchValue('');
     setMarketAddresses([]);
     setSuppliedMarketAddresses([]);
@@ -110,6 +142,15 @@ export const Wallets: React.FC = () => {
   return (
     <StatsSections>
       <div className="flex flex-wrap items-center gap-3">
+        <Select
+          value={riskStatus}
+          options={riskStatusOptions}
+          onChange={handleRiskStatusChange}
+          size="small"
+          className="w-full sm:w-48"
+          buttonClassName={cn(riskStatus !== '' && 'border-brand')}
+        />
+
         <MultiSelect
           options={assetOptions}
           value={marketAddresses}
@@ -173,7 +214,10 @@ export const Wallets: React.FC = () => {
         </p>
       )}
 
+      {/* Remount to reset the sort when the risk status changes */}
       <WalletsTable
+        key={riskStatus}
+        riskStatus={riskStatus === '' ? undefined : riskStatus}
         accountAddresses={accountAddresses}
         marketAddresses={marketAddresses}
         suppliedMarketAddresses={suppliedMarketAddresses}

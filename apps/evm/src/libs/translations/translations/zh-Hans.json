@@ -2656,6 +2656,13 @@
       },
       "noData": "没有符合所选筛选条件的钱包。",
       "oneRowPerWalletAndPool": "每个钱包和资金池一行",
+      "riskStatus": {
+        "all": "全部风险状态",
+        "atRisk": "有风险",
+        "badDebt": "坏账",
+        "eligibleForLiquidation": "可被清算",
+        "noRisk": "无风险"
+      },
       "unavailable": "钱包暂不可用。"
     }
   },
