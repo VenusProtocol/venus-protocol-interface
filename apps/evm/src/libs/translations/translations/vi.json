@@ -492,6 +492,7 @@
         "name": "{{stakedTokenSymbol}} vault"
       },
       "vestingVaultGroup": {
+        "insufficientBalanceTooltip": "Số dư của XVS Vault hiện không đủ. Đội ngũ đã nắm được vấn đề và bạn có thể nhận thưởng trở lại sau khi số dư được bổ sung.",
         "name": "{{stakedTokenSymbol}} vesting vault"
       }
     }

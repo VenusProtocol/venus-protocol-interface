@@ -492,6 +492,7 @@
         "name": "{{stakedTokenSymbol}} vault"
       },
       "vestingVaultGroup": {
+        "insufficientBalanceTooltip": "XVS Vault bakiyesi şu anda yetersiz. Ekip durumun farkında; bakiye yeniden doldurulduğunda talepler devam edecek.",
         "name": "{{stakedTokenSymbol}} vesting vault"
       }
     }

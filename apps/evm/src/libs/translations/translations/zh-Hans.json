@@ -492,6 +492,7 @@
         "name": "{{stakedTokenSymbol}} 金库"
       },
       "vestingVaultGroup": {
+        "insufficientBalanceTooltip": "XVS 金库余额目前不足。团队已知悉此情况，余额补充后即可恢复领取。",
         "name": "{{stakedTokenSymbol}} 归属金库"
       }
     }

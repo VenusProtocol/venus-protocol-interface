@@ -492,6 +492,7 @@
         "name": "วอลต์ {{stakedTokenSymbol}}"
       },
       "vestingVaultGroup": {
+        "insufficientBalanceTooltip": "ยอดคงเหลือของวอลต์ XVS ไม่เพียงพอในขณะนี้ ทีมงานรับทราบแล้ว และจะสามารถรับรางวัลได้อีกครั้งเมื่อมีการเติมยอดคงเหลือ",
         "name": "วอลต์เวสติ้ง {{stakedTokenSymbol}}"
       }
     }
