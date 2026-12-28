@@ -79,7 +79,9 @@ const RepayWithWalletBalanceForm: React.FC<RepayWithWalletBalanceFormProps> = ({
   });
 
   const canWrapNativeToken =
-    isWrapUnwrapNativeTokenEnabled && !!asset.vToken.underlyingToken.tokenWrapped;
+    isWrapUnwrapNativeTokenEnabled &&
+    !!nativeTokenGatewayContractAddress &&
+    !!asset.vToken.underlyingToken.tokenWrapped;
 
   const { tokenBalances, userWalletNativeTokenBalanceTokens } = useGetOperationFormTokenBalances({
     poolComptrollerContractAddress: pool.comptrollerAddress,
@@ -264,7 +266,11 @@ const RepayWithWalletBalanceForm: React.FC<RepayWithWalletBalanceFormProps> = ({
     },
   );
 
-  const swapQuote = swapQuoteData?.swapQuote;
+  const isAmountPending =
+    isUsingSwap &&
+    !formValues.fixedRepayPercentage &&
+    formValues.amountTokens !== debouncedFormAmountTokens;
+  const swapQuote = isAmountPending ? undefined : swapQuoteData?.swapQuote;
 
   const approval: Approval | undefined = spenderAddress
     ? {
@@ -582,7 +588,7 @@ const RepayWithWalletBalanceForm: React.FC<RepayWithWalletBalanceFormProps> = ({
               acknowledgeHighPriceImpact,
             }))
           }
-          isLoading={isSubmitting || swapQuoteLoading}
+          isLoading={isSubmitting || isAmountPending || swapQuoteLoading}
         />
       </div>
     </form>

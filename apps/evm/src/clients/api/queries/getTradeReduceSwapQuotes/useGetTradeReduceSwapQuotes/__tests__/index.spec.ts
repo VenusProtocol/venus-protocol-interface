@@ -86,41 +86,78 @@ describe('useGetTradeReduceSwapQuotes', () => {
     expect(getTradeReduceSwapQuotesSpy).not.toHaveBeenCalled();
   });
 
-  it('keeps the previous data while refetching quotes for the same position', async () => {
-    const initialOutput = {
-      pnlDsaTokens: new BigNumber(1),
-    };
-    const nextOutput = {
-      pnlDsaTokens: new BigNumber(2),
-    };
-    const deferred = createDeferred<typeof nextOutput>();
-
-    vi.spyOn(getTradeReduceSwapQuotesQueries, 'getTradeReduceSwapQuotes')
-      .mockResolvedValueOnce(initialOutput)
-      .mockImplementationOnce(() => deferred.promise);
-
-    let input = baseInput;
-
-    const { result, rerender } = renderHook(() => useGetTradeReduceSwapQuotes(input));
-
-    await waitFor(() => expect(result.current.data).toEqual(initialOutput));
-
-    input = {
-      ...baseInput,
+  it.each([
+    {
+      label: 'the same short amount',
+      isClosingPosition: false,
+      closeFractionPercentage: 50,
+      shortAmountToRepayTokens: new BigNumber(10),
+      isPreviousDataKept: true,
+    },
+    {
+      label: 'a position being closed',
+      isClosingPosition: true,
+      closeFractionPercentage: 100,
       shortAmountToRepayTokens: new BigNumber(15),
-      longAmountToWithdrawTokens: new BigNumber(30),
-    };
+      isPreviousDataKept: true,
+    },
+    {
+      label: 'an edited short amount',
+      isClosingPosition: false,
+      closeFractionPercentage: 50,
+      shortAmountToRepayTokens: new BigNumber(15),
+      isPreviousDataKept: false,
+    },
+    {
+      label: 'an edited short amount with a close fraction rounded to 100%',
+      isClosingPosition: false,
+      closeFractionPercentage: 100,
+      shortAmountToRepayTokens: new BigNumber(15),
+      isPreviousDataKept: false,
+    },
+  ])(
+    'handles the previous data while refetching quotes for $label',
+    async ({
+      isClosingPosition,
+      closeFractionPercentage,
+      shortAmountToRepayTokens,
+      isPreviousDataKept,
+    }) => {
+      const initialOutput = {
+        pnlDsaTokens: new BigNumber(1),
+      };
+      const nextOutput = {
+        pnlDsaTokens: new BigNumber(2),
+      };
+      const deferred = createDeferred<typeof nextOutput>();
 
-    act(() => {
-      rerender();
-    });
+      vi.spyOn(getTradeReduceSwapQuotesQueries, 'getTradeReduceSwapQuotes')
+        .mockResolvedValueOnce(initialOutput)
+        .mockImplementationOnce(() => deferred.promise);
 
-    expect(result.current.data).toEqual(initialOutput);
+      let input = { ...baseInput, isClosingPosition, closeFractionPercentage };
 
-    deferred.resolve(nextOutput);
+      const { result, rerender } = renderHook(() => useGetTradeReduceSwapQuotes(input));
 
-    await waitFor(() => expect(result.current.data).toEqual(nextOutput));
-  });
+      await waitFor(() => expect(result.current.data).toEqual(initialOutput));
+
+      input = {
+        ...input,
+        shortAmountToRepayTokens,
+        longAmountToWithdrawTokens: new BigNumber(30),
+      };
+
+      act(() => {
+        rerender();
+      });
+
+      expect(result.current.data).toEqual(isPreviousDataKept ? initialOutput : undefined);
+
+      deferred.resolve(nextOutput);
+
+      await waitFor(() => expect(result.current.data).toEqual(nextOutput));
+    },
+  );
 
   it('clears the previous data while refetching quotes for a different position', async () => {
     const initialOutput = {

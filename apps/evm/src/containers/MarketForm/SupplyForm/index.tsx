@@ -119,7 +119,9 @@ const SupplyForm: React.FC<SupplyFormProps> = ({
   const { toggleCollateral } = useCollateral();
 
   const canWrapNativeToken =
-    isWrapUnwrapNativeTokenEnabled && !!asset.vToken.underlyingToken.tokenWrapped;
+    isWrapUnwrapNativeTokenEnabled &&
+    !!nativeTokenGatewayContractAddress &&
+    !!asset.vToken.underlyingToken.tokenWrapped;
 
   const { tokenBalances: operationFormTokenBalances, userWalletNativeTokenBalanceTokens } =
     useGetOperationFormTokenBalances({
@@ -310,7 +312,8 @@ const SupplyForm: React.FC<SupplyFormProps> = ({
         isUsingSwap && !!swapRouterV2ContractAddress && fromTokenAmountTokens.isGreaterThan(0),
     },
   );
-  const swapQuote = getSwapQuoteData?.swapQuote;
+  const isAmountPending = isUsingSwap && formValues.amountTokens !== debouncedFormAmountTokens;
+  const swapQuote = isAmountPending ? undefined : getSwapQuoteData?.swapQuote;
 
   const approval: Approval | undefined = spenderAddress
     ? {
@@ -384,9 +387,11 @@ const SupplyForm: React.FC<SupplyFormProps> = ({
     asset.vToken.underlyingToken.decimals,
   ]);
 
-  let toTokenAmountTokens =
-    isUsingSwap && swapQuote ? getSwapToTokenAmount(swapQuote) : debouncedFormAmountTokens;
-  toTokenAmountTokens = new BigNumber(toTokenAmountTokens || 0);
+  let toTokenAmountTokens = new BigNumber(debouncedFormAmountTokens || 0);
+
+  if (isUsingSwap) {
+    toTokenAmountTokens = swapQuote ? getSwapToTokenAmount(swapQuote) : new BigNumber(0);
+  }
 
   if (liquidityHub && isSupplyingLiquidityHubUnderlying) {
     toTokenAmountTokens = toTokenAmountTokens
@@ -419,6 +424,7 @@ const SupplyForm: React.FC<SupplyFormProps> = ({
     fromTokenWalletSpendingLimitTokens,
     isFromTokenApproved,
     liquidityHubLimitTokens,
+    isUsingSwap,
     swapQuote,
     swapQuoteErrorCode: getSwapQuoteError?.code,
     onSubmit,
@@ -516,7 +522,12 @@ const SupplyForm: React.FC<SupplyFormProps> = ({
             data-testid={TEST_IDS.selectTokenTextField}
             selectedToken={formValues.fromToken}
             value={formValues.amountTokens}
-            hasError={!isSubmitting && !!formError && Number(formValues.amountTokens) > 0}
+            hasError={
+              !isSubmitting &&
+              !!formError &&
+              formError.code !== 'MISSING_DATA' &&
+              Number(formValues.amountTokens) > 0
+            }
             disabled={
               !isUserConnected ||
               isSubmitting ||
@@ -631,7 +642,7 @@ const SupplyForm: React.FC<SupplyFormProps> = ({
               acknowledgeHighPriceImpact,
             }))
           }
-          isLoading={isSubmitting || isGetSwapQuoteLoading}
+          isLoading={isSubmitting || isAmountPending || isGetSwapQuoteLoading}
         />
       </div>
     </form>

@@ -1,9 +1,10 @@
 import { VError } from 'libs/errors';
 import type { JsonProposal } from 'types';
+import { quoteUnsafeIntegers } from '../parseCallDataValue/quoteUnsafeIntegers';
 
 const importJsonProposal = async (proposalFile: File) => {
   const contents = await proposalFile.text();
-  const jsonProposal = JSON.parse(contents);
+  const jsonProposal = JSON.parse(quoteUnsafeIntegers(contents));
 
   const {
     meta,
@@ -114,7 +115,7 @@ const importJsonProposal = async (proposalFile: File) => {
         const arrStr = JSON.stringify(cd);
         callData = [...callData, arrStr];
       } else {
-        callData = [...callData, cd];
+        callData = [...callData, `${cd}`];
       }
     });
 
