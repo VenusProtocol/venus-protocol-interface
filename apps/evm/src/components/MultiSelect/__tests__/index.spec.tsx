@@ -51,6 +51,27 @@ describe('MultiSelect', () => {
     expect(menu).not.toHaveClass('overflow-visible');
   });
 
+  it('exposes which options are selected', () => {
+    renderComponent(
+      <MultiSelect
+        options={options}
+        value={['first']}
+        onChange={vi.fn()}
+        placeholder="All options"
+        renderCount={count => `${count} options`}
+        title="Select options"
+        resetLabel="Reset"
+        searchPlaceholder="Search option"
+        noResultsLabel="No results found"
+      />,
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: 'First option' }));
+
+    expect(screen.getAllByRole('checkbox', { name: 'First option' })[0]).toBeChecked();
+    expect(screen.getAllByRole('checkbox', { name: 'Last option' })[0]).not.toBeChecked();
+  });
+
   it('does not show a search field when there are 6 options or fewer', () => {
     renderMultiSelect();
 
@@ -77,8 +98,8 @@ describe('MultiSelect', () => {
 
     const optionLabels = manyOptions.map(option => option.label);
     const rowLabels = screen
-      .getAllByRole('button')
-      .map(button => button.textContent)
+      .getAllByRole('checkbox')
+      .map(option => option.textContent)
       .filter((text): text is string => optionLabels.includes(text ?? ''));
 
     // Desktop menu comes first in the DOM.

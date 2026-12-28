@@ -43,7 +43,7 @@ const LocationDisplay: React.FC = () => {
 
 const getFilterTrigger = (label: string) => screen.getAllByRole('button', { name: label })[0];
 const getFilterOption = (label: string) =>
-  screen.getAllByRole('button', { name: label }).slice(-1)[0];
+  screen.getAllByRole('checkbox', { name: label }).slice(-1)[0];
 
 const renderMarketTable = ({
   categoryFilter = true,
