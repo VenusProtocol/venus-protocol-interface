@@ -267,7 +267,11 @@ const RepayWithWalletBalanceForm: React.FC<RepayWithWalletBalanceFormProps> = ({
     },
   );
 
-  const swapQuote = swapQuoteData?.swapQuote;
+  const isAmountPending =
+    isUsingSwap &&
+    !formValues.fixedRepayPercentage &&
+    formValues.amountTokens !== debouncedFormAmountTokens;
+  const swapQuote = isAmountPending ? undefined : swapQuoteData?.swapQuote;
 
   const approval: Approval | undefined = spenderAddress
     ? {
@@ -594,7 +598,7 @@ const RepayWithWalletBalanceForm: React.FC<RepayWithWalletBalanceFormProps> = ({
               acknowledgeHighPriceImpact,
             }))
           }
-          isLoading={isSubmitting || swapQuoteLoading}
+          isLoading={isSubmitting || isAmountPending || swapQuoteLoading}
         />
       </div>
     </form>

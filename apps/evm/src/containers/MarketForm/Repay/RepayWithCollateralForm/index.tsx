@@ -240,7 +240,17 @@ export const RepayWithCollateralForm: React.FC<RepayWithCollateralFormProps> = (
     enabled:
       isUsingSwap && !!leverageManagerContractAddress && swapQuoteAmountTokens.isGreaterThan(0),
   });
-  const swapQuote = getSwapQuoteData?.swapQuote;
+
+  const isCollateralAmountPending =
+    formValues.collateralAmountTokens !== _debouncedInputCollateralAmountTokens;
+  const isRepaidAmountPending =
+    !formValues.repayFullLoan &&
+    formValues.repaidAmountTokens !== _debouncedInputRepaidAmountTokens;
+
+  const isAmountPending =
+    isUsingSwap &&
+    (formValues.direction === 'exact-in' ? isCollateralAmountPending : isRepaidAmountPending);
+  const swapQuote = isAmountPending ? undefined : getSwapQuoteData?.swapQuote;
 
   const balanceMutations: BalanceMutation[] = [
     {
@@ -510,7 +520,7 @@ export const RepayWithCollateralForm: React.FC<RepayWithCollateralFormProps> = (
 
         <div className="space-y-3">
           <SubmitSection
-            isLoading={isSubmitting || isGetSwapQuoteLoading}
+            isLoading={isSubmitting || isAmountPending || isGetSwapQuoteLoading}
             isFormValid={isFormValid}
             isRiskyOperation={isHighPriceImpact}
             formError={formError}

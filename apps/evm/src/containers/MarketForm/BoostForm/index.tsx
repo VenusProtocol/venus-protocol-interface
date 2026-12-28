@@ -199,7 +199,8 @@ const BoostForm: React.FC<BoostFormProps> = ({ asset: borrowedAsset, pool, onSub
         debouncedInputAmountTokens.isGreaterThan(0),
     },
   );
-  const swapQuote = getSwapQuoteData?.swapQuote;
+  const isAmountPending = isUsingSwap && formValues.amountTokens !== _debouncedInputAmountTokens;
+  const swapQuote = isAmountPending ? undefined : getSwapQuoteData?.swapQuote;
 
   let expectedSuppliedAmountTokens = undefined;
 
@@ -480,7 +481,7 @@ const BoostForm: React.FC<BoostFormProps> = ({ asset: borrowedAsset, pool, onSub
 
         <div className="space-y-3">
           <SubmitSection
-            isLoading={isSubmitting || isGetSwapQuoteLoading}
+            isLoading={isSubmitting || isAmountPending || isGetSwapQuoteLoading}
             isFormValid={isFormValid}
             isRiskyOperation={isRiskyOperation || isHighPriceImpact}
             formError={formError}

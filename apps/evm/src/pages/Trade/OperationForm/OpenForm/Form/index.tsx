@@ -86,7 +86,8 @@ export const Form: React.FC<FormProps> = ({ position: newPosition }) => {
       enabled: !!leverageManagerContractAddress && debouncedShortAmountTokens.isGreaterThan(0),
     },
   );
-  const swapQuote = getSwapQuoteData?.swapQuote;
+  const isAmountPending = formValues.shortAmountTokens !== _debouncedShortAmountTokens;
+  const swapQuote = isAmountPending ? undefined : getSwapQuoteData?.swapQuote;
 
   // Update long amount when swap quote is fetched
   useEffect(() => {
@@ -201,7 +202,7 @@ export const Form: React.FC<FormProps> = ({ position: newPosition }) => {
       isSubmitting={isSubmitting}
       repaySwapQuote={swapQuote}
       swapQuoteError={getSwapQuoteError ?? undefined}
-      isLoading={isGetSwapQuoteLoading}
+      isLoading={isAmountPending || isGetSwapQuoteLoading}
       position={position}
       formValues={formValues}
       setFormValues={setFormValues}

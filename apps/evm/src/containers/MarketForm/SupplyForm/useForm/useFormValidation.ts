@@ -16,6 +16,7 @@ interface UseFormValidationInput {
   isFromTokenApproved?: boolean;
   liquidityHubLimitTokens?: BigNumber;
   simulatedPool?: Pool;
+  isUsingSwap: boolean;
   swapQuote?: SwapQuote;
   swapQuoteErrorCode?: string;
 }
@@ -27,6 +28,7 @@ interface UseFormValidationOutput {
 
 const useFormValidation = ({
   pool,
+  isUsingSwap,
   swapQuote,
   swapQuoteErrorCode,
   formValues,
@@ -93,11 +95,19 @@ const useFormValidation = ({
         message: t('marketForm.error.higherThanWalletSpendingLimit'),
       };
     }
+
+    if (isUsingSwap && !swapQuote) {
+      return {
+        code: 'MISSING_DATA',
+      };
+    }
   }, [
     fromTokenUserWalletBalanceTokens,
     fromTokenWalletSpendingLimitTokens,
     isFromTokenApproved,
     liquidityHubLimitTokens,
+    isUsingSwap,
+    swapQuote,
     formValues.fromToken.symbol,
     formValues.amountTokens,
     t,

@@ -112,13 +112,16 @@ export const DepositForm: React.FC<DepositFormProps> = ({ vault, onClose }) => {
     },
   );
 
+  const isAmountPending = fromAmountTokensFieldValue !== debouncedFromAmountTokens;
+  const swapQuote = isAmountPending ? undefined : getSwapQuoteData;
+
   const { mutateAsync: deposit } = useStakeInPendleVault({
-    pendleMarketAddress: getSwapQuoteData?.pendleMarketAddress ?? NULL_ADDRESS,
+    pendleMarketAddress: swapQuote?.pendleMarketAddress ?? NULL_ADDRESS,
     isNative: fromToken.isNative,
   });
 
   const handleSubmit = async () => {
-    if (!getSwapQuoteData) {
+    if (!swapQuote) {
       return;
     }
 
@@ -128,7 +131,7 @@ export const DepositForm: React.FC<DepositFormProps> = ({ vault, onClose }) => {
     });
 
     await deposit({
-      swapQuote: getSwapQuoteData,
+      swapQuote,
       type: 'deposit',
       fromToken,
       toToken,
@@ -139,9 +142,9 @@ export const DepositForm: React.FC<DepositFormProps> = ({ vault, onClose }) => {
     onClose();
   };
 
-  const estimatedReceivedTokens = getSwapQuoteData?.estimatedReceivedTokensMantissa
+  const estimatedReceivedTokens = swapQuote?.estimatedReceivedTokensMantissa
     ? convertMantissaToTokens({
-        value: getSwapQuoteData.estimatedReceivedTokensMantissa,
+        value: swapQuote.estimatedReceivedTokensMantissa,
         token: toToken,
       })
     : undefined;
@@ -164,11 +167,11 @@ export const DepositForm: React.FC<DepositFormProps> = ({ vault, onClose }) => {
       submitButtonLabel={t('vault.modals.deposit')}
       fromTokenPriceCents={fromTokenPriceCents.toNumber()}
       spenderAddress={spenderAddress}
-      swapQuote={getSwapQuoteData}
+      swapQuote={swapQuote}
       swapQuoteError={swapQuoteError ?? undefined}
       swapFromToken={fromToken}
       swapToToken={toToken}
-      isLoading={isGetSwapQuoteLoading}
+      isLoading={isAmountPending || isGetSwapQuoteLoading}
       footer={
         <Footer
           actionMode="deposit"
@@ -177,7 +180,7 @@ export const DepositForm: React.FC<DepositFormProps> = ({ vault, onClose }) => {
           toToken={toToken}
           userStakedTokens={userStakedTokens}
           userSlippageTolerancePercentage={userSlippageTolerancePercentage}
-          swapQuote={getSwapQuoteData}
+          swapQuote={swapQuote}
           estDiffAmountReadable={estimatedYieldTokensReadable}
         />
       }
