@@ -83,7 +83,11 @@ export const ReduceForm: React.FC<ReduceFormProps> = ({ position, closePosition 
 
   const closeFractionPercentage = reduceRatio.multipliedBy(100).dp(2).toNumber();
 
-  const { data, isLoading, error } = useGetTradeReduceSwapQuotes(
+  const {
+    data: getTradeReduceSwapQuotesData,
+    isLoading: isGetTradeReduceSwapQuotesLoading,
+    error,
+  } = useGetTradeReduceSwapQuotes(
     {
       dsaToken: position.dsaAsset.vToken.underlyingToken,
       shortToken: position.shortAsset.vToken.underlyingToken,
@@ -91,6 +95,7 @@ export const ReduceForm: React.FC<ReduceFormProps> = ({ position, closePosition 
       longToken: position.longAsset.vToken.underlyingToken,
       longAmountToWithdrawTokens: longAmountTokens,
       closeFractionPercentage,
+      isClosingPosition: closePosition,
       isPositionShortBalanceZero: position.shortBalanceTokens.isZero(),
       slippagePercentage: userSlippageTolerancePercentage,
       refundAddress: accountAddress,
@@ -99,6 +104,9 @@ export const ReduceForm: React.FC<ReduceFormProps> = ({ position, closePosition 
       enabled: longAmountTokens?.isGreaterThan(0) || debouncedShortAmountTokens.isGreaterThan(0),
     },
   );
+
+  const isAmountPending = formValues.shortAmountTokens !== _debouncedShortAmountTokens;
+  const data = isAmountPending ? undefined : getTradeReduceSwapQuotesData;
 
   const pnlDsaTokens = data?.pnlDsaTokens;
   const repayWithProfitSwapQuote = data?.repayWithProfitSwapQuote;
@@ -352,7 +360,7 @@ export const ReduceForm: React.FC<ReduceFormProps> = ({ position, closePosition 
       repaySwapQuote={repaySwapQuote}
       lossSwapQuote={lossSwapQuote}
       profitSwapQuote={profitSwapQuote}
-      isLoading={isLoading}
+      isLoading={isAmountPending || isGetTradeReduceSwapQuotesLoading}
       position={position}
       formValues={formValues}
       setFormValues={setFormValues}

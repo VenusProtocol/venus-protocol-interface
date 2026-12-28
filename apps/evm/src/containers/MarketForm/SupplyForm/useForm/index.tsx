@@ -25,6 +25,7 @@ export interface UseFormInput {
   fromTokenUserWalletBalanceTokens?: BigNumber;
   liquidityHubLimitTokens?: BigNumber;
   swapError?: SwapQuoteError;
+  isUsingSwap: boolean;
   swapQuote?: SwapQuote;
   swapQuoteErrorCode?: string;
 }
@@ -44,6 +45,7 @@ const useForm = ({
   fromTokenWalletSpendingLimitTokens,
   isFromTokenApproved,
   liquidityHubLimitTokens,
+  isUsingSwap,
   swapQuote,
   swapQuoteErrorCode,
   formValues,
@@ -56,6 +58,7 @@ const useForm = ({
     simulatedPool,
     balanceMutations,
     formValues,
+    isUsingSwap,
     swapQuote,
     swapQuoteErrorCode,
     isFromTokenApproved,

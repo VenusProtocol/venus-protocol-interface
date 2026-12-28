@@ -121,7 +121,7 @@ export const Repay: React.FC = () => {
   });
   const simulatedPool = getSimulatedPoolData?.pool;
 
-  const isRepayingFullLoan = !!userVaiBorrowBalanceTokens?.isEqualTo(debouncedInputAmountTokens);
+  const isRepayingFullLoan = !!userVaiBorrowBalanceTokens?.isEqualTo(inputValue || 0);
 
   // Reset form when user disconnects their wallet
   useEffect(() => {
