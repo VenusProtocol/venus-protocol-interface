@@ -1,3 +1,5 @@
+import { queryClient } from 'clients/api/queryClient';
+import FunctionKey from 'constants/functionKey';
 import { VError } from 'libs/errors';
 import type { ApiPointsDistribution, ApiRewardDistributor, ApiTokenPrice, ChainId } from 'types';
 import { restService } from 'utilities/restService';
@@ -102,11 +104,7 @@ export interface GetApiPoolsResponse {
   request: { addresses: Address[] };
 }
 
-export const getApiPools = async ({
-  chainId,
-}: {
-  chainId: ChainId;
-}) => {
+const fetchApiPools = async ({ chainId }: { chainId: ChainId }) => {
   const response = await restService<GetApiPoolsResponse>({
     endpoint: '/pools',
     method: 'GET',
@@ -161,3 +159,16 @@ export const getApiPools = async ({
     tokenMetadataMapping,
   };
 };
+
+export const getApiPools = ({
+  chainId,
+  staleTimeMs = 0,
+}: {
+  chainId: ChainId;
+  staleTimeMs?: number;
+}) =>
+  queryClient.fetchQuery({
+    queryKey: [FunctionKey.GET_API_POOLS, { chainId }],
+    queryFn: () => fetchApiPools({ chainId }),
+    staleTime: staleTimeMs,
+  });

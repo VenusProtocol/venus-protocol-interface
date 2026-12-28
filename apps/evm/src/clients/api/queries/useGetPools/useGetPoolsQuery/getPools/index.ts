@@ -37,6 +37,7 @@ export const getPools = async ({
   venusLensContractAddress,
   tokens,
   isEModeFeatureEnabled,
+  apiPoolsStaleTimeMs,
 }: GetPoolsInput): Promise<GetPoolsQueryOutput> => {
   const vai = tokens.find(token => token.symbol === 'VAI');
 
@@ -50,7 +51,7 @@ export const getPools = async ({
     vaiPriceMantissaResult,
     vaiRepayRateMantissaResult,
   ] = await Promise.all([
-    getApiPools({ chainId }),
+    getApiPools({ chainId, staleTimeMs: apiPoolsStaleTimeMs }),
     // Fetch current block number
     publicClient.getBlockNumber(),
     // Prime related calls

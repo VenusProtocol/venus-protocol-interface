@@ -27,6 +27,7 @@ export interface GetPoolsInput {
   primeV2LensContractAddress?: Address;
   primeVersion?: PrimeVersion;
   resilientOracleContractAddress?: Address;
+  apiPoolsStaleTimeMs?: number;
 }
 
 export interface GetPoolsOutput {
