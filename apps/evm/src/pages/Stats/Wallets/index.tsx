@@ -57,7 +57,7 @@ export const Wallets: React.FC = () => {
         searchText,
         label: (
           <span className="flex items-center gap-x-2">
-            <img alt="" src={iconSrc} className="size-5 shrink-0" />
+            <img alt="" src={iconSrc} className="size-5 max-w-none shrink-0" />
             <span className="truncate">{searchText}</span>
           </span>
         ),
