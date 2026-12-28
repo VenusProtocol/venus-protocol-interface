@@ -1730,6 +1730,11 @@
     "label": "Đã bảo vệ",
     "pairTokenNames": "cả {{longToken}} và {{shortToken}}"
   },
+  "readableActionSignature": {
+    "nativeTokenAmount": "(giá trị: {{amount}})",
+    "nativeTokenTransfer": "Chuyển {{amount}} đến <Recipient>{{recipient}}</Recipient>",
+    "unverifiedCall": "lệnh gọi chưa được xác minh: {{callData}}"
+  },
   "requestWithdrawalFromVestingVaultForm": {
     "withdrawalRequestList": {
       "approveToken": {

@@ -1,7 +1,7 @@
 import { formatToProposalActions } from '..';
 
 describe('formatToProposalActions', () => {
-  it('returns proposal actions in the correct format', async () => {
+  it('returns every proposal action in the correct format', async () => {
     const res = formatToProposalActions({
       actions: [
         {
@@ -21,6 +21,12 @@ describe('formatToProposalActions', () => {
           signature: '',
           targetAddress: '0x3Ce1d0ffd7e869d9df33e28552b12DdDed326706',
           valueMantissa: '0',
+        },
+        {
+          calldata: '0x',
+          signature: '',
+          targetAddress: '0x3Ce1d0ffd7e869d9df33e28552b12DdDed326706',
+          valueMantissa: '15847000000000000000000',
         },
       ],
     });

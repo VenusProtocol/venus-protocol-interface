@@ -1,9 +1,9 @@
 import type { ProposalState, ProposalType, VoteSupport } from 'types';
-import type { Address, ByteArray, Hex } from 'viem';
+import type { Address, Hex } from 'viem';
 
 export interface ProposalActionApiResponse {
   actionIndex: number;
-  calldata: Hex | ByteArray;
+  calldata: Hex;
   signature: string;
   target: Address;
   value: string | null;

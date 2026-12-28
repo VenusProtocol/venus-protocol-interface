@@ -1732,6 +1732,11 @@
     "label": "Korumalı",
     "pairTokenNames": "hem {{longToken}} hem de {{shortToken}}"
   },
+  "readableActionSignature": {
+    "nativeTokenAmount": "(değer: {{amount}})",
+    "nativeTokenTransfer": "<Recipient>{{recipient}}</Recipient> adresine {{amount}} aktar",
+    "unverifiedCall": "doğrulanmamış çağrı: {{callData}}"
+  },
   "requestWithdrawalFromVestingVaultForm": {
     "withdrawalRequestList": {
       "approveToken": {

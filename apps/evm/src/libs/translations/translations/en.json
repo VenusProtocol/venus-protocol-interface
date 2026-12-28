@@ -1732,6 +1732,11 @@
     "label": "Protected",
     "pairTokenNames": "both {{longToken}} and {{shortToken}}"
   },
+  "readableActionSignature": {
+    "nativeTokenAmount": "(value: {{amount}})",
+    "nativeTokenTransfer": "Transfer {{amount}} to <Recipient>{{recipient}}</Recipient>",
+    "unverifiedCall": "unverified call: {{callData}}"
+  },
   "requestWithdrawalFromVestingVaultForm": {
     "withdrawalRequestList": {
       "approveToken": {
