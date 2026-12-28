@@ -70,4 +70,19 @@ describe('StatsTable', () => {
 
     expect(screen.getByText('Nothing to show')).toHaveClass('px-4', 'py-6', 'text-center');
   });
+
+  it('lets a long title grow past one line', () => {
+    renderComponent(
+      <StatsTable
+        title="Long title"
+        columns={columns}
+        data={['Cell']}
+        rowKeyExtractor={row => row}
+      />,
+    );
+
+    const title = screen.getByText('Long title');
+    expect(title).toHaveClass('h-auto', 'min-h-8');
+    expect(title).not.toHaveClass('h-8');
+  });
 });
