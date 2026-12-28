@@ -1,6 +1,8 @@
 import { render, screen } from '@testing-library/react';
 import BigNumber from 'bignumber.js';
+import type { Mock } from 'vitest';
 
+import { useGetTokenBalances } from 'clients/api';
 import { useAccountChainId, useChainId } from 'libs/wallet';
 import { ChainId, type Token } from 'types';
 import { UsdcFunding } from '..';
@@ -15,18 +17,33 @@ const token: Token = {
   chainId: ChainId.ETHEREUM,
 };
 const props = {
+  accountAddress: '0x1111111111111111111111111111111111111111' as const,
   token,
   walletBalanceTokens: new BigNumber(0),
   borrowBalanceTokens: new BigNumber(1),
 };
 
+const zeroBalance = { token, balanceMantissa: new BigNumber(0) };
+const completedQuery = {
+  isSuccess: true,
+  isFetching: false,
+  isPaused: false,
+  isPlaceholderData: false,
+  data: { tokenBalances: [zeroBalance] },
+};
+
 beforeEach(() => {
+  (useGetTokenBalances as Mock).mockReturnValue(completedQuery);
   vi.mocked(useChainId).mockReturnValue({ chainId: ChainId.ETHEREUM });
   vi.mocked(useAccountChainId).mockReturnValue({ chainId: ChainId.ETHEREUM });
 });
 
 it('offers only fixed external routes behind a closed disclosure', () => {
   const { container } = render(<UsdcFunding {...props} />);
+  expect(useGetTokenBalances).toHaveBeenLastCalledWith(
+    { accountAddress: props.accountAddress, tokens: [token] },
+    { enabled: true },
+  );
   const details = container.querySelector('details');
   expect(details?.open).toBe(false);
   details?.querySelector('summary')?.click();
@@ -57,4 +74,27 @@ it('hides a mismatched wallet chain', () => {
   vi.mocked(useAccountChainId).mockReturnValue({ chainId: ChainId.ARBITRUM_ONE });
   const { container } = render(<UsdcFunding {...props} />);
   expect(container.childElementCount).toBe(0);
+});
+
+it.each([
+  { isSuccess: false, data: undefined },
+  { data: { tokenBalances: [] } },
+  { data: { tokenBalances: [{ ...zeroBalance, balanceMantissa: new BigNumber(1) }] } },
+  { data: { tokenBalances: [{ ...zeroBalance, token: { ...token, chainId: ChainId.ARBITRUM_ONE } }] } },
+  { isFetching: true },
+  { isPaused: true },
+  { isPlaceholderData: true },
+])('requires verified zero USDC even when the pool balance falls back to zero', change => {
+  (useGetTokenBalances as Mock).mockReturnValue({ ...completedQuery, ...change });
+  const { container } = render(<UsdcFunding {...props} />);
+  expect(container.childElementCount).toBe(0);
+});
+
+it('does not request verification for a different wallet chain', () => {
+  vi.mocked(useAccountChainId).mockReturnValue({ chainId: ChainId.ARBITRUM_ONE });
+  render(<UsdcFunding {...props} />);
+  expect(useGetTokenBalances).toHaveBeenLastCalledWith(
+    { accountAddress: props.accountAddress, tokens: [token] },
+    { enabled: false },
+  );
 });

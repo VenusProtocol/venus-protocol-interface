@@ -557,6 +557,7 @@ const RepayWithWalletBalanceForm: React.FC<RepayWithWalletBalanceFormProps> = ({
                 !asset.disabledTokenActions.includes('repay') &&
                 areTokensEqual(formValues.fromToken, asset.vToken.underlyingToken) && (
                   <UsdcFunding
+                    accountAddress={accountAddress}
                     token={asset.vToken.underlyingToken}
                     walletBalanceTokens={fromTokenUserWalletBalanceTokens}
                     borrowBalanceTokens={asset.userBorrowBalanceTokens}
