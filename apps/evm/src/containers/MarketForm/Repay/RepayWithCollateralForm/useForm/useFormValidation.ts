@@ -72,7 +72,7 @@ const useFormValidation = ({
       });
     }
 
-    if (getSwapQuoteError?.code === 'noSwapQuoteFound') {
+    if (getSwapQuoteError && getSwapQuoteError.code !== 'priceImpactTooHigh') {
       tmpErrors.push({
         code: 'NO_SWAP_QUOTE_FOUND',
         message: t('marketForm.error.noSwapQuoteFound'),
@@ -144,7 +144,7 @@ const useFormValidation = ({
     simulatedPool,
     swapQuote,
     isUsingSwap,
-    getSwapQuoteError?.code,
+    getSwapQuoteError,
   ]);
 
   return {
