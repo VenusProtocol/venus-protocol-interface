@@ -36,6 +36,7 @@ import type { Approval } from '../../Footer/types';
 import { calculateAmountDollars } from '../../calculateAmountDollars';
 import { useGetOperationFormTokenBalances } from '../../useGetOperationFormTokenBalances';
 import { Notice } from '../Notice';
+import { UsdcFunding } from './UsdcFunding';
 import { calculatePercentageOfUserBorrowBalance } from './calculatePercentageOfUserBorrowBalance';
 import TEST_IDS from './testIds';
 import useForm, { type FormValues, type UseFormInput } from './useForm';
@@ -551,6 +552,16 @@ const RepayWithWalletBalanceForm: React.FC<RepayWithWalletBalanceFormProps> = ({
               <LabeledInlineContent label={t('marketForm.walletBalance')}>
                 {readableFromTokenUserWalletBalanceTokens}
               </LabeledInlineContent>
+
+              {!isSubmitting &&
+                !asset.disabledTokenActions.includes('repay') &&
+                areTokensEqual(formValues.fromToken, asset.vToken.underlyingToken) && (
+                  <UsdcFunding
+                    token={asset.vToken.underlyingToken}
+                    walletBalanceTokens={fromTokenUserWalletBalanceTokens}
+                    borrowBalanceTokens={asset.userBorrowBalanceTokens}
+                  />
+                )}
 
               <SpendingLimit
                 token={formValues.fromToken}

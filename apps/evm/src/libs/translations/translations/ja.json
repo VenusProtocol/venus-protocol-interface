@@ -1315,6 +1315,12 @@
     },
     "repay": {
       "fullRepaymentWarning": "新たに発生した利息を含めるため、取引値が現在の借入額よりわずかに高くなる可能性があります",
+      "funding": {
+        "bridge": "Polygon から USDC をブリッジ",
+        "notice": "Bitpont が手数料を受け取る場合があります。送金には時間がかかります。送付先を確認し、Venus に戻って別途返済してください。",
+        "swap": "Ethereum で ETH を交換",
+        "title": "Bitpont で Ethereum の USDC を入手"
+      },
       "swappingWithHighPriceImpactWarning": "この取引の価格影響は高く、不利なスワップの可能性があります。交換レートと交換量が想定通りか確認してください。"
     },
     "repayTab": {

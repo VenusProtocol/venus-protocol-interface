@@ -1315,6 +1315,12 @@
     },
     "repay": {
       "fullRepaymentWarning": "Giá trị giao dịch có thể cao hơn một chút so với số tiền vay hiện tại để bao gồm lãi phát sinh",
+      "funding": {
+        "bridge": "Chuyển USDC từ Polygon qua cầu nối",
+        "notice": "Bitpont có thể nhận phí. Việc chuyển tiền cần thời gian. Hãy kiểm tra người nhận và quay lại Venus để trả nợ riêng.",
+        "swap": "Đổi ETH trên Ethereum",
+        "title": "Nhận USDC trên Ethereum qua Bitpont"
+      },
       "swappingWithHighPriceImpactWarning": "Tác động giá của giao dịch này cao, có thể cho thấy hoán đổi bất lợi. Hãy đảm bảo tỷ giá và số lượng token trao đổi phù hợp kỳ vọng."
     },
     "repayTab": {

@@ -1317,6 +1317,12 @@
     },
     "repay": {
       "fullRepaymentWarning": "Yeni biriken faizleri karşılamak için işlem değeri mevcut borç tutarından biraz daha yüksek olabilir",
+      "funding": {
+        "bridge": "Polygon üzerinden USDC köprüleyin",
+        "notice": "Bitpont ücret alabilir. Transferler zaman alır. Alıcıyı kontrol edin ve borcunuzu ayrıca ödemek için Venus’e dönün.",
+        "swap": "Ethereum üzerinde ETH takas edin",
+        "title": "Bitpont ile Ethereum üzerinde USDC alın"
+      },
       "swappingWithHighPriceImpactWarning": "Bu işlemin fiyat etkisi yüksek, bu da dezavantajlı bir takası gösterebilir. Kurun ve takas edilen token miktarının beklentilerinizi karşıladığından emin olun."
     },
     "repayTab": {

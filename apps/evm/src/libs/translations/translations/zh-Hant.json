@@ -1315,6 +1315,12 @@
     },
     "repay": {
       "fullRepaymentWarning": "交易金額可能略高於當前借款金額以覆蓋新產生的利息",
+      "funding": {
+        "bridge": "從 Polygon 跨鏈轉入 USDC",
+        "notice": "Bitpont 可能收取費用。轉帳需要時間。請核對收款人並返回 Venus 另行還款。",
+        "swap": "在以太坊上兌換 ETH",
+        "title": "透過 Bitpont 取得以太坊上的 USDC"
+      },
       "swappingWithHighPriceImpactWarning": "該交易價格影響較高，可能意味著不利的兌換。請確保兌換率和兌換數量符合預期。"
     },
     "repayTab": {
