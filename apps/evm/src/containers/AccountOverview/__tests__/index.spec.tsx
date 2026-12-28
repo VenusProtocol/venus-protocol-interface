@@ -5,7 +5,7 @@ import fakeAccountAddress from '__mocks__/models/address';
 import { liquidityHubs } from '__mocks__/models/liquidityHubs';
 import { poolData } from '__mocks__/models/pools';
 import { spokePools } from '__mocks__/models/spokePools';
-import { vaults } from '__mocks__/models/vaults';
+import { pendleVault, vaults } from '__mocks__/models/vaults';
 import {
   useGetAccountPerformanceHistory,
   useGetLiquidityHubs,
@@ -486,5 +486,39 @@ describe('AccountOverview', () => {
     expect(readFigure(en.dashboard.overview.todaysChange)).toContain(PLACEHOLDER_KEY);
     expect(readFigure(en.dashboard.overview.absolutePerformance)).toContain(PLACEHOLDER_KEY);
     expect(queryByText('$1.24M')).not.toBeInTheDocument();
+  });
+
+  it('counts a Pendle deposit only once in the net worth', async () => {
+    (useGetPool as Mock).mockImplementation(() => ({
+      isLoading: false,
+      data: {
+        pool: {
+          ...poolData[0],
+          userSupplyBalanceCents: new BigNumber(100_000),
+          userBorrowBalanceCents: new BigNumber(20_000),
+          vai: undefined,
+        },
+      },
+    }));
+    (useGetVaults as Mock).mockImplementation(() => ({
+      isLoading: false,
+      data: [
+        { ...pendleVault, userStakeBalanceCents: 50_000 },
+        { ...vaults[0], userStakeBalanceCents: 1_000 },
+      ],
+    }));
+    (useGetLiquidityHubs as Mock).mockImplementation(() => ({
+      isLoading: false,
+      data: { liquidityHubs: [] },
+    }));
+
+    const { container, queryByTestId } = renderComponent(
+      <AccountOverview accountAddress={fakeAccountAddress} />,
+      { accountAddress: fakeAccountAddress },
+    );
+
+    await waitFor(() => expect(queryByTestId(testIds.performanceChartPreview)).toBeInTheDocument());
+
+    expect(container.textContent).toContain(`${en.dashboard.overview.netWorth.label}$810`);
   });
 });

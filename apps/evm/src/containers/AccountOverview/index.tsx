@@ -29,7 +29,11 @@ import { useIsFeatureEnabled } from 'hooks/useIsFeatureEnabled';
 import { useUserChainSettings } from 'hooks/useUserChainSettings';
 import { useTranslation } from 'libs/translations';
 import { useStore } from 'store';
-import { formatCentsToReadableValue, formatPercentageToReadableValue } from 'utilities';
+import {
+  formatCentsToReadableValue,
+  formatPercentageToReadableValue,
+  isPendleVault,
+} from 'utilities';
 import type { Address } from 'viem';
 import { DollarValueChange } from './DollarValueChange';
 import { GridCellGroup } from './GridCellGroup';
@@ -197,11 +201,17 @@ export const AccountOverview: React.FC<AccountOverviewProps> = ({
     },
   );
 
+  // Pendle deposits are already counted in the pool supply balance
+  const userPendleVaultStakeCents = vaults
+    .filter(isPendleVault)
+    .reduce((acc, vault) => acc.plus(vault.userStakeBalanceCents || 0), new BigNumber(0));
+
   // Partial balances would understate the total
   const netWorthCents =
     isAccountDataAvailable && !areBalancesLoading && !isGetLiquidityHubsLoadingError
       ? totalSupplyCents
           .plus(userTotalVaultStakeCents || 0)
+          .minus(userPendleVaultStakeCents)
           .plus(userLiquidityHubSupplyBalanceCents)
           .minus(totalBorrowCents)
           .toNumber()
