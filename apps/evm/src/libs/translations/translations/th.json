@@ -1191,11 +1191,11 @@
     "eModeInfo": {
       "eMode": {
         "title": "E-mode",
-        "tooltip": "Boosts capital efficiency for correlated assets (e.g. stablecoins, LSTs) with better collateral factors and lower liquidation costs."
+        "tooltip": "เพิ่มประสิทธิภาพการใช้เงินทุนสำหรับสินทรัพย์ที่มีราคาสัมพันธ์กัน (เช่น stablecoin, LST) ด้วยตัวคูณหลักประกันที่ดีกว่าและต้นทุนการชำระบัญชีที่ต่ำกว่า"
       },
       "isolationMode": {
         "title": "โหมดแยก",
-        "tooltip": "A risk-containment mode for newer or more volatile assets."
+        "tooltip": "โหมดจำกัดความเสี่ยงสำหรับสินทรัพย์ที่ใหม่กว่าหรือผันผวนมากกว่า"
       },
       "link": "แสดงทุกตลาด",
       "table": {
