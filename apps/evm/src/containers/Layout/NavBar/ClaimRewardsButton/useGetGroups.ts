@@ -60,11 +60,23 @@ const useGetGroups = ({ uncheckedGroupIds }: { uncheckedGroupIds: string[] }) =>
                 poolIndex: pendingRewardGroup.poolIndex,
               };
 
+        const isVaultBalanceInsufficient =
+          pendingRewardGroup.type === 'xvsVestingVault' &&
+          pendingRewardGroup.isVaultBalanceInsufficient;
+        const hasOnlyOwedReward =
+          pendingRewardGroup.type === 'xvsVestingVault' && pendingRewardGroup.hasOnlyOwedReward;
+        const isDisabled =
+          pendingRewardGroup.isDisabled || isVaultBalanceInsufficient || hasOnlyOwedReward;
+
         const group: Group = {
           id,
           name,
-          isChecked: !uncheckedGroupIds.includes(id) && !pendingRewardGroup.isDisabled,
-          isDisabled: pendingRewardGroup.isDisabled,
+          isChecked: !uncheckedGroupIds.includes(id) && !isDisabled,
+          isDisabled,
+          disabledTooltip:
+            isVaultBalanceInsufficient && !pendingRewardGroup.isDisabled
+              ? t('claimReward.modal.vestingVaultGroup.insufficientBalanceTooltip')
+              : undefined,
           warningMessage: pendingRewardGroup.isDisabled
             ? t('claimReward.modal.vaultGroup.disabledContractWarningMessage')
             : undefined,

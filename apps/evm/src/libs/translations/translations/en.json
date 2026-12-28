@@ -492,6 +492,7 @@
         "name": "{{stakedTokenSymbol}} vault"
       },
       "vestingVaultGroup": {
+        "insufficientBalanceTooltip": "XVS Vault balance is currently insufficient. The team is aware, and claims will resume once it's refilled.",
         "name": "{{stakedTokenSymbol}} vesting vault"
       }
     }
