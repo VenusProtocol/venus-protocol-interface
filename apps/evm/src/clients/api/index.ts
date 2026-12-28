@@ -205,6 +205,9 @@ export * from './queries/getMintableVai/useGetMintableVai';
 export * from './queries/getBlockNumber';
 export * from './queries/getBlockNumber/useGetBlockNumber';
 
+export * from './queries/getGasPrice';
+export * from './queries/getGasPrice/useGetGasPrice';
+
 export * from './queries/getProposalEta';
 export * from './queries/getProposalEta/useGetProposalEta';
 

@@ -6,7 +6,7 @@ import fakeAccountAddress from '__mocks__/models/address';
 import { eth } from '__mocks__/models/tokens';
 import { renderComponent } from 'testUtils/render';
 
-import { useGetPool, useSupply } from 'clients/api';
+import { useGetGasPrice, useGetPool, useSupply } from 'clients/api';
 import { selectToken } from 'components/SelectTokenTextField/__testUtils__/testUtils';
 import { getTokenTextFieldTestId } from 'components/SelectTokenTextField/testIdGetters';
 import { type UseIsFeatureEnabledInput, useIsFeatureEnabled } from 'hooks/useIsFeatureEnabled';
@@ -141,6 +141,54 @@ describe('SupplyForm - Feature flag enabled: wrapUnwrapNativeToken', () => {
       expect(submitButton).toHaveTextContent(en.marketForm.submitButtonLabel.supply),
     );
     expect(submitButton).toBeEnabled();
+  });
+
+  it('keeps native tokens for the network fee when clicking on MAX button', async () => {
+    (useGetGasPrice as Mock).mockReturnValue({
+      data: { gasPriceMantissa: new BigNumber(1000000000) },
+    });
+
+    const customFakeAsset: Asset = { ...fakeWethAsset, supplyCapTokens: MAX_UINT256 };
+    const pool = makeWrapNativePool(customFakeAsset);
+    (useGetPool as Mock).mockImplementation(() => ({ isLoading: false, data: { pool } }));
+
+    const { container, getByTestId, getByText } = renderComponent(
+      <Supply asset={customFakeAsset} pool={fakePool} />,
+      { chainId: ChainId.SEPOLIA, accountAddress: fakeAccountAddress },
+    );
+
+    selectToken({
+      container,
+      selectTokenTextFieldTestId: TEST_IDS.selectTokenTextField,
+      token: eth,
+    });
+
+    fireEvent.click(getByText(en.marketForm.rightMaxButtonLabel));
+
+    const input = getByTestId(
+      getTokenTextFieldTestId({ parentTestId: TEST_IDS.selectTokenTextField }),
+    ) as HTMLInputElement;
+
+    await waitFor(() => expect(input.value).toBe('9.999'));
+  });
+
+  it('disables the MAX button of the native token until the gas price is known', async () => {
+    (useGetGasPrice as Mock).mockReturnValue({ data: undefined });
+
+    const { container, getByText } = renderComponent(
+      <Supply asset={fakeWethAsset} pool={fakePool} />,
+      { chainId: ChainId.SEPOLIA, accountAddress: fakeAccountAddress },
+    );
+
+    const getMaxButton = () => getByText(en.marketForm.rightMaxButtonLabel).closest('button');
+    expect(getMaxButton()).toBeEnabled();
+
+    selectToken({
+      container,
+      selectTokenTextFieldTestId: TEST_IDS.selectTokenTextField,
+      token: eth,
+    });
+    await waitFor(() => expect(getMaxButton()).toBeDisabled());
   });
 
   it('lets user wrap and supply', async () => {

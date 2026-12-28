@@ -43,6 +43,7 @@ import {
 import { Footer } from '../Footer';
 import type { Approval } from '../Footer/types';
 import { calculateAmountDollars } from '../calculateAmountDollars';
+import { useGetNativeTokenFeeReserve } from '../useGetNativeTokenFeeReserve';
 import { useGetOperationFormTokenBalances } from '../useGetOperationFormTokenBalances';
 import TEST_IDS from './testIds';
 import useForm, { type FormValues } from './useForm';
@@ -336,12 +337,20 @@ const SupplyForm: React.FC<SupplyFormProps> = ({
     );
   }, [tokenBalances, formValues.fromToken]);
 
+  const { feeReserveTokens } = useGetNativeTokenFeeReserve({
+    fromToken: formValues.fromToken,
+    isUsingSwap,
+  });
+
   // Determine the amount of tokens the user can supply, taking the supply cap, their wallet
   // balance and spending limit in consideration
   const limitTokens = useMemo(() => {
     // If user is using swap, we fill the input with the user's wallet balance as we don't have a
     // way to know in advance exactly how much of the fromToken they can supply to
-    let amountTokens = new BigNumber(fromTokenUserWalletBalanceTokens || 0);
+    let amountTokens = BigNumber.max(
+      new BigNumber(fromTokenUserWalletBalanceTokens || 0).minus(feeReserveTokens || 0),
+      0,
+    );
 
     // If user has set a spending limit for fromToken, then we take it in consideration
     if (fromTokenWalletSpendingLimitTokens?.isGreaterThan(0)) {
@@ -381,6 +390,7 @@ const SupplyForm: React.FC<SupplyFormProps> = ({
     isUsingSwap,
     asset.supplyBalanceTokens,
     fromTokenUserWalletBalanceTokens,
+    feeReserveTokens,
     fromTokenWalletSpendingLimitTokens,
     asset.supplyCapTokens,
     asset.vToken.underlyingToken.decimals,
@@ -546,6 +556,7 @@ const SupplyForm: React.FC<SupplyFormProps> = ({
             rightMaxButton={{
               label: t('marketForm.rightMaxButtonLabel'),
               onClick: handleRightMaxButtonClick,
+              ...(!feeReserveTokens && { disabled: true }),
             }}
             tokenBalances={tokenBalances}
             description={
@@ -582,6 +593,7 @@ const SupplyForm: React.FC<SupplyFormProps> = ({
             rightMaxButton={{
               label: t('marketForm.rightMaxButtonLabel'),
               onClick: handleRightMaxButtonClick,
+              ...(!feeReserveTokens && { disabled: true }),
             }}
             hasError={
               isUserConnected && !isSubmitting && !!formError && Number(formValues.amountTokens) > 0

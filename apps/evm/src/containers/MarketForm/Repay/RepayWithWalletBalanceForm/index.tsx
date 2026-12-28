@@ -34,6 +34,7 @@ import {
 import { Footer } from '../../Footer';
 import type { Approval } from '../../Footer/types';
 import { calculateAmountDollars } from '../../calculateAmountDollars';
+import { useGetNativeTokenFeeReserve } from '../../useGetNativeTokenFeeReserve';
 import { useGetOperationFormTokenBalances } from '../../useGetOperationFormTokenBalances';
 import { Notice } from '../Notice';
 import { calculatePercentageOfUserBorrowBalance } from './calculatePercentageOfUserBorrowBalance';
@@ -341,14 +342,21 @@ const RepayWithWalletBalanceForm: React.FC<RepayWithWalletBalanceFormProps> = ({
     token: formValues.fromToken,
   });
 
-  let limitTokens = BigNumber.min(
-    asset.userBorrowBalanceTokens,
-    fromTokenUserWalletBalanceTokens || 0,
+  const { feeReserveTokens } = useGetNativeTokenFeeReserve({
+    fromToken: formValues.fromToken,
+    isUsingSwap,
+  });
+
+  const spendableWalletBalanceTokens = BigNumber.max(
+    new BigNumber(fromTokenUserWalletBalanceTokens || 0).minus(feeReserveTokens || 0),
+    0,
   );
+
+  let limitTokens = BigNumber.min(asset.userBorrowBalanceTokens, spendableWalletBalanceTokens);
 
   // If using swap, set input amount to wallet balance
   if (isUsingSwap) {
-    limitTokens = new BigNumber(fromTokenUserWalletBalanceTokens || 0);
+    limitTokens = spendableWalletBalanceTokens;
   }
 
   // If user has set a spending limit, consider it
@@ -463,6 +471,7 @@ const RepayWithWalletBalanceForm: React.FC<RepayWithWalletBalanceFormProps> = ({
             rightMaxButton={{
               label: t('marketForm.rightMaxButtonLabel'),
               onClick: handleRightMaxButtonClick,
+              ...(!feeReserveTokens && { disabled: true }),
             }}
             tokenBalances={tokenBalances}
             description={
@@ -493,6 +502,7 @@ const RepayWithWalletBalanceForm: React.FC<RepayWithWalletBalanceFormProps> = ({
             rightMaxButton={{
               label: t('marketForm.rightMaxButtonLabel'),
               onClick: handleRightMaxButtonClick,
+              ...(!feeReserveTokens && { disabled: true }),
             }}
             data-testid={TEST_IDS.tokenTextField}
             hasError={

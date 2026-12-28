@@ -40,6 +40,14 @@ export const useGetBlockNumber = vi.fn(() =>
   }),
 );
 
+export const getGasPrice = vi.fn(async () => ({ gasPriceMantissa: new BigNumber(0) }));
+export const useGetGasPrice = vi.fn(() =>
+  useQuery({
+    queryKey: [FunctionKey.GET_GAS_PRICE],
+    queryFn: getGasPrice,
+  }),
+);
+
 export const getVaiTreasuryPercentage = vi.fn();
 export const useGetVaiTreasuryPercentage = vi.fn(() =>
   useQuery({

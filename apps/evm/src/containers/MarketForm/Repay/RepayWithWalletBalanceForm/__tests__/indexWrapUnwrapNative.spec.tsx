@@ -7,7 +7,7 @@ import fakeAccountAddress from '__mocks__/models/address';
 import { eth } from '__mocks__/models/tokens';
 import { renderComponent } from 'testUtils/render';
 
-import { useGetPool, useRepay } from 'clients/api';
+import { useGetGasPrice, useGetPool, useRepay } from 'clients/api';
 import { selectToken } from 'components/SelectTokenTextField/__testUtils__/testUtils';
 import { getTokenTextFieldTestId } from 'components/SelectTokenTextField/testIdGetters';
 import { type UseIsFeatureEnabledInput, useIsFeatureEnabled } from 'hooks/useIsFeatureEnabled';
@@ -294,6 +294,49 @@ describe('RepayWithWalletBalanceForm - Feature flag enabled: wrapUnwrapNativeTok
       textContent: en.marketForm.submitButtonLabel.repay,
     });
   });
+
+  it.each([
+    { borrowBalance: 100, expected: '9.999' },
+    { borrowBalance: 10, expected: '9.999' },
+    { borrowBalance: 5, expected: '5' },
+  ])(
+    'keeps native tokens for the network fee when clicking on MAX button with a debt of $borrowBalance',
+    async ({ borrowBalance, expected }) => {
+      (useGetGasPrice as Mock).mockReturnValue({
+        data: { gasPriceMantissa: new BigNumber(1000000000) },
+      });
+
+      const customFakeWethAsset: Asset = {
+        ...fakeWethAsset,
+        userBorrowBalanceTokens: new BigNumber(borrowBalance),
+      };
+      const pool = makeWrapNativePool({ wrappedAsset: customFakeWethAsset });
+      (useGetPool as Mock).mockImplementation(() => ({ isLoading: false, data: { pool } }));
+
+      const { container, getByText, getByTestId } = renderComponent(
+        <RepayWithWalletBalanceForm
+          asset={customFakeWethAsset}
+          pool={fakePool}
+          onSubmitSuccess={noop}
+        />,
+        { chainId: ChainId.SEPOLIA, accountAddress: fakeAccountAddress },
+      );
+
+      selectToken({
+        container,
+        selectTokenTextFieldTestId: TEST_IDS.selectTokenTextField,
+        token: eth,
+      });
+
+      fireEvent.click(getByText(en.marketForm.rightMaxButtonLabel));
+
+      const input = getByTestId(
+        getTokenTextFieldTestId({ parentTestId: TEST_IDS.selectTokenTextField }),
+      ) as HTMLInputElement;
+
+      await waitFor(() => expect(input.value).toBe(expected));
+    },
+  );
 
   it('lets user wrap and repay, then calls onClose callback on success', async () => {
     const amountTokensToRepay = new BigNumber('1');
