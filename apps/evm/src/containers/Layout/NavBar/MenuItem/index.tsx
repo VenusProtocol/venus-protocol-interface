@@ -120,11 +120,7 @@ export const MenuItem: React.FC<MenuItemProps> = ({ item, onClick }) => {
               {item.label}
             </span>
 
-            {!!item.tagLabel && (
-              <Tag className="lg:max-xl:absolute lg:max-xl:-top-2 lg:max-xl:-right-3 lg:max-xl:z-1">
-                {item.tagLabel}
-              </Tag>
-            )}
+            {!!item.tagLabel && <Tag className="absolute -top-1 -right-3 z-1">{item.tagLabel}</Tag>}
 
             <Icon name="chevronDown" className={cn('size-3', isDropdownOpen && 'rotate-180')} />
           </button>
