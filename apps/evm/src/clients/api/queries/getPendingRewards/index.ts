@@ -1,5 +1,6 @@
 import type BigNumber from 'bignumber.js';
 import {
+  erc20Abi,
   poolLensAbi,
   primeAbi,
   primeV2Abi,
@@ -33,6 +34,7 @@ export const getPendingRewards = async ({
   poolLensContractAddress,
   vaiVaultContractAddress,
   xvsVaultContractAddress,
+  xvsStoreContractAddress,
   primeContractAddress,
   primeVersion,
   chainId,
@@ -91,6 +93,34 @@ export const getPendingRewards = async ({
       functionName: 'vaultPaused',
     }),
   ]);
+
+  const xvsVestingVaultBalancePromises = Promise.allSettled([
+    publicClient.readContract({
+      abi: xvsVaultAbi,
+      address: xvsVaultContractAddress,
+      functionName: 'pendingRewardTransfers',
+      args: [xvsTokenAddress, accountAddress],
+    }),
+    xvsStoreContractAddress
+      ? publicClient.readContract({
+          abi: erc20Abi,
+          address: xvsTokenAddress,
+          functionName: 'balanceOf',
+          args: [xvsStoreContractAddress],
+        })
+      : undefined,
+  ]);
+
+  const xvsVestingVaultUserInfosPromises = Promise.allSettled(
+    Array.from({ length: xvsVestingVaultPoolCount }, (_, poolIndex) =>
+      publicClient.readContract({
+        abi: xvsVaultAbi,
+        address: xvsVaultContractAddress,
+        functionName: 'getUserInfo',
+        args: [xvsTokenAddress, BigInt(poolIndex), accountAddress],
+      }),
+    ),
+  );
 
   const {
     xvsVestingVaultPoolInfosPromises,
@@ -208,6 +238,9 @@ export const getPendingRewards = async ({
     await vaiVaultVenusLensPromises;
   const isolatedPoolsPendingRewardsResults = await isolatedPoolsPendingRewardsPromises;
   const [xvsVestingVaultPausedResult] = await xvsVestingVaultPausedPromise;
+  const [xvsVestingVaultOwedRewardResult, xvsStoreBalanceResult] =
+    await xvsVestingVaultBalancePromises;
+  const xvsVestingVaultUserInfosResults = await xvsVestingVaultUserInfosPromises;
   const xvsVestingVaultPoolInfosResults = await xvsVestingVaultPoolInfosSettledPromises;
   const xvsVestingVaultPendingRewardResults = await xvsVestingVaultPendingRewardSettledPromises;
   const xvsVestingVaultPendingWithdrawalsBeforeUpgradeResults =
@@ -299,6 +332,9 @@ export const getPendingRewards = async ({
     ),
     xvsVestingVaultPendingWithdrawalsBeforeUpgrade:
       xvsVestingVaultPendingWithdrawalsBeforeUpgradeResults.map(extractSettledPromiseValue),
+    xvsVestingVaultUserInfos: xvsVestingVaultUserInfosResults.map(extractSettledPromiseValue),
+    xvsVestingVaultOwedRewardMantissa: extractSettledPromiseValue(xvsVestingVaultOwedRewardResult),
+    xvsStoreBalanceMantissa: extractSettledPromiseValue(xvsStoreBalanceResult),
     tokenPriceMapping,
     primePendingRewards,
     primeVersion,

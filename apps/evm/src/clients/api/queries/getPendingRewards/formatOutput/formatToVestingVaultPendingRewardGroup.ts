@@ -70,15 +70,16 @@ const formatToVestingVaultPendingRewardGroup = ({
     return;
   }
 
-  const vaiVaultRewardGroup: XvsVestingVaultPendingRewardGroup = {
-    type: 'xvsVestingVault',
-    isDisabled,
-    poolIndex,
-    stakedToken,
-    rewardToken,
-    rewardAmountMantissa: userPendingRewardsAmountMantissa,
-    rewardAmountCents: pendingRewardAmountCents,
-  };
+  const vaiVaultRewardGroup: Omit<XvsVestingVaultPendingRewardGroup, 'isVaultBalanceInsufficient'> =
+    {
+      type: 'xvsVestingVault',
+      isDisabled,
+      poolIndex,
+      stakedToken,
+      rewardToken,
+      rewardAmountMantissa: userPendingRewardsAmountMantissa,
+      rewardAmountCents: pendingRewardAmountCents,
+    };
 
   return vaiVaultRewardGroup;
 };

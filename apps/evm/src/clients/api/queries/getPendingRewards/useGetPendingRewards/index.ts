@@ -23,6 +23,7 @@ type TrimmedGetPendingRewardsInput = Omit<
   | 'poolLensContractAddress'
   | 'vaiVaultContractAddress'
   | 'xvsVaultContractAddress'
+  | 'xvsStoreContractAddress'
   | 'resilientOracleContractAddress'
   | 'legacyPoolComptrollerContractAddress'
   | 'isolatedPoolComptrollerAddresses'
@@ -74,6 +75,9 @@ export const useGetPendingRewards = (
   });
   const { address: xvsVaultContractAddress } = useGetContractAddress({
     name: 'XvsVault',
+  });
+  const { address: xvsStoreContractAddress } = useGetContractAddress({
+    name: 'XvsStore',
   });
   const { address: primeV1ContractAddress } = useGetContractAddress({
     name: 'Prime',
@@ -160,6 +164,7 @@ export const useGetPendingRewards = (
             xvsVestingVaultPoolCount,
             venusLensContractAddress,
             vaiVaultContractAddress,
+            xvsStoreContractAddress,
             tokens,
             primeContractAddress,
             primeVersion,

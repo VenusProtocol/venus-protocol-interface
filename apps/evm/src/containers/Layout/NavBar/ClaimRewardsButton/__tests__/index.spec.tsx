@@ -4,7 +4,7 @@ import type { Mock } from 'vitest';
 import fakeAddress from '__mocks__/models/address';
 import { renderComponent } from 'testUtils/render';
 
-import { getPendingRewards, useClaimRewards } from 'clients/api';
+import { type Claim, getPendingRewards, useClaimRewards } from 'clients/api';
 import { en } from 'libs/translations';
 
 import { ClaimRewardsButton } from '..';
@@ -311,5 +311,83 @@ describe('ClaimRewardsButton', () => {
     fireEvent.click(getByTestId(TEST_IDS.claimRewardOpenModalButton));
 
     await waitFor(() => expect(queryByTestId(TEST_IDS.claimExternalRewardBreakdown)).toBeNull());
+  });
+
+  describe('when the XVS vault balance is insufficient', () => {
+    beforeEach(() => {
+      vi.stubGlobal(
+        'ResizeObserver',
+        class {
+          observe() {}
+          unobserve() {}
+          disconnect() {}
+        },
+      );
+    });
+
+    afterEach(() => {
+      vi.unstubAllGlobals();
+    });
+
+    const insufficientXvsVestingVaultGroups = fakePendingRewardGroups.map(group =>
+      group.type === 'xvsVestingVault' ? { ...group, isVaultBalanceInsufficient: true } : group,
+    );
+
+    it('disables only the XVS vesting vault checkbox and explains why', async () => {
+      const mockClaimRewards = vi.fn();
+      (useClaimRewards as Mock).mockReturnValue({ mutateAsync: mockClaimRewards });
+      (getPendingRewards as Mock).mockImplementation(() => ({
+        pendingRewardGroups: insufficientXvsVestingVaultGroups,
+      }));
+
+      const { findByTestId, getByTestId, findAllByText } = renderComponent(<ClaimRewardsButton />, {
+        accountAddress: fakeAddress,
+      });
+
+      fireEvent.click(await findByTestId(TEST_IDS.claimRewardOpenModalButton));
+
+      const breakdown = getByTestId(TEST_IDS.claimRewardBreakdown);
+      const disabledCheckboxes = within(breakdown)
+        .getAllByRole<HTMLInputElement>('checkbox')
+        .filter(checkbox => checkbox.disabled);
+
+      expect(disabledCheckboxes).toHaveLength(1);
+      expect(disabledCheckboxes[0]).not.toBeChecked();
+      expect(getByTestId(TEST_IDS.claimRewardSelectAllCheckbox)).toBeChecked();
+
+      const tooltipTrigger = breakdown.querySelector('[data-state]') as Element;
+      fireEvent.focus(tooltipTrigger);
+
+      expect(
+        (await findAllByText(en.claimReward.modal.vestingVaultGroup.insufficientBalanceTooltip))
+          .length,
+      ).toBeGreaterThan(0);
+
+      fireEvent.click(getByTestId(TEST_IDS.claimRewardSubmitButton));
+
+      await waitFor(() => expect(mockClaimRewards).toHaveBeenCalledTimes(1));
+      const claimedContracts = mockClaimRewards.mock.calls[0][0].claims.map(
+        ({ contract }: Claim) => contract,
+      );
+      expect(claimedContracts).not.toContain('xvsVestingVault');
+      expect(claimedContracts).toContain('prime');
+    });
+
+    it('hides the "Select all" checkbox and disables the claim button when nothing else is claimable', async () => {
+      (getPendingRewards as Mock).mockImplementation(() => ({
+        pendingRewardGroups: insufficientXvsVestingVaultGroups.filter(
+          group => group.type === 'xvsVestingVault',
+        ),
+      }));
+
+      const { findByTestId, getByTestId, queryByTestId } = renderComponent(<ClaimRewardsButton />, {
+        accountAddress: fakeAddress,
+      });
+
+      fireEvent.click(await findByTestId(TEST_IDS.claimRewardOpenModalButton));
+
+      expect(queryByTestId(TEST_IDS.claimRewardSelectAllCheckbox)).toBeNull();
+      expect(getByTestId(TEST_IDS.claimRewardSubmitButton).closest('button')).toBeDisabled();
+    });
   });
 });

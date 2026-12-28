@@ -22,7 +22,7 @@ export const Checkbox = ({
   <label
     className={cn(
       'relative top-px inline-block cursor-pointer pt-px',
-      disabled && 'cursor-default',
+      disabled && 'cursor-default opacity-50',
       className,
     )}
   >

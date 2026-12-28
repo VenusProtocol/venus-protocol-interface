@@ -64,6 +64,7 @@ exports[`getPendingRewards > returns pool rewards of the user in the correct for
     },
     {
       "isDisabled": false,
+      "isVaultBalanceInsufficient": false,
       "poolIndex": 0,
       "rewardAmountCents": "383.15650923811616649322496",
       "rewardAmountMantissa": "645201192824999936",
@@ -151,6 +152,7 @@ exports[`getPendingRewards > returns pool rewards of the user, including Merkl r
     },
     {
       "isDisabled": false,
+      "isVaultBalanceInsufficient": false,
       "poolIndex": 0,
       "rewardAmountCents": "383.15650923811616649322496",
       "rewardAmountMantissa": "645201192824999936",
@@ -264,6 +266,7 @@ exports[`getPendingRewards > returns pool rewards of the user, including Prime r
     },
     {
       "isDisabled": false,
+      "isVaultBalanceInsufficient": false,
       "poolIndex": 0,
       "rewardAmountCents": "383.15650923811616649322496",
       "rewardAmountMantissa": "645201192824999936",

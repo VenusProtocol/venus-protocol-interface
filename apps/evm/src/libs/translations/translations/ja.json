@@ -492,6 +492,7 @@
         "name": "{{stakedTokenSymbol}} ボールト"
       },
       "vestingVaultGroup": {
+        "insufficientBalanceTooltip": "XVSボールトの残高が現在不足しています。チームはこの状況を把握しており、残高が補充され次第、請求を再開します。",
         "name": "{{stakedTokenSymbol}} ベスティングボールト"
       }
     }

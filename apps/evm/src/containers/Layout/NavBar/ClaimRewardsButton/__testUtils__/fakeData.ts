@@ -52,6 +52,7 @@ export const fakePendingRewardGroups: PendingRewardGroup[] = [
   {
     type: 'xvsVestingVault',
     isDisabled: false,
+    isVaultBalanceInsufficient: false,
     stakedToken: xvs,
     rewardToken: xvs,
     rewardAmountMantissa: new BigNumber('4000000000000000000000000000'),

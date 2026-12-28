@@ -13,6 +13,7 @@ export interface GetPendingRewardsInput {
   merklCampaigns: Record<Address, MerklDistribution[]>; // maps asset addresses with Merkl campaigns
   poolLensContractAddress: Address;
   xvsVaultContractAddress: Address;
+  xvsStoreContractAddress?: Address;
   vaiVaultContractAddress?: Address;
   venusLensContractAddress?: Address;
   primeContractAddress?: Address;
@@ -101,6 +102,7 @@ export interface VaultPendingRewardGroup {
 export interface XvsVestingVaultPendingRewardGroup {
   type: 'xvsVestingVault';
   isDisabled: boolean;
+  isVaultBalanceInsufficient: boolean;
   poolIndex: number;
   stakedToken: Token;
   rewardToken: Token;
