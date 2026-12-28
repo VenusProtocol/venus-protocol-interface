@@ -83,7 +83,7 @@ export const ProposalSummaryUi: React.FC<ProposalSummaryUiProps & ProposalSummar
 
             {countdownData && (
               <div>
-                <Typography variant="small2" css={styles.countdownLabel}>
+                <Typography variant="small2">
                   <Trans
                     i18nKey={countdownData.i18nKey}
                     components={{
