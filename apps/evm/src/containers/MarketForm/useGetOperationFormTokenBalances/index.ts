@@ -46,14 +46,18 @@ export const useGetOperationFormTokenBalances = ({
       wrappedUnderlyingToken &&
       areTokensEqual(asset.vToken.underlyingToken, wrappedUnderlyingToken);
 
+    const isUnderlyingToken = areTokensEqual(underlyingToken, asset.vToken.underlyingToken);
+
     const shouldIncludeTokenBalance =
       isIntegratedSwapFeatureEnabled ||
       (canWrapNativeToken && (isWrappedToken || isWrappedUnderlyingToken)) ||
-      areTokensEqual(underlyingToken, asset.vToken.underlyingToken);
+      isUnderlyingToken;
 
     const isPaused = asset.disabledTokenActions.includes(action);
 
-    if (shouldIncludeTokenBalance && !isPaused && !asset.isRestricted) {
+    const isRestricted = asset.isRestricted && !(isUnderlyingToken && action === 'repay');
+
+    if (shouldIncludeTokenBalance && !isPaused && !isRestricted) {
       tokenBalances.push({
         token: asset.vToken.underlyingToken,
         balanceMantissa: convertTokensToMantissa({

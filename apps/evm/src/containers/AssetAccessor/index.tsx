@@ -35,7 +35,11 @@ const AssetAccessor: React.FC<AssetAccessorProps> = ({
     return <Spinner />;
   }
 
-  if (asset.isRestricted) {
+  const canExitPosition =
+    (action === 'withdraw' && asset.userSupplyBalanceTokens.isGreaterThan(0)) ||
+    (action === 'repay' && asset.userBorrowBalanceTokens.isGreaterThan(0));
+
+  if (asset.isRestricted && !canExitPosition) {
     return <NoticeWarning description={t('assetAccessor.assetNotAvailable')} />;
   }
 

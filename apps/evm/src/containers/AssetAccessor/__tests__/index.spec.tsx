@@ -1,4 +1,5 @@
 import { waitFor } from '@testing-library/react';
+import BigNumber from 'bignumber.js';
 import type { Mock } from 'vitest';
 
 import fakeAddress from '__mocks__/models/address';
@@ -87,6 +88,55 @@ describe('containers/AssetAccessor', () => {
 
     expect(queryByText(fakeChildrenContent)).toBeNull();
   });
+
+  it.each([
+    { action: 'withdraw' as const, position: { userSupplyBalanceTokens: new BigNumber(1) } },
+    { action: 'repay' as const, position: { userBorrowBalanceTokens: new BigNumber(1) } },
+  ])(
+    'lets user $action a restricted asset when they have a position in it',
+    async ({ action, position }) => {
+      mockGetPool(getCustomFakePool({ asset: { isRestricted: true, ...position } }));
+
+      const { getByText, queryByText } = renderComponent(
+        <AssetAccessor {...borrowProps} action={action}>
+          {() => <TestComponent />}
+        </AssetAccessor>,
+        { accountAddress: fakeAddress },
+      );
+
+      await waitFor(() => expect(getByText(fakeChildrenContent)).toBeInTheDocument());
+
+      expect(queryByText(en.assetAccessor.assetNotAvailable)).toBeNull();
+    },
+  );
+
+  it.each(['supply', 'borrow', 'withdraw', 'repay'] as const)(
+    'does not let user %s a restricted asset when they have no position to exit with that action',
+    async action => {
+      mockGetPool(
+        getCustomFakePool({
+          asset: {
+            isRestricted: true,
+            userSupplyBalanceTokens: new BigNumber(action === 'withdraw' ? 0 : 1),
+            userBorrowBalanceTokens: new BigNumber(action === 'repay' ? 0 : 1),
+          },
+        }),
+      );
+
+      const { getByText, queryByText } = renderComponent(
+        <AssetAccessor {...borrowProps} action={action}>
+          {() => <TestComponent />}
+        </AssetAccessor>,
+        { accountAddress: fakeAddress },
+      );
+
+      await waitFor(() =>
+        expect(getByText(en.assetAccessor.assetNotAvailable)).toBeInTheDocument(),
+      );
+
+      expect(queryByText(fakeChildrenContent)).toBeNull();
+    },
+  );
 
   it('renders default announcement if the borrow action is disabled', async () => {
     mockGetPool(

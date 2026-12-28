@@ -74,4 +74,38 @@ describe('useGetOperationFormTokenBalances', () => {
       }),
     ]);
   });
+
+  it.each([
+    { action: 'repay' as const, isListed: true },
+    { action: 'supply' as const, isListed: false },
+  ])(
+    'lists the restricted underlying token only when repaying ($action)',
+    ({ action, isListed }) => {
+      const restrictedAsset = { ...assetData[3], disabledTokenActions: [], isRestricted: true };
+      const otherRestrictedAsset = {
+        ...assetData[2],
+        disabledTokenActions: [],
+        isRestricted: true,
+      };
+
+      (useGetPool as Mock).mockReturnValue({
+        data: { pool: { assets: [restrictedAsset, otherRestrictedAsset] } },
+      });
+
+      const { result } = renderHook(() =>
+        useGetOperationFormTokenBalances({
+          poolComptrollerContractAddress: fakeAccountAddress,
+          accountAddress: fakeAccountAddress,
+          underlyingToken: restrictedAsset.vToken.underlyingToken,
+          isIntegratedSwapFeatureEnabled: true,
+          canWrapNativeToken: false,
+          action,
+        }),
+      );
+
+      expect(result.current.tokenBalances.map(({ token }) => token)).toEqual(
+        isListed ? [restrictedAsset.vToken.underlyingToken] : [],
+      );
+    },
+  );
 });
