@@ -143,6 +143,8 @@ export const MultiSelectPanel: React.FC<MultiSelectPanelProps> = ({
             <button
               key={option.value}
               type="button"
+              role="checkbox"
+              aria-checked={value.includes(option.value)}
               onClick={() => toggle(option.value)}
               className="hover:bg-surface-dropdown-item-hover active:bg-surface-dropdown-item-hover flex h-12 w-full cursor-pointer items-center justify-between px-4 py-3 text-left"
             >
