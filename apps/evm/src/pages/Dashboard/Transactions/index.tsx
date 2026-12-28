@@ -140,19 +140,24 @@ export const Transactions: React.FC = () => {
     accountAddress,
   });
 
-  const { data: historicalTxsData, isLoading: areHistoricalTxsLoading } =
-    useGetAccountTransactionHistory(
-      {
-        accountAddress: accountAddress || NULL_ADDRESS,
-        page,
-        contractAddress: isAddress(selectedContractAddress) ? selectedContractAddress : undefined,
-        types: selectedTransactionTypes,
-        poolType,
-      },
-      {
-        enabled: !!accountAddress && isTransactionHistoryFeatureEnabled,
-      },
-    );
+  const {
+    data: historicalTxsData,
+    isLoading: areHistoricalTxsLoading,
+    error: historicalTxsError,
+    refetch: refetchHistoricalTxs,
+  } = useGetAccountTransactionHistory(
+    {
+      accountAddress: accountAddress || NULL_ADDRESS,
+      page,
+      contractAddress: isAddress(selectedContractAddress) ? selectedContractAddress : undefined,
+      types: selectedTransactionTypes,
+      poolType,
+    },
+    {
+      enabled: !!accountAddress && isTransactionHistoryFeatureEnabled,
+    },
+  );
+  const hasFailedToLoadHistory = !!historicalTxsError && !historicalTxsData;
 
   const txTypeSelectOptions: SelectOption<string>[] = [
     {
@@ -265,6 +270,7 @@ export const Transactions: React.FC = () => {
 
   const isHistoryEmpty =
     !areHistoricalTxsLoading &&
+    !hasFailedToLoadHistory &&
     !historicalTxsData?.count &&
     selectedTxType === ALL_OPTION_VALUE &&
     selectedContractAddress === ALL_OPTION_VALUE;
@@ -314,9 +320,11 @@ export const Transactions: React.FC = () => {
       <TransactionsList
         transactions={historicalTxsData?.transactions || []}
         isLoading={areHistoricalTxsLoading}
+        error={historicalTxsError}
+        refetch={refetchHistoricalTxs}
       />
 
-      {!areHistoricalTxsLoading && (
+      {!areHistoricalTxsLoading && !hasFailedToLoadHistory && (
         <Pagination
           initialPageIndex={FIRST_PAGE}
           itemsCount={historicalTxsData?.count || 0}

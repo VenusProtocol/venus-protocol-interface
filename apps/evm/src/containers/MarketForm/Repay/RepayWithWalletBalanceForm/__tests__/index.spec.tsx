@@ -244,6 +244,45 @@ describe('RepayWithWalletBalanceForm', () => {
     await checkSubmitButtonIsDisabled();
   });
 
+  it.each([
+    { label: 'equal to the debt', multiplier: 1, isBlocked: true },
+    { label: 'below the interest margin', multiplier: 1.000005, isBlocked: true },
+    { label: 'covering the interest margin', multiplier: 1.00001, isBlocked: false },
+  ])('handles a full repay with a spending limit $label', async ({ multiplier, isBlocked }) => {
+    const originalTokenApprovalOutput = useTokenApproval({
+      token: fakeAsset.vToken.underlyingToken,
+      spenderAddress: fakeAsset.vToken.address,
+      accountAddress: fakeAccountAddress,
+    });
+
+    (useTokenApproval as Mock).mockImplementation(() => ({
+      ...originalTokenApprovalOutput,
+      walletSpendingLimitTokens: fakeAsset.userBorrowBalanceTokens.multipliedBy(multiplier),
+    }));
+
+    const { getByText, queryByText } = renderComponent(
+      <RepayWithWalletBalanceForm onSubmitSuccess={noop} pool={fakePool} asset={fakeAsset} />,
+      {
+        accountAddress: fakeAccountAddress,
+      },
+    );
+
+    fireEvent.click(await waitFor(() => getByText('100%')));
+
+    if (isBlocked) {
+      await waitFor(() =>
+        expect(getByText(en.marketForm.error.higherThanWalletSpendingLimit)).toBeInTheDocument(),
+      );
+      await checkSubmitButtonIsDisabled();
+      return;
+    }
+
+    await checkSubmitButtonIsEnabled({
+      textContent: en.marketForm.submitButtonLabel.repay,
+    });
+    expect(queryByText(en.marketForm.error.higherThanWalletSpendingLimit)).not.toBeInTheDocument();
+  });
+
   it('prompts user to switch chain if they are connected to the wrong one', async () => {
     const { getByText, getByTestId } = renderComponent(
       <RepayWithWalletBalanceForm onSubmitSuccess={noop} pool={fakePool} asset={fakeAsset} />,

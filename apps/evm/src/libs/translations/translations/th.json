@@ -129,6 +129,9 @@
         "full": "{{ date, textual }}",
         "time": "{{ date, time }}"
       },
+      "errorState": {
+        "failedToFetchMessage": "ไม่สามารถดึงประวัติธุรกรรมได้"
+      },
       "placeholder": {
         "description": "ธุรกรรมของคุณจะแสดงที่นี่",
         "title": "ยังไม่มีธุรกรรม"

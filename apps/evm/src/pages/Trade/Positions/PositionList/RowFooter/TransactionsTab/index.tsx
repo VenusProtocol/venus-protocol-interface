@@ -12,7 +12,12 @@ export interface TransactionsTabProps {
 export const TransactionsTab: React.FC<TransactionsTabProps> = ({ row }) => {
   const { accountAddress } = useAccountAddress();
 
-  const { data: getTransactionsData, isLoading } = useGetAccountTransactionHistory({
+  const {
+    data: getTransactionsData,
+    isLoading,
+    error,
+    refetch,
+  } = useGetAccountTransactionHistory({
     accountAddress: accountAddress || NULL_ADDRESS,
     positionAccountAddress: row.positionAccountAddress,
     types: TRADE_TX_TYPES,
@@ -27,5 +32,12 @@ export const TransactionsTab: React.FC<TransactionsTabProps> = ({ row }) => {
     tx => 'cycleId' in tx && tx.cycleId === lastCycledId,
   );
 
-  return <TransactionsList transactions={filteredTransactions} isLoading={isLoading} />;
+  return (
+    <TransactionsList
+      transactions={filteredTransactions}
+      isLoading={isLoading}
+      error={error}
+      refetch={refetch}
+    />
+  );
 };

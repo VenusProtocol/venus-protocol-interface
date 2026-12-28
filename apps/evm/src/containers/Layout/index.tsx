@@ -84,7 +84,7 @@ export const Layout: React.FC = () => {
 
   return (
     <>
-      <div className="h-dvh flex flex-col bg-canvas">
+      <div className="h-dvh flex flex-col overflow-x-clip bg-canvas">
         <Starfield />
 
         <div className="relative flex min-h-0 grow flex-col">

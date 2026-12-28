@@ -89,7 +89,7 @@ export const NavBar: React.FC<NavBarProps> = ({ className, ...containerProps }) 
           {/* LG and up menu */}
           {!isLite && (
             <div
-              className="ml-4 hidden items-center lg:flex xl:gap-x-3"
+              className="ml-4 hidden items-center lg:flex xl:gap-x-2 min-[1340px]:gap-x-3"
               data-testid={TEST_IDS.navBarMenu}
             >
               {menuItems.map(item => (

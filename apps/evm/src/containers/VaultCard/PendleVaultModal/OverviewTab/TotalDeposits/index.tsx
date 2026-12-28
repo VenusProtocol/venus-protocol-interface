@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-import { ButtonGroup, Spinner } from 'components';
+import { ButtonGroup, ErrorState, Spinner } from 'components';
 import { useTranslation } from 'libs/translations';
 
 import type { MarketHistoryPeriodType } from 'clients/api';
@@ -32,10 +32,14 @@ export const TotalDeposits: React.FC<{ vault: PendleVault }> = ({ vault }) => {
   const {
     data: { supplyChartData },
     isLoading,
+    error,
+    refetch,
   } = useGetMarketChartData({
     vToken: vault.asset.vToken,
     period: selectedPeriod,
   });
+
+  const hasFailedToLoad = !!error && supplyChartData.length === 0;
 
   return (
     <div>
@@ -58,11 +62,23 @@ export const TotalDeposits: React.FC<{ vault: PendleVault }> = ({ vault }) => {
           </span>
         </div>
 
-        {isLoading ? (
+        {(isLoading || hasFailedToLoad) && (
           <div className="flex items-center justify-center w-full min-h-62">
-            <Spinner />
+            {isLoading ? (
+              <Spinner />
+            ) : (
+              <ErrorState
+                message={t('market.history.errorState.failedToFetchMessage')}
+                button={{
+                  label: t('market.history.errorState.refetchButtonLabel'),
+                  onClick: refetch,
+                }}
+              />
+            )}
           </div>
-        ) : (
+        )}
+
+        {!isLoading && !hasFailedToLoad && (
           <SupplyChart data={supplyChartData} selectedPeriod={selectedPeriod} />
         )}
       </div>

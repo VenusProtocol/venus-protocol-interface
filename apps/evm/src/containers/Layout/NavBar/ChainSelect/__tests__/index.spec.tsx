@@ -66,6 +66,10 @@ describe('ChainSelect', () => {
       (useSwitchChain as Mock).mockImplementation(() => ({ switchChain: switchChainMock }));
     });
 
+    afterEach(() => {
+      vi.unstubAllGlobals();
+    });
+
     it('switches chain and opens the pop-up on devices that can hover', () => {
       (useHasHoverPointer as Mock).mockReturnValue(true);
 
@@ -81,6 +85,30 @@ describe('ChainSelect', () => {
       expect(switchChainMock).toHaveBeenCalledTimes(1);
       expect(switchChainMock).toHaveBeenCalledWith({ chainId: ChainId.ARBITRUM_SEPOLIA });
       expect(screen.getAllByText(modalDescription)).toHaveLength(1);
+    });
+
+    it('hides the tooltip as soon as the pointer leaves the icon', async () => {
+      vi.stubGlobal(
+        'ResizeObserver',
+        class {
+          observe() {}
+          unobserve() {}
+          disconnect() {}
+        },
+      );
+      (useHasHoverPointer as Mock).mockReturnValue(true);
+
+      renderComponent(<ChainSelect />);
+
+      const icon = getOption(ChainId.ARBITRUM_SEPOLIA).querySelector('svg') as SVGElement;
+
+      fireEvent.pointerMove(icon);
+
+      expect(await screen.findByRole('tooltip')).toBeInTheDocument();
+
+      fireEvent.pointerOut(icon);
+
+      expect(screen.queryByRole('tooltip')).not.toBeInTheDocument();
     });
 
     it('only opens the pop-up on touch devices', () => {
