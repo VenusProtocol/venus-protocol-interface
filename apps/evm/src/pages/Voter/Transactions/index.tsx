@@ -20,7 +20,7 @@ interface TransactionsProps {
 export const Transactions: React.FC<TransactionsProps> = ({
   className,
   address,
-  voterTransactions = [],
+  voterTransactions,
 }) => {
   const styles = useStyles();
   const { t } = useTranslation();
@@ -104,7 +104,13 @@ export const Transactions: React.FC<TransactionsProps> = ({
         {t('voterDetail.transactions')}
       </Typography>
 
-      {voterTransactions?.length ? (
+      {!voterTransactions && <Spinner css={styles.spinner} />}
+
+      {voterTransactions?.length === 0 && (
+        <p className="text-secondary sm:mx-6 sm:my-4">{t('voterDetail.noVotes')}</p>
+      )}
+
+      {!!voterTransactions?.length && (
         <Table
           columns={columns}
           data={voterTransactions}
@@ -112,8 +118,6 @@ export const Transactions: React.FC<TransactionsProps> = ({
           breakpoint="sm"
           css={styles.cardContentGrid}
         />
-      ) : (
-        <Spinner css={styles.spinner} />
       )}
 
       <ButtonWrapper

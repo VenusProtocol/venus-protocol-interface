@@ -19,7 +19,7 @@ interface HistoryProps {
 
 export const History: React.FC<HistoryProps> = ({
   className,
-  voterHistory = [],
+  voterHistory,
   setCurrentPage,
   total,
   limit,
@@ -36,7 +36,10 @@ export const History: React.FC<HistoryProps> = ({
     <div className={className}>
       <Typography variant="h4">{t('voterDetail.votingHistory')}</Typography>
       {isFetching && <Spinner />}
-      {voterHistory.map(
+      {!isFetching && voterHistory?.length === 0 && (
+        <p className="text-secondary mt-4">{t('voterDetail.noVotes')}</p>
+      )}
+      {voterHistory?.map(
         ({
           proposalId,
           description,

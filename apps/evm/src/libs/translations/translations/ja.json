@@ -2977,6 +2977,7 @@
     "delegated": "委任済み",
     "delegatingTo": "委任先",
     "holding": "保有",
+    "noVotes": "まだ投票がありません",
     "proposalNumber": "提案 #",
     "transactions": "取引",
     "undelegated": "委任なし",

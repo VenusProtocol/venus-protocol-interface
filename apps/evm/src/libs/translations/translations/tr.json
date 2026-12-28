@@ -2984,6 +2984,7 @@
     "delegated": "Delege edildi",
     "delegatingTo": "Şuna delege edildi",
     "holding": "Tutar",
+    "noVotes": "Henüz oy yok",
     "proposalNumber": "Teklif #",
     "transactions": "İşlemler",
     "undelegated": "Delege edilmemiş",

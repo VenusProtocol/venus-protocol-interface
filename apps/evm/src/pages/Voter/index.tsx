@@ -72,13 +72,13 @@ const Voter: React.FC = () => {
   const { data: voterDetails } = useGetVoterDetails({ address });
   const { data: latestVotes } = useGetVoters({ address, limit: 3 });
   const {
-    data: { voterHistory, total, limit } = { voterHistory: [], total: 0, limit: 16 },
+    data: { voterHistory, total, limit } = { voterHistory: undefined, total: 0, limit: 16 },
     isFetching: isGetVoterHistoryFetching,
     isPlaceholderData: isGetVoterHistoryPreviousData,
   } = useGetVoterHistory({ address, page: currentPage });
 
   const isFetching =
-    isGetVoterHistoryFetching && (isGetVoterHistoryPreviousData || voterHistory.length === 0);
+    isGetVoterHistoryFetching && (isGetVoterHistoryPreviousData || !voterHistory?.length);
 
   return (
     <Page>
