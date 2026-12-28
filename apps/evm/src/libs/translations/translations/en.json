@@ -2634,7 +2634,7 @@
         "borrowedAssets": "Borrowed Assets",
         "borrowTooltip": "Includes VAI debt.",
         "collateral": "Collateral",
-        "eModeGroup": "eMode Group",
+        "eModeGroup": "E-Mode Group",
         "healthFactor": "Health Factor",
         "liquidity": "Liquidity",
         "pool": "Pool",

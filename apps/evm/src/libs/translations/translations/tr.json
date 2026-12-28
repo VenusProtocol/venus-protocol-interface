@@ -2634,7 +2634,7 @@
         "borrowedAssets": "Borç alınan varlıklar",
         "borrowTooltip": "VAI borcunu içerir.",
         "collateral": "Teminat",
-        "eModeGroup": "eMode grubu",
+        "eModeGroup": "E-mode grubu",
         "healthFactor": "Sağlık faktörü",
         "liquidity": "Likidite",
         "pool": "Havuz",

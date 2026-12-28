@@ -2632,7 +2632,7 @@
         "borrowedAssets": "借入資產",
         "borrowTooltip": "包含 VAI 債務。",
         "collateral": "抵押品",
-        "eModeGroup": "eMode 組",
+        "eModeGroup": "E-mode 組",
         "healthFactor": "健康係數",
         "liquidity": "流動性",
         "pool": "資金池",

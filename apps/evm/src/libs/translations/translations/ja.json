@@ -2632,7 +2632,7 @@
         "borrowedAssets": "借入資産",
         "borrowTooltip": "VAI負債を含みます。",
         "collateral": "担保",
-        "eModeGroup": "eModeグループ",
+        "eModeGroup": "E-modeグループ",
         "healthFactor": "ヘルスファクター",
         "liquidity": "流動性",
         "pool": "プール",
