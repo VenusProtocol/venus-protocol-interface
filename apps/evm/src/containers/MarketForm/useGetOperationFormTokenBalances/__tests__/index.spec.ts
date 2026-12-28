@@ -96,12 +96,12 @@ describe('useGetOperationFormTokenBalances', () => {
 
     const renderWethHook = ({
       canWrapNativeToken = true,
-      accountAddress = fakeAccountAddress,
-    }: { canWrapNativeToken?: boolean; accountAddress?: typeof fakeAccountAddress | null } = {}) =>
+      isWalletConnected = true,
+    }: { canWrapNativeToken?: boolean; isWalletConnected?: boolean } = {}) =>
       renderHook(() =>
         useGetOperationFormTokenBalances({
           poolComptrollerContractAddress: fakeAccountAddress,
-          accountAddress: accountAddress ?? undefined,
+          accountAddress: isWalletConnected ? fakeAccountAddress : undefined,
           underlyingToken: weth,
           isIntegratedSwapFeatureEnabled: false,
           canWrapNativeToken,
@@ -132,7 +132,7 @@ describe('useGetOperationFormTokenBalances', () => {
     });
 
     it('lists the native token without a balance when no wallet is connected', () => {
-      const { result } = renderWethHook({ accountAddress: null });
+      const { result } = renderWethHook({ isWalletConnected: false });
 
       expect(result.current.tokenBalances[1]).toEqual({ token: eth, balanceMantissa: undefined });
       expect(result.current.userWalletNativeTokenBalanceTokens).toBeUndefined();
