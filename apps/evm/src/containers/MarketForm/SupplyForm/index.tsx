@@ -119,7 +119,9 @@ const SupplyForm: React.FC<SupplyFormProps> = ({
   const { toggleCollateral } = useCollateral();
 
   const canWrapNativeToken =
-    isWrapUnwrapNativeTokenEnabled && !!asset.vToken.underlyingToken.tokenWrapped;
+    isWrapUnwrapNativeTokenEnabled &&
+    !!nativeTokenGatewayContractAddress &&
+    !!asset.vToken.underlyingToken.tokenWrapped;
 
   const { tokenBalances: operationFormTokenBalances, userWalletNativeTokenBalanceTokens } =
     useGetOperationFormTokenBalances({
