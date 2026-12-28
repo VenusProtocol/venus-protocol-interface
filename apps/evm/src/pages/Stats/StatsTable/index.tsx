@@ -13,6 +13,7 @@ export function StatsTable<R>({
   title,
   header,
   className,
+  placeholder,
   ...otherProps
 }: StatsTableProps<R>) {
   return (
@@ -28,6 +29,13 @@ export function StatsTable<R>({
       headerClassName="px-4 sm:px-6"
       tableHeaderClassName="border-b border-subtle [&_th:first-child]:pl-4 sm:[&_th:first-child]:pl-6 [&_th:last-child]:pr-4 sm:[&_th:last-child]:pr-6"
       tableRowClassName="whitespace-nowrap [&>td:first-child]:pl-4 sm:[&>td:first-child]:pl-6 [&>td:last-child]:pr-4 sm:[&>td:last-child]:pr-6"
+      placeholder={
+        typeof placeholder === 'string' ? (
+          <p className="px-4 py-6 text-center text-secondary sm:px-6">{placeholder}</p>
+        ) : (
+          placeholder
+        )
+      }
       {...otherProps}
     />
   );

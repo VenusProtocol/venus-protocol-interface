@@ -57,4 +57,17 @@ describe('StatsTable', () => {
     fireEvent.click(sortButton);
     expect(getTableColumnTexts('Amount')).toEqual(['1', '2', '3']);
   });
+
+  it('centers a text placeholder with space around it', () => {
+    renderComponent(
+      <StatsTable
+        columns={columns}
+        data={[]}
+        rowKeyExtractor={row => row}
+        placeholder="Nothing to show"
+      />,
+    );
+
+    expect(screen.getByText('Nothing to show')).toHaveClass('px-4', 'py-6', 'text-center');
+  });
 });
