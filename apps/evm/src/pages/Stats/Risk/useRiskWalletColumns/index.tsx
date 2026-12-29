@@ -89,6 +89,7 @@ export const useRiskWalletColumns = <TWallet extends RiskWallet>({
       renderCell: wallet => (
         <HealthFactorPill
           factor={convertHealthFactorMantissaToNumber(wallet.healthFactorMantissa)}
+          hasFixedDecimals
         />
       ),
     },

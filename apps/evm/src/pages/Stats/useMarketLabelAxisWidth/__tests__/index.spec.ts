@@ -10,12 +10,12 @@ vi.mock('hooks/responsive', () => ({
 
 describe('useMarketLabelAxisWidth', () => {
   it.each([
-    [false, 192],
-    [true, 140],
-  ])('returns a width for small screens = %s', (isSmDown, expectedWidthPx) => {
+    [false, 7 * 'QQQB (bStock index)'.length + 14],
+    [true, 7 * '(bStock index)'.length + 14],
+  ])('fits the longest label line for small screens = %s', (isSmDown, expectedWidthPx) => {
     (useIsSmDown as Mock).mockReturnValue(isSmDown);
 
-    const { result } = renderHook(() => useMarketLabelAxisWidth());
+    const { result } = renderHook(() => useMarketLabelAxisWidth(['XVS', 'QQQB (bStock index)']));
 
     expect(result.current).toBe(expectedWidthPx);
   });

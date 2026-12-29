@@ -34,6 +34,7 @@ export const PriceShockWalletsTable: React.FC<PriceShockWalletsTableProps> = ({
       renderCell: wallet => (
         <HealthFactorPill
           factor={convertHealthFactorMantissaToNumber(wallet.healthFactorAfterShocksMantissa)}
+          hasFixedDecimals
         />
       ),
     },

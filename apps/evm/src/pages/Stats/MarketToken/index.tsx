@@ -1,6 +1,6 @@
 import { useCallback } from 'react';
 
-import { TokenIcon } from 'components';
+import { TokenIconWithSymbol } from 'components';
 import type { Token } from 'types';
 import { useGetMarketLookups } from '../useGetMarketLabel';
 
@@ -14,12 +14,7 @@ export const MarketToken: React.FC<MarketTokenProps> = ({ label, token }) => {
     return <span>{label}</span>;
   }
 
-  return (
-    <div className="flex min-w-0 items-center gap-x-2">
-      <TokenIcon token={token} className="shrink-0" />
-      <span className="truncate font-semibold">{label}</span>
-    </div>
-  );
+  return <TokenIconWithSymbol token={token} label={label} />;
 };
 
 // Reads the token and the label lookups one time for all the cells

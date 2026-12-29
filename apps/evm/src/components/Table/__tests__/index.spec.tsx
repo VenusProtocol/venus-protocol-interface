@@ -54,4 +54,15 @@ describe('Table', () => {
 
     expect(screen.queryByText(en.table.cardsSelect.label)).not.toBeInTheDocument();
   });
+
+  it('keeps only the first column in place when stickyFirstColumn is set', () => {
+    renderComponent(
+      <Table data={data} columns={columns} rowKeyExtractor={row => row.id} stickyFirstColumn />,
+    );
+
+    expect(screen.getByRole('columnheader', { name: 'Id' })).toHaveClass('sticky');
+    expect(screen.getByRole('columnheader', { name: 'Value' })).not.toHaveClass('sticky');
+    expect(screen.getByRole('cell', { name: 'a' })).toHaveClass('sticky');
+    expect(screen.getByRole('cell', { name: '1' })).not.toHaveClass('sticky');
+  });
 });

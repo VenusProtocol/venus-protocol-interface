@@ -2281,7 +2281,6 @@
       "30d": "30G",
       "90d": "90G"
     },
-    "illustrationAlt": "İstatistik illüstrasyonu",
     "liquidations": {
       "dailyChart": {
         "noData": "Seçilen dönemde likidasyon yok.",
@@ -2536,6 +2535,7 @@
         "shareOfTotal": "Toplamdaki pay",
         "stablecoinDebt": "Stablecoin borcu",
         "title": "Stablecoin borç riski",
+        "topOfCount": "{{totalCount}} teminat içinden ilk {{topCount}}",
         "withinTenPercentOfLiquidationDebt": "Likidasyona %10 içindeki borç"
       },
       "unavailable": "Risk verileri alınamıyor."
@@ -2633,7 +2633,7 @@
         "borrowedAssets": "Borç alınan varlıklar",
         "borrowTooltip": "VAI borcunu içerir.",
         "collateral": "Teminat",
-        "eModeGroup": "eMode grubu",
+        "eModeGroup": "E-mode grubu",
         "healthFactor": "Sağlık faktörü",
         "liquidity": "Likidite",
         "pool": "Havuz",
@@ -2647,14 +2647,21 @@
         "borrowedAssets": "Borç alınan varlıklar",
         "fullAddressRequired": "Tam bir cüzdan adresi girin (0x ve ardından 40 karakter).",
         "market": "Piyasa",
-        "riskStatus": "Risk durumu",
+        "nBorrowedAssets_one": "{{count}} borç alınan varlık",
+        "nBorrowedAssets_other": "{{count}} borç alınan varlık",
+        "nMarkets_one": "{{count}} piyasa",
+        "nMarkets_other": "{{count}} piyasa",
+        "nSuppliedAssets_one": "{{count}} sağlanan varlık",
+        "nSuppliedAssets_other": "{{count}} sağlanan varlık",
+        "reset": "Sıfırla",
+        "searchAsset": "Varlık ara",
         "searchPlaceholder": "Cüzdan adresine göre ara",
         "suppliedAssets": "Sağlanan varlıklar"
       },
       "noData": "Seçilen filtrelerle eşleşen cüzdan yok.",
       "oneRowPerWalletAndPool": "Her cüzdan ve havuz için bir satır",
       "riskStatus": {
-        "all": "Tümü",
+        "all": "Tüm risk durumları",
         "atRisk": "Risk altında",
         "badDebt": "Kötü borç",
         "eligibleForLiquidation": "Likidasyona uygun",

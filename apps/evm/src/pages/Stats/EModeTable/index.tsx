@@ -1,12 +1,14 @@
 import { type ApiRiskDashboardEModeSetting, useGetRiskDashboardEModePools } from 'clients/api';
-import { Spinner, Table, type TableColumn, TokenIconWithSymbol } from 'components';
+import { Spinner, type TableColumn, TokenIconWithSymbol } from 'components';
 import { useGetVTokens } from 'libs/tokens/hooks/useGetVTokens';
 import { useTranslation } from 'libs/translations';
 import { useMemo } from 'react';
 import type { Token } from 'types';
 import { convertPercentageFromSmartContract, formatPercentageToReadableValue } from 'utilities';
 import { getAddress } from 'viem';
+import { PaginatedStatsTable } from '../PaginatedStatsTable';
 import { sortByMantissa } from '../sortByMantissa';
+import { E_MODE_PAGE_PARAM_KEY } from './constants';
 
 interface EModeRow extends ApiRiskDashboardEModeSetting {
   underlyingToken: Token | null;
@@ -131,14 +133,12 @@ export const EModeTable: React.FC = () => {
   }
 
   return (
-    <Table
-      className="pt-4"
+    <PaginatedStatsTable
       title={t('statsPage.eModeTable.title')}
       data={rows}
       columns={columns}
       rowKeyExtractor={row => `${row.poolId}-${row.marketAddress}`}
-      minWidth="1000px"
-      tableLayout="auto"
+      pageParamKey={E_MODE_PAGE_PARAM_KEY}
     />
   );
 };

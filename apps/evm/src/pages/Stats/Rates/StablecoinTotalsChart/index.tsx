@@ -1,6 +1,6 @@
 import { theme } from '@venusprotocol/ui';
 import { useGetRiskDashboardStablecoinRates } from 'clients/api';
-import { Card } from 'components';
+import { Card, ChartYAxisTick } from 'components';
 import { ChartContent } from 'containers/ChartContent';
 import { useTranslation } from 'libs/translations';
 import { useMemo } from 'react';
@@ -53,7 +53,7 @@ export const StablecoinTotalsChart: React.FC = () => {
           isEmpty={chartData.length === 0}
           noDataMessage={t('statsPage.rates.totals.noData')}
         >
-          <ResponsiveContainer>
+          <ResponsiveContainer className="[&_.recharts-surface]:overflow-visible">
             <RCLineChart data={chartData} margin={{ top: 16, left: 0, right: 8, bottom: 0 }}>
               <CartesianGrid stroke={theme.colors.lightGrey} strokeOpacity={0.3} vertical={false} />
 
@@ -70,7 +70,7 @@ export const StablecoinTotalsChart: React.FC = () => {
                 tickFormatter={(timestampMs: number) =>
                   formatDateLabel({ timestampMs, languageTag: language.bcp47Tag })
                 }
-                tick={{ fill: theme.colors.grey, fontSize: 11 }}
+                className="text-xs"
               />
 
               <YAxis
@@ -79,11 +79,13 @@ export const StablecoinTotalsChart: React.FC = () => {
                 tickMargin={8}
                 width={72}
                 stroke={theme.colors.grey}
-                tick={({ payload, x, y }) => (
-                  <text x={x} y={y} dy={4} textAnchor="end" fill={theme.colors.grey} fontSize={12}>
-                    {formatAbsoluteDollarsToReadableValue(payload.value)}
-                  </text>
+                tick={({ payload, y }) => (
+                  <ChartYAxisTick
+                    value={formatAbsoluteDollarsToReadableValue(payload.value)}
+                    y={y}
+                  />
                 )}
+                className="text-xs"
               />
 
               <Tooltip

@@ -16,8 +16,10 @@ import {
 } from 'recharts';
 import { OTHERS_KEY } from '../../HistoricalMarketChart/constants';
 import { MarketLabelAxisTick } from '../../MarketLabelAxisTick';
+import { BAR_CHART_MARGIN } from '../../constants';
 import { formatDollarsToReadableValue } from '../../formatDollarsToReadableValue';
 import { roundUpToScale } from '../../roundUpToScale';
+import { useBarChartHeightPx } from '../../useBarChartHeightPx';
 import { useBarTooltipPosition } from '../../useBarTooltipPosition';
 import { useGetMarketLabel } from '../../useGetMarketLabel';
 import { useMarketColors } from '../../useMarketColors';
@@ -34,7 +36,6 @@ export const LiquidationsDistributionChart: React.FC<LiquidationsDistributionCha
   by,
   fromMs,
 }) => {
-  const marketLabelAxisWidthPx = useMarketLabelAxisWidth();
   const tooltipPosition = useBarTooltipPosition();
   const { t } = useTranslation();
   const { data, isLoading, isError } = useGetLiquidationsDistribution({ by, fromMs });
@@ -50,6 +51,9 @@ export const LiquidationsDistributionChart: React.FC<LiquidationsDistributionCha
     [chartData],
   );
   const { colorByMarket } = useMarketColors(chartMarketAddresses);
+  const labels = useMemo(() => chartData.map(datum => datum.symbol), [chartData]);
+  const marketLabelAxisWidthPx = useMarketLabelAxisWidth(labels);
+  const chartHeightPx = useBarChartHeightPx(labels);
 
   // t('statsPage.liquidations.distributionChart.byCollateralTitle')
   // t('statsPage.liquidations.distributionChart.byDebtTitle')
@@ -63,7 +67,10 @@ export const LiquidationsDistributionChart: React.FC<LiquidationsDistributionCha
     <Card className="p-4 sm:p-6">
       <h2 className="text-lg mb-4">{title}</h2>
 
-      <div className="w-full h-100 flex items-center justify-center">
+      <div
+        className="w-full min-h-64 flex items-center justify-center"
+        style={{ height: `${chartHeightPx}px` }}
+      >
         <ChartContent
           isLoading={isLoading}
           isUnavailable={isError || !data}
@@ -71,12 +78,8 @@ export const LiquidationsDistributionChart: React.FC<LiquidationsDistributionCha
           isEmpty={chartData.length === 0}
           noDataMessage={t('statsPage.liquidations.distributionChart.noData')}
         >
-          <ResponsiveContainer>
-            <RCBarChart
-              data={chartData}
-              layout="vertical"
-              margin={{ top: 8, left: 8, right: 24, bottom: 0 }}
-            >
+          <ResponsiveContainer className="[&_.recharts-surface]:overflow-visible">
+            <RCBarChart data={chartData} layout="vertical" margin={BAR_CHART_MARGIN}>
               <CartesianGrid
                 stroke={theme.colors.lightGrey}
                 strokeOpacity={0.3}
@@ -103,7 +106,9 @@ export const LiquidationsDistributionChart: React.FC<LiquidationsDistributionCha
                 tickMargin={8}
                 width={marketLabelAxisWidthPx}
                 tick={<MarketLabelAxisTick />}
-                stroke={theme.colors.white}
+                interval={0}
+                stroke={theme.colors.grey}
+                className="text-xs"
               />
 
               <Tooltip

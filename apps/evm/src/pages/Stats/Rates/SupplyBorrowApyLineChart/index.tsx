@@ -1,4 +1,5 @@
 import { theme } from '@venusprotocol/ui';
+import { ChartYAxisTick } from 'components';
 import { useTranslation } from 'libs/translations';
 import {
   CartesianGrid,
@@ -22,7 +23,7 @@ export const SupplyBorrowApyLineChart: React.FC<SupplyBorrowApyLineChartProps> =
   const { language } = useTranslation();
 
   return (
-    <ResponsiveContainer>
+    <ResponsiveContainer className="[&_.recharts-surface]:overflow-visible">
       <RCLineChart data={data} margin={{ top: 16, left: 0, right: 8, bottom: 0 }}>
         <CartesianGrid stroke={theme.colors.lightGrey} strokeOpacity={0.3} vertical={false} />
 
@@ -39,7 +40,7 @@ export const SupplyBorrowApyLineChart: React.FC<SupplyBorrowApyLineChartProps> =
           tickFormatter={(timestampMs: number) =>
             formatDateLabel({ timestampMs, languageTag: language.bcp47Tag })
           }
-          tick={{ fill: theme.colors.grey, fontSize: 11 }}
+          className="text-xs"
         />
 
         <YAxis
@@ -48,11 +49,10 @@ export const SupplyBorrowApyLineChart: React.FC<SupplyBorrowApyLineChartProps> =
           tickMargin={8}
           width={72}
           stroke={theme.colors.grey}
-          tick={({ payload, x, y }) => (
-            <text x={x} y={y} dy={4} textAnchor="end" fill={theme.colors.grey} fontSize={12}>
-              {formatApyAxisTick(payload.value)}
-            </text>
+          tick={({ payload, y }) => (
+            <ChartYAxisTick value={formatApyAxisTick(payload.value)} y={y} />
           )}
+          className="text-xs"
         />
 
         <Tooltip

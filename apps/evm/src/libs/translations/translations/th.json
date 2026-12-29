@@ -2279,7 +2279,6 @@
       "30d": "30 วัน",
       "90d": "90 วัน"
     },
-    "illustrationAlt": "ภาพประกอบสถิติ",
     "liquidations": {
       "dailyChart": {
         "noData": "ไม่มีการชำระบัญชีในช่วงเวลาที่เลือก",
@@ -2534,6 +2533,7 @@
         "shareOfTotal": "สัดส่วนของทั้งหมด",
         "stablecoinDebt": "หนี้สเตเบิลคอยน์",
         "title": "ความเสี่ยงหนี้สเตเบิลคอยน์",
+        "topOfCount": "{{topCount}} อันดับแรกจากหลักประกัน {{totalCount}} รายการ",
         "withinTenPercentOfLiquidationDebt": "หนี้ที่ห่างการชำระบัญชีไม่เกิน 10%"
       },
       "unavailable": "ไม่สามารถโหลดข้อมูลความเสี่ยงได้"
@@ -2631,7 +2631,7 @@
         "borrowedAssets": "สินทรัพย์ที่ยืม",
         "borrowTooltip": "รวมหนี้ VAI",
         "collateral": "หลักประกัน",
-        "eModeGroup": "กลุ่ม eMode",
+        "eModeGroup": "กลุ่ม E-mode",
         "healthFactor": "ค่าสุขภาพ",
         "liquidity": "สภาพคล่อง",
         "pool": "พูล",
@@ -2645,14 +2645,18 @@
         "borrowedAssets": "สินทรัพย์ที่ยืม",
         "fullAddressRequired": "ป้อนที่อยู่วอลเล็ตแบบเต็ม (0x ตามด้วย 40 ตัวอักษร)",
         "market": "ตลาด",
-        "riskStatus": "สถานะความเสี่ยง",
+        "nBorrowedAssets_other": "สินทรัพย์ที่ยืม {{count}} รายการ",
+        "nMarkets_other": "{{count}} ตลาด",
+        "nSuppliedAssets_other": "สินทรัพย์ที่ฝาก {{count}} รายการ",
+        "reset": "รีเซ็ต",
+        "searchAsset": "ค้นหาสินทรัพย์",
         "searchPlaceholder": "ค้นหาด้วยที่อยู่วอลเล็ต",
         "suppliedAssets": "สินทรัพย์ที่ฝาก"
       },
       "noData": "ไม่มีวอลเล็ตที่ตรงกับตัวกรองที่เลือก",
       "oneRowPerWalletAndPool": "หนึ่งแถวต่อวอลเล็ตและพูล",
       "riskStatus": {
-        "all": "ทั้งหมด",
+        "all": "สถานะความเสี่ยงทั้งหมด",
         "atRisk": "มีความเสี่ยง",
         "badDebt": "หนี้เสีย",
         "eligibleForLiquidation": "เข้าเกณฑ์ถูกชำระบัญชี",

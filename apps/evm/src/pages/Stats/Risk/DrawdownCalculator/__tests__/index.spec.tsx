@@ -232,7 +232,7 @@ describe('DrawdownCalculator', () => {
         drawdownRatio: 0.3,
         includeNearMiss: false,
         page: 1,
-        limit: 50,
+        limit: 10,
       }),
     );
     expect(await screen.findByText(en.statsPage.risk.affectedWallets.noData)).toBeInTheDocument();

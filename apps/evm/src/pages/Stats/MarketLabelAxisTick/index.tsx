@@ -1,7 +1,5 @@
 import { useIsSmDown } from 'hooks/responsive';
-
-// "TOKEN (Pool name)" gives the token and the pool name
-const POOL_LABEL_PATTERN = /^(.+?) (\(.+\))$/;
+import { splitMarketLabel } from '../splitMarketLabel';
 
 export interface MarketLabelAxisTickProps {
   x?: number;
@@ -17,24 +15,25 @@ export const MarketLabelAxisTick: React.FC<MarketLabelAxisTickProps> = ({
   payload,
 }) => {
   const isSmDown = useIsSmDown();
-  const label = payload?.value ?? '';
-  // On a phone the pool name goes on a second line, so the label is never cut
-  const poolLabelMatch = isSmDown ? POOL_LABEL_PATTERN.exec(label) : null;
+  const [tokenLabel, poolLabel] = splitMarketLabel({
+    label: payload?.value ?? '',
+    isWrapped: isSmDown,
+  });
 
   return (
     <text x={x} y={y} fill={fill} textAnchor="end" className="text-xs">
-      {poolLabelMatch ? (
+      {poolLabel ? (
         <>
           <tspan x={x} dy="-0.25em">
-            {poolLabelMatch[1]}
+            {tokenLabel}
           </tspan>
           <tspan x={x} dy="1.2em">
-            {poolLabelMatch[2]}
+            {poolLabel}
           </tspan>
         </>
       ) : (
         <tspan x={x} dy="0.355em">
-          {label}
+          {tokenLabel}
         </tspan>
       )}
     </text>

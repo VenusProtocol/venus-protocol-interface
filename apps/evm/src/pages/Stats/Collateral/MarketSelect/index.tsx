@@ -26,6 +26,7 @@ export const MarketSelect: React.FC<MarketSelectProps> = ({
       value={value}
       options={options}
       onChange={newValue => onChange(String(newValue))}
+      size="small"
       className="sm:w-64"
       dropdownClassName="overflow-y-auto max-h-70 scrollbar-thin scrollbar-track-cards scrollbar-thumb-grey"
     />

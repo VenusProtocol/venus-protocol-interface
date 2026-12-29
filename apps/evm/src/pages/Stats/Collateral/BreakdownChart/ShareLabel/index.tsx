@@ -16,7 +16,7 @@ export const ShareLabel: React.FC<ShareLabelProps> = ({ x, y, width, height, val
     y={Number(y) + Number(height) / 2}
     dominantBaseline="middle"
     fill={theme.colors.grey}
-    fontSize={12}
+    className="text-xs"
   >
     {formatPercentageToReadableValue(Number(value) * 100)}
   </text>

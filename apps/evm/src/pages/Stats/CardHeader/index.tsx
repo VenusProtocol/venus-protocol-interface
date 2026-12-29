@@ -11,7 +11,7 @@ export interface CardHeaderProps {
 }
 
 export const CardHeader: React.FC<CardHeaderProps> = ({ title, asOf, children, className }) => (
-  <div className={cn('mb-4 flex flex-wrap items-center justify-between gap-2', className)}>
+  <div className={cn('mb-4 flex flex-wrap items-start justify-between gap-2', className)}>
     <div>
       <h2 className="text-lg">{title}</h2>
       <UpdatedAtLabel asOf={asOf} />

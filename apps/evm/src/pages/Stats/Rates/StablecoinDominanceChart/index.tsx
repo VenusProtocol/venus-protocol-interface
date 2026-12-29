@@ -1,6 +1,6 @@
 import { theme } from '@venusprotocol/ui';
 import { useGetRiskDashboardStablecoinRates } from 'clients/api';
-import { Card } from 'components';
+import { Card, ChartYAxisTick } from 'components';
 import { ChartContent } from 'containers/ChartContent';
 import { useTranslation } from 'libs/translations';
 import { useMemo } from 'react';
@@ -74,7 +74,7 @@ export const StablecoinDominanceChart: React.FC<StablecoinDominanceChartProps> =
           isEmpty={chartData.length === 0}
           noDataMessage={noDataMessage}
         >
-          <ResponsiveContainer>
+          <ResponsiveContainer className="[&_.recharts-surface]:overflow-visible">
             <RCAreaChart
               data={chartData}
               stackOffset="expand"
@@ -95,7 +95,7 @@ export const StablecoinDominanceChart: React.FC<StablecoinDominanceChartProps> =
                 tickFormatter={(timestampMs: number) =>
                   formatDateLabel({ timestampMs, languageTag: language.bcp47Tag })
                 }
-                tick={{ fill: theme.colors.grey, fontSize: 11 }}
+                className="text-xs"
               />
 
               <YAxis
@@ -105,11 +105,15 @@ export const StablecoinDominanceChart: React.FC<StablecoinDominanceChartProps> =
                 width={72}
                 stroke={theme.colors.grey}
                 domain={[0, 1]}
-                tick={({ payload, x, y }) => (
-                  <text x={x} y={y} dy={4} textAnchor="end" fill={theme.colors.grey} fontSize={12}>
-                    {formatPercentageToReadableValue(convertDecimalToPercentage(payload.value))}
-                  </text>
+                tick={({ payload, y }) => (
+                  <ChartYAxisTick
+                    value={formatPercentageToReadableValue(
+                      convertDecimalToPercentage(payload.value),
+                    )}
+                    y={y}
+                  />
                 )}
+                className="text-xs"
               />
 
               <Tooltip

@@ -69,7 +69,7 @@ export const WalletKpis: React.FC = () => {
   return (
     <Card className="p-4 sm:p-6">
       <UpdatedAtLabel asOf={data.asOf} className="mb-4" />
-      <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-6 lg:grid-cols-3 xl:grid-cols-5">
+      <div className="grid grid-cols-2 gap-4 sm:grid-cols-4 sm:gap-6 xl:grid-cols-5">
         {cells.map(({ id, ...cell }) => (
           <Cell key={id} className="min-w-0 whitespace-normal" {...cell} />
         ))}

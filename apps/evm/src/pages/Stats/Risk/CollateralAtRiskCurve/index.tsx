@@ -1,5 +1,6 @@
 import { theme } from '@venusprotocol/ui';
 import type { ApiRiskDashboardDrawdownPoint } from 'clients/api';
+import { ChartYAxisTick } from 'components';
 import { DRAWDOWN_TICKS, MAX_DRAWDOWN_PERCENTAGE } from 'containers/DrawdownControls/constants';
 import { useTranslation } from 'libs/translations';
 import { useMemo } from 'react';
@@ -67,7 +68,7 @@ export const CollateralAtRiskCurve: React.FC<CollateralAtRiskCurveProps> = ({
       />
 
       <div className="flex-1 min-h-0">
-        <ResponsiveContainer>
+        <ResponsiveContainer className="[&_.recharts-surface]:overflow-visible">
           <RCLineChart data={curveData} margin={{ top: 16, left: 0, right: 16, bottom: 0 }}>
             <CartesianGrid stroke={theme.colors.lightGrey} strokeOpacity={0.3} vertical={false} />
 
@@ -91,7 +92,9 @@ export const CollateralAtRiskCurve: React.FC<CollateralAtRiskCurveProps> = ({
               tickMargin={8}
               width={72}
               stroke={theme.colors.grey}
-              tickFormatter={formatDollarsToReadableValue}
+              tick={({ payload, y }) => (
+                <ChartYAxisTick value={formatDollarsToReadableValue(payload.value)} y={y} />
+              )}
               className="text-xs"
             />
 

@@ -1,6 +1,6 @@
 import { theme } from '@venusprotocol/ui';
 import { useGetRiskDashboardMarketSnapshots } from 'clients/api';
-import { Card } from 'components';
+import { Card, ChartYAxisTick } from 'components';
 import { ChartContent } from 'containers/ChartContent';
 import { useTranslation } from 'libs/translations';
 import { useMemo, useState } from 'react';
@@ -83,7 +83,7 @@ export const HistoricalDominanceChart: React.FC<HistoricalDominanceChartProps> =
           isEmpty={chartData.length === 0}
           noDataMessage={noDataMessage}
         >
-          <ResponsiveContainer>
+          <ResponsiveContainer className="[&_.recharts-surface]:overflow-visible">
             <RCLineChart data={chartData} margin={{ top: 16, left: 0, right: 8, bottom: 0 }}>
               <CartesianGrid stroke={theme.colors.lightGrey} strokeOpacity={0.3} vertical={false} />
 
@@ -100,7 +100,7 @@ export const HistoricalDominanceChart: React.FC<HistoricalDominanceChartProps> =
                 tickFormatter={(timestampMs: number) =>
                   formatDateLabel({ timestampMs, languageTag: language.bcp47Tag })
                 }
-                tick={{ fill: theme.colors.grey, fontSize: 11 }}
+                className="text-xs"
               />
 
               <YAxis
@@ -109,11 +109,13 @@ export const HistoricalDominanceChart: React.FC<HistoricalDominanceChartProps> =
                 tickMargin={8}
                 width={72}
                 stroke={theme.colors.grey}
-                tick={({ payload, x, y }) => (
-                  <text x={x} y={y} dy={4} textAnchor="end" fill={theme.colors.grey} fontSize={12}>
-                    {formatPercentageToReadableValue(payload.value * 100)}
-                  </text>
+                tick={({ payload, y }) => (
+                  <ChartYAxisTick
+                    value={formatPercentageToReadableValue(payload.value * 100)}
+                    y={y}
+                  />
                 )}
+                className="text-xs"
               />
 
               <Tooltip

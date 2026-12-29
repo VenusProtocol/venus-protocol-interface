@@ -18,6 +18,7 @@ interface HeadProps<R> {
   rowControlColumn: boolean;
   isCompact: boolean;
   isSticky: boolean;
+  isFirstColumnSticky: boolean;
   className?: string;
 }
 
@@ -31,6 +32,7 @@ function Head<R>({
   rowControlColumn,
   isCompact,
   isSticky,
+  isFirstColumnSticky,
 }: HeadProps<R>) {
   return (
     <TableHeader className={cn(isCompact ? 'h-10' : 'h-14', className)}>
@@ -54,7 +56,13 @@ function Head<R>({
               align={column.align}
               colSpan={column.colSpan}
               aria-sort={ariaSortDirection}
-              className={cn(isCompact && 'px-3 md:px-6', isSticky && STICKY_CELL_CLASSES)}
+              className={cn(
+                isCompact && 'px-3 md:px-6',
+                isSticky && STICKY_CELL_CLASSES,
+                isFirstColumnSticky &&
+                  column === columns[0] &&
+                  'sticky left-0 z-20 rounded-tl-lg bg-table-header',
+              )}
             >
               {(() => {
                 const content = (

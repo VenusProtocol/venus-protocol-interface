@@ -1,9 +1,10 @@
 import { theme } from '@venusprotocol/ui';
 import { useGetRiskDashboardMarketSnapshots } from 'clients/api';
-import { Card } from 'components';
+import { Card, ChartYAxisTick } from 'components';
 import { ChartContent } from 'containers/ChartContent';
 import { useTranslation } from 'libs/translations';
 import { useMemo } from 'react';
+import { useUID } from 'react-uid';
 import {
   Area,
   CartesianGrid,
@@ -44,6 +45,7 @@ export const HistoricalMarketChart: React.FC<HistoricalMarketChartProps> = ({
   const { t, language } = useTranslation();
   const { data, isLoading, isError } = useGetRiskDashboardMarketSnapshots({ kind: 'year' });
   const getMarketLabel = useGetMarketLabel();
+  const gradientId = `gradient-${useUID()}`;
 
   const series = useMemo(
     () =>
@@ -107,8 +109,15 @@ export const HistoricalMarketChart: React.FC<HistoricalMarketChartProps> = ({
           isEmpty={chartData.length === 0}
           noDataMessage={noDataMessage}
         >
-          <ResponsiveContainer>
+          <ResponsiveContainer className="[&_.recharts-surface]:overflow-visible">
             <RCAreaChart data={chartData} margin={{ top: 16, left: 0, right: 8, bottom: 0 }}>
+              <defs>
+                <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor={totalColor} stopOpacity={0.2} />
+                  <stop offset="100%" stopColor={totalColor} stopOpacity={0} />
+                </linearGradient>
+              </defs>
+
               <CartesianGrid stroke={theme.colors.lightGrey} strokeOpacity={0.3} vertical={false} />
 
               <XAxis
@@ -124,7 +133,7 @@ export const HistoricalMarketChart: React.FC<HistoricalMarketChartProps> = ({
                 tickFormatter={(timestampMs: number) =>
                   formatDateLabel({ timestampMs, languageTag: language.bcp47Tag })
                 }
-                tick={{ fill: theme.colors.grey, fontSize: 11 }}
+                className="text-xs"
               />
 
               <YAxis
@@ -134,11 +143,13 @@ export const HistoricalMarketChart: React.FC<HistoricalMarketChartProps> = ({
                 width={72}
                 stroke={theme.colors.grey}
                 domain={[0, roundUpToScale]}
-                tick={({ payload, x, y }) => (
-                  <text x={x} y={y} dy={4} textAnchor="end" fill={theme.colors.grey} fontSize={12}>
-                    {formatAbsoluteDollarsToReadableValue(payload.value)}
-                  </text>
+                tick={({ payload, y }) => (
+                  <ChartYAxisTick
+                    value={formatAbsoluteDollarsToReadableValue(payload.value)}
+                    y={y}
+                  />
                 )}
+                className="text-xs"
               />
 
               <Tooltip
@@ -151,8 +162,8 @@ export const HistoricalMarketChart: React.FC<HistoricalMarketChartProps> = ({
               {view === 'total' && (
                 <Area
                   dataKey={TOTAL_KEY}
-                  fill={totalColor}
-                  fillOpacity={0.4}
+                  fill={`url(#${gradientId})`}
+                  fillOpacity={1}
                   stroke={totalColor}
                   strokeWidth={2}
                   isAnimationActive={false}

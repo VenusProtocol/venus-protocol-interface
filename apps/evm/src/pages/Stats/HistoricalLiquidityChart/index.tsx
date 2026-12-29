@@ -1,9 +1,10 @@
 import { theme } from '@venusprotocol/ui';
 import { useGetRiskDashboardMarketSnapshots } from 'clients/api';
-import { Card } from 'components';
+import { Card, ChartYAxisTick } from 'components';
 import { ChartContent } from 'containers/ChartContent';
 import { useTranslation } from 'libs/translations';
 import { useMemo, useState } from 'react';
+import { useUID } from 'react-uid';
 import {
   Area,
   CartesianGrid,
@@ -28,6 +29,7 @@ export const HistoricalLiquidityChart: React.FC = () => {
   const { t, language } = useTranslation();
   const [days, setDays] = useState(DEFAULT_HISTORY_PERIOD_DAYS);
   const { data, isLoading, isError } = useGetRiskDashboardMarketSnapshots({ kind: 'year' });
+  const gradientId = `gradient-${useUID()}`;
 
   const chartData = useMemo<ChartDatum[]>(() => {
     if (!data) {
@@ -54,8 +56,15 @@ export const HistoricalLiquidityChart: React.FC = () => {
           isEmpty={chartData.length === 0}
           noDataMessage={t('statsPage.historicalLiquidity.noData')}
         >
-          <ResponsiveContainer>
+          <ResponsiveContainer className="[&_.recharts-surface]:overflow-visible">
             <RCAreaChart data={chartData} margin={{ top: 16, left: 0, right: 8, bottom: 0 }}>
+              <defs>
+                <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor={theme.colors.green} stopOpacity={0.2} />
+                  <stop offset="100%" stopColor={theme.colors.green} stopOpacity={0} />
+                </linearGradient>
+              </defs>
+
               <CartesianGrid stroke={theme.colors.lightGrey} strokeOpacity={0.3} vertical={false} />
 
               <XAxis
@@ -71,7 +80,7 @@ export const HistoricalLiquidityChart: React.FC = () => {
                 tickFormatter={(timestampMs: number) =>
                   formatDateLabel({ timestampMs, languageTag: language.bcp47Tag })
                 }
-                tick={{ fill: theme.colors.grey, fontSize: 11 }}
+                className="text-xs"
               />
 
               <YAxis
@@ -81,11 +90,13 @@ export const HistoricalLiquidityChart: React.FC = () => {
                 width={72}
                 stroke={theme.colors.grey}
                 domain={[0, roundUpToScale]}
-                tick={({ payload, x, y }) => (
-                  <text x={x} y={y} dy={4} textAnchor="end" fill={theme.colors.grey} fontSize={12}>
-                    {formatAbsoluteDollarsToReadableValue(payload.value)}
-                  </text>
+                tick={({ payload, y }) => (
+                  <ChartYAxisTick
+                    value={formatAbsoluteDollarsToReadableValue(payload.value)}
+                    y={y}
+                  />
                 )}
+                className="text-xs"
               />
 
               <Tooltip
@@ -99,8 +110,8 @@ export const HistoricalLiquidityChart: React.FC = () => {
 
               <Area
                 dataKey="liquidity"
-                fill={theme.colors.green}
-                fillOpacity={0.4}
+                fill={`url(#${gradientId})`}
+                fillOpacity={1}
                 stroke={theme.colors.green}
                 strokeWidth={2}
                 isAnimationActive={false}
