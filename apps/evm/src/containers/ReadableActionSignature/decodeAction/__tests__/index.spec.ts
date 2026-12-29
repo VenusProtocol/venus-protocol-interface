@@ -115,6 +115,29 @@ describe('decodeAction', () => {
     ).toBe('setSymbol("A\\", \\"B")');
   });
 
+  it.each([
+    { label: 'right-to-left override', value: 'gun\u202e', expected: 'gun\\u{202e}' },
+    { label: 'right-to-left isolate', value: '\u2067gun', expected: '\\u{2067}gun' },
+    { label: 'zero width space', value: 'Ven\u200bus', expected: 'Ven\\u{200b}us' },
+    { label: 'line separator', value: 'Ven\u2028us', expected: 'Ven\\u{2028}us' },
+  ])('displays the code of a $label in string params', ({ value, expected }) => {
+    expect(
+      decodeAction({
+        signature: 'setName(string)',
+        callData: encodeAbiParameters(parseAbiParameters('string'), [value]),
+      }).functionCall,
+    ).toBe(`setName("${expected}")`);
+  });
+
+  it('keeps visible characters of any language in string params', () => {
+    expect(
+      decodeAction({
+        signature: 'setName(string)',
+        callData: encodeAbiParameters(parseAbiParameters('string'), ['Vénus 金星 🚀']),
+      }).functionCall,
+    ).toBe('setName("Vénus 金星 🚀")');
+  });
+
   it('only lists unique signatures', () => {
     expect(new Set(knownFunctionSignatures).size).toBe(knownFunctionSignatures.length);
   });
