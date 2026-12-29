@@ -130,6 +130,9 @@
         "full": "{{ date, textual }}",
         "time": "{{ date, time }}"
       },
+      "errorState": {
+        "failedToFetchMessage": "Could not fetch transaction history"
+      },
       "placeholder": {
         "description": "Your transactions will appear here",
         "title": "No transactions yet"
@@ -506,6 +509,7 @@
         "name": "{{stakedTokenSymbol}} vault"
       },
       "vestingVaultGroup": {
+        "insufficientBalanceTooltip": "XVS Vault balance is currently insufficient. The team is aware, and claims will resume once it's refilled.",
         "name": "{{stakedTokenSymbol}} vesting vault"
       }
     }
@@ -1755,6 +1759,11 @@
     "detailedTooltip": "This market is experiencing high volatility.<LineBreak/><LineBreak/>The Protected Collateral Price is {{collateralPrice}}, the conservative price used to determine your borrow power.<LineBreak/><LineBreak/>The Protected Borrow Price is {{borrowPrice}}, the conservative price used to calculate how much of this asset can be borrowed.",
     "label": "Protected",
     "pairTokenNames": "both {{longToken}} and {{shortToken}}"
+  },
+  "readableActionSignature": {
+    "nativeTokenAmount": "(value: {{amount}})",
+    "nativeTokenTransfer": "Transfer {{amount}} to <Recipient>{{recipient}}</Recipient>",
+    "unverifiedCall": "unverified call: {{callData}}"
   },
   "requestWithdrawalFromVestingVaultForm": {
     "withdrawalRequestList": {

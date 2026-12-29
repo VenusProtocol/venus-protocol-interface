@@ -10,6 +10,7 @@ export interface FormValues {
 export type FormErrorCode =
   | PoolBalanceMutationsErrorCode
   | 'EMPTY_TOKEN_AMOUNT'
+  | 'MISSING_DATA'
   | 'HIGHER_THAN_WALLET_BALANCE'
   | 'HIGHER_THAN_WALLET_SPENDING_LIMIT'
   | 'HIGHER_THAN_AVAILABLE_AMOUNT'

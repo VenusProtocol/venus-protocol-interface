@@ -130,6 +130,9 @@
         "full": "{{ date, textual }}",
         "time": "{{ date, time }}"
       },
+      "errorState": {
+        "failedToFetchMessage": "无法获取交易历史"
+      },
       "placeholder": {
         "description": "你的交易将显示在此",
         "title": "尚无交易"
@@ -505,6 +508,7 @@
         "name": "{{stakedTokenSymbol}} 金库"
       },
       "vestingVaultGroup": {
+        "insufficientBalanceTooltip": "XVS 金库余额目前不足。团队已知悉此情况，余额补充后即可恢复领取。",
         "name": "{{stakedTokenSymbol}} 归属金库"
       }
     }
@@ -1752,6 +1756,11 @@
     "detailedTooltip": "该市场正经历高波动性。<LineBreak/><LineBreak/>受保护的抵押品价格为 {{collateralPrice}}，用于确定您借款额度的保守价格。<LineBreak/><LineBreak/>受保护的借款价格为 {{borrowPrice}}，用于计算可借入该资产数量的保守价格。",
     "label": "已保护",
     "pairTokenNames": "{{longToken}} 和 {{shortToken}}"
+  },
+  "readableActionSignature": {
+    "nativeTokenAmount": "（附带金额：{{amount}}）",
+    "nativeTokenTransfer": "向 <Recipient>{{recipient}}</Recipient> 转账 {{amount}}",
+    "unverifiedCall": "未验证的调用：{{callData}}"
   },
   "requestWithdrawalFromVestingVaultForm": {
     "withdrawalRequestList": {

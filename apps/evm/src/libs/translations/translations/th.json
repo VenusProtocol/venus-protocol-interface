@@ -130,6 +130,9 @@
         "full": "{{ date, textual }}",
         "time": "{{ date, time }}"
       },
+      "errorState": {
+        "failedToFetchMessage": "ไม่สามารถดึงประวัติธุรกรรมได้"
+      },
       "placeholder": {
         "description": "ธุรกรรมของคุณจะแสดงที่นี่",
         "title": "ยังไม่มีธุรกรรม"
@@ -505,6 +508,7 @@
         "name": "วอลต์ {{stakedTokenSymbol}}"
       },
       "vestingVaultGroup": {
+        "insufficientBalanceTooltip": "ยอดคงเหลือของวอลต์ XVS ไม่เพียงพอในขณะนี้ ทีมงานรับทราบแล้ว และจะสามารถรับรางวัลได้อีกครั้งเมื่อมีการเติมยอดคงเหลือ",
         "name": "วอลต์เวสติ้ง {{stakedTokenSymbol}}"
       }
     }
@@ -1752,6 +1756,11 @@
     "detailedTooltip": "ตลาดนี้กำลังประสบความผันผวนสูง<LineBreak/><LineBreak/>ราคาหลักประกันที่ได้รับการป้องกันคือ {{collateralPrice}} ราคาที่ระมัดระวังที่ใช้กำหนดวงเงินกู้ยืมของคุณ<LineBreak/><LineBreak/>ราคาการกู้ยืมที่ได้รับการป้องกันคือ {{borrowPrice}} ราคาที่ระมัดระวังที่ใช้คำนวณจำนวนสินทรัพย์นี้ที่สามารถกู้ยืมได้",
     "label": "ป้องกันแล้ว",
     "pairTokenNames": "ทั้ง {{longToken}} และ {{shortToken}}"
+  },
+  "readableActionSignature": {
+    "nativeTokenAmount": "(มูลค่า: {{amount}})",
+    "nativeTokenTransfer": "โอน {{amount}} ไปยัง <Recipient>{{recipient}}</Recipient>",
+    "unverifiedCall": "การเรียกที่ยังไม่ได้ยืนยัน: {{callData}}"
   },
   "requestWithdrawalFromVestingVaultForm": {
     "withdrawalRequestList": {

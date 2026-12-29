@@ -130,6 +130,9 @@
         "full": "{{ date, textual }}",
         "time": "{{ date, time }}"
       },
+      "errorState": {
+        "failedToFetchMessage": "İşlem geçmişi alınamadı"
+      },
       "placeholder": {
         "description": "İşlemleriniz burada görünecek",
         "title": "Henüz işlem yok"
@@ -506,6 +509,7 @@
         "name": "{{stakedTokenSymbol}} vault"
       },
       "vestingVaultGroup": {
+        "insufficientBalanceTooltip": "XVS Vault bakiyesi şu anda yetersiz. Ekip durumun farkında; bakiye yeniden doldurulduğunda talepler devam edecek.",
         "name": "{{stakedTokenSymbol}} vesting vault"
       }
     }
@@ -1755,6 +1759,11 @@
     "detailedTooltip": "Bu piyasa yüksek dalgalanma yaşamaktadır.<LineBreak/><LineBreak/>Korumalı Teminat Fiyatı {{collateralPrice}}, borçlanma gücünüzü belirlemek için kullanılan muhafazakâr fiyat.<LineBreak/><LineBreak/>Korumalı Borçlanma Fiyatı {{borrowPrice}}, bu varlıktan ne kadar borçlanılabileceğini hesaplamak için kullanılan muhafazakâr fiyat.",
     "label": "Korumalı",
     "pairTokenNames": "hem {{longToken}} hem de {{shortToken}}"
+  },
+  "readableActionSignature": {
+    "nativeTokenAmount": "(değer: {{amount}})",
+    "nativeTokenTransfer": "<Recipient>{{recipient}}</Recipient> adresine {{amount}} aktar",
+    "unverifiedCall": "doğrulanmamış çağrı: {{callData}}"
   },
   "requestWithdrawalFromVestingVaultForm": {
     "withdrawalRequestList": {

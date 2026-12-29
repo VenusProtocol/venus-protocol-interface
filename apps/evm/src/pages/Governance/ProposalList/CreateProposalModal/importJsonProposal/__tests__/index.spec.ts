@@ -12,6 +12,26 @@ describe('utilities/importJsonProposal', () => {
     expect(result.title).toBe(TEST_VIP.meta.title);
   });
 
+  it('imports boolean and numeric params as text and keeps large integers exact', async () => {
+    const contents = JSON.stringify({
+      ...TEST_VIP,
+      targets: [TEST_VIP.targets[0], TEST_VIP.targets[0], TEST_VIP.targets[0]],
+      signatures: ['setEnabled(address,bool)', 'setValue(uint256)', 'setValues(uint256[])'],
+      params: [[TEST_VIP.targets[0], true], [1], ['LARGE_INTEGER']],
+      values: ['0', '0', '0'],
+    }).replace('"LARGE_INTEGER"', '[1000000000000000000001]');
+    const jsonVip = new File([contents], 'test', { type: 'application/json' });
+
+    File.prototype.text = vi.fn().mockResolvedValueOnce(contents);
+    const result = await importJsonProposal(jsonVip);
+
+    expect(result.actions.map(({ callData }) => callData)).toEqual([
+      [TEST_VIP.targets[0], 'true'],
+      ['1'],
+      ['["1000000000000000000001"]'],
+    ]);
+  });
+
   it('should throw an error if there is no meta key in the file', async () => {
     const { meta, ...withoutMeta }: Partial<typeof TEST_VIP> = { ...TEST_VIP };
     const contents = JSON.stringify(withoutMeta);

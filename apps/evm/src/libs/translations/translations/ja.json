@@ -130,6 +130,9 @@
         "full": "{{ date, textual }}",
         "time": "{{ date, time }}"
       },
+      "errorState": {
+        "failedToFetchMessage": "取引履歴を取得できませんでした"
+      },
       "placeholder": {
         "description": "あなたの取引はここに表示されます",
         "title": "まだ取引はありません"
@@ -505,6 +508,7 @@
         "name": "{{stakedTokenSymbol}} ボールト"
       },
       "vestingVaultGroup": {
+        "insufficientBalanceTooltip": "XVSボールトの残高が現在不足しています。チームはこの状況を把握しており、残高が補充され次第、請求を再開します。",
         "name": "{{stakedTokenSymbol}} ベスティングボールト"
       }
     }
@@ -1752,6 +1756,11 @@
     "detailedTooltip": "この市場は高いボラティリティを経験しています。<LineBreak/><LineBreak/>保護された担保価格は {{collateralPrice}}，借入可能額を決定するための保守的な価格です。<LineBreak/><LineBreak/>保護された借入価格は {{borrowPrice}}，この資産の借入可能量を計算するための保守的な価格です。",
     "label": "保護中",
     "pairTokenNames": "{{longToken}} と {{shortToken}}"
+  },
+  "readableActionSignature": {
+    "nativeTokenAmount": "（送金額: {{amount}}）",
+    "nativeTokenTransfer": "<Recipient>{{recipient}}</Recipient> に {{amount}} を送金",
+    "unverifiedCall": "未検証の呼び出し: {{callData}}"
   },
   "requestWithdrawalFromVestingVaultForm": {
     "withdrawalRequestList": {

@@ -8,14 +8,13 @@ import type {
   PendingExternalRewardSummary,
   PendingInternalRewardSummary,
   PendingRewardGroup,
-  XvsVestingVaultPendingRewardGroup,
 } from '../types';
 import formatToExternalPendingRewardGroup from './formatToExternalPendingRewardGroup';
 import formatToIsolatedPoolPendingRewardGroup from './formatToIsolatedPoolPendingRewardGroup';
 import formatToLegacyPoolPendingRewardGroup from './formatToLegacyPoolPendingRewardGroup';
 import formatToPrimePendingRewardGroup from './formatToPrimePendingRewardGroup';
 import formatToVaultPendingRewardGroup from './formatToVaultPendingRewardGroup';
-import formatToVestingVaultPendingRewardGroup from './formatToVestingVaultPendingRewardGroup';
+import { formatToVestingVaultPendingRewardGroups } from './formatToVestingVaultPendingRewardGroups';
 
 const formatOutput = ({
   tokens,
@@ -26,6 +25,9 @@ const formatOutput = ({
   xvsVestingVaultPoolInfos,
   xvsVestingVaultPendingRewards,
   xvsVestingVaultPendingWithdrawalsBeforeUpgrade,
+  xvsVestingVaultUserInfos,
+  xvsVestingVaultOwedRewardMantissa,
+  xvsStoreBalanceMantissa,
   tokenPriceMapping,
   venusLensPendingRewards,
   primePendingRewards,
@@ -46,6 +48,16 @@ const formatOutput = ({
   )[];
   xvsVestingVaultPendingRewards: (bigint | undefined)[];
   xvsVestingVaultPendingWithdrawalsBeforeUpgrade: (bigint | undefined)[];
+  xvsVestingVaultUserInfos: (
+    | ReadContractReturnType<
+        typeof xvsVaultAbi,
+        'getUserInfo',
+        ContractFunctionArgs<typeof xvsVaultAbi, 'pure' | 'view', 'getUserInfo'>
+      >
+    | undefined
+  )[];
+  xvsVestingVaultOwedRewardMantissa?: bigint;
+  xvsStoreBalanceMantissa?: bigint;
   tokenPriceMapping: Record<string, BigNumber>;
   isVaiVaultContractPaused: boolean;
   isXvsVestingVaultContractPaused: boolean;
@@ -158,33 +170,17 @@ const formatOutput = ({
   }
 
   // Extract pending rewards from XVS vesting vaults
-  const xvsVestingVaultPendingRewardGroups = xvsVestingVaultPendingRewards
-    .map((xvsVestingVaultPendingReward, index) => {
-      const stakedTokenAddress = xvsVestingVaultPoolInfos[index]?.[0];
-      const unsafeUserPendingWithdrawalsBeforeUpgradeAmountMantissa =
-        xvsVestingVaultPendingWithdrawalsBeforeUpgrade[index];
-
-      if (
-        !stakedTokenAddress ||
-        xvsVestingVaultPendingReward === undefined ||
-        unsafeUserPendingWithdrawalsBeforeUpgradeAmountMantissa === undefined
-      ) {
-        return;
-      }
-
-      return formatToVestingVaultPendingRewardGroup({
-        poolIndex: index,
-        isDisabled: isXvsVestingVaultContractPaused,
-        userPendingRewardsAmountMantissa: new BigNumber(xvsVestingVaultPendingReward.toString()),
-        userPendingWithdrawalsBeforeUpgradeAmountMantissa: new BigNumber(
-          unsafeUserPendingWithdrawalsBeforeUpgradeAmountMantissa.toString(),
-        ),
-        tokenPriceMapping,
-        tokens,
-        stakedTokenAddress,
-      });
-    })
-    .filter((group): group is XvsVestingVaultPendingRewardGroup => !!group);
+  const xvsVestingVaultPendingRewardGroups = formatToVestingVaultPendingRewardGroups({
+    isDisabled: isXvsVestingVaultContractPaused,
+    poolInfos: xvsVestingVaultPoolInfos,
+    pendingRewards: xvsVestingVaultPendingRewards,
+    pendingWithdrawalsBeforeUpgrade: xvsVestingVaultPendingWithdrawalsBeforeUpgrade,
+    userInfos: xvsVestingVaultUserInfos,
+    owedRewardMantissa: xvsVestingVaultOwedRewardMantissa,
+    storeBalanceMantissa: xvsStoreBalanceMantissa,
+    tokenPriceMapping,
+    tokens,
+  });
 
   pendingRewardGroups.push(...xvsVestingVaultPendingRewardGroups);
 

@@ -28,6 +28,7 @@ const fakePoolLensContractAddress = '0xPoolLens' as const;
 const fakeVenusLensContractAddress = '0xVenusLens' as const;
 const fakeVaiVaultContractAddress = '0xVaiVault' as const;
 const fakeXvsVaultContractAddress = '0xXvsVault' as const;
+const fakeXvsStoreContractAddress = '0xXvsStore' as const;
 const fakePrimeContractAddress = '0xPrime' as const;
 
 type ReadContractParams = {
@@ -209,5 +210,45 @@ describe('getPendingRewards', () => {
     });
 
     expect(res).toMatchSnapshot();
+  });
+
+  it('includes the reward owed by the XVS vault and flags its insufficient balance', async () => {
+    const readContract = vi.fn((params: ReadContractParams) => {
+      if (params.functionName === 'pendingRewardTransfers') {
+        return 2000000000000000000n;
+      }
+
+      if (params.functionName === 'balanceOf') {
+        return 0n;
+      }
+
+      return (fakePublicClient.readContract as unknown as Mock)(params);
+    });
+
+    const res = await getPendingRewards({
+      isolatedPoolComptrollerAddresses: [],
+      tokens,
+      xvsVestingVaultPoolCount: 1,
+      accountAddress: fakeAddress,
+      publicClient: { ...fakePublicClient, readContract } as unknown as PublicClient,
+      poolLensContractAddress: fakePoolLensContractAddress,
+      xvsVaultContractAddress: fakeXvsVaultContractAddress,
+      xvsStoreContractAddress: fakeXvsStoreContractAddress,
+      chainId: ChainId.BSC_TESTNET,
+      merklCampaigns: {},
+    });
+
+    expect(res.pendingRewardGroups).toHaveLength(1);
+    expect(res.pendingRewardGroups[0]).toMatchObject({
+      type: 'xvsVestingVault',
+      isVaultBalanceInsufficient: true,
+    });
+    expect(
+      'rewardAmountMantissa' in res.pendingRewardGroups[0] &&
+        res.pendingRewardGroups[0].rewardAmountMantissa.toFixed(),
+    ).toBe('2645201192824999936');
+    expect(readContract).toHaveBeenCalledWith(
+      expect.objectContaining({ functionName: 'balanceOf', args: [fakeXvsStoreContractAddress] }),
+    );
   });
 });

@@ -34,7 +34,8 @@ describe('Vaults', () => {
   // options in both the desktop menu and the mobile modal. The trigger is always the first
   // button carrying the label, and the modal copy of an option always the last one.
   const getFilterTrigger = (label: string) => screen.getAllByRole('button', { name: label })[0];
-  const getFilterOption = (label: string) => screen.getAllByRole('button', { name: label }).at(-1)!;
+  const getFilterOption = (label: string) =>
+    screen.getAllByRole('checkbox', { name: label }).at(-1)!;
 
   // Mirrors useSwitchChain: the chain the app resolves changes, and the new chain is
   // written to the url. The mock has to be overridden from inside the handler rather than

@@ -41,6 +41,7 @@ export const ClaimRewardsContent = ({
   };
 
   const isSubmitDisabled = !internalRewardsGroups.some(group => group.isChecked);
+  const hasClaimableRewards = internalRewardsGroups.some(group => !group.isDisabled);
   const hasInternalRewards = internalRewardsGroups.length > 0;
   const hasExternalRewards = externalRewardsGroups.length > 0;
 
@@ -51,11 +52,13 @@ export const ClaimRewardsContent = ({
           className={cn(hasExternalRewards && 'border-b pb-6 mb-4 md:mb-0')}
           title={t('claimReward.modal.rewards')}
           claimComponent={
-            <Checkbox
-              onChange={onToggleAllGroups}
-              value={internalRewardsGroups.every(group => group.isChecked || group.isDisabled)}
-              data-testid={TEST_IDS.claimRewardSelectAllCheckbox}
-            />
+            hasClaimableRewards && (
+              <Checkbox
+                onChange={onToggleAllGroups}
+                value={internalRewardsGroups.every(group => group.isChecked || group.isDisabled)}
+                data-testid={TEST_IDS.claimRewardSelectAllCheckbox}
+              />
+            )
           }
         >
           <div data-testid={TEST_IDS.claimRewardBreakdown} className="space-y-4">

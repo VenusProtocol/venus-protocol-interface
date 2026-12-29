@@ -9,7 +9,7 @@ import type {
   TRADE_TX_TYPES,
 } from 'constants/marketTxTypes';
 import type { VError } from 'libs/errors';
-import type { Address, ByteArray, Hex } from 'viem';
+import type { Address, Hex } from 'viem';
 
 export { ChainId, type Token, type VToken, type Chain, type VhToken } from '@venusprotocol/chains';
 
@@ -408,7 +408,7 @@ export enum ProposalState {
 
 export interface ProposalAction {
   actionIndex: number;
-  callData: Hex | ByteArray;
+  callData: Hex;
   signature: string;
   target: string;
   value: string;
@@ -526,7 +526,7 @@ export interface JsonProposal {
   type?: number;
   signatures?: string[];
   targets?: (string | number)[];
-  params?: (string | (string | number)[])[][];
+  params?: (string | number | boolean | (string | number | boolean)[])[][];
   values?: string[];
 }
 

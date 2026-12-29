@@ -130,6 +130,9 @@
         "full": "{{ date, textual }}",
         "time": "{{ date, time }}"
       },
+      "errorState": {
+        "failedToFetchMessage": "Không thể lấy lịch sử giao dịch"
+      },
       "placeholder": {
         "description": "Giao dịch của bạn sẽ hiển thị ở đây",
         "title": "Chưa có giao dịch"
@@ -505,6 +508,7 @@
         "name": "{{stakedTokenSymbol}} vault"
       },
       "vestingVaultGroup": {
+        "insufficientBalanceTooltip": "Số dư của XVS Vault hiện không đủ. Đội ngũ đã nắm được vấn đề và bạn có thể nhận thưởng trở lại sau khi số dư được bổ sung.",
         "name": "{{stakedTokenSymbol}} vesting vault"
       }
     }
@@ -1752,6 +1756,11 @@
     "detailedTooltip": "Thị trường này đang trải qua biến động cao.<LineBreak/><LineBreak/>Giá thế chấp được bảo vệ là {{collateralPrice}}, giá thận trọng được sử dụng để xác định hạn mức vay của bạn.<LineBreak/><LineBreak/>Giá vay được bảo vệ là {{borrowPrice}}, giá thận trọng được sử dụng để tính số lượng tài sản này có thể vay.",
     "label": "Đã bảo vệ",
     "pairTokenNames": "cả {{longToken}} và {{shortToken}}"
+  },
+  "readableActionSignature": {
+    "nativeTokenAmount": "(giá trị: {{amount}})",
+    "nativeTokenTransfer": "Chuyển {{amount}} đến <Recipient>{{recipient}}</Recipient>",
+    "unverifiedCall": "lệnh gọi chưa được xác minh: {{callData}}"
   },
   "requestWithdrawalFromVestingVaultForm": {
     "withdrawalRequestList": {

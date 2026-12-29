@@ -36,7 +36,10 @@ type Options = QueryObserverOptions<
 const refetchInterval = generatePseudoRandomRefetchInterval();
 
 export const useGetTradeReduceSwapQuotes = (
-  input: TrimmedGetTradeReduceSwapQuotesInput,
+  {
+    isClosingPosition = false,
+    ...input
+  }: TrimmedGetTradeReduceSwapQuotesInput & { isClosingPosition?: boolean },
   options?: Partial<Options>,
 ) => {
   const { chainId } = useChainId();
@@ -67,20 +70,26 @@ export const useGetTradeReduceSwapQuotes = (
         return undefined;
       }
 
-      // Keep previous data if reduce swaps are being refetched for the same position
       const {
-        shortAmountToRepayTokens: _1,
-        longAmountToWithdrawTokens: _2,
+        shortAmountToRepayTokens,
+        longAmountToWithdrawTokens: _1,
         ...trimmedQueryParams
       } = queryKey[1];
 
       const {
-        shortAmountToRepayTokens: _3,
-        longAmountToWithdrawTokens: _4,
+        shortAmountToRepayTokens: previousShortAmountToRepayTokens,
+        longAmountToWithdrawTokens: _2,
         ...trimmedPreviousQueryParams
       } = previousQuery.queryKey[1];
 
-      return isEqual(trimmedQueryParams, trimmedPreviousQueryParams) ? previousData : undefined;
+      // The amounts of a position being closed change as interests accrue. Otherwise, a different
+      // short amount means the user edited it, so the previous quotes no longer apply
+      const isSameOperation =
+        isClosingPosition || isEqual(shortAmountToRepayTokens, previousShortAmountToRepayTokens);
+
+      return isSameOperation && isEqual(trimmedQueryParams, trimmedPreviousQueryParams)
+        ? previousData
+        : undefined;
     },
     retry: false,
     refetchInterval,

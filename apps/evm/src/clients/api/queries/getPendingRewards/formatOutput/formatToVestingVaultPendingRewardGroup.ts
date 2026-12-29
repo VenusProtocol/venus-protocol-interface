@@ -70,7 +70,10 @@ const formatToVestingVaultPendingRewardGroup = ({
     return;
   }
 
-  const vaiVaultRewardGroup: XvsVestingVaultPendingRewardGroup = {
+  const vaiVaultRewardGroup: Omit<
+    XvsVestingVaultPendingRewardGroup,
+    'isVaultBalanceInsufficient' | 'hasOnlyOwedReward'
+  > = {
     type: 'xvsVestingVault',
     isDisabled,
     poolIndex,

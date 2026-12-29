@@ -20,6 +20,7 @@ export interface InternalRewardsGroup extends RewardsGroup {
   isChecked: boolean;
   claims: Claim[];
   isDisabled?: boolean;
+  disabledTooltip?: string;
 }
 
 export interface ExternalRewardsGroup extends RewardsGroup {

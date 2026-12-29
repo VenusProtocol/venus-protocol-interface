@@ -5,16 +5,21 @@ import { useMemo } from 'react';
 import type { GetAccountTransactionHistoryOutput } from 'clients/api';
 import { useTranslation } from 'libs/translations';
 import { Card } from '../Card';
+import { ErrorState } from '../ErrorState';
 import { TransactionRow } from './TransactionRow';
 
 export interface TransactionsListProps {
   transactions: GetAccountTransactionHistoryOutput['transactions'];
   isLoading?: boolean;
+  error?: unknown;
+  refetch?: () => void;
 }
 
 export const TransactionsList: React.FC<TransactionsListProps> = ({
   transactions,
   isLoading = false,
+  error,
+  refetch,
 }) => {
   const { t } = useTranslation();
 
@@ -50,6 +55,17 @@ export const TransactionsList: React.FC<TransactionsListProps> = ({
 
   if (isLoading) {
     return <Spinner />;
+  }
+
+  if (transactions.length === 0 && error) {
+    return (
+      <Card className="flex min-h-60.5 flex-col items-center justify-center p-3">
+        <ErrorState
+          message={t('account.transactions.errorState.failedToFetchMessage')}
+          button={refetch && { label: t('errorState.buttonLabel'), onClick: refetch }}
+        />
+      </Card>
+    );
   }
 
   if (transactions.length === 0) {

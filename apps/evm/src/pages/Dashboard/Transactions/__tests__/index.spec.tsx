@@ -1,4 +1,4 @@
-import { waitFor } from '@testing-library/dom';
+import { fireEvent, waitFor } from '@testing-library/dom';
 import fakeAccountAddress from '__mocks__/models/address';
 import { spokePools } from '__mocks__/models/spokePools';
 import {
@@ -112,6 +112,27 @@ describe('Transactions', () => {
     });
 
     expect(container.textContent).toMatchSnapshot();
+  });
+
+  it('displays an error with a Retry button when the history fails to load', async () => {
+    const mockRefetch = vi.fn();
+    (useGetAccountTransactionHistory as Mock).mockImplementation(() => ({
+      data: undefined,
+      error: new Error('Unexpected Server Error'),
+      isLoading: false,
+      refetch: mockRefetch,
+    }));
+    const { getByText, queryByText } = renderComponent(<Transactions />, {
+      accountAddress: fakeAccountAddress,
+    });
+
+    expect(getByText(en.account.transactions.errorState.failedToFetchMessage)).toBeInTheDocument();
+    expect(queryByText(en.account.transactions.placeholder.title)).not.toBeInTheDocument();
+    expect(getByText(en.account.transactions.selects.txType.all)).toBeInTheDocument();
+
+    fireEvent.click(getByText(en.errorState.buttonLabel));
+
+    expect(mockRefetch).toHaveBeenCalledTimes(1);
   });
 
   it('keeps the filters when a filtered history is empty', async () => {
