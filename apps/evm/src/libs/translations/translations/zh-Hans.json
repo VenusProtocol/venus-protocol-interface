@@ -1730,6 +1730,11 @@
     "label": "已保护",
     "pairTokenNames": "{{longToken}} 和 {{shortToken}}"
   },
+  "readableActionSignature": {
+    "nativeTokenAmount": "（附带金额：{{amount}}）",
+    "nativeTokenTransfer": "向 <Recipient>{{recipient}}</Recipient> 转账 {{amount}}",
+    "unverifiedCall": "未验证的调用：{{callData}}"
+  },
   "requestWithdrawalFromVestingVaultForm": {
     "withdrawalRequestList": {
       "approveToken": {

@@ -1,6 +1,6 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`formatToProposalActions > returns proposal actions in the correct format 1`] = `
+exports[`formatToProposalActions > returns every proposal action in the correct format 1`] = `
 [
   {
     "actionIndex": 0,
@@ -15,6 +15,20 @@ exports[`formatToProposalActions > returns proposal actions in the correct forma
     "signature": "fakeSignature2()",
     "target": "0x3Ce1d0ffd7e869d9df33e28552b12DdDed326706",
     "value": "1000000",
+  },
+  {
+    "actionIndex": 2,
+    "callData": "0x0102",
+    "signature": "",
+    "target": "0x3Ce1d0ffd7e869d9df33e28552b12DdDed326706",
+    "value": "0",
+  },
+  {
+    "actionIndex": 3,
+    "callData": "0x",
+    "signature": "",
+    "target": "0x3Ce1d0ffd7e869d9df33e28552b12DdDed326706",
+    "value": "15847000000000000000000",
   },
 ]
 `;
