@@ -1,10 +1,8 @@
 import { queryClient } from 'clients/api/queryClient';
 import FunctionKey from 'constants/functionKey';
-import { VError } from 'libs/errors';
 import type { ApiPointsDistribution, ApiRewardDistributor, ApiTokenPrice, ChainId } from 'types';
-import { restService } from 'utilities/restService';
 import type { Address } from 'viem';
-import { formatPointDistribution } from './pointDistributions';
+import { fetchApiPools } from './fetchApiPools';
 
 export interface ApiMarketEModeSettings {
   marketAddress: Address;
@@ -103,62 +101,6 @@ export interface GetApiPoolsResponse {
   tokens: ApiTokenMetadata[];
   request: { addresses: Address[] };
 }
-
-const fetchApiPools = async ({ chainId }: { chainId: ChainId }) => {
-  const response = await restService<GetApiPoolsResponse>({
-    endpoint: '/pools',
-    method: 'GET',
-    params: {
-      chainId,
-    },
-  });
-
-  const payload = response.data;
-
-  if (!payload) {
-    throw new VError({
-      type: 'unexpected',
-      code: 'somethingWentWrong',
-      data: {
-        exception: 'Could not fetch pools from API',
-      },
-    });
-  }
-
-  if (payload && 'error' in payload) {
-    throw new VError({
-      type: 'unexpected',
-      code: 'somethingWentWrong',
-      data: {
-        exception: payload.error,
-      },
-    });
-  }
-
-  const tokenMetadatas = payload.tokens || [];
-  const tokenMetadataMapping = tokenMetadatas.reduce<{
-    [address: string]: ApiTokenMetadata;
-  }>(
-    (acc, tokenMetadata) => ({
-      ...acc,
-      [tokenMetadata.address.toLowerCase()]: tokenMetadata,
-    }),
-    {},
-  );
-
-  const pools = (payload?.result || []).map(pool => ({
-    ...pool,
-    markets: pool.markets.map(market => ({
-      ...market,
-      pointsDistributions: market.pointsDistributions.map(pd => formatPointDistribution(pd)),
-    })),
-  }));
-
-  return {
-    pools,
-    tokenMetadataMapping,
-  };
-};
 
 export const getApiPools = ({
   chainId,
