@@ -2,12 +2,13 @@ import {
   type ApiRiskDashboardCollateralDebtPair,
   useGetRiskDashboardCollateralAttribution,
 } from 'clients/api';
-import { Spinner, type TableColumn } from 'components';
+import type { TableColumn } from 'components';
 import { useTranslation } from 'libs/translations';
 import { useMemo } from 'react';
 import { formatCentsToReadableValue } from 'utilities';
 import { useRenderMarketToken } from '../MarketToken';
 import { PaginatedStatsTable } from '../PaginatedStatsTable';
+import { SectionSpinner } from '../SectionSpinner';
 import { UpdatedAtLabel } from '../UpdatedAtLabel';
 import { formatInteger } from '../formatInteger';
 import { formatNullableUsdCents } from '../formatNullableFigure';
@@ -63,11 +64,7 @@ export const CollateralDebtPairsTable: React.FC = () => {
   );
 
   if (isLoading) {
-    return (
-      <div className="w-full min-h-32 flex items-center justify-center">
-        <Spinner />
-      </div>
-    );
+    return <SectionSpinner className="min-h-254 sm:min-h-243.5 lg:min-h-238" />;
   }
 
   if (isError || !data) {

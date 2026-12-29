@@ -34,7 +34,7 @@ export const NearLiquidationShareChart: React.FC<NearLiquidationShareChartProps>
   );
   const labels = useMemo(() => topRows.map(row => row.label), [topRows]);
   const marketLabelAxisWidthPx = useMarketLabelAxisWidth(labels);
-  const chartHeightPx = useBarChartHeightPx(labels);
+  const chartHeightPx = useBarChartHeightPx({ labels });
   const tooltipPosition = useBarTooltipPosition();
 
   return (

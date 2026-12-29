@@ -1,5 +1,5 @@
 import { type ApiRiskDashboardMarket, useGetRiskDashboardMarkets } from 'clients/api';
-import { Spinner, type TableColumn } from 'components';
+import type { TableColumn } from 'components';
 import { PLACEHOLDER_KEY } from 'constants/placeholders';
 import { useTranslation } from 'libs/translations';
 import { useMemo } from 'react';
@@ -13,6 +13,7 @@ import {
 } from 'utilities';
 import { MarketToken } from '../MarketToken';
 import { PaginatedStatsTable } from '../PaginatedStatsTable';
+import { SectionSpinner } from '../SectionSpinner';
 import { UpdatedAtLabel } from '../UpdatedAtLabel';
 import { sortByMantissa } from '../sortByMantissa';
 import { useGetMarketLookups } from '../useGetMarketLabel';
@@ -158,11 +159,7 @@ export const RiskParametersTable: React.FC = () => {
   );
 
   if (isLoading) {
-    return (
-      <div className="w-full min-h-32 flex items-center justify-center">
-        <Spinner />
-      </div>
-    );
+    return <SectionSpinner className="min-h-238 sm:min-h-233" />;
   }
 
   if (isError || !data) {

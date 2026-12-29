@@ -6,10 +6,19 @@ import { useTranslation } from 'libs/translations';
 export interface UpdatedAtLabelProps {
   asOf?: ApiRiskDashboardAsOf | null;
   className?: string;
+  isLoading?: boolean;
 }
 
-export const UpdatedAtLabel: React.FC<UpdatedAtLabelProps> = ({ asOf, className }) => {
+export const UpdatedAtLabel: React.FC<UpdatedAtLabelProps> = ({
+  asOf,
+  className,
+  isLoading = false,
+}) => {
   const { t } = useTranslation();
+
+  if (!asOf && isLoading) {
+    return <div className={cn('h-4.5', className)} />;
+  }
 
   if (!asOf) {
     return null;

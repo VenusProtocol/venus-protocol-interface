@@ -53,7 +53,7 @@ export const LiquidationsDistributionChart: React.FC<LiquidationsDistributionCha
   const { colorByMarket } = useMarketColors(chartMarketAddresses);
   const labels = useMemo(() => chartData.map(datum => datum.symbol), [chartData]);
   const marketLabelAxisWidthPx = useMarketLabelAxisWidth(labels);
-  const chartHeightPx = useBarChartHeightPx(labels);
+  const chartHeightPx = useBarChartHeightPx({ labels, isLoading });
 
   // t('statsPage.liquidations.distributionChart.byCollateralTitle')
   // t('statsPage.liquidations.distributionChart.byDebtTitle')

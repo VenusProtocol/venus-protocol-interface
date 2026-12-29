@@ -1,11 +1,12 @@
 import { type LiquidationEvent, useGetLiquidationEvents } from 'clients/api';
-import { Pagination, Spinner, type TableColumn } from 'components';
+import { Pagination, type TableColumn } from 'components';
 import { ChainExplorerLink } from 'containers/ChainExplorerLink';
 import { useTranslation } from 'libs/translations';
 import { useChainId } from 'libs/wallet';
 import { useRef } from 'react';
 import { formatCentsToReadableValue } from 'utilities';
 import { useRenderMarketToken } from '../../MarketToken';
+import { SectionSpinner } from '../../SectionSpinner';
 import { StatsTable } from '../../StatsTable';
 import { WalletAddressLink } from '../../WalletAddressLink';
 import { ROWS_PER_PAGE } from '../../constants';
@@ -97,11 +98,7 @@ export const LiquidationEventsTable: React.FC<LiquidationEventsTableProps> = ({
   ];
 
   if (isLoading) {
-    return (
-      <div className="w-full min-h-32 flex items-center justify-center">
-        <Spinner />
-      </div>
-    );
+    return <SectionSpinner className="min-h-230 sm:min-h-224.5" />;
   }
 
   if (isError || !data) {

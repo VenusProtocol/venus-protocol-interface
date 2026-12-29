@@ -64,14 +64,14 @@ export const DebtByAssetChart: React.FC<DebtByAssetChartProps> = ({ side }) => {
 
   const labels = useMemo(() => chartData.map(datum => datum.label), [chartData]);
   const marketLabelAxisWidthPx = useMarketLabelAxisWidth(labels);
-  const chartHeightPx = useBarChartHeightPx(labels);
+  const chartHeightPx = useBarChartHeightPx({ labels, isLoading });
 
   return (
     <Card className="p-4 sm:p-6">
       <div className="mb-4">
         <h2 className="text-lg">{t(`${translationKeyPrefix}.title`)}</h2>
         <p className="text-b1r text-secondary">{t('statsPage.collateral.backedDebtOnly')}</p>
-        <UpdatedAtLabel asOf={data?.asOf} />
+        <UpdatedAtLabel asOf={data?.asOf} isLoading={isLoading} />
       </div>
 
       <div

@@ -1,5 +1,5 @@
 import { type ApiRiskDashboardEModeSetting, useGetRiskDashboardEModePools } from 'clients/api';
-import { Spinner, type TableColumn, TokenIconWithSymbol } from 'components';
+import { type TableColumn, TokenIconWithSymbol } from 'components';
 import { useGetVTokens } from 'libs/tokens/hooks/useGetVTokens';
 import { useTranslation } from 'libs/translations';
 import { useMemo } from 'react';
@@ -7,6 +7,7 @@ import type { Token } from 'types';
 import { convertPercentageFromSmartContract, formatPercentageToReadableValue } from 'utilities';
 import { getAddress } from 'viem';
 import { PaginatedStatsTable } from '../PaginatedStatsTable';
+import { SectionSpinner } from '../SectionSpinner';
 import { sortByMantissa } from '../sortByMantissa';
 import { E_MODE_PAGE_PARAM_KEY } from './constants';
 
@@ -117,11 +118,7 @@ export const EModeTable: React.FC = () => {
   );
 
   if (isLoading) {
-    return (
-      <div className="w-full min-h-32 flex items-center justify-center">
-        <Spinner />
-      </div>
-    );
+    return <SectionSpinner className="min-h-230 sm:min-h-224.5" />;
   }
 
   if (isError || !data) {
