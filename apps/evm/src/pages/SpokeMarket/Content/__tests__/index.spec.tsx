@@ -82,4 +82,32 @@ describe('SpokeMarket Content', () => {
 
     expect(screen.getByText(en.spokeForm.supply.walletBalanceLabel)).toBeInTheDocument();
   });
+
+  it('opens the Supply form when the selected collateral is clicked after switching to Withdraw', () => {
+    renderComponent(<Content spokePool={spokePool} asset={loanAsset} />, {
+      accountAddress: fakeAccountAddress,
+      routerInitialEntries: ['/?tab=collateral'],
+    });
+
+    clickSupportedCollateralRow();
+    fireEvent.click(screen.getByRole('button', { name: en.spokeForm.withdraw.tabTitle }));
+    expect(screen.queryByText(en.spokeForm.supply.walletBalanceLabel)).not.toBeInTheDocument();
+
+    clickSupportedCollateralRow();
+
+    expect(screen.getByText(en.spokeForm.supply.walletBalanceLabel)).toBeInTheDocument();
+  });
+
+  it('keeps the entered amount when the selected collateral is clicked again', () => {
+    renderComponent(<Content spokePool={spokePool} asset={loanAsset} />, {
+      accountAddress: fakeAccountAddress,
+      routerInitialEntries: ['/?tab=collateral'],
+    });
+
+    clickSupportedCollateralRow();
+    fireEvent.change(screen.getByPlaceholderText('0.00'), { target: { value: '1' } });
+    clickSupportedCollateralRow();
+
+    expect(screen.getByPlaceholderText('0.00')).toHaveValue(1);
+  });
 });
