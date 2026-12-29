@@ -87,6 +87,7 @@ export const AffectedWalletsTable: React.FC<AffectedWalletsTableProps> = ({
       renderCell: wallet => (
         <HealthFactorPill
           factor={convertHealthFactorMantissaToNumber(wallet.healthFactorAtDrawdownMantissa)}
+          hasFixedDecimals
         />
       ),
     },

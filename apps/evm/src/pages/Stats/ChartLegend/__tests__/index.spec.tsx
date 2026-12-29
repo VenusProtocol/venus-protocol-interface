@@ -17,4 +17,12 @@ describe('ChartLegend', () => {
     expect(screen.getByText('Supply APY')).toBeInTheDocument();
     expect(screen.getByText('Borrow APY')).toBeInTheDocument();
   });
+
+  it('shows the value of a series when there is one', () => {
+    renderComponent(
+      <ChartLegend items={[{ key: 'btcb', label: 'BTCB', color: 'blue', value: '42.50%' }]} />,
+    );
+
+    expect(screen.getByText('42.50%')).toBeInTheDocument();
+  });
 });

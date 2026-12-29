@@ -71,7 +71,11 @@ export const TopAccountsTable: React.FC<TopAccountsTableProps> = ({ kind, limit 
       selectOptionLabel: t('statsPage.topAccounts.columns.healthFactor'),
       align: 'right',
       renderCell: row =>
-        row.healthFactor === undefined ? '-' : <HealthFactorPill factor={row.healthFactor} />,
+        row.healthFactor === undefined ? (
+          '-'
+        ) : (
+          <HealthFactorPill factor={row.healthFactor} hasFixedDecimals />
+        ),
     },
     {
       key: 'largestPosition',

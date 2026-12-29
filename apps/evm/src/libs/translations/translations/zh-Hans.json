@@ -2279,7 +2279,6 @@
       "30d": "30天",
       "90d": "90天"
     },
-    "illustrationAlt": "统计插图",
     "liquidations": {
       "dailyChart": {
         "noData": "所选时间段内没有清算。",

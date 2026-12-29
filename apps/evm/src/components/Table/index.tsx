@@ -39,6 +39,8 @@ export function Table<R>({
   isFetching,
   size = 'md',
   stickyHeader = false,
+  stickyFirstColumn = false,
+  showScrollFade = false,
   header,
   placeholder,
   selectVariant,
@@ -167,6 +169,7 @@ export function Table<R>({
       {data.length > 0 || !placeholder ? (
         <>
           <TableContainer
+            showScrollFade={showScrollFade}
             className={cn(
               breakpoint && 'hidden',
               breakpoint === 'xs' && 'xs:block',
@@ -196,6 +199,7 @@ export function Table<R>({
                 columns={columns}
                 isCompact={size === 'compact'}
                 isSticky={stickyHeader}
+                isFirstColumnSticky={stickyFirstColumn}
                 orderBy={order?.orderBy}
                 orderDirection={order?.orderDirection}
                 onRequestOrder={onRequestOrder}
@@ -264,6 +268,9 @@ export function Table<R>({
                                 size === 'compact' &&
                                   'bg-size-[100%_calc(100%-8px)] bg-center bg-no-repeat px-3 py-2 group-hover:bg-row-hover max-md:text-base md:px-6 md:py-0',
                                 variant === 'secondary' && column === columns[0] && 'rounded-l-lg',
+                                stickyFirstColumn &&
+                                  column === columns[0] &&
+                                  'sticky left-0 z-10 bg-card group-hover:bg-row-hover',
                                 variant === 'secondary' &&
                                   !renderRowControl &&
                                   column === columns[columns.length - 1] &&

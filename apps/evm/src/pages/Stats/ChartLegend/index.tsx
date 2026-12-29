@@ -4,6 +4,7 @@ export interface ChartLegendItem {
   key: string;
   label: string;
   color: string;
+  value?: string;
 }
 
 export interface ChartLegendProps {
@@ -22,7 +23,10 @@ export const ChartLegend: React.FC<ChartLegendProps> = ({ items, className }) =>
             className="inline-block w-2 h-2 rounded-full"
             style={{ backgroundColor: `${bgColor}` }}
           />
-          <span className="text-b2r text-secondary">{item.label}</span>
+          <span className={cn('text-secondary', item.value ? 'text-b1r' : 'text-b2r')}>
+            {item.label}
+          </span>
+          {item.value && <span className="ml-auto text-b1r text-primary">{item.value}</span>}
         </div>
       );
     })}

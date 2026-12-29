@@ -111,6 +111,7 @@ export const LiquidationEventsTable: React.FC<LiquidationEventsTableProps> = ({
   return (
     <div ref={containerRef} className="flex flex-col">
       <StatsTable
+        stickyFirstColumn={false}
         title={t('statsPage.liquidations.events.title')}
         columns={columns}
         data={data.events}

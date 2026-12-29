@@ -1,12 +1,12 @@
 import { ChartTooltipContent } from 'components';
 import { useTranslation } from 'libs/translations';
 import { formatCentsToReadableValue, formatPercentageToReadableValue } from 'utilities';
-import type { StablecoinDebtRow } from '../../types';
+import type { DonutRow } from '../buildDonutRows';
 
 export interface DonutTooltipProps {
   totalStablecoinDebtDollars: number;
   active?: boolean;
-  payload?: { payload: StablecoinDebtRow }[];
+  payload?: { payload: DonutRow }[];
 }
 
 export const DonutTooltip: React.FC<DonutTooltipProps> = ({

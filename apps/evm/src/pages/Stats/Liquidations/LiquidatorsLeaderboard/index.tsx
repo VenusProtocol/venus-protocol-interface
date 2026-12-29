@@ -103,6 +103,7 @@ export const LiquidatorsLeaderboard: React.FC<LiquidatorsLeaderboardProps> = ({ 
 
   return (
     <StatsTable
+      stickyFirstColumn={false}
       title={t('statsPage.liquidations.leaderboard.title')}
       header={
         <p className="text-b1r text-secondary">

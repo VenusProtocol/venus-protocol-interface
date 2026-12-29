@@ -125,15 +125,6 @@ export const WalletsTable: React.FC<WalletsTableProps> = ({
       ),
     },
     {
-      key: 'eModeGroup',
-      label: t('statsPage.walletsTable.columns.eModeGroup'),
-      selectOptionLabel: t('statsPage.walletsTable.columns.eModeGroup'),
-      renderCell: ({ emodeGroupId }) =>
-        !emodeGroupId || emodeGroupId === NO_EMODE_GROUP_ID
-          ? PLACEHOLDER_KEY
-          : eModeGroupLabelById.get(emodeGroupId) ?? emodeGroupId,
-    },
-    {
       key: 'supply',
       label: t('statsPage.walletsTable.columns.supply'),
       selectOptionLabel: t('statsPage.walletsTable.columns.supply'),
@@ -189,11 +180,20 @@ export const WalletsTable: React.FC<WalletsTableProps> = ({
         hasDebt(wallet) ? (
           <HealthFactorPill
             factor={convertHealthFactorMantissaToNumber(wallet.healthFactorMantissa)}
-            showLabel
+            hasFixedDecimals
           />
         ) : (
           '-'
         ),
+    },
+    {
+      key: 'eModeGroup',
+      label: t('statsPage.walletsTable.columns.eModeGroup'),
+      selectOptionLabel: t('statsPage.walletsTable.columns.eModeGroup'),
+      renderCell: ({ emodeGroupId }) =>
+        !emodeGroupId || emodeGroupId === NO_EMODE_GROUP_ID
+          ? PLACEHOLDER_KEY
+          : eModeGroupLabelById.get(emodeGroupId) ?? emodeGroupId,
     },
     {
       key: 'liquidity',

@@ -2279,7 +2279,6 @@
       "30d": "30日",
       "90d": "90日"
     },
-    "illustrationAlt": "統計イラスト",
     "liquidations": {
       "dailyChart": {
         "noData": "選択した期間に清算はありません。",

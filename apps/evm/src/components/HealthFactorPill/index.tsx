@@ -5,11 +5,13 @@ import { formatHealthFactorToReadableValue } from 'utilities';
 export interface HealthFactorPillProps extends React.HTMLAttributes<HTMLDivElement> {
   factor: number;
   showLabel?: boolean;
+  hasFixedDecimals?: boolean;
 }
 
 export const HealthFactorPill: React.FC<HealthFactorPillProps> = ({
   factor,
   showLabel,
+  hasFixedDecimals,
   className,
   ...otherProps
 }) => {
@@ -21,7 +23,7 @@ export const HealthFactorPill: React.FC<HealthFactorPillProps> = ({
     <div {...otherProps} className={cn('inline-flex items-center justify-center', className)}>
       <div className={cn('flex items-center px-2 rounded-full h-[21px]', bgClass)}>
         <p className={cn('text-sm font-semibold', onBgTextClass)}>
-          {formatHealthFactorToReadableValue({ value: factor })}
+          {formatHealthFactorToReadableValue({ value: factor, hasFixedDecimals })}
         </p>
       </div>
 

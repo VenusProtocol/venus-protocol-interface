@@ -2281,7 +2281,6 @@
       "30d": "30D",
       "90d": "90D"
     },
-    "illustrationAlt": "Stats illustration",
     "liquidations": {
       "dailyChart": {
         "noData": "No liquidations in the selected period.",

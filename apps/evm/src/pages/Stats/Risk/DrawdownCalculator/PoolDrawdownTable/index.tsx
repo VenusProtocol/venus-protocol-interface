@@ -90,7 +90,7 @@ export const PoolDrawdownTable: React.FC<PoolDrawdownTableProps> = ({
       key: 'pool',
       label: t('statsPage.risk.affectedWallets.columns.pool'),
       selectOptionLabel: t('statsPage.risk.affectedWallets.columns.pool'),
-      renderCell: row => row.poolLabel,
+      renderCell: row => <p>{row.poolLabel}</p>,
       sortRows: (a, b, direction) =>
         direction === 'asc'
           ? a.poolLabel.localeCompare(b.poolLabel)

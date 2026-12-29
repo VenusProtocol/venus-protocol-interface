@@ -61,6 +61,9 @@ export interface TableProps<R> extends Omit<CardProps, 'title' | 'variant'> {
   cellHeight?: CSSProperties['height'];
   size?: 'sm' | 'md' | 'compact';
   stickyHeader?: boolean;
+  stickyFirstColumn?: boolean;
+  // Fades the right edge of the table while more columns are hidden there
+  showScrollFade?: boolean;
   controls?: boolean;
   cardControls?: boolean;
 }
