@@ -45,6 +45,25 @@ describe('useHasHiddenContentOnRight', () => {
     expect(result.current).toBe(false);
   });
 
+  it.each([
+    [349, false],
+    [372, false],
+    [373, true],
+  ])(
+    'ignores the empty space of the last column when the content is %s px wide',
+    (scrollWidth, expected) => {
+      const container = createContainer({ scrollWidth });
+      container.innerHTML =
+        '<table><thead><tr><th>Asset</th><th style="padding-right: 24px">Debt</th></tr></thead></table>';
+
+      const { result } = renderHook(() =>
+        useHasHiddenContentOnRight({ containerRef: { current: container }, isEnabled: true }),
+      );
+
+      expect(result.current).toBe(expected);
+    },
+  );
+
   it('is false when disabled', () => {
     const { result } = renderHook(() =>
       useHasHiddenContentOnRight({

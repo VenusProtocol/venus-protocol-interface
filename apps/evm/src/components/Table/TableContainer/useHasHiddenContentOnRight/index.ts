@@ -22,8 +22,15 @@ export const useHasHiddenContentOnRight = ({
     const update = () => {
       const { scrollWidth, clientWidth, scrollLeft } = container;
 
+      const lastHeadCell = container.querySelector('th:last-child');
+      const lastCellPaddingPx = lastHeadCell
+        ? Number.parseFloat(getComputedStyle(lastHeadCell).paddingRight) || 0
+        : 0;
+
       // Browsers can round these values, so the end of the scroll is not always exact
-      setHasHiddenContentOnRight(scrollWidth - clientWidth - scrollLeft > 1);
+      const toleratedWidthPx = Math.max(lastCellPaddingPx, 1);
+
+      setHasHiddenContentOnRight(scrollWidth - clientWidth - scrollLeft > toleratedWidthPx);
     };
 
     update();
