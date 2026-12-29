@@ -1,6 +1,8 @@
-import { fireEvent, waitFor } from '@testing-library/react';
+import { fireEvent, waitFor, within } from '@testing-library/react';
+import { Route } from 'react-router';
 
 import { poolData } from '__mocks__/models/pools';
+import { routes } from 'constants/routing';
 import { en } from 'libs/translations';
 import { renderComponent } from 'testUtils/render';
 import type { Asset, Pool } from 'types';
@@ -134,5 +136,26 @@ describe('AssetWarning', () => {
     const { container } = renderAssetWarning({ asset, pool });
 
     expect(container).toBeEmptyDOMElement();
+  });
+
+  it('opens the market page and closes the modal when clicking a market', async () => {
+    const { getByRole, getByTestId, queryByTestId, findByText } = renderComponent(
+      <AssetWarning token={fakeAsset.vToken.underlyingToken} pool={fakePool} asset={fakeAsset} />,
+      {
+        otherRoutes: <Route path={routes.market.path} element="Market page" />,
+      },
+    );
+
+    fireEvent.click(getByRole('button', { name: 'Show all markets' }));
+    await waitFor(() => expect(getByTestId(TEST_IDS.marketTable)).toBeInTheDocument());
+
+    fireEvent.click(
+      within(getByTestId(TEST_IDS.marketTable)).getAllByText(
+        fakeAsset.vToken.underlyingToken.symbol,
+      )[0],
+    );
+
+    expect(await findByText('Market page')).toBeInTheDocument();
+    expect(queryByTestId(TEST_IDS.marketTable)).not.toBeInTheDocument();
   });
 });

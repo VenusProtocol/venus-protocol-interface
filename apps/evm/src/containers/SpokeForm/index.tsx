@@ -40,6 +40,7 @@ export const SpokeForm: React.FC<SpokeFormProps> = ({
   const { t } = useTranslation();
   const [searchParams, setSearchParams] = useSearchParams();
   const [stateActiveTabId, setStateActiveTabId] = useState<SpokeFormTabId>(initialActiveTabId);
+  const [stateCollateralTabId, setStateCollateralTabId] = useState<string>(initialCollateralTabId);
 
   const poolCollaterals = spokePool.assets.filter(({ isBorrowable }) => !isBorrowable);
   const collaterals = poolCollaterals.filter(({ isRestricted }) => !isRestricted);
@@ -52,10 +53,12 @@ export const SpokeForm: React.FC<SpokeFormProps> = ({
   const subTabParamValue =
     navType === 'searchParam' ? searchParams.get(SUB_TAB_PARAM_KEY) ?? undefined : undefined;
 
-  const collateralTabId =
+  const searchParamCollateralTabId =
     subTabParamValue === 'supply' || subTabParamValue === 'withdraw'
       ? subTabParamValue
       : initialCollateralTabId;
+  const collateralTabId =
+    navType === 'searchParam' ? searchParamCollateralTabId : stateCollateralTabId;
 
   const loanTabId =
     subTabParamValue === 'borrow' || subTabParamValue === 'repay'
@@ -75,6 +78,23 @@ export const SpokeForm: React.FC<SpokeFormProps> = ({
         currentSearchParams => {
           const newSearchParams = new URLSearchParams(currentSearchParams);
           newSearchParams.set(TAB_PARAM_KEY, newTabId);
+
+          return newSearchParams;
+        },
+        { replace: true },
+      );
+    }
+  };
+
+  // Kept in the URL on the market page, so selecting a collateral there can reset it
+  const setCollateralTabId = (newTabId: string) => {
+    setStateCollateralTabId(newTabId);
+
+    if (navType === 'searchParam') {
+      setSearchParams(
+        currentSearchParams => {
+          const newSearchParams = new URLSearchParams(currentSearchParams);
+          newSearchParams.set(SUB_TAB_PARAM_KEY, newTabId);
 
           return newSearchParams;
         },
@@ -160,7 +180,8 @@ export const SpokeForm: React.FC<SpokeFormProps> = ({
       // Remount on new preselection so the forms pick it up
       key={initialCollateral?.vToken.address}
       tabs={collateralTabs}
-      initialActiveTabId={collateralTabId}
+      activeTabId={collateralTabId}
+      onTabChange={newIndex => setCollateralTabId(collateralTabs[newIndex].id)}
       variant="primary"
     />
   );

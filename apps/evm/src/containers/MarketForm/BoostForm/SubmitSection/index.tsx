@@ -51,6 +51,7 @@ export const SubmitSection: React.FC<SubmitSectionProps> = ({
     submitButtonLabel = formError.message;
   } else if (
     !isFormValid &&
+    formError?.code !== 'NO_SWAP_QUOTE_FOUND' &&
     formError?.code !== 'REQUIRES_SWAP_PRICE_IMPACT_ACKNOWLEDGEMENT' &&
     formError?.code !== 'REQUIRES_RISK_ACKNOWLEDGEMENT'
   ) {

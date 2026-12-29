@@ -49,4 +49,21 @@ describe('MenuItem', () => {
       String(initialExpandedState !== 'true'),
     );
   });
+
+  it('keeps the tag of the desktop trigger out of the layout', () => {
+    const { getAllByText } = renderComponent(
+      <MenuItem
+        item={{
+          label: 'Earn',
+          tagLabel: '3.74%',
+          items: [{ to: '/vaults', label: 'Venus Vault' }],
+        }}
+        onClick={vi.fn()}
+      />,
+    );
+
+    const [, desktopTag] = getAllByText('3.74%');
+
+    expect(desktopTag).toHaveClass('absolute');
+  });
 });

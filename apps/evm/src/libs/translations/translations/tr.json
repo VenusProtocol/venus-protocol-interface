@@ -1193,11 +1193,11 @@
     "eModeInfo": {
       "eMode": {
         "title": "E-mode",
-        "tooltip": "Boosts capital efficiency for correlated assets (e.g. stablecoins, LSTs) with better collateral factors and lower liquidation costs."
+        "tooltip": "Birbiriyle ilişkili varlıklar (ör. stablecoin'ler, LST'ler) için daha iyi teminat faktörleri ve daha düşük likidasyon maliyetleriyle sermaye verimliliğini artırır."
       },
       "isolationMode": {
         "title": "İzolasyon modu",
-        "tooltip": "A risk-containment mode for newer or more volatile assets."
+        "tooltip": "Daha yeni veya daha oynak varlıklar için risk sınırlama modu."
       },
       "link": "Tüm piyasaları göster",
       "table": {
@@ -2989,6 +2989,7 @@
     "delegated": "Delege edildi",
     "delegatingTo": "Şuna delege edildi",
     "holding": "Tutar",
+    "noVotes": "Henüz oy yok",
     "proposalNumber": "Teklif #",
     "transactions": "İşlemler",
     "undelegated": "Delege edilmemiş",

@@ -48,7 +48,13 @@ export const MarketActionsButton: React.FC<MarketActionsButtonProps> = ({
 
   return (
     <>
-      {isMdOrUp ? <Tooltip content={label}>{button}</Tooltip> : button}
+      {isMdOrUp ? (
+        <Tooltip content={label} isHoverOnly>
+          {button}
+        </Tooltip>
+      ) : (
+        button
+      )}
 
       {isModalOpen && (
         <MarketFormModal

@@ -2990,6 +2990,7 @@
     "delegated": "Delegated",
     "delegatingTo": "Delegating to",
     "holding": "Holding",
+    "noVotes": "No votes yet",
     "proposalNumber": "Proposal #",
     "transactions": "Transactions",
     "undelegated": "Undelegated",

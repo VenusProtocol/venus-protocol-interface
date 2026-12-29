@@ -96,7 +96,11 @@ export const MarketForm: React.FC<MarketFormProps> = ({
       id: 'boost',
       title: (
         <div className="flex items-center gap-x-1">
-          <img src={rocketIconSrc} className="size-4" alt={t('marketForm.boostTabAltText')} />
+          <img
+            src={rocketIconSrc}
+            className="size-4 max-w-none"
+            alt={t('marketForm.boostTabAltText')}
+          />
 
           <span className="text-boost">{t('marketForm.boostTabTitle')}</span>
         </div>
@@ -131,6 +135,7 @@ export const MarketForm: React.FC<MarketFormProps> = ({
       initialActiveTabId={initialActiveTabId}
       navType={navType}
       variant="secondary"
+      headerClassName="gap-x-3"
     />
   );
 };

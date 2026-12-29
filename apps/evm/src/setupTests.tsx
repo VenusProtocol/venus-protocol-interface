@@ -92,6 +92,7 @@ vi.mock('config', async () => {
 vi.mock('clients/api');
 
 const mockedQueryClient = vi.hoisted(() => ({
+  fetchQuery: vi.fn(({ queryFn }) => queryFn()),
   invalidateQueries: vi.fn(),
 }));
 vi.mock('clients/api/queryClient', () => ({

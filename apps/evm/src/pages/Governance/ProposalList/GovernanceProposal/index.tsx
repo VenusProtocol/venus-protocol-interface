@@ -52,7 +52,7 @@ const GovernanceProposalUi: React.FC<GovernanceProposalProps> = ({
   const styles = useStyles();
   const { t, Trans } = useTranslation();
 
-  const isExecutable = useIsProposalExecutable({
+  const { isExecutable } = useIsProposalExecutable({
     isQueued: state === ProposalState.Queued,
     executionEtaDate,
   });

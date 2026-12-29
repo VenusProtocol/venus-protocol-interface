@@ -216,4 +216,24 @@ describe('MarketTable', () => {
     expect(await screen.findByText(en.gatedAssetAcknowledgementModal.title)).toBeInTheDocument();
     expect(screen.queryByTestId('operation-form')).not.toBeInTheDocument();
   });
+
+  it('does not link rows to the market page when a row click handler is passed', () => {
+    const rowOnClick = vi.fn();
+    const { container } = renderComponent(
+      <MarketTable
+        assets={poolData[0].assets}
+        poolName={poolData[0].name}
+        poolComptrollerContractAddress={poolData[0].comptrollerAddress}
+        columns={columns}
+        marketType="supply"
+        rowOnClick={rowOnClick}
+      />,
+    );
+
+    const row = container.querySelector('tbody tr') as HTMLElement;
+    fireEvent.click(row);
+
+    expect(row).not.toHaveAttribute('role', 'link');
+    expect(rowOnClick).toHaveBeenCalledTimes(1);
+  });
 });

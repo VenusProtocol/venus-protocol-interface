@@ -6,6 +6,7 @@ import { Icon } from 'components/Icon';
 import { LabeledInlineContent } from 'components/LabeledInlineContent';
 import { handleError } from 'libs/errors';
 import { useTranslation } from 'libs/translations';
+import { useAccountChainId, useChainId, useSwitchChain } from 'libs/wallet';
 import type { Token } from 'types';
 import { formatTokensToReadableValue } from 'utilities';
 
@@ -28,7 +29,16 @@ export const SpendingLimit: React.FC<SpendingLimitProps> = ({
 }) => {
   const { t } = useTranslation();
 
+  const { chainId } = useChainId();
+  const { chainId: accountChainId } = useAccountChainId();
+  const { switchChain } = useSwitchChain();
+
   const handleRevoke = async () => {
+    if (accountChainId !== chainId) {
+      switchChain({ chainId });
+      return;
+    }
+
     try {
       await onRevoke();
     } catch (error) {
