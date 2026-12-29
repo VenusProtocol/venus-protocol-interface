@@ -1,5 +1,7 @@
 import { maxUint256 } from 'viem';
 
+import { queryClient } from 'clients/api/queryClient';
+import FunctionKey from 'constants/functionKey';
 import { useGetContractAddress } from 'hooks/useGetContractAddress';
 import { type UseSendTransactionOptions, useSendTransaction } from 'hooks/useSendTransaction';
 import { type DcaReceiveTx, useAnalytics } from 'libs/analytics';
@@ -48,6 +50,10 @@ export const useWithdrawSmartDcaPlan = (options?: Partial<Options>) => {
     onConfirmed: async ({ input }) => {
       if (input.analyticProps) {
         captureAnalyticEvent('DCA tokens withdrawn', input.analyticProps);
+      }
+
+      if (input.destination === 'core') {
+        queryClient.invalidateQueries({ queryKey: [FunctionKey.GET_POOLS] });
       }
 
       await invalidateSmartDcaQueries();

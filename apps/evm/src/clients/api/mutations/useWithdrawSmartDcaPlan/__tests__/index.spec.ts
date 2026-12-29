@@ -2,6 +2,8 @@ import { maxUint256 } from 'viem';
 import type { Mock } from 'vitest';
 
 import fakeAccountAddress from '__mocks__/models/address';
+import { queryClient } from 'clients/api/queryClient';
+import FunctionKey from 'constants/functionKey';
 import { useGetContractAddress } from 'hooks/useGetContractAddress';
 import { useSendTransaction } from 'hooks/useSendTransaction';
 import { useAnalytics } from 'libs/analytics';
@@ -31,6 +33,7 @@ const mockCaptureAnalyticEvent = vi.fn();
 describe('useWithdrawSmartDcaPlan', () => {
   beforeEach(() => {
     mockCaptureAnalyticEvent.mockClear();
+    (queryClient.invalidateQueries as Mock).mockClear();
     (useAnalytics as Mock).mockReturnValue({ captureAnalyticEvent: mockCaptureAnalyticEvent });
     (useGetContractAddress as Mock).mockImplementation(() => ({ address: fakeSmartDcaAddress }));
   });
@@ -64,4 +67,27 @@ describe('useWithdrawSmartDcaPlan', () => {
       ['DCA tokens withdrawn', fakeAnalyticProps],
     ]);
   });
+
+  it.each([
+    { destination: 'core' as const, expectedCalls: 1 },
+    { destination: 'wallet' as const, expectedCalls: 0 },
+  ])(
+    'refreshes pools $expectedCalls time(s) when the destination is $destination',
+    ({ destination, expectedCalls }) => {
+      renderHook(() => useWithdrawSmartDcaPlan(), { accountAddress: fakeAccountAddress });
+
+      const { onConfirmed } = (useSendTransaction as Mock).mock.calls[0][0];
+
+      onConfirmed({ input: { planId: '9', destination } });
+
+      const poolsCalls = (queryClient.invalidateQueries as Mock).mock.calls.filter(
+        ([filters]) => filters.queryKey[0] === FunctionKey.GET_POOLS,
+      );
+
+      expect(poolsCalls).toHaveLength(expectedCalls);
+      expect(queryClient.invalidateQueries).toHaveBeenCalledWith({
+        queryKey: [FunctionKey.GET_SMART_DCA_PLANS],
+      });
+    },
+  );
 });

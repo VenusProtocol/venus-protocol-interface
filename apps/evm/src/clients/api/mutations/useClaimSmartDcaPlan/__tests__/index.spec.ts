@@ -36,6 +36,7 @@ const mockCaptureAnalyticEvent = vi.fn();
 describe('useClaimSmartDcaPlan', () => {
   beforeEach(() => {
     mockCaptureAnalyticEvent.mockClear();
+    (queryClient.invalidateQueries as Mock).mockClear();
     (useAnalytics as Mock).mockReturnValue({ captureAnalyticEvent: mockCaptureAnalyticEvent });
     (useGetContractAddress as Mock).mockImplementation(() => ({ address: fakeSmartDcaAddress }));
   });
@@ -77,4 +78,27 @@ describe('useClaimSmartDcaPlan', () => {
       ['DCA plan claimed', fakeAnalyticProps],
     ]);
   });
+
+  it.each([
+    { destination: 'core' as const, expectedCalls: 1 },
+    { destination: 'wallet' as const, expectedCalls: 0 },
+  ])(
+    'refreshes pools $expectedCalls time(s) when the destination is $destination',
+    ({ destination, expectedCalls }) => {
+      renderHook(() => useClaimSmartDcaPlan(), { accountAddress: fakeAccountAddress });
+
+      const { onConfirmed } = (useSendTransaction as Mock).mock.calls[0][0];
+
+      onConfirmed({ input: { planId: '9', destination } });
+
+      const poolsCalls = (queryClient.invalidateQueries as Mock).mock.calls.filter(
+        ([filters]) => filters.queryKey[0] === FunctionKey.GET_POOLS,
+      );
+
+      expect(poolsCalls).toHaveLength(expectedCalls);
+      expect(queryClient.invalidateQueries).toHaveBeenCalledWith({
+        queryKey: [FunctionKey.GET_SMART_DCA_PLANS],
+      });
+    },
+  );
 });

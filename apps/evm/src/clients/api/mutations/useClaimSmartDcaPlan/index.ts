@@ -1,3 +1,5 @@
+import { queryClient } from 'clients/api/queryClient';
+import FunctionKey from 'constants/functionKey';
 import { useGetContractAddress } from 'hooks/useGetContractAddress';
 import { type UseSendTransactionOptions, useSendTransaction } from 'hooks/useSendTransaction';
 import { type DcaReceiveTx, useAnalytics } from 'libs/analytics';
@@ -46,6 +48,10 @@ export const useClaimSmartDcaPlan = (options?: Partial<Options>) => {
     onConfirmed: async ({ input }) => {
       if (input.analyticProps) {
         captureAnalyticEvent('DCA plan claimed', input.analyticProps);
+      }
+
+      if (input.destination === 'core') {
+        queryClient.invalidateQueries({ queryKey: [FunctionKey.GET_POOLS] });
       }
 
       await invalidateSmartDcaQueries();
