@@ -13,6 +13,7 @@ import { PLACEHOLDER_KEY } from 'constants/placeholders';
 import { t } from 'libs/translations';
 import en from 'libs/translations/translations/en.json';
 import { renderComponent } from 'testUtils/render';
+import { truncateAddress } from 'utilities';
 import { MarketsTable } from '..';
 
 vi.mock('../../useGetTokenByMarketAddress', () => ({
@@ -22,11 +23,16 @@ vi.mock('../../useGetTokenByMarketAddress', () => ({
       : undefined,
 }));
 
-const renderTable = async () => {
+const UNKNOWN_MARKET = {
+  ...riskDashboardXvsMarket,
+  marketAddress: '0x1234567890AbcdEF1234567890aBcdef12345678',
+};
+
+const renderTable = async (markets = [riskDashboardXvsMarket, riskDashboardSpokeMarket]) => {
   (getRiskDashboardMarkets as Mock).mockResolvedValue({
     chainId: '97',
     asOf: null,
-    markets: [riskDashboardXvsMarket, riskDashboardSpokeMarket],
+    markets,
   });
 
   renderComponent(<MarketsTable />);
@@ -225,5 +231,29 @@ describe('MarketsTable', () => {
 
     expect(screen.getAllByText('XVS').length).toBeGreaterThan(0);
     expect(screen.queryByText(en.statsPage.marketsTable.noMatch)).not.toBeInTheDocument();
+  });
+
+  it('finds a market with no known token by its full address', async () => {
+    await renderTable([riskDashboardXvsMarket, UNKNOWN_MARKET]);
+
+    fireEvent.change(screen.getByPlaceholderText(en.statsPage.marketsTable.searchPlaceholder), {
+      target: { value: UNKNOWN_MARKET.marketAddress.toLowerCase() },
+    });
+
+    const table = screen.getAllByRole('table')[0];
+    const [, ...dataRows] = within(table).getAllByRole('row');
+
+    expect(dataRows).toHaveLength(1);
+    expect(dataRows[0]).toHaveTextContent(truncateAddress(UNKNOWN_MARKET.marketAddress));
+  });
+
+  it('does not find a market by a part of its address', async () => {
+    await renderTable([riskDashboardXvsMarket, UNKNOWN_MARKET]);
+
+    fireEvent.change(screen.getByPlaceholderText(en.statsPage.marketsTable.searchPlaceholder), {
+      target: { value: UNKNOWN_MARKET.marketAddress.toLowerCase().slice(10, 30) },
+    });
+
+    expect(screen.getByText(en.statsPage.marketsTable.noMatch)).toBeInTheDocument();
   });
 });
