@@ -22,6 +22,12 @@ export const useStyles = () => {
       justify-content: space-between;
       margin-bottom: ${theme.spacing(6)};
       align-items: center;
+
+      ${theme.breakpoints.down('sm')} {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: ${theme.spacing(3)};
+      }
     `,
     topRowLeftColumn: css`
       display: flex;
@@ -47,17 +53,15 @@ export const useStyles = () => {
     title: css`
       margin-bottom: ${theme.spacing(2)};
     `,
-    countdownLabel: css`
-      ${theme.breakpoints.down('sm')} {
-        display: none;
-      }
-    `,
     countdown: css`
       margin-left: ${theme.spacing(3)};
       padding-left: ${theme.spacing(3)};
       border-left: ${theme.spacing(0.25)} solid ${theme.palette.secondary.light};
 
       ${theme.breakpoints.down('sm')} {
+        display: inline-block;
+        margin-left: 0;
+        padding-left: 0;
         border-left: 0;
       }
     `,

@@ -17,6 +17,9 @@ import type {
 
 export * from './types';
 
+// Longest interval at which useGetPools refreshes the markets
+const API_POOLS_STALE_TIME_MS = 15000;
+
 export const getRawTradePositions = async ({
   publicClient,
   accountAddress,
@@ -55,6 +58,7 @@ export const getRawTradePositions = async ({
         venusLensContractAddress,
         tokens,
         isEModeFeatureEnabled: false,
+        apiPoolsStaleTimeMs: API_POOLS_STALE_TIME_MS,
       }),
     ),
   );

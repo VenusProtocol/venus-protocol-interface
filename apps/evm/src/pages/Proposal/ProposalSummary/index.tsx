@@ -35,7 +35,7 @@ export const ProposalSummaryUi: React.FC<ProposalSummaryUiProps & ProposalSummar
       proposalType,
     } = proposal;
 
-    const isProposalExecutable = useIsProposalExecutable({
+    const { isExecutable: isProposalExecutable } = useIsProposalExecutable({
       executionEtaDate: proposalEta,
       isQueued: state === ProposalState.Queued,
     });
@@ -83,14 +83,14 @@ export const ProposalSummaryUi: React.FC<ProposalSummaryUiProps & ProposalSummar
 
             {countdownData && (
               <div>
-                <Typography variant="small2" css={styles.countdownLabel}>
+                <Typography variant="small2">
                   <Trans
                     i18nKey={countdownData.i18nKey}
                     components={{
                       Date: <Typography variant="small2" color="textPrimary" />,
                     }}
                     values={{
-                      date: endDate,
+                      date: countdownData.date,
                     }}
                   />
                 </Typography>

@@ -1,3 +1,4 @@
+import { useGetPool } from 'clients/api';
 import {
   Apy,
   InfoIcon,
@@ -14,12 +15,15 @@ import {
 import { routes } from 'constants/routing';
 import { Controls } from 'containers/Controls';
 import { LiquidityHubFormModal } from 'containers/LiquidityHubFormModal';
+import { useChain } from 'hooks/useChain';
 import { useUserChainSettings } from 'hooks/useUserChainSettings';
 import { useAnalytics } from 'libs/analytics';
 import { useTranslation } from 'libs/translations';
+import { useAccountAddress } from 'libs/wallet';
 import { useState } from 'react';
 import type { LiquidityHub } from 'types';
 import {
+  areTokensEqual,
   compareBigNumbers,
   formatCentsToReadableValue,
   formatTokensToReadableValue,
@@ -39,6 +43,13 @@ export const LiquidityHubTable: React.FC<LiquidityHubTableProps> = ({
   const { captureAnalyticEvent } = useAnalytics();
 
   const [userChainSettings, setUserChainSettings] = useUserChainSettings();
+
+  const { corePoolComptrollerContractAddress } = useChain();
+  const { accountAddress } = useAccountAddress();
+  const { data: getPoolData } = useGetPool({
+    poolComptrollerAddress: corePoolComptrollerContractAddress,
+    accountAddress,
+  });
 
   const [searchValue, setSearchValue] = useState('');
   const [selectedLiquidityHub, setSelectedLiquidityHub] = useState<LiquidityHub>();
@@ -70,7 +81,12 @@ export const LiquidityHubTable: React.FC<LiquidityHubTableProps> = ({
     if (
       userChainSettings.showUserLiquidityHubAssetsOnly &&
       !row.userSupplyBalanceCents?.isGreaterThan(0) &&
-      !row.userWalletBalanceCents?.isGreaterThan(0)
+      !row.userWalletBalanceCents?.isGreaterThan(0) &&
+      !getPoolData?.pool.assets.some(
+        asset =>
+          areTokensEqual(asset.vToken.underlyingToken, row.vhToken.underlyingToken) &&
+          asset.userSupplyBalanceCents.isGreaterThan(0),
+      )
     ) {
       return;
     }

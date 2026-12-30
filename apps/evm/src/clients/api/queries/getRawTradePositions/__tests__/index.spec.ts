@@ -109,6 +109,7 @@ describe('getRawTradePositions', () => {
       venusLensContractAddress: fakeInput.venusLensContractAddress,
       tokens: fakeInput.tokens,
       isEModeFeatureEnabled: false,
+      apiPoolsStaleTimeMs: 15000,
     });
     expect(getPools).toHaveBeenNthCalledWith(2, {
       publicClient: fakeInput.publicClient,
@@ -118,6 +119,7 @@ describe('getRawTradePositions', () => {
       venusLensContractAddress: fakeInput.venusLensContractAddress,
       tokens: fakeInput.tokens,
       isEModeFeatureEnabled: false,
+      apiPoolsStaleTimeMs: 15000,
     });
   });
 

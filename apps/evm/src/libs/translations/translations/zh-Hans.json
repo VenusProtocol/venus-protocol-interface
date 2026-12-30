@@ -1218,11 +1218,11 @@
     "eModeInfo": {
       "eMode": {
         "title": "E-mode",
-        "tooltip": "Boosts capital efficiency for correlated assets (e.g. stablecoins, LSTs) with better collateral factors and lower liquidation costs."
+        "tooltip": "为相关性较高的资产（如稳定币、LST）提供更优的抵押系数和更低的清算成本，从而提升资金效率。"
       },
       "isolationMode": {
         "title": "隔离模式",
-        "tooltip": "A risk-containment mode for newer or more volatile assets."
+        "tooltip": "适用于较新或波动较大资产的风险隔离模式。"
       },
       "link": "显示全部市场",
       "table": {
@@ -3237,6 +3237,7 @@
     "delegated": "已委托",
     "delegatingTo": "委托给",
     "holding": "持有",
+    "noVotes": "暂无投票",
     "proposalNumber": "提案 #",
     "transactions": "交易",
     "undelegated": "未委托",

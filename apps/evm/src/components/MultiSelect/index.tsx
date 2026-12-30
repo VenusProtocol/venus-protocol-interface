@@ -38,15 +38,13 @@ export const MultiSelect: React.FC<MultiSelectProps> = ({
       menuPosition="right"
       // Clip the options to the menu's rounded corners, so the hover highlight of the last
       // option does not bleed past the border
-      menuClassName="venus-multiselect-menu overflow-hidden"
+      menuClassName={cn(
+        'venus-multiselect-menu overflow-hidden',
+        // Wide enough for the search placeholder to show in full.
+        isSearchEnabled && 'min-w-60',
+      )}
       optionsDom={() => (
-        <FittedMenu
-          // Wide enough for the search placeholder to show in full.
-          className={cn(
-            'flex flex-col overflow-y-auto',
-            isSearchEnabled ? 'min-w-[max(100%,15rem)]' : 'min-w-full',
-          )}
-        >
+        <FittedMenu className="flex min-w-full flex-col overflow-y-auto">
           <MultiSelectPanel
             options={options}
             value={value}

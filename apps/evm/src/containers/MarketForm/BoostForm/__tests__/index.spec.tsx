@@ -492,6 +492,38 @@ describe('BoostForm', () => {
     await checkSubmitButtonIsDisabled();
   });
 
+  it('shows an error when the swap quote could not be fetched', async () => {
+    (useGetSwapQuote as Mock).mockImplementation(() => ({
+      isLoading: false,
+      data: undefined,
+      error: new VError({ type: 'unexpected', code: 'somethingWentWrong' }),
+    }));
+
+    const { getByTestId, getByText } = renderComponent(
+      <BoostForm asset={fakeAsset} pool={fakePool} />,
+      {
+        accountAddress: fakeAccountAddress,
+      },
+    );
+
+    // Enter amount in input
+    const tokenTextInput = await waitFor(
+      () => getByTestId(TEST_IDS.tokenTextField) as HTMLInputElement,
+    );
+    fireEvent.change(tokenTextInput, {
+      target: { value: 1 },
+    });
+
+    // Check warning is displayed
+    await waitFor(() =>
+      expect(getByText(en.marketForm.error.noSwapQuoteFound)).toBeInTheDocument(),
+    );
+
+    // Check submit button is disabled
+    await checkSubmitButtonIsDisabled();
+    expect(getByText(en.marketForm.submitButtonLabel.boost)).toBeInTheDocument();
+  });
+
   it('prompts user to switch chain if they are connected to the wrong one', async () => {
     const { getByText, getByTestId } = renderComponent(
       <BoostForm pool={fakePool} asset={fakeAsset} />,

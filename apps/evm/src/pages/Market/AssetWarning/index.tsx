@@ -73,6 +73,7 @@ export const AssetWarning: React.FC<AssetWarningProps> = ({
         <MarketTable
           data-testid={TEST_IDS.marketTable}
           rowOnClick={handleHideAssets}
+          linkRows
           rowControl={false}
           variant="secondary"
           selectVariant="quaternary"

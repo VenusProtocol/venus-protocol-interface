@@ -7,6 +7,7 @@ import {
   within,
 } from '@testing-library/react';
 import BigNumber from 'bignumber.js';
+import { format } from 'date-fns/format';
 import type { Mock } from 'vitest';
 
 import fakeAccountAddress from '__mocks__/models/address';
@@ -19,6 +20,7 @@ import {
   useExecuteProposal,
   useGetCurrentVotes,
   useGetProposal,
+  useGetProposalEta,
   useGetProposalThreshold,
   useGetVoteReceipt,
   useQueueProposal,
@@ -761,5 +763,24 @@ describe('ProposalComp page', () => {
       await waitFor(() => expect(screen.getByTestId(TEST_IDS.votingDisabledWarning)).toBeVisible());
       expect(screen.queryByText(en.vote.omnichain.switchToBnb)).not.toBeInTheDocument();
     });
+  });
+
+  it('shows when a queued proposal becomes executable', async () => {
+    const executionEtaDate = new Date(fakeNow.getTime() + 24 * 60 * 60 * 1000);
+
+    (useGetProposal as Mock).mockImplementation(() => ({
+      data: { proposal: queuedProposal },
+    }));
+    (useGetProposalEta as Mock).mockImplementation(() => ({
+      data: { eta: executionEtaDate },
+    }));
+
+    const { container } = renderComponent(<ProposalComp />);
+
+    await waitFor(() =>
+      expect(container).toHaveTextContent(
+        `Executable at: ${format(executionEtaDate, 'MMM d, yyyy h:mm a')}`,
+      ),
+    );
   });
 });

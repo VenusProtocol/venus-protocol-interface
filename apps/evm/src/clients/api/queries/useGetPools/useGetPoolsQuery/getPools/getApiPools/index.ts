@@ -1,8 +1,8 @@
-import { VError } from 'libs/errors';
+import { queryClient } from 'clients/api/queryClient';
+import FunctionKey from 'constants/functionKey';
 import type { ApiPointsDistribution, ApiRewardDistributor, ApiTokenPrice, ChainId } from 'types';
-import { restService } from 'utilities/restService';
 import type { Address } from 'viem';
-import { formatPointDistribution } from './pointDistributions';
+import { fetchApiPools } from './fetchApiPools';
 
 export interface ApiMarketEModeSettings {
   marketAddress: Address;
@@ -102,62 +102,15 @@ export interface GetApiPoolsResponse {
   request: { addresses: Address[] };
 }
 
-export const getApiPools = async ({
+export const getApiPools = ({
   chainId,
+  staleTimeMs = 0,
 }: {
   chainId: ChainId;
-}) => {
-  const response = await restService<GetApiPoolsResponse>({
-    endpoint: '/pools',
-    method: 'GET',
-    params: {
-      chainId,
-    },
+  staleTimeMs?: number;
+}) =>
+  queryClient.fetchQuery({
+    queryKey: [FunctionKey.GET_API_POOLS, { chainId }],
+    queryFn: () => fetchApiPools({ chainId }),
+    staleTime: staleTimeMs,
   });
-
-  const payload = response.data;
-
-  if (!payload) {
-    throw new VError({
-      type: 'unexpected',
-      code: 'somethingWentWrong',
-      data: {
-        exception: 'Could not fetch pools from API',
-      },
-    });
-  }
-
-  if (payload && 'error' in payload) {
-    throw new VError({
-      type: 'unexpected',
-      code: 'somethingWentWrong',
-      data: {
-        exception: payload.error,
-      },
-    });
-  }
-
-  const tokenMetadatas = payload.tokens || [];
-  const tokenMetadataMapping = tokenMetadatas.reduce<{
-    [address: string]: ApiTokenMetadata;
-  }>(
-    (acc, tokenMetadata) => ({
-      ...acc,
-      [tokenMetadata.address.toLowerCase()]: tokenMetadata,
-    }),
-    {},
-  );
-
-  const pools = (payload?.result || []).map(pool => ({
-    ...pool,
-    markets: pool.markets.map(market => ({
-      ...market,
-      pointsDistributions: market.pointsDistributions.map(pd => formatPointDistribution(pd)),
-    })),
-  }));
-
-  return {
-    pools,
-    tokenMetadataMapping,
-  };
-};

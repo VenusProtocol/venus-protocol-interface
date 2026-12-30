@@ -58,7 +58,7 @@ export const CoreFormModalTitle: React.FC<CoreFormModalTitleProps> = ({ asset, s
         analyticProps={{
           variant: variants[surface][side],
           destination: 'core_market',
-          poolName: getPoolData?.pool.name ?? '',
+          poolName: getPoolData?.pool.name ?? 'Core Pool',
           assetSymbol: token.symbol,
         }}
       />

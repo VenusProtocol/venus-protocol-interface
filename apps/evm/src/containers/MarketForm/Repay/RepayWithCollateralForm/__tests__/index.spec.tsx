@@ -351,6 +351,40 @@ describe('RepayWithCollateralForm', () => {
     await checkSubmitButtonIsDisabled();
   });
 
+  it('shows an error when the swap quote could not be fetched', async () => {
+    (useGetSwapQuote as Mock).mockImplementation(() => ({
+      isLoading: false,
+      data: undefined,
+      error: new VError({ type: 'unexpected', code: 'somethingWentWrong' }),
+    }));
+
+    const { getByText, getByTestId } = renderComponent(
+      <RepayWithCollateralForm asset={fakeAsset} pool={fakePool} />,
+      {
+        accountAddress: fakeAccountAddress,
+      },
+    );
+
+    const selectTokenTextField = getByTestId(
+      getTokenTextFieldTestId({
+        parentTestId: TEST_IDS.selectCollateralTokenTextField,
+      }),
+    ) as HTMLInputElement;
+
+    // Enter amount in input
+    fireEvent.change(selectTokenTextField, {
+      target: { value: 1 },
+    });
+
+    // Check warning is displayed
+    await waitFor(() =>
+      expect(getByText(en.marketForm.error.noSwapQuoteFound)).toBeInTheDocument(),
+    );
+
+    await checkSubmitButtonIsDisabled();
+    expect(getByText(en.marketForm.submitButtonLabel.repay)).toBeInTheDocument();
+  });
+
   it('shows a price impact error when the swap API refuses the quote for price impact', async () => {
     (useGetSwapQuote as Mock).mockImplementation(() => ({
       isLoading: false,

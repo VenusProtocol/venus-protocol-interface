@@ -36,6 +36,7 @@ export interface MarketTableProps
   isolatedModeGroup?: EModeGroup;
   controls?: boolean;
   rowControl?: boolean;
+  linkRows?: boolean;
   initialOrder?: {
     orderBy: ColumnKey;
     orderDirection: 'asc' | 'desc';
@@ -60,6 +61,8 @@ export const MarketTable: React.FC<MarketTableProps> = ({
   modalColumn = true,
   controls = true,
   rowControl = true,
+  rowOnClick,
+  linkRows = !rowOnClick,
   isFetching,
   header,
   className,
@@ -158,7 +161,8 @@ export const MarketTable: React.FC<MarketTableProps> = ({
     <>
       <Table
         controls={controls}
-        getRowHref={otherTableProps.rowOnClick ? undefined : getRowHref}
+        rowOnClick={rowOnClick}
+        getRowHref={linkRows ? getRowHref : undefined}
         columns={columns}
         data={filteredAssets}
         className={cn(title && 'pt-4 sm:pt-4', className)}
