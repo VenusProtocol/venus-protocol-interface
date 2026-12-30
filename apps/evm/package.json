@@ -128,7 +128,7 @@
     "@venusprotocol/stylelint-config": "*",
     "@venusprotocol/token-bridge": "2.8.0-slim-dev.1",
     "@venusprotocol/typescript-config": "*",
-    "@venusprotocol/venus-periphery": "1.3.0-slim",
+    "@venusprotocol/venus-periphery": "1.6.1-slim",
     "@venusprotocol/venus-protocol": "10.4.0-slim",
     "@vitejs/plugin-react": "^6.0.2",
     "@vitest/coverage-v8": "^4.1.12",

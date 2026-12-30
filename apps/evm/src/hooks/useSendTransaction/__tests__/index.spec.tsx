@@ -179,6 +179,38 @@ describe('useSendTransaction', () => {
     expect(onSuccessMock).toHaveBeenCalledTimes(1);
   });
 
+  it.each([
+    { isConfirmed: true, rejectUnconfirmed: true, shouldReject: false },
+    { isConfirmed: false, rejectUnconfirmed: true, shouldReject: true },
+    { isConfirmed: false, rejectUnconfirmed: false, shouldReject: false },
+  ])(
+    'rejects an unconfirmed transaction only when rejectUnconfirmed is set: %o',
+    async ({ isConfirmed, rejectUnconfirmed, shouldReject }) => {
+      (useTrackTransaction as Mock).mockImplementation(() => vi.fn(async () => isConfirmed));
+      (sendTransaction as Mock).mockReturnValue({ transactionHash: fakeContractTransaction.hash });
+
+      const { result } = renderHook(
+        () =>
+          useSendTransaction({
+            ...fakeHookInput,
+            options: { waitForConfirmation: true, rejectUnconfirmed },
+          }),
+        {
+          accountAddress: fakeAccountAddress,
+          chainId: ChainId.BSC_TESTNET,
+        },
+      );
+
+      const promise = result.current.mutateAsync(fakeMutationInput);
+
+      if (shouldReject) {
+        await expect(promise).rejects.toMatchObject({ code: 'transactionUnconfirmed' });
+      } else {
+        await expect(promise).resolves.toBeUndefined();
+      }
+    },
+  );
+
   it('calls onError callback when transaction fails', async () => {
     const trackTransactionMock = vi.fn();
     (useTrackTransaction as Mock).mockImplementation(() => trackTransactionMock);

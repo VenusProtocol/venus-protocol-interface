@@ -80,6 +80,7 @@ import tokenBridgeUnichainSepoliaDeployments from '@venusprotocol/token-bridge/d
 import tokenBridgeZkSyncMainnetDeployments from '@venusprotocol/token-bridge/deployments/zksyncmainnet_addresses.json';
 import tokenBridgeZkSyncSepoliaDeployments from '@venusprotocol/token-bridge/deployments/zksyncsepolia_addresses.json';
 import { abi as leverageManagerAbi } from '@venusprotocol/venus-periphery/artifacts/contracts/LeverageManager/LeverageStrategiesManager.sol/LeverageStrategiesManager.json';
+import { abi as smartDcaAbi } from '@venusprotocol/venus-periphery/artifacts/contracts/SmartDCA/SmartDCA.sol/SmartDCA.json';
 import venusPeripheryBscMainnetDeployments from '@venusprotocol/venus-periphery/deployments/bscmainnet_addresses.json';
 import venusPeripheryBscTestnetDeployments from '@venusprotocol/venus-periphery/deployments/bsctestnet_addresses.json';
 import { abi as legacyPoolComptrollerAbi } from '@venusprotocol/venus-protocol/artifacts/contracts/Comptroller/Diamond/DiamondConsolidated.sol/DiamondConsolidated.json';
@@ -732,6 +733,16 @@ export const contracts: ContractConfig[] = [
         .RelativePositionManager_Proxy as Address,
       [ChainId.BSC_TESTNET]: venusPeripheryBscTestnetDeployments.addresses
         .RelativePositionManager_Proxy as Address,
+    },
+  },
+  {
+    name: 'SmartDca',
+    abi: smartDcaAbi as Abi,
+    address: {
+      [ChainId.BSC_MAINNET]: venusPeripheryBscMainnetDeployments.addresses.SmartDCA as Address,
+      // QA copy with 10-minute rounds
+      [ChainId.BSC_TESTNET]: venusPeripheryBscTestnetDeployments.addresses
+        .SmartDCA_DCATest as Address,
     },
   },
   {

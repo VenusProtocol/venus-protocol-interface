@@ -20,6 +20,11 @@ const API_TX_TYPE_TO_TX_TYPE_MAP: Record<ApiTxType, TxType> = {
   hub_supply: 'hubSupply',
   hub_withdraw: 'hubWithdraw',
   hub_migration: 'hubSupplyFromCollateral',
+  smart_dca_create: 'smartDcaCreate',
+  smart_dca_top_up: 'smartDcaTopUp',
+  smart_dca_withdraw: 'smartDcaWithdraw',
+  smart_dca_claim: 'smartDcaClaim',
+  smart_dca_cancel: 'smartDcaCancel',
 };
 
 export const convertToTxType = (txType: string) =>

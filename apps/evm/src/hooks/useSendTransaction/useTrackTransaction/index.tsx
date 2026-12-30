@@ -49,7 +49,7 @@ export const useTrackTransaction = (input?: UseTrackTransactionInput) => {
     transactionHash,
     onConfirmed,
     onReverted,
-  }: TrackTransactionInput) => {
+  }: TrackTransactionInput): Promise<boolean> => {
     let urlType: UrlType = 'tx';
     if (transactionType === 'layerZero') {
       urlType = 'layerZeroTx';
@@ -112,7 +112,7 @@ export const useTrackTransaction = (input?: UseTrackTransactionInput) => {
     }
 
     if (!transactionStatus || !transactionReceipt) {
-      return;
+      return false;
     }
 
     let transactionSucceeded = transactionStatus === 'success';
@@ -155,11 +155,12 @@ export const useTrackTransaction = (input?: UseTrackTransactionInput) => {
 
       // Execute callback
       await onConfirmed?.({ transactionHash, transactionReceipt });
-      return;
+      return true;
     }
 
     // Execute callback
     await onReverted?.({ transactionHash });
+    return false;
   };
 
   return trackTransaction;
