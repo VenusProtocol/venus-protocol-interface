@@ -3,7 +3,7 @@ import type { Mock } from 'vitest';
 
 import { xvs } from '__mocks__/models/tokens';
 import { vXvs } from '__mocks__/models/vTokens';
-import { getLiquidationEvents } from 'clients/api';
+import { getLiquidationEvents, useGetLiquidationEvents } from 'clients/api';
 import { PLACEHOLDER_KEY } from 'constants/placeholders';
 import { t } from 'libs/translations';
 import en from 'libs/translations/translations/en.json';
@@ -63,7 +63,7 @@ describe('LiquidationEventsTable', () => {
     (getLiquidationEvents as Mock).mockResolvedValue({ count: 1, events: [event] });
 
     renderComponent(
-      <LiquidationEventsTable fromMs={1_000} currentPage={2} onPageChange={vi.fn()} />,
+      <LiquidationEventsTable periodDays={7} currentPage={2} onPageChange={vi.fn()} />,
     );
 
     await waitFor(() =>
@@ -87,7 +87,7 @@ describe('LiquidationEventsTable', () => {
       `https://debank.com/profile/${event.liquidatorAddress}`,
     ]);
     expect(getColumnLinkHrefs(columns.transaction)[0]).toMatch(new RegExp(`/tx/${event.txHash}$`));
-    expect(getLiquidationEvents).toHaveBeenCalledWith({ page: 3, limit: 10, fromMs: 1_000 });
+    expect(useGetLiquidationEvents).toHaveBeenCalledWith({ page: 3, limit: 10, periodDays: 7 });
   });
 
   it('calls onPageChange and scrolls back to the table when the user goes to the next page', async () => {

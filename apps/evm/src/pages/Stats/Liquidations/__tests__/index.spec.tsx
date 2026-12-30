@@ -1,52 +1,56 @@
 import { fireEvent, screen } from '@testing-library/react';
 
-import { ONE_DAY_MS } from 'constants/time';
 import en from 'libs/translations/translations/en.json';
 import { renderComponent } from 'testUtils/render';
 import { Liquidations } from '..';
 
-const NOW_MS = Date.UTC(2026, 11, 1);
-
-const renderFromMs = (fromMs?: number) => `${fromMs ?? 'all'}`;
+const renderPeriodDays = (periodDays?: number) => `${periodDays ?? 'all'}`;
 
 vi.mock('../LiquidationsKpis', () => ({
-  LiquidationsKpis: ({ fromMs }: { fromMs?: number }) => (
-    <div data-testid="liquidations-kpis">{renderFromMs(fromMs)}</div>
+  LiquidationsKpis: ({ periodDays }: { periodDays?: number }) => (
+    <div data-testid="liquidations-kpis" data-period-days={renderPeriodDays(periodDays)} />
   ),
 }));
 
 vi.mock('../LiquidationsDailyChart', () => ({
-  LiquidationsDailyChart: ({ fromMs, interval }: { fromMs?: number; interval?: string }) => (
-    <div data-testid="liquidations-daily-chart" data-interval={interval}>
-      {renderFromMs(fromMs)}
-    </div>
+  LiquidationsDailyChart: ({
+    periodDays,
+    interval,
+  }: { periodDays?: number; interval?: string }) => (
+    <div
+      data-testid="liquidations-daily-chart"
+      data-period-days={renderPeriodDays(periodDays)}
+      data-interval={interval}
+    />
   ),
 }));
 
 vi.mock('../LiquidationsDistributionChart', () => ({
-  LiquidationsDistributionChart: ({ fromMs, by }: { fromMs?: number; by: string }) => (
-    <div data-testid={`liquidations-distribution-chart-${by}`}>{renderFromMs(fromMs)}</div>
+  LiquidationsDistributionChart: ({ periodDays, by }: { periodDays?: number; by: string }) => (
+    <div
+      data-testid={`liquidations-distribution-chart-${by}`}
+      data-period-days={renderPeriodDays(periodDays)}
+    />
   ),
 }));
 
 vi.mock('../LiquidatorsLeaderboard', () => ({
-  LiquidatorsLeaderboard: ({ fromMs }: { fromMs?: number }) => (
-    <div data-testid="liquidators-leaderboard">{renderFromMs(fromMs)}</div>
+  LiquidatorsLeaderboard: ({ periodDays }: { periodDays?: number }) => (
+    <div data-testid="liquidators-leaderboard" data-period-days={renderPeriodDays(periodDays)} />
   ),
 }));
 
 vi.mock('../LiquidationEventsTable', () => ({
   LiquidationEventsTable: ({
-    fromMs,
+    periodDays,
     currentPage,
     onPageChange,
   }: {
-    fromMs?: number;
+    periodDays?: number;
     currentPage: number;
     onPageChange: (pageIndex: number) => void;
   }) => (
-    <div data-testid="liquidation-events-table">
-      {renderFromMs(fromMs)}
+    <div data-testid="liquidation-events-table" data-period-days={renderPeriodDays(periodDays)}>
       <span data-testid="liquidation-events-page">{currentPage}</span>
       <button type="button" onClick={() => onPageChange(2)}>
         next page
@@ -64,37 +68,28 @@ const SECTION_TEST_IDS = [
   'liquidation-events-table',
 ];
 
-const expectFromMsInEverySection = (expectedText: string) =>
+const expectPeriodInEverySection = (expectedPeriodDays: string) =>
   SECTION_TEST_IDS.forEach(testId =>
-    expect(screen.getByTestId(testId)).toHaveTextContent(expectedText),
+    expect(screen.getByTestId(testId)).toHaveAttribute('data-period-days', expectedPeriodDays),
   );
 
 describe('pages/Stats/Liquidations', () => {
-  beforeEach(() => {
-    vi.useFakeTimers({ toFake: ['Date'] });
-    vi.setSystemTime(NOW_MS);
-  });
-
-  afterEach(() => {
-    vi.useRealTimers();
-  });
-
   it('renders every section with the 30d period by default', () => {
     renderComponent(<Liquidations />);
 
-    expectFromMsInEverySection(`${NOW_MS - 30 * ONE_DAY_MS}`);
+    expectPeriodInEverySection('30');
   });
 
   it.each([
     ['24H', 1],
     ['7D', 7],
     ['30D', 30],
-  ])('passes the start of the %s period to every section', (periodLabel, days) => {
+  ])('passes the length of the %s period to every section', (periodLabel, days) => {
     renderComponent(<Liquidations />);
 
     fireEvent.click(screen.getByText(periodLabel));
 
-    expectFromMsInEverySection(`${NOW_MS - days * ONE_DAY_MS}`);
+    expectPeriodInEverySection(`${days}`);
   });
 
   it('groups the activity chart by four hours only for the 24h period', () => {
@@ -107,12 +102,12 @@ describe('pages/Stats/Liquidations', () => {
     expect(screen.getByTestId('liquidations-daily-chart')).not.toHaveAttribute('data-interval');
   });
 
-  it('passes no start time for the whole history', () => {
+  it('passes no period length for the whole history', () => {
     renderComponent(<Liquidations />);
 
     fireEvent.click(screen.getByText(en.statsPage.liquidations.period.all));
 
-    expectFromMsInEverySection('all');
+    expectPeriodInEverySection('all');
   });
 
   it('goes back to the first page of events when the period changes', () => {

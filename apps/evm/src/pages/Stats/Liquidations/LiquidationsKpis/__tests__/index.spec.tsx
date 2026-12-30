@@ -1,7 +1,11 @@
 import { screen, waitFor, within } from '@testing-library/react';
 import type { Mock } from 'vitest';
 
-import { getLiquidationsSummary, getRiskDashboardWalletAggregates } from 'clients/api';
+import {
+  getLiquidationsSummary,
+  getRiskDashboardWalletAggregates,
+  useGetLiquidationsSummary,
+} from 'clients/api';
 import en from 'libs/translations/translations/en.json';
 import { renderComponent } from 'testUtils/render';
 import { LiquidationsKpis } from '..';
@@ -22,7 +26,7 @@ describe('LiquidationsKpis', () => {
     });
     (getRiskDashboardWalletAggregates as Mock).mockResolvedValue({ walletsWithBadDebt: '1148' });
 
-    renderComponent(<LiquidationsKpis fromMs={1_000} />);
+    renderComponent(<LiquidationsKpis periodDays={7} />);
 
     await waitFor(() =>
       expect(screen.getByText(en.statsPage.liquidations.kpis.uniqueBorrowers)).toBeInTheDocument(),
@@ -30,6 +34,6 @@ describe('LiquidationsKpis', () => {
     expect(
       within(getKpiCell(en.statsPage.liquidations.kpis.uniqueBorrowers)).getByText('1,252'),
     ).toBeInTheDocument();
-    expect(getLiquidationsSummary).toHaveBeenCalledWith({ fromMs: 1_000 });
+    expect(useGetLiquidationsSummary).toHaveBeenCalledWith({ periodDays: 7 });
   });
 });

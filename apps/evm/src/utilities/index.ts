@@ -33,6 +33,7 @@ export * from './convertPercentageToBps';
 export { default as extractSettledPromiseValue } from './extractSettledPromiseValue';
 export { default as getUniqueTokenBalances } from './getUniqueTokenBalances';
 export * from './generateTransactionDeadline';
+export * from './getPeriodStartMs';
 export * from './getDisabledTokenActions';
 export * from './getIosRisk';
 export * from './getIosBrowserName';
