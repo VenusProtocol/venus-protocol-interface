@@ -637,6 +637,17 @@
       "totalStakedValue": "总供应价值"
     }
   },
+  "drawdownControls": {
+    "assetClass": "资产类别",
+    "drawdown": "价格跌幅",
+    "scenarios": {
+      "all": "所有资产",
+      "bnb": "BNB",
+      "btc": "BTC",
+      "eth": "ETH",
+      "stablecoin": "稳定币"
+    }
+  },
   "eModeBanner": {
     "exploreButtonLabel": "探索",
     "illustrationAltText": "E-mode插图",
@@ -907,7 +918,7 @@
           "label": "迁移"
         },
         "stats": {
-          "description": "实时风险参数",
+          "description": "最新风险参数",
           "label": "统计"
         },
         "trade": {
@@ -1079,6 +1090,21 @@
       "oneYear": "1Y",
       "thirtyDays": "30D",
       "threeMonths": "3M"
+    },
+    "stress": {
+      "chartTitle": "按价格跌幅划分的压力坏账",
+      "columns": {
+        "resource": "资源",
+        "stressedBadDebt": "压力坏账",
+        "stressedEligibleDebt": "压力可清算债务"
+      },
+      "description": "价格下跌时，中心存款中暴露于变为可被清算借款人的部分。",
+      "noData": "暂无风险数据。",
+      "notCovered": "未覆盖",
+      "title": "价格下跌压力",
+      "totalStressedBadDebt": "压力坏账总额",
+      "totalStressedEligibleDebt": "压力可清算债务总额",
+      "unavailable": "压力数据暂不可用。"
     }
   },
   "liquidityHubForm": {
@@ -2434,10 +2460,497 @@
     "viewOnChain": "在链上查看白名单"
   },
   "statsPage": {
-    "illustrationAlt": "统计插图",
-    "poweredBy": "由 <Link>{{provider}}</Link> 提供支持",
-    "subtitle": "Venus Protocol 市场的实时风险参数",
-    "title": "Venus 统计"
+    "collateral": {
+      "backedDebtOnly": "仅显示有可用抵押品支持的债务。没有可用抵押品的钱包的债务不显示。",
+      "breakdown": {
+        "share": "占比"
+      },
+      "collateralDeepDive": {
+        "breakdownTitle": "债务明细",
+        "collateralAsset": "抵押资产",
+        "collateralEnabled": "已启用抵押",
+        "debtAssets": "债务资产",
+        "debtSupported": "支撑的债务",
+        "description": "选择一种抵押资产，查看它支撑的债务。",
+        "title": "抵押品深度分析",
+        "totalDeposited": "存入总额",
+        "usedAsCollateral": "用作抵押"
+      },
+      "debtSpotlight": {
+        "breakdownTitle": "抵押品明细",
+        "collateralSources": "抵押品来源",
+        "debtAsset": "债务资产",
+        "description": "选择一种借入资产，查看其债务背后的抵押品。",
+        "title": "债务聚焦",
+        "totalAttributedDebt": "归属债务总额"
+      },
+      "distinctUsers": "独立用户",
+      "noData": "暂无抵押品数据。",
+      "unavailable": "抵押品数据暂不可用。"
+    },
+    "collateralDebtPairs": {
+      "columns": {
+        "attributedDebt": "归属债务",
+        "borrowed": "已借入",
+        "collateral": "抵押品",
+        "users": "用户",
+        "withinTenPercentOfLiquidation": "距清算 10% 以内"
+      },
+      "noData": "暂无抵押品和债务数据。",
+      "note": "每个借款人的债务按抵押品价值 × 抵押系数的比例分摊到其抵押品上。",
+      "title": "前 {{limit}} 个抵押–借款组合",
+      "unavailable": "抵押品与债务组合暂不可用。"
+    },
+    "debtByBorrowedAsset": {
+      "asset": "资产",
+      "noData": "暂无债务数据。",
+      "title": "按借入资产划分的债务",
+      "unavailable": "按借入资产划分的债务暂不可用。"
+    },
+    "debtByCollateralAsset": {
+      "noData": "暂无债务数据。",
+      "title": "按抵押资产划分的债务",
+      "unavailable": "按抵押资产划分的债务暂不可用。"
+    },
+    "eModeTable": {
+      "columns": {
+        "asset": "资产",
+        "borrowable": "可借",
+        "collateral": "抵押品",
+        "collateralFactor": "抵押系数",
+        "group": "E-mode 组",
+        "liquidationIncentive": "清算激励",
+        "liquidationThreshold": "清算阈值"
+      },
+      "no": "否",
+      "noData": "未配置 E-mode 组。",
+      "title": "E-mode 组",
+      "unavailable": "E-mode 数据暂不可用。",
+      "yes": "是"
+    },
+    "historicalDominance": {
+      "borrows": {
+        "noData": "暂无历史快照。",
+        "ratioLabel": "借款 / 流动性",
+        "title": "借款占比走势",
+        "unavailable": "借款占比暂不可用。"
+      },
+      "supply": {
+        "noData": "暂无历史快照。",
+        "ratioLabel": "存款 / 流动性",
+        "title": "存款占比走势",
+        "unavailable": "存款占比暂不可用。"
+      }
+    },
+    "historicalLiquidity": {
+      "noData": "暂无历史快照。",
+      "title": "流动性走势",
+      "tooltipLabel": "流动性",
+      "unavailable": "历史流动性暂不可用。"
+    },
+    "historicalMarketChart": {
+      "borrows": {
+        "noData": "暂无历史快照。",
+        "title": "借款",
+        "unavailable": "历史借款暂不可用。"
+      },
+      "others": "其他",
+      "supply": {
+        "noData": "暂无历史快照。",
+        "title": "存款",
+        "unavailable": "历史存款暂不可用。"
+      }
+    },
+    "historyPeriod": {
+      "1y": "1年",
+      "30d": "30天",
+      "90d": "90天"
+    },
+    "liquidations": {
+      "dailyChart": {
+        "noData": "所选时间段内没有清算。",
+        "title": "清算活动",
+        "tooltip": {
+          "activeLiquidators": "活跃清算人",
+          "collateralSeized": "被扣押抵押品",
+          "count": "清算",
+          "debtRepaid": "已偿还债务"
+        },
+        "unavailable": "每日清算数据暂不可用。"
+      },
+      "distributionChart": {
+        "byCollateralTitle": "按抵押资产划分的清算",
+        "byDebtTitle": "按债务资产划分的清算",
+        "noData": "所选时间段内没有清算。",
+        "tooltip": {
+          "count": "次数",
+          "value": "价值"
+        },
+        "unavailable": "分布数据暂不可用。"
+      },
+      "events": {
+        "columns": {
+          "borrower": "借款人",
+          "collateralAsset": "抵押资产",
+          "collateralSeized": "被扣押抵押品",
+          "debtAsset": "债务资产",
+          "debtRepaid": "已偿还债务",
+          "liquidator": "清算人",
+          "time": "时间",
+          "transaction": "交易"
+        },
+        "noData": "所选时间段内没有清算。",
+        "title": "最近清算",
+        "unavailable": "清算事件暂不可用。"
+      },
+      "eventTime": "{{date, textualWithTime}}",
+      "kpis": {
+        "activeLiquidators": "活跃清算人",
+        "bonus": "清算奖励",
+        "collateralSeized": "被扣押抵押品",
+        "count": "清算",
+        "debtRepaid": "已偿还债务",
+        "unavailable": "清算数据暂不可用。",
+        "uniqueBorrowers": "独立借款人",
+        "walletsWithBadDebt": "有坏账的钱包"
+      },
+      "leaderboard": {
+        "columns": {
+          "bonus": "清算奖励",
+          "collateralSeized": "被扣押抵押品",
+          "debtRepaid": "已偿还债务",
+          "firstLiquidation": "首次清算",
+          "lastLiquidation": "最近清算",
+          "liquidations": "清算",
+          "liquidator": "清算人",
+          "rank": "#",
+          "uniqueBorrowers": "独立借款人"
+        },
+        "noData": "所选时间段内没有清算人。",
+        "rankedBy": "按扣押的抵押品排名",
+        "title": "清算人排行榜",
+        "unavailable": "清算人排行榜暂不可用。"
+      },
+      "period": {
+        "24h": "24 小时",
+        "30d": "30 天",
+        "7d": "7 天",
+        "all": "全部"
+      }
+    },
+    "marketKpis": {
+      "liquidity": "流动性",
+      "totalBorrows": "总借款",
+      "totalSupply": "总存款",
+      "unavailable": "市场数据暂不可用。",
+      "utilization": "利用率",
+      "vsLastMonth": "较上月"
+    },
+    "marketsTable": {
+      "activeMarkets": "活跃市场",
+      "columns": {
+        "asset": "资产",
+        "bnbDebt": "BNB 债务",
+        "borrowApy": "借款 APY",
+        "borrowCap": "借款上限",
+        "borrowCapFilled": "借款上限 %",
+        "borrowers": "借款人数",
+        "borrowersTooltip": "借入该资产的所有钱包，包括债务低于 $0.01 的钱包。",
+        "liquidity": "流动性",
+        "otherDebt": "其他债务",
+        "stablecoinDebt": "稳定币债务",
+        "suppliers": "存款人数",
+        "suppliersTooltip": "存入该资产的所有钱包，包括余额低于 $0.01 的钱包。",
+        "supplyApy": "存款 APY",
+        "supplyCap": "存款上限",
+        "supplyCapFilled": "存款上限 %",
+        "topBorrowerShare": "最大借款人 %",
+        "topSupplierShare": "最大存款人 %",
+        "totalBorrows": "总借款",
+        "totalDebtAgainst": "以其抵押的债务总额",
+        "totalSupply": "总存款",
+        "utilization": "利用率"
+      },
+      "noData": "暂无市场快照。",
+      "noMatch": "没有符合搜索条件的市场。",
+      "searchPlaceholder": "按代币符号搜索",
+      "title": "市场",
+      "unavailable": "市场数据暂不可用。"
+    },
+    "rates": {
+      "apyChart": {
+        "borrows": {
+          "noData": "暂无历史快照。",
+          "title": "按资产划分的借款 APY 走势",
+          "unavailable": "借款 APY 暂不可用。"
+        },
+        "supply": {
+          "noData": "暂无历史快照。",
+          "title": "按资产划分的存款 APY 走势",
+          "unavailable": "存款 APY 暂不可用。"
+        }
+      },
+      "assetRates": {
+        "asset": "资产",
+        "noData": "暂无利率历史。",
+        "title": "按资产划分的利率",
+        "unavailable": "利率暂不可用。"
+      },
+      "corePoolStablecoinsOnly": "仅包括 Venus Core 资金池的稳定币。",
+      "dominance": {
+        "borrows": {
+          "noData": "暂无历史快照。",
+          "title": "稳定币借款占比走势",
+          "unavailable": "借款占比暂不可用。"
+        },
+        "supply": {
+          "noData": "暂无历史快照。",
+          "title": "稳定币存款占比走势",
+          "unavailable": "存款占比暂不可用。"
+        }
+      },
+      "stablecoinRates": {
+        "noData": "暂无历史快照。",
+        "title": "稳定币加权平均利率走势",
+        "unavailable": "稳定币利率暂不可用。"
+      },
+      "totals": {
+        "borrowLabel": "总借款",
+        "noData": "暂无历史快照。",
+        "supplyLabel": "总存款",
+        "title": "稳定币总存款与总借款走势",
+        "unavailable": "稳定币总额暂不可用。"
+      }
+    },
+    "risk": {
+      "affectedWallets": {
+        "buckets": {
+          "eligible": "可清算",
+          "nearMiss": "接近清算"
+        },
+        "columns": {
+          "badDebt": "坏账",
+          "bucket": "类别",
+          "collateral": "抵押品",
+          "criticalDrawdown": "临界跌幅",
+          "debt": "债务",
+          "eligibleAboveOneDollar": "超过 1 美元可清算",
+          "healthFactor": "健康系数",
+          "healthFactorAtDrawdown": "下跌时的健康系数",
+          "pool": "资金池",
+          "positionKind": "仓位类型",
+          "wallet": "钱包"
+        },
+        "description": "当前不可被清算、但价格下跌 {{drawdownPercentage}}% 时将可被清算的钱包。抵押品、债务和坏账为该跌幅下的数值。",
+        "descriptionWithNearMiss": "当前不可被清算、但价格下跌 {{drawdownPercentage}}% 时将可被清算的钱包，以及当前健康系数为 1.2 或以上、但在该跌幅下低于 1.2 的钱包。抵押品、债务和坏账为该跌幅下的数值。",
+        "includeNearMiss": "包含接近清算的钱包",
+        "includeNearMissTooltip": "同时显示在此跌幅下健康系数降至 1 到 1.2 之间的钱包。",
+        "no": "否",
+        "noData": "在此跌幅下没有钱包变为可被清算。",
+        "noDataWithNearMiss": "在此跌幅下没有钱包变为可被清算或接近清算。",
+        "positionKinds": {
+          "correlated": "相关",
+          "sameAsset": "同一资产",
+          "uncorrelated": "不相关"
+        },
+        "title": "受影响的钱包",
+        "unavailable": "受影响的钱包暂不可用。",
+        "yes": "是"
+      },
+      "calculator": {
+        "atRiskWallets": "风险钱包",
+        "badDebt": "坏账",
+        "calibratedCollateralAtRiskTooltip": "价格下跌后，健康系数低于其仓位类型风险阈值（相关 1.02，不相关 1.1，同一资产不计入）的钱包的抵押品，包括可被清算的钱包。",
+        "collateralAtRiskTooltip": "价格下跌后，可被清算或接近清算（健康系数低于 1.2）的钱包的抵押品。",
+        "deprecatedBadDebtTooltip": "不包含已弃用市场中的 {{amount}} 坏账。",
+        "description": "降低一种资产类别的价格，查看对所有仓位的影响。",
+        "eligibleWallets": "可被清算的钱包",
+        "estimatedBadDebt": "预估坏账",
+        "title": "跌幅计算器"
+      },
+      "collateralAtRisk": "风险抵押品",
+      "collateralAtRiskSection": {
+        "description": "除稳定币外所有资产的价格按相同比例下跌后，可被清算或接近清算（健康系数低于 1.2）的钱包的抵押品。",
+        "title": "按跌幅划分的风险抵押品"
+      },
+      "definitions": {
+        "calibrated": "校准",
+        "label": "定义",
+        "tooltip": "校准定义按仓位类型设定风险阈值（相关 1.02，不相关 1.1，同一资产不计入），只将抵押品超过 1 美元且已弃用市场以外的债务超过 1 美元的钱包计为可被清算，并将每个钱包的坏账计为超出其全部供应资产的债务。",
+        "venus": "Venus"
+      },
+      "noData": "暂无风险数据。",
+      "poolDrawdown": {
+        "columns": {
+          "eligibleDebt": "可清算债务"
+        },
+        "description": "所选资产类别价格下跌 {{drawdownPercentage}}% 时各资金池的数值。",
+        "title": "按资金池",
+        "unavailable": "资金池数值暂不可用。"
+      },
+      "pools": {
+        "coreEModeGroup": "Venus Core · {{eModeGroupName}}",
+        "corePool": "Venus Core"
+      },
+      "priceShock": {
+        "collateralAtRiskTooltip": "这些价格变动后，可被清算或接近清算（健康系数低于 1.2）的钱包的抵押品。",
+        "columns": {
+          "healthFactorAfterShocks": "冲击后的健康系数"
+        },
+        "description": "同时调高或调低多个资产类别的价格，查看对所有仓位的影响。",
+        "includeNearMissTooltip": "同时显示在这些价格变动后健康系数降至 1 到 1.2 之间的钱包。",
+        "invalidPriceChange": "请输入大于 -100% 且不超过 100% 的价格变动。所有字段都在此范围内时才会显示结果。",
+        "noData": "这些价格变动后没有钱包变为可被清算。",
+        "noDataWithNearMiss": "这些价格变动后没有钱包变为可被清算或接近清算。",
+        "noShock": "请为至少一个资产类别输入价格变动。",
+        "otherAssets": "其他资产",
+        "title": "价格冲击模拟器",
+        "unavailable": "价格冲击结果暂不可用。",
+        "walletsDescription": "当前不可被清算、但在这些价格变动后将可被清算的钱包。抵押品、债务和坏账为变动后的数值。",
+        "walletsDescriptionWithNearMiss": "当前不可被清算、但在这些价格变动后将可被清算的钱包，以及当前健康系数为 1.2 或以上、但在变动后低于 1.2 的钱包。抵押品、债务和坏账为变动后的数值。"
+      },
+      "stablecoinDebtRisk": {
+        "collateral": "抵押品",
+        "description": "稳定币和 VAI 债务，按每个借款人的抵押品分摊。接近清算指健康系数在 1.0 到 1.2 之间。",
+        "donutTitle": "按抵押品划分的稳定币债务",
+        "nearLiquidationDebt": "HF 1.0–1.2 的债务",
+        "nearLiquidationShare": "HF 1.0–1.2 的占比",
+        "nearLiquidationShareTitle": "按抵押品划分的 HF 1.0–1.2 稳定币债务占比",
+        "noData": "暂无稳定币债务数据。",
+        "shareOfTotal": "占总额比例",
+        "stablecoinDebt": "稳定币债务",
+        "title": "稳定币债务风险",
+        "topOfCount": "{{totalCount}} 种抵押品中的前 {{topCount}}",
+        "withinTenPercentOfLiquidationDebt": "距清算 10% 以内的债务"
+      },
+      "unavailable": "风险数据暂不可用。"
+    },
+    "riskParametersTable": {
+      "columns": {
+        "asset": "资产",
+        "borrowCap": "借款上限",
+        "collateralFactor": "抵押系数",
+        "liquidationIncentive": "清算激励",
+        "liquidationThreshold": "清算阈值",
+        "price": "价格",
+        "reserveFactor": "准备金系数",
+        "supplyCap": "存款上限",
+        "utilization": "利用率"
+      },
+      "noData": "暂无市场快照。",
+      "title": "按市场划分的风险参数",
+      "unavailable": "风险参数暂不可用。"
+    },
+    "subtitle": "Venus Protocol 市场的最新风险参数",
+    "supplyBorrows": {
+      "currentBreakdown": "{{date, textualWithTime}} 的构成",
+      "title": "存款与借款",
+      "views": {
+        "byAsset": "按资产",
+        "total": "总计"
+      }
+    },
+    "tabs": {
+      "collateral": "抵押品",
+      "liquidations": "清算",
+      "markets": "市场",
+      "overview": "概览",
+      "rates": "利率",
+      "risk": "风险",
+      "wallets": "钱包"
+    },
+    "title": "Venus 统计",
+    "topAccounts": {
+      "columns": {
+        "debt": "债务",
+        "healthFactor": "健康系数",
+        "largestPosition": "最大仓位",
+        "markets": "市场",
+        "netEquity": "净资产",
+        "supply": "存款",
+        "wallet": "钱包"
+      }
+    },
+    "topCount": "前 {{topCount}}",
+    "topWallets": {
+      "noData": "暂无数据。",
+      "tooltip": {
+        "borrow": "借款",
+        "supply": "存款"
+      },
+      "topBorrowers": "主要借款人",
+      "topSuppliers": "主要存款人",
+      "unavailableBorrowers": "主要借款人数据暂不可用。",
+      "unavailableSuppliers": "主要存款人数据暂不可用。"
+    },
+    "transactionsVolume": {
+      "legend": {
+        "borrow": "借款",
+        "liquidate": "清算",
+        "mint": "铸造",
+        "redeem": "赎回",
+        "repay": "还款"
+      },
+      "subtitle": "最近 {{days}} 天 · {{total}}",
+      "title": "交易量",
+      "tooltipTotal": "总计",
+      "unavailable": "交易量暂不可用。"
+    },
+    "updatedAt": "更新于 {{date, textualWithTime}}",
+    "walletKpis": {
+      "borrowersWithPositionAboveMinUsdValue": "借款人 > $10",
+      "eligibleForLiquidation": "可被清算的钱包",
+      "suppliersWithPositionAboveMinUsdValue": "存款人 > $10",
+      "totalBadDebt": "坏账总额",
+      "totalBorrowers": "借款人总数",
+      "totalCollateralAtRisk": "风险抵押品总额",
+      "totalCollateralAtRiskTooltip": "健康系数在 1.0 到 1.2 之间的仓位的抵押品。一个仓位是一个钱包在一个资金池中的部分。不包括可被清算的仓位。",
+      "totalSuppliers": "存款人总数",
+      "unavailable": "钱包数据暂不可用。",
+      "valueEligibleForLiquidation": "可被清算的价值",
+      "walletsAtRisk": "风险钱包"
+    },
+    "walletsTable": {
+      "columns": {
+        "badDebt": "坏账",
+        "badDebtDuration": "坏账持续时间",
+        "borrow": "借款",
+        "borrowedAssets": "借入资产",
+        "borrowTooltip": "包含 VAI 债务。",
+        "collateral": "抵押品",
+        "eModeGroup": "E-mode 组",
+        "healthFactor": "健康系数",
+        "liquidity": "流动性",
+        "pool": "资金池",
+        "shortfall": "缺口",
+        "suppliedAssets": "存款资产",
+        "supply": "存款",
+        "vaiDebt": "VAI 债务",
+        "wallet": "钱包"
+      },
+      "filters": {
+        "borrowedAssets": "借入资产",
+        "fullAddressRequired": "请输入完整的钱包地址（0x 加 40 个字符）。",
+        "market": "市场",
+        "nBorrowedAssets_other": "{{count}} 个借入资产",
+        "nMarkets_other": "{{count}} 个市场",
+        "nSuppliedAssets_other": "{{count}} 个存款资产",
+        "reset": "重置",
+        "searchAsset": "搜索资产",
+        "searchPlaceholder": "按钱包地址搜索",
+        "suppliedAssets": "存款资产"
+      },
+      "noData": "没有符合所选筛选条件的钱包。",
+      "oneRowPerWalletAndPool": "每个钱包和资金池一行",
+      "riskStatus": {
+        "all": "全部风险状态",
+        "atRisk": "有风险",
+        "badDebt": "坏账",
+        "eligibleForLiquidation": "可被清算",
+        "noRisk": "无风险"
+      },
+      "unavailable": "钱包暂不可用。"
+    }
   },
   "swap": {
     "errors": {

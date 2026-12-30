@@ -639,6 +639,17 @@
       "totalStakedValue": "Toplam sağlanan değer"
     }
   },
+  "drawdownControls": {
+    "assetClass": "Varlık sınıfı",
+    "drawdown": "Fiyat düşüşü",
+    "scenarios": {
+      "all": "Tüm varlıklar",
+      "bnb": "BNB",
+      "btc": "BTC",
+      "eth": "ETH",
+      "stablecoin": "Stablecoin'ler"
+    }
+  },
   "eModeBanner": {
     "exploreButtonLabel": "Keşfet",
     "illustrationAltText": "E-modu illüstrasyonu",
@@ -909,7 +920,7 @@
           "label": "Port"
         },
         "stats": {
-          "description": "Gerçek zamanlı risk parametreleri",
+          "description": "Güncel risk parametreleri",
           "label": "İstatistikler"
         },
         "trade": {
@@ -1081,6 +1092,21 @@
       "oneYear": "1Y",
       "thirtyDays": "30D",
       "threeMonths": "3M"
+    },
+    "stress": {
+      "chartTitle": "Fiyat düşüşüne göre stres altındaki kötü borç",
+      "columns": {
+        "resource": "Kaynak",
+        "stressedBadDebt": "Stres altındaki kötü borç",
+        "stressedEligibleDebt": "Stres altındaki likidasyona uygun borç"
+      },
+      "description": "Fiyatlar düştüğünde likidasyona uygun hale gelen borçlulara maruz kalan hub mevduatı kısmı.",
+      "noData": "Henüz risk verisi yok.",
+      "notCovered": "Kapsanmıyor",
+      "title": "Fiyat düşüşü stresi",
+      "totalStressedBadDebt": "Toplam stres altındaki kötü borç",
+      "totalStressedEligibleDebt": "Toplam stres altındaki likidasyona uygun borç",
+      "unavailable": "Stres verileri alınamıyor."
     }
   },
   "liquidityHubForm": {
@@ -2440,10 +2466,500 @@
     "viewOnChain": "Beyaz listeyi zincir üzerinde görüntüle"
   },
   "statsPage": {
-    "illustrationAlt": "İstatistik illüstrasyonu",
-    "poweredBy": "<Link>{{provider}}</Link> tarafından desteklenmektedir",
-    "subtitle": "Venus Protocol piyasaları için gerçek zamanlı risk parametreleri",
-    "title": "Venus İstatistikleri"
+    "collateral": {
+      "backedDebtOnly": "Yalnızca kullanılabilir teminatla desteklenen borç. Kullanılabilir teminatı olmayan cüzdanların borcu gösterilmez.",
+      "breakdown": {
+        "share": "Pay"
+      },
+      "collateralDeepDive": {
+        "breakdownTitle": "Borç dağılımı",
+        "collateralAsset": "Teminat varlığı",
+        "collateralEnabled": "Teminat olarak etkin",
+        "debtAssets": "Borç varlıkları",
+        "debtSupported": "Desteklenen borç",
+        "description": "Desteklediği borcu görmek için bir teminat varlığı seçin.",
+        "title": "Teminat detay analizi",
+        "totalDeposited": "Toplam yatırılan",
+        "usedAsCollateral": "Teminat olarak kullanılan"
+      },
+      "debtSpotlight": {
+        "breakdownTitle": "Teminat dağılımı",
+        "collateralSources": "Teminat kaynakları",
+        "debtAsset": "Borç varlığı",
+        "description": "Borcunun arkasındaki teminatı görmek için borç alınan bir varlık seçin.",
+        "title": "Borç odağı",
+        "totalAttributedDebt": "Toplam atfedilen borç"
+      },
+      "distinctUsers": "Farklı kullanıcılar",
+      "noData": "Henüz teminat verisi yok.",
+      "unavailable": "Teminat verileri alınamıyor."
+    },
+    "collateralDebtPairs": {
+      "columns": {
+        "attributedDebt": "Atfedilen borç",
+        "borrowed": "Borçlanılan",
+        "collateral": "Teminat",
+        "users": "Kullanıcılar",
+        "withinTenPercentOfLiquidation": "Likidasyona %10 içinde"
+      },
+      "noData": "Henüz teminat ve borç verisi yok.",
+      "note": "Her borçlunun borcu, teminat değeri × teminat faktörü oranında teminatlarına bölünür.",
+      "title": "En iyi {{limit}} teminat–borç çifti",
+      "unavailable": "Teminat ve borç çiftleri alınamıyor."
+    },
+    "debtByBorrowedAsset": {
+      "asset": "Varlık",
+      "noData": "Henüz borç verisi yok.",
+      "title": "Borç alınan varlığa göre borç",
+      "unavailable": "Borç alınan varlığa göre borç alınamıyor."
+    },
+    "debtByCollateralAsset": {
+      "noData": "Henüz borç verisi yok.",
+      "title": "Teminat varlığına göre borç",
+      "unavailable": "Teminat varlığına göre borç alınamıyor."
+    },
+    "eModeTable": {
+      "columns": {
+        "asset": "Varlık",
+        "borrowable": "Borç alınabilir",
+        "collateral": "Teminat",
+        "collateralFactor": "Teminat faktörü",
+        "group": "E-mode grubu",
+        "liquidationIncentive": "Likidasyon teşviki",
+        "liquidationThreshold": "Likidasyon eşiği"
+      },
+      "no": "Hayır",
+      "noData": "Yapılandırılmış E-mode grubu yok.",
+      "title": "E-mode grupları",
+      "unavailable": "E-mode verileri alınamıyor.",
+      "yes": "Evet"
+    },
+    "historicalDominance": {
+      "borrows": {
+        "noData": "Henüz geçmiş veri yok.",
+        "ratioLabel": "Borçlar / Likidite",
+        "title": "Zaman içinde borç hakimiyeti",
+        "unavailable": "Borç hakimiyeti alınamıyor."
+      },
+      "supply": {
+        "noData": "Henüz geçmiş veri yok.",
+        "ratioLabel": "Arz / Likidite",
+        "title": "Zaman içinde arz hakimiyeti",
+        "unavailable": "Arz hakimiyeti alınamıyor."
+      }
+    },
+    "historicalLiquidity": {
+      "noData": "Henüz geçmiş veri yok.",
+      "title": "Zaman içinde likidite",
+      "tooltipLabel": "Likidite",
+      "unavailable": "Geçmiş likidite alınamıyor."
+    },
+    "historicalMarketChart": {
+      "borrows": {
+        "noData": "Henüz geçmiş veri yok.",
+        "title": "Borçlar",
+        "unavailable": "Geçmiş borçlar alınamıyor."
+      },
+      "others": "Diğerleri",
+      "supply": {
+        "noData": "Henüz geçmiş veri yok.",
+        "title": "Arz",
+        "unavailable": "Geçmiş arz alınamıyor."
+      }
+    },
+    "historyPeriod": {
+      "1y": "1Y",
+      "30d": "30G",
+      "90d": "90G"
+    },
+    "liquidations": {
+      "dailyChart": {
+        "noData": "Seçilen dönemde likidasyon yok.",
+        "title": "Likidasyon etkinliği",
+        "tooltip": {
+          "activeLiquidators": "Aktif likidatörler",
+          "collateralSeized": "El konulan teminat",
+          "count": "Likidasyonlar",
+          "debtRepaid": "Geri ödenen borç"
+        },
+        "unavailable": "Günlük likidasyonlar alınamıyor."
+      },
+      "distributionChart": {
+        "byCollateralTitle": "Teminat varlığına göre likidasyonlar",
+        "byDebtTitle": "Borç varlığına göre likidasyonlar",
+        "noData": "Seçilen dönemde likidasyon yok.",
+        "tooltip": {
+          "count": "Adet",
+          "value": "Değer"
+        },
+        "unavailable": "Dağılım alınamıyor."
+      },
+      "events": {
+        "columns": {
+          "borrower": "Borçlu",
+          "collateralAsset": "Teminat varlığı",
+          "collateralSeized": "El konulan teminat",
+          "debtAsset": "Borç varlığı",
+          "debtRepaid": "Geri ödenen borç",
+          "liquidator": "Likidatör",
+          "time": "Zaman",
+          "transaction": "İşlem"
+        },
+        "noData": "Seçilen dönemde likidasyon yok.",
+        "title": "Son likidasyonlar",
+        "unavailable": "Likidasyon olayları alınamıyor."
+      },
+      "eventTime": "{{date, textualWithTime}}",
+      "kpis": {
+        "activeLiquidators": "Aktif likidatörler",
+        "bonus": "Likidasyon bonusu",
+        "collateralSeized": "El konulan teminat",
+        "count": "Likidasyonlar",
+        "debtRepaid": "Geri ödenen borç",
+        "unavailable": "Likidasyon verileri alınamıyor.",
+        "uniqueBorrowers": "Farklı borçlular",
+        "walletsWithBadDebt": "Kötü borçlu cüzdanlar"
+      },
+      "leaderboard": {
+        "columns": {
+          "bonus": "Likidasyon bonusu",
+          "collateralSeized": "El konulan teminat",
+          "debtRepaid": "Geri ödenen borç",
+          "firstLiquidation": "İlk likidasyon",
+          "lastLiquidation": "Son likidasyon",
+          "liquidations": "Likidasyonlar",
+          "liquidator": "Likidatör",
+          "rank": "#",
+          "uniqueBorrowers": "Farklı borçlular"
+        },
+        "noData": "Seçilen dönemde likidatör yok.",
+        "rankedBy": "El konulan teminata göre sıralanır",
+        "title": "Likidatör sıralaması",
+        "unavailable": "Likidatör sıralaması alınamıyor."
+      },
+      "period": {
+        "24h": "24s",
+        "30d": "30g",
+        "7d": "7g",
+        "all": "Tümü"
+      }
+    },
+    "marketKpis": {
+      "liquidity": "Likidite",
+      "totalBorrows": "Toplam borç",
+      "totalSupply": "Toplam arz",
+      "unavailable": "Piyasa verileri alınamıyor.",
+      "utilization": "Kullanım oranı",
+      "vsLastMonth": "geçen aya göre"
+    },
+    "marketsTable": {
+      "activeMarkets": "Aktif piyasalar",
+      "columns": {
+        "asset": "Varlık",
+        "bnbDebt": "BNB borcu",
+        "borrowApy": "Borç APY",
+        "borrowCap": "Borç limiti",
+        "borrowCapFilled": "Borç limiti %",
+        "borrowers": "Borçlular",
+        "borrowersTooltip": "0,01 $'ın altındaki borçlar dahil, bu varlığı borç alan tüm cüzdanlar.",
+        "liquidity": "Likidite",
+        "otherDebt": "Diğer borçlar",
+        "stablecoinDebt": "Stablecoin borcu",
+        "suppliers": "Sağlayanlar",
+        "suppliersTooltip": "0,01 $'ın altındaki bakiyeler dahil, bu varlığı sağlayan tüm cüzdanlar.",
+        "supplyApy": "Arz APY",
+        "supplyCap": "Arz limiti",
+        "supplyCapFilled": "Arz limiti %",
+        "topBorrowerShare": "En büyük borçlu %",
+        "topSupplierShare": "En büyük sağlayan %",
+        "totalBorrows": "Toplam borç",
+        "totalDebtAgainst": "Karşılığındaki toplam borç",
+        "totalSupply": "Toplam arz",
+        "utilization": "Kullanım oranı"
+      },
+      "noData": "Henüz piyasa verisi yok.",
+      "noMatch": "Aramanızla eşleşen piyasa yok.",
+      "searchPlaceholder": "Sembole göre ara",
+      "title": "Piyasalar",
+      "unavailable": "Piyasa verileri alınamıyor."
+    },
+    "rates": {
+      "apyChart": {
+        "borrows": {
+          "noData": "Henüz geçmiş veri yok.",
+          "title": "Zaman içinde varlığa göre borç APY",
+          "unavailable": "Borç APY alınamıyor."
+        },
+        "supply": {
+          "noData": "Henüz geçmiş veri yok.",
+          "title": "Zaman içinde varlığa göre arz APY",
+          "unavailable": "Arz APY alınamıyor."
+        }
+      },
+      "assetRates": {
+        "asset": "Varlık",
+        "noData": "Henüz faiz oranı geçmişi yok.",
+        "title": "Varlığa göre faiz oranları",
+        "unavailable": "Faiz oranları alınamıyor."
+      },
+      "corePoolStablecoinsOnly": "Yalnızca Venus Core havuzundaki stablecoin'ler.",
+      "dominance": {
+        "borrows": {
+          "noData": "Henüz geçmiş veri yok.",
+          "title": "Zaman içinde stablecoin borç hakimiyeti",
+          "unavailable": "Borç hakimiyeti alınamıyor."
+        },
+        "supply": {
+          "noData": "Henüz geçmiş veri yok.",
+          "title": "Zaman içinde stablecoin arz hakimiyeti",
+          "unavailable": "Arz hakimiyeti alınamıyor."
+        }
+      },
+      "stablecoinRates": {
+        "noData": "Henüz geçmiş veri yok.",
+        "title": "Zaman içinde ağırlıklı ortalama stablecoin oranları",
+        "unavailable": "Stablecoin oranları alınamıyor."
+      },
+      "totals": {
+        "borrowLabel": "Toplam borç",
+        "noData": "Henüz geçmiş veri yok.",
+        "supplyLabel": "Toplam arz",
+        "title": "Zaman içinde toplam stablecoin arzı ve borçları",
+        "unavailable": "Stablecoin toplamları alınamıyor."
+      }
+    },
+    "risk": {
+      "affectedWallets": {
+        "buckets": {
+          "eligible": "Likidasyona uygun",
+          "nearMiss": "Sınırda"
+        },
+        "columns": {
+          "badDebt": "Kötü borç",
+          "bucket": "Grup",
+          "collateral": "Teminat",
+          "criticalDrawdown": "Kritik düşüş",
+          "debt": "Borç",
+          "eligibleAboveOneDollar": "1 $ üzeri likidasyona uygun",
+          "healthFactor": "Sağlık faktörü",
+          "healthFactorAtDrawdown": "Düşüşteki sağlık faktörü",
+          "pool": "Havuz",
+          "positionKind": "Pozisyon türü",
+          "wallet": "Cüzdan"
+        },
+        "description": "Şu anda likidasyona uygun olmayan, ancak %{{drawdownPercentage}} fiyat düşüşünde uygun hale gelen cüzdanlar. Teminat, borç ve kötü borç bu düşüşteki değerlerdir.",
+        "descriptionWithNearMiss": "Şu anda likidasyona uygun olmayan, ancak %{{drawdownPercentage}} fiyat düşüşünde uygun hale gelen cüzdanlar ve sağlık faktörü şu anda 1,2 veya üzerinde olup bu düşüşte 1,2'nin altına inen cüzdanlar. Teminat, borç ve kötü borç bu düşüşteki değerlerdir.",
+        "includeNearMiss": "Sınırdakileri dahil et",
+        "includeNearMissTooltip": "Bu düşüşte sağlık faktörü 1 ile 1,2 arasına inen cüzdanları da göster.",
+        "no": "Hayır",
+        "noData": "Bu düşüşte likidasyona uygun hale gelen cüzdan yok.",
+        "noDataWithNearMiss": "Bu düşüşte likidasyona uygun hale gelen veya buna yaklaşan cüzdan yok.",
+        "positionKinds": {
+          "correlated": "Korelasyonlu",
+          "sameAsset": "Aynı varlık",
+          "uncorrelated": "Korelasyonsuz"
+        },
+        "title": "Etkilenen cüzdanlar",
+        "unavailable": "Etkilenen cüzdanlar alınamıyor.",
+        "yes": "Evet"
+      },
+      "calculator": {
+        "atRiskWallets": "Risk altındaki cüzdanlar",
+        "badDebt": "Kötü borç",
+        "calibratedCollateralAtRiskTooltip": "Fiyat düşüşünden sonra sağlık faktörü, pozisyon türünün risk sınırının altında olan (korelasyonlu 1,02, korelasyonsuz 1,1, aynı varlık hariç) cüzdanların teminatı. Likidasyona uygun cüzdanlar dahildir.",
+        "collateralAtRiskTooltip": "Fiyat düşüşünden sonra likidasyona uygun olan veya buna yaklaşan (sağlık faktörü 1,2'nin altında) cüzdanların teminatı.",
+        "deprecatedBadDebtTooltip": "Kullanımdan kaldırılmış piyasalardaki {{amount}} kötü borç dahil değildir.",
+        "description": "Bir varlık sınıfının fiyatlarını düşürün ve tüm pozisyonlar üzerindeki etkisini görün.",
+        "eligibleWallets": "Likidasyona uygun cüzdanlar",
+        "estimatedBadDebt": "Tahmini kötü borç",
+        "title": "Düşüş hesaplayıcı"
+      },
+      "collateralAtRisk": "Risk altındaki teminat",
+      "collateralAtRiskSection": {
+        "description": "Stablecoin dışındaki tüm varlıkların fiyatları aynı oranda düştükten sonra, likidasyona uygun olan veya buna yaklaşan (sağlık faktörü 1,2'nin altında) cüzdanların teminatı.",
+        "title": "Düşüşe göre risk altındaki teminat"
+      },
+      "definitions": {
+        "calibrated": "Kalibre",
+        "label": "Tanım",
+        "tooltip": "Kalibre tanım, risk sınırını pozisyon türüne göre belirler (korelasyonlu 1,02, korelasyonsuz 1,1, aynı varlık hariç), 1 $'dan fazla teminatı ve kullanımdan kaldırılmış piyasalar dışında 1 $'dan fazla borcu olan cüzdanları likidasyona uygun sayar ve her cüzdanın kötü borcunu sağladığı tüm varlıkların üzerindeki borç olarak ölçer.",
+        "venus": "Venus"
+      },
+      "noData": "Henüz risk verisi yok.",
+      "poolDrawdown": {
+        "columns": {
+          "eligibleDebt": "Likidasyona uygun borç"
+        },
+        "description": "Seçilen varlık sınıfında %{{drawdownPercentage}} fiyat düşüşünde her havuzun değerleri.",
+        "title": "Havuza göre",
+        "unavailable": "Havuz değerleri alınamıyor."
+      },
+      "pools": {
+        "coreEModeGroup": "Venus Core · {{eModeGroupName}}",
+        "corePool": "Venus Core"
+      },
+      "priceShock": {
+        "collateralAtRiskTooltip": "Bu fiyat değişimlerinden sonra likidasyona uygun olan veya buna yaklaşan (sağlık faktörü 1,2'nin altında) cüzdanların teminatı.",
+        "columns": {
+          "healthFactorAfterShocks": "Şok sonrası sağlık faktörü"
+        },
+        "description": "Birden fazla varlık sınıfının fiyatını aynı anda düşürün veya artırın ve tüm pozisyonlar üzerindeki etkisini görün.",
+        "includeNearMissTooltip": "Bu fiyat değişimlerinden sonra sağlık faktörü 1 ile 1,2 arasına inen cüzdanları da göster.",
+        "invalidPriceChange": "-%100'den büyük ve en fazla %100 olan bir fiyat değişimi girin. Sonuçlar, tüm alanlar bu aralıkta olduğunda gösterilir.",
+        "noData": "Bu fiyat değişimlerinden sonra likidasyona uygun hale gelen cüzdan yok.",
+        "noDataWithNearMiss": "Bu fiyat değişimlerinden sonra likidasyona uygun hale gelen veya buna yaklaşan cüzdan yok.",
+        "noShock": "En az bir varlık sınıfı için bir fiyat değişimi girin.",
+        "otherAssets": "Diğer varlıklar",
+        "title": "Fiyat şoku simülatörü",
+        "unavailable": "Fiyat şoku sonuçları alınamıyor.",
+        "walletsDescription": "Şu anda likidasyona uygun olmayan, ancak bu fiyat değişimlerinden sonra uygun hale gelen cüzdanlar. Teminat, borç ve kötü borç değişimlerden sonraki değerlerdir.",
+        "walletsDescriptionWithNearMiss": "Şu anda likidasyona uygun olmayan, ancak bu fiyat değişimlerinden sonra uygun hale gelen cüzdanlar ve sağlık faktörü şu anda 1,2 veya üzerinde olup değişimlerden sonra 1,2'nin altına inen cüzdanlar. Teminat, borç ve kötü borç değişimlerden sonraki değerlerdir."
+      },
+      "stablecoinDebtRisk": {
+        "collateral": "Teminat",
+        "description": "Her borçlunun teminatına bölünmüş stablecoin ve VAI borcu. Likidasyona yakın, sağlık faktörünün 1.0 ile 1.2 arasında olması demektir.",
+        "donutTitle": "Teminata göre stablecoin borcu",
+        "nearLiquidationDebt": "HF 1.0–1.2 olan borç",
+        "nearLiquidationShare": "HF 1.0–1.2 olan pay",
+        "nearLiquidationShareTitle": "Teminata göre HF 1.0–1.2 olan stablecoin borcu payı",
+        "noData": "Henüz stablecoin borç verisi yok.",
+        "shareOfTotal": "Toplamdaki pay",
+        "stablecoinDebt": "Stablecoin borcu",
+        "title": "Stablecoin borç riski",
+        "topOfCount": "{{totalCount}} teminat içinden ilk {{topCount}}",
+        "withinTenPercentOfLiquidationDebt": "Likidasyona %10 içindeki borç"
+      },
+      "unavailable": "Risk verileri alınamıyor."
+    },
+    "riskParametersTable": {
+      "columns": {
+        "asset": "Varlık",
+        "borrowCap": "Borç limiti",
+        "collateralFactor": "Teminat faktörü",
+        "liquidationIncentive": "Likidasyon teşviki",
+        "liquidationThreshold": "Likidasyon eşiği",
+        "price": "Fiyat",
+        "reserveFactor": "Rezerv faktörü",
+        "supplyCap": "Arz limiti",
+        "utilization": "Kullanım oranı"
+      },
+      "noData": "Henüz piyasa verisi yok.",
+      "title": "Piyasaya göre risk parametreleri",
+      "unavailable": "Risk parametreleri alınamıyor."
+    },
+    "subtitle": "Venus Protocol piyasaları için güncel risk parametreleri",
+    "supplyBorrows": {
+      "currentBreakdown": "{{date, textualWithTime}} itibarıyla dağılım",
+      "title": "Arz ve Borçlar",
+      "views": {
+        "byAsset": "Varlığa göre",
+        "total": "Toplam"
+      }
+    },
+    "tabs": {
+      "collateral": "Teminat",
+      "liquidations": "Likidasyonlar",
+      "markets": "Piyasalar",
+      "overview": "Genel bakış",
+      "rates": "Oranlar",
+      "risk": "Risk",
+      "wallets": "Cüzdanlar"
+    },
+    "title": "Venus İstatistikleri",
+    "topAccounts": {
+      "columns": {
+        "debt": "Borç",
+        "healthFactor": "Sağlık faktörü",
+        "largestPosition": "En büyük pozisyon",
+        "markets": "Piyasalar",
+        "netEquity": "Net özsermaye",
+        "supply": "Arz",
+        "wallet": "Cüzdan"
+      }
+    },
+    "topCount": "İlk {{topCount}}",
+    "topWallets": {
+      "noData": "Henüz veri yok.",
+      "tooltip": {
+        "borrow": "Borç",
+        "supply": "Arz"
+      },
+      "topBorrowers": "En büyük borçlular",
+      "topSuppliers": "En büyük sağlayanlar",
+      "unavailableBorrowers": "En büyük borçlular alınamıyor.",
+      "unavailableSuppliers": "En büyük sağlayanlar alınamıyor."
+    },
+    "transactionsVolume": {
+      "legend": {
+        "borrow": "Borç",
+        "liquidate": "Likidasyon",
+        "mint": "Basım",
+        "redeem": "İtfa",
+        "repay": "Geri ödeme"
+      },
+      "subtitle": "Son {{days}} gün · {{total}}",
+      "title": "İşlem hacmi",
+      "tooltipTotal": "Toplam",
+      "unavailable": "İşlem hacmi alınamıyor."
+    },
+    "updatedAt": "Güncellendi: {{date, textualWithTime}}",
+    "walletKpis": {
+      "borrowersWithPositionAboveMinUsdValue": "Borçlular > $10",
+      "eligibleForLiquidation": "Likidasyona uygun cüzdanlar",
+      "suppliersWithPositionAboveMinUsdValue": "Sağlayanlar > $10",
+      "totalBadDebt": "Toplam kötü borç",
+      "totalBorrowers": "Toplam borçlu",
+      "totalCollateralAtRisk": "Risk altındaki toplam teminat",
+      "totalCollateralAtRiskTooltip": "Sağlık faktörü 1,0 ile 1,2 arasında olan pozisyonların teminatı. Bir pozisyon, bir havuzdaki bir cüzdandır. Likidasyona uygun pozisyonlar dahil değildir.",
+      "totalSuppliers": "Toplam sağlayan",
+      "unavailable": "Cüzdan verileri alınamıyor.",
+      "valueEligibleForLiquidation": "Likidasyona uygun değer",
+      "walletsAtRisk": "Risk altındaki cüzdanlar"
+    },
+    "walletsTable": {
+      "columns": {
+        "badDebt": "Kötü borç",
+        "badDebtDuration": "Kötü borç süresi",
+        "borrow": "Borç",
+        "borrowedAssets": "Borç alınan varlıklar",
+        "borrowTooltip": "VAI borcunu içerir.",
+        "collateral": "Teminat",
+        "eModeGroup": "E-mode grubu",
+        "healthFactor": "Sağlık faktörü",
+        "liquidity": "Likidite",
+        "pool": "Havuz",
+        "shortfall": "Teminat açığı",
+        "suppliedAssets": "Sağlanan varlıklar",
+        "supply": "Arz",
+        "vaiDebt": "VAI borcu",
+        "wallet": "Cüzdan"
+      },
+      "filters": {
+        "borrowedAssets": "Borç alınan varlıklar",
+        "fullAddressRequired": "Tam bir cüzdan adresi girin (0x ve ardından 40 karakter).",
+        "market": "Piyasa",
+        "nBorrowedAssets_one": "{{count}} borç alınan varlık",
+        "nBorrowedAssets_other": "{{count}} borç alınan varlık",
+        "nMarkets_one": "{{count}} piyasa",
+        "nMarkets_other": "{{count}} piyasa",
+        "nSuppliedAssets_one": "{{count}} sağlanan varlık",
+        "nSuppliedAssets_other": "{{count}} sağlanan varlık",
+        "reset": "Sıfırla",
+        "searchAsset": "Varlık ara",
+        "searchPlaceholder": "Cüzdan adresine göre ara",
+        "suppliedAssets": "Sağlanan varlıklar"
+      },
+      "noData": "Seçilen filtrelerle eşleşen cüzdan yok.",
+      "oneRowPerWalletAndPool": "Her cüzdan ve havuz için bir satır",
+      "riskStatus": {
+        "all": "Tüm risk durumları",
+        "atRisk": "Risk altında",
+        "badDebt": "Kötü borç",
+        "eligibleForLiquidation": "Likidasyona uygun",
+        "noRisk": "Risk yok"
+      },
+      "unavailable": "Cüzdanlar alınamıyor."
+    }
   },
   "swap": {
     "errors": {
