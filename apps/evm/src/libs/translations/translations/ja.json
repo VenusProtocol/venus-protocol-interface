@@ -637,6 +637,17 @@
       "totalStakedValue": "総供給額"
     }
   },
+  "drawdownControls": {
+    "assetClass": "資産クラス",
+    "drawdown": "価格下落率",
+    "scenarios": {
+      "all": "すべての資産",
+      "bnb": "BNB",
+      "btc": "BTC",
+      "eth": "ETH",
+      "stablecoin": "ステーブルコイン"
+    }
+  },
   "eModeBanner": {
     "exploreButtonLabel": "探索",
     "illustrationAltText": "Eモードのイラスト",
@@ -907,7 +918,7 @@
           "label": "ポート"
         },
         "stats": {
-          "description": "リアルタイムリスクパラメータ",
+          "description": "最新のリスクパラメータ",
           "label": "統計"
         },
         "trade": {
@@ -1079,6 +1090,21 @@
       "oneYear": "1Y",
       "thirtyDays": "30D",
       "threeMonths": "3M"
+    },
+    "stress": {
+      "chartTitle": "価格下落率別のストレス時不良債権",
+      "columns": {
+        "resource": "リソース",
+        "stressedBadDebt": "ストレス時不良債権",
+        "stressedEligibleDebt": "ストレス時清算対象負債"
+      },
+      "description": "価格が下落したときに清算対象となる借入者にさらされるハブ預入の部分。",
+      "noData": "リスクデータはまだありません。",
+      "notCovered": "対象外",
+      "title": "価格下落ストレス",
+      "totalStressedBadDebt": "ストレス時不良債権の合計",
+      "totalStressedEligibleDebt": "ストレス時清算対象負債の合計",
+      "unavailable": "ストレスデータを取得できません。"
     }
   },
   "liquidityHubForm": {
@@ -2434,10 +2460,497 @@
     "viewOnChain": "オンチェーンでホワイトリストを表示"
   },
   "statsPage": {
-    "illustrationAlt": "統計イラスト",
-    "poweredBy": "<Link>{{provider}}</Link> 提供",
-    "subtitle": "Venus Protocol マーケットのリアルタイムリスクパラメータ",
-    "title": "Venus 統計"
+    "collateral": {
+      "backedDebtOnly": "使用可能な担保で裏付けられた負債のみ。使用可能な担保がないウォレットの負債は表示されません。",
+      "breakdown": {
+        "share": "シェア"
+      },
+      "collateralDeepDive": {
+        "breakdownTitle": "負債の内訳",
+        "collateralAsset": "担保資産",
+        "collateralEnabled": "担保として有効",
+        "debtAssets": "負債資産",
+        "debtSupported": "支えている負債",
+        "description": "担保資産を1つ選択すると、その資産が支えている負債を確認できます。",
+        "title": "担保の詳細分析",
+        "totalDeposited": "預入総額",
+        "usedAsCollateral": "担保として使用"
+      },
+      "debtSpotlight": {
+        "breakdownTitle": "担保の内訳",
+        "collateralSources": "担保の内訳元",
+        "debtAsset": "負債資産",
+        "description": "借入資産を1つ選択すると、その負債を支えている担保を確認できます。",
+        "title": "負債スポットライト",
+        "totalAttributedDebt": "配分された負債の合計"
+      },
+      "distinctUsers": "ユニークユーザー",
+      "noData": "担保データはまだありません。",
+      "unavailable": "担保データを取得できません。"
+    },
+    "collateralDebtPairs": {
+      "columns": {
+        "attributedDebt": "配分された負債",
+        "borrowed": "借入",
+        "collateral": "担保",
+        "users": "ユーザー",
+        "withinTenPercentOfLiquidation": "清算まで10%以内"
+      },
+      "noData": "担保と負債のデータはまだありません。",
+      "note": "各借入者の負債は、担保価値 × 担保係数に比例して担保ごとに配分されます。",
+      "title": "担保・借入ペア上位{{limit}}",
+      "unavailable": "担保と負債のペアを取得できません。"
+    },
+    "debtByBorrowedAsset": {
+      "asset": "資産",
+      "noData": "負債データはまだありません。",
+      "title": "借入資産別の負債",
+      "unavailable": "借入資産別の負債を取得できません。"
+    },
+    "debtByCollateralAsset": {
+      "noData": "負債データはまだありません。",
+      "title": "担保資産別の負債",
+      "unavailable": "担保資産別の負債を取得できません。"
+    },
+    "eModeTable": {
+      "columns": {
+        "asset": "資産",
+        "borrowable": "借入可能",
+        "collateral": "担保",
+        "collateralFactor": "担保係数",
+        "group": "E-modeグループ",
+        "liquidationIncentive": "清算インセンティブ",
+        "liquidationThreshold": "清算しきい値"
+      },
+      "no": "いいえ",
+      "noData": "E-modeグループが設定されていません。",
+      "title": "E-modeグループ",
+      "unavailable": "E-modeデータを取得できません。",
+      "yes": "はい"
+    },
+    "historicalDominance": {
+      "borrows": {
+        "noData": "履歴スナップショットはまだありません。",
+        "ratioLabel": "借入 / 流動性",
+        "title": "借入占有率の推移",
+        "unavailable": "借入占有率を取得できません。"
+      },
+      "supply": {
+        "noData": "履歴スナップショットはまだありません。",
+        "ratioLabel": "供給 / 流動性",
+        "title": "供給占有率の推移",
+        "unavailable": "供給占有率を取得できません。"
+      }
+    },
+    "historicalLiquidity": {
+      "noData": "履歴スナップショットはまだありません。",
+      "title": "流動性の推移",
+      "tooltipLabel": "流動性",
+      "unavailable": "流動性の履歴を取得できません。"
+    },
+    "historicalMarketChart": {
+      "borrows": {
+        "noData": "履歴スナップショットはまだありません。",
+        "title": "借入",
+        "unavailable": "借入の履歴を取得できません。"
+      },
+      "others": "その他",
+      "supply": {
+        "noData": "履歴スナップショットはまだありません。",
+        "title": "供給",
+        "unavailable": "供給の履歴を取得できません。"
+      }
+    },
+    "historyPeriod": {
+      "1y": "1年",
+      "30d": "30日",
+      "90d": "90日"
+    },
+    "liquidations": {
+      "dailyChart": {
+        "noData": "選択した期間に清算はありません。",
+        "title": "清算アクティビティ",
+        "tooltip": {
+          "activeLiquidators": "アクティブな清算人",
+          "collateralSeized": "差し押さえ担保",
+          "count": "清算",
+          "debtRepaid": "返済された負債"
+        },
+        "unavailable": "日次の清算データを取得できません。"
+      },
+      "distributionChart": {
+        "byCollateralTitle": "担保資産別の清算",
+        "byDebtTitle": "負債資産別の清算",
+        "noData": "選択した期間に清算はありません。",
+        "tooltip": {
+          "count": "件数",
+          "value": "金額"
+        },
+        "unavailable": "分布を取得できません。"
+      },
+      "events": {
+        "columns": {
+          "borrower": "借入者",
+          "collateralAsset": "担保資産",
+          "collateralSeized": "差し押さえ担保",
+          "debtAsset": "負債資産",
+          "debtRepaid": "返済された負債",
+          "liquidator": "清算人",
+          "time": "日時",
+          "transaction": "トランザクション"
+        },
+        "noData": "選択した期間に清算はありません。",
+        "title": "最近の清算",
+        "unavailable": "清算イベントを取得できません。"
+      },
+      "eventTime": "{{date, textualWithTime}}",
+      "kpis": {
+        "activeLiquidators": "アクティブな清算人",
+        "bonus": "清算ボーナス",
+        "collateralSeized": "差し押さえ担保",
+        "count": "清算",
+        "debtRepaid": "返済された負債",
+        "unavailable": "清算データを取得できません。",
+        "uniqueBorrowers": "ユニーク借入者",
+        "walletsWithBadDebt": "不良債権のあるウォレット"
+      },
+      "leaderboard": {
+        "columns": {
+          "bonus": "清算ボーナス",
+          "collateralSeized": "差し押さえ担保",
+          "debtRepaid": "返済された負債",
+          "firstLiquidation": "初回清算",
+          "lastLiquidation": "最終清算",
+          "liquidations": "清算",
+          "liquidator": "清算人",
+          "rank": "#",
+          "uniqueBorrowers": "ユニーク借入者"
+        },
+        "noData": "選択した期間に清算人はいません。",
+        "rankedBy": "差し押さえた担保の額で順位付け",
+        "title": "清算人ランキング",
+        "unavailable": "清算人ランキングを取得できません。"
+      },
+      "period": {
+        "24h": "24時間",
+        "30d": "30日",
+        "7d": "7日",
+        "all": "すべて"
+      }
+    },
+    "marketKpis": {
+      "liquidity": "流動性",
+      "totalBorrows": "総借入",
+      "totalSupply": "総供給",
+      "unavailable": "マーケットデータを取得できません。",
+      "utilization": "利用率",
+      "vsLastMonth": "前月比"
+    },
+    "marketsTable": {
+      "activeMarkets": "アクティブなマーケット",
+      "columns": {
+        "asset": "資産",
+        "bnbDebt": "BNB負債",
+        "borrowApy": "借入APY",
+        "borrowCap": "借入上限",
+        "borrowCapFilled": "借入上限 %",
+        "borrowers": "借入者数",
+        "borrowersTooltip": "負債が$0.01未満のものを含め、この資産を借りているすべてのウォレット。",
+        "liquidity": "流動性",
+        "otherDebt": "その他の負債",
+        "stablecoinDebt": "ステーブルコイン負債",
+        "suppliers": "供給者数",
+        "suppliersTooltip": "残高が$0.01未満のものを含め、この資産を供給しているすべてのウォレット。",
+        "supplyApy": "供給APY",
+        "supplyCap": "供給上限",
+        "supplyCapFilled": "供給上限 %",
+        "topBorrowerShare": "最大借入者 %",
+        "topSupplierShare": "最大供給者 %",
+        "totalBorrows": "総借入",
+        "totalDebtAgainst": "担保とする負債の合計",
+        "totalSupply": "総供給",
+        "utilization": "利用率"
+      },
+      "noData": "マーケットのスナップショットはまだありません。",
+      "noMatch": "検索に一致するマーケットはありません。",
+      "searchPlaceholder": "シンボルで検索",
+      "title": "マーケット",
+      "unavailable": "マーケットデータを取得できません。"
+    },
+    "rates": {
+      "apyChart": {
+        "borrows": {
+          "noData": "履歴スナップショットはまだありません。",
+          "title": "資産別借入APYの推移",
+          "unavailable": "借入APYを取得できません。"
+        },
+        "supply": {
+          "noData": "履歴スナップショットはまだありません。",
+          "title": "資産別供給APYの推移",
+          "unavailable": "供給APYを取得できません。"
+        }
+      },
+      "assetRates": {
+        "asset": "資産",
+        "noData": "金利の履歴はまだありません。",
+        "title": "資産別の金利",
+        "unavailable": "金利を取得できません。"
+      },
+      "corePoolStablecoinsOnly": "Venus Coreプールのステーブルコインのみ。",
+      "dominance": {
+        "borrows": {
+          "noData": "履歴スナップショットはまだありません。",
+          "title": "ステーブルコイン借入占有率の推移",
+          "unavailable": "借入占有率を取得できません。"
+        },
+        "supply": {
+          "noData": "履歴スナップショットはまだありません。",
+          "title": "ステーブルコイン供給占有率の推移",
+          "unavailable": "供給占有率を取得できません。"
+        }
+      },
+      "stablecoinRates": {
+        "noData": "履歴スナップショットはまだありません。",
+        "title": "ステーブルコイン加重平均金利の推移",
+        "unavailable": "ステーブルコイン金利を取得できません。"
+      },
+      "totals": {
+        "borrowLabel": "総借入",
+        "noData": "履歴スナップショットはまだありません。",
+        "supplyLabel": "総供給",
+        "title": "ステーブルコイン総供給と総借入の推移",
+        "unavailable": "ステーブルコインの合計を取得できません。"
+      }
+    },
+    "risk": {
+      "affectedWallets": {
+        "buckets": {
+          "eligible": "清算対象",
+          "nearMiss": "ニアミス"
+        },
+        "columns": {
+          "badDebt": "不良債権",
+          "bucket": "区分",
+          "collateral": "担保",
+          "criticalDrawdown": "臨界下落率",
+          "debt": "負債",
+          "eligibleAboveOneDollar": "1ドル超で清算対象",
+          "healthFactor": "ヘルスファクター",
+          "healthFactorAtDrawdown": "下落時のヘルスファクター",
+          "pool": "プール",
+          "positionKind": "ポジションの種類",
+          "wallet": "ウォレット"
+        },
+        "description": "現在は清算対象ではないものの、価格が{{drawdownPercentage}}%下落すると清算対象になるウォレット。担保、負債、不良債権はその下落時の値です。",
+        "descriptionWithNearMiss": "現在は清算対象ではないものの、価格が{{drawdownPercentage}}%下落すると清算対象になるウォレットと、現在のヘルスファクターが1.2以上で、その下落時に1.2未満になるウォレット。担保、負債、不良債権はその下落時の値です。",
+        "includeNearMiss": "ニアミスを含める",
+        "includeNearMissTooltip": "この下落でヘルスファクターが1から1.2の間になるウォレットも表示します。",
+        "no": "いいえ",
+        "noData": "この下落率で清算対象になるウォレットはありません。",
+        "noDataWithNearMiss": "この下落率で清算対象になる、またはそれに近づくウォレットはありません。",
+        "positionKinds": {
+          "correlated": "相関あり",
+          "sameAsset": "同一資産",
+          "uncorrelated": "相関なし"
+        },
+        "title": "影響を受けるウォレット",
+        "unavailable": "影響を受けるウォレットを取得できません。",
+        "yes": "はい"
+      },
+      "calculator": {
+        "atRiskWallets": "リスクのあるウォレット",
+        "badDebt": "不良債権",
+        "calibratedCollateralAtRiskTooltip": "価格下落後、ヘルスファクターがポジションの種類ごとのリスク閾値（相関あり1.02、相関なし1.1、同一資産は除外）を下回るウォレットの担保。清算対象のウォレットを含みます。",
+        "collateralAtRiskTooltip": "清算対象、またはそれに近い（ヘルスファクターが1.2未満）ウォレットの、価格下落後の担保。",
+        "deprecatedBadDebtTooltip": "廃止されたマーケットの不良債権{{amount}}は含まれていません。",
+        "description": "1つの資産クラスの価格を下げ、すべてのポジションへの影響を確認します。",
+        "eligibleWallets": "清算対象のウォレット",
+        "estimatedBadDebt": "推定不良債権",
+        "title": "下落率シミュレーター"
+      },
+      "collateralAtRisk": "リスクのある担保",
+      "collateralAtRiskSection": {
+        "description": "ステーブルコインを除くすべての資産の価格が同じ割合で下落した後の、清算対象、またはそれに近い（ヘルスファクターが1.2未満）ウォレットの担保。",
+        "title": "下落率別のリスクのある担保"
+      },
+      "definitions": {
+        "calibrated": "キャリブレーション",
+        "label": "定義",
+        "tooltip": "キャリブレーションは、ポジションの種類ごとにリスク閾値を設定し（相関あり1.02、相関なし1.1、同一資産は除外）、担保が1ドル超かつ廃止されたマーケット以外の負債が1ドル超のウォレットを清算対象として数え、各ウォレットの不良債権を供給したすべての資産を超える負債として算出します。",
+        "venus": "Venus"
+      },
+      "noData": "リスクデータはまだありません。",
+      "poolDrawdown": {
+        "columns": {
+          "eligibleDebt": "清算対象の負債"
+        },
+        "description": "選択した資産クラスの価格が{{drawdownPercentage}}%下落したときの各プールの値。",
+        "title": "プール別",
+        "unavailable": "プール別の値を取得できません。"
+      },
+      "pools": {
+        "coreEModeGroup": "Venus Core · {{eModeGroupName}}",
+        "corePool": "Venus Core"
+      },
+      "priceShock": {
+        "collateralAtRiskTooltip": "清算対象、またはそれに近い（ヘルスファクターが1.2未満）ウォレットの、これらの価格変動後の担保。",
+        "columns": {
+          "healthFactorAfterShocks": "ショック後のヘルスファクター"
+        },
+        "description": "複数の資産クラスの価格を同時に上げ下げし、すべてのポジションへの影響を確認します。",
+        "includeNearMissTooltip": "これらの価格変動でヘルスファクターが1から1.2の間になるウォレットも表示します。",
+        "invalidPriceChange": "-100%より大きく100%以下の価格変動を入力してください。すべての項目がこの範囲内のときに結果を表示します。",
+        "noData": "これらの価格変動で清算対象になるウォレットはありません。",
+        "noDataWithNearMiss": "これらの価格変動で清算対象になる、またはそれに近づくウォレットはありません。",
+        "noShock": "少なくとも1つの資産クラスに価格変動を入力してください。",
+        "otherAssets": "その他の資産",
+        "title": "価格ショックシミュレーター",
+        "unavailable": "価格ショックの結果を取得できません。",
+        "walletsDescription": "現在は清算対象ではないものの、これらの価格変動後に清算対象になるウォレット。担保、負債、不良債権は変動後の値です。",
+        "walletsDescriptionWithNearMiss": "現在は清算対象ではないものの、これらの価格変動後に清算対象になるウォレットと、現在のヘルスファクターが1.2以上で、変動後に1.2未満になるウォレット。担保、負債、不良債権は変動後の値です。"
+      },
+      "stablecoinDebtRisk": {
+        "collateral": "担保",
+        "description": "ステーブルコインとVAIの負債を、各借入者の担保ごとに配分したもの。清算間近とは、ヘルスファクターが1.0〜1.2であることを意味します。",
+        "donutTitle": "担保別のステーブルコイン負債",
+        "nearLiquidationDebt": "HF 1.0〜1.2の負債",
+        "nearLiquidationShare": "HF 1.0〜1.2の割合",
+        "nearLiquidationShareTitle": "担保別、HF 1.0〜1.2のステーブルコイン負債の割合",
+        "noData": "ステーブルコイン負債のデータはまだありません。",
+        "shareOfTotal": "全体に占める割合",
+        "stablecoinDebt": "ステーブルコイン負債",
+        "title": "ステーブルコイン負債リスク",
+        "topOfCount": "{{totalCount}}件の担保中上位{{topCount}}",
+        "withinTenPercentOfLiquidationDebt": "清算まで10%以内の負債"
+      },
+      "unavailable": "リスクデータを取得できません。"
+    },
+    "riskParametersTable": {
+      "columns": {
+        "asset": "資産",
+        "borrowCap": "借入上限",
+        "collateralFactor": "担保係数",
+        "liquidationIncentive": "清算インセンティブ",
+        "liquidationThreshold": "清算しきい値",
+        "price": "価格",
+        "reserveFactor": "リザーブファクター",
+        "supplyCap": "供給上限",
+        "utilization": "利用率"
+      },
+      "noData": "マーケットのスナップショットはまだありません。",
+      "title": "マーケット別リスクパラメータ",
+      "unavailable": "リスクパラメータを取得できません。"
+    },
+    "subtitle": "Venus Protocol マーケットの最新のリスクパラメータ",
+    "supplyBorrows": {
+      "currentBreakdown": "{{date, textualWithTime}}時点の内訳",
+      "title": "供給と借入",
+      "views": {
+        "byAsset": "資産別",
+        "total": "合計"
+      }
+    },
+    "tabs": {
+      "collateral": "担保",
+      "liquidations": "清算",
+      "markets": "マーケット",
+      "overview": "概要",
+      "rates": "金利",
+      "risk": "リスク",
+      "wallets": "ウォレット"
+    },
+    "title": "Venus 統計",
+    "topAccounts": {
+      "columns": {
+        "debt": "負債",
+        "healthFactor": "ヘルスファクター",
+        "largestPosition": "最大ポジション",
+        "markets": "マーケット",
+        "netEquity": "純資産",
+        "supply": "供給",
+        "wallet": "ウォレット"
+      }
+    },
+    "topCount": "上位{{topCount}}",
+    "topWallets": {
+      "noData": "データはまだありません。",
+      "tooltip": {
+        "borrow": "借入",
+        "supply": "供給"
+      },
+      "topBorrowers": "上位借入者",
+      "topSuppliers": "上位供給者",
+      "unavailableBorrowers": "上位借入者を取得できません。",
+      "unavailableSuppliers": "上位供給者を取得できません。"
+    },
+    "transactionsVolume": {
+      "legend": {
+        "borrow": "借入",
+        "liquidate": "清算",
+        "mint": "ミント",
+        "redeem": "償還",
+        "repay": "返済"
+      },
+      "subtitle": "過去{{days}}日間 · {{total}}",
+      "title": "取引量",
+      "tooltipTotal": "合計",
+      "unavailable": "取引量を取得できません。"
+    },
+    "updatedAt": "更新日時: {{date, textualWithTime}}",
+    "walletKpis": {
+      "borrowersWithPositionAboveMinUsdValue": "借入者 > $10",
+      "eligibleForLiquidation": "清算対象のウォレット",
+      "suppliersWithPositionAboveMinUsdValue": "供給者 > $10",
+      "totalBadDebt": "不良債権の合計",
+      "totalBorrowers": "借入者の合計",
+      "totalCollateralAtRisk": "リスクのある担保の合計",
+      "totalCollateralAtRiskTooltip": "ヘルスファクターが1.0から1.2のポジションの担保。ポジションは1つのプールにある1つのウォレットです。清算対象のポジションは含みません。",
+      "totalSuppliers": "供給者の合計",
+      "unavailable": "ウォレットデータを取得できません。",
+      "valueEligibleForLiquidation": "清算対象の金額",
+      "walletsAtRisk": "リスクのあるウォレット"
+    },
+    "walletsTable": {
+      "columns": {
+        "badDebt": "不良債権",
+        "badDebtDuration": "不良債権の期間",
+        "borrow": "借入",
+        "borrowedAssets": "借入資産",
+        "borrowTooltip": "VAI負債を含みます。",
+        "collateral": "担保",
+        "eModeGroup": "E-modeグループ",
+        "healthFactor": "ヘルスファクター",
+        "liquidity": "流動性",
+        "pool": "プール",
+        "shortfall": "不足額",
+        "suppliedAssets": "供給資産",
+        "supply": "供給",
+        "vaiDebt": "VAI負債",
+        "wallet": "ウォレット"
+      },
+      "filters": {
+        "borrowedAssets": "借入資産",
+        "fullAddressRequired": "完全なウォレットアドレス（0xに続く40文字）を入力してください。",
+        "market": "マーケット",
+        "nBorrowedAssets_other": "{{count}} 件の借入資産",
+        "nMarkets_other": "{{count}} 件のマーケット",
+        "nSuppliedAssets_other": "{{count}} 件の供給資産",
+        "reset": "リセット",
+        "searchAsset": "資産を検索",
+        "searchPlaceholder": "ウォレットアドレスで検索",
+        "suppliedAssets": "供給資産"
+      },
+      "noData": "選択したフィルターに一致するウォレットはありません。",
+      "oneRowPerWalletAndPool": "ウォレットとプールごとに1行",
+      "riskStatus": {
+        "all": "すべてのリスク状態",
+        "atRisk": "リスクあり",
+        "badDebt": "不良債権",
+        "eligibleForLiquidation": "清算対象",
+        "noRisk": "リスクなし"
+      },
+      "unavailable": "ウォレットを取得できません。"
+    }
   },
   "swap": {
     "errors": {

@@ -637,6 +637,17 @@
       "totalStakedValue": "Tổng giá trị đã cung cấp"
     }
   },
+  "drawdownControls": {
+    "assetClass": "Loại tài sản",
+    "drawdown": "Mức giảm giá",
+    "scenarios": {
+      "all": "Tất cả tài sản",
+      "bnb": "BNB",
+      "btc": "BTC",
+      "eth": "ETH",
+      "stablecoin": "Stablecoin"
+    }
+  },
   "eModeBanner": {
     "exploreButtonLabel": "Khám phá",
     "illustrationAltText": "Hình minh họa E-mode",
@@ -907,7 +918,7 @@
           "label": "Cổng"
         },
         "stats": {
-          "description": "Thông số rủi ro thời gian thực",
+          "description": "Thông số rủi ro cập nhật",
           "label": "Thống kê"
         },
         "trade": {
@@ -1079,6 +1090,21 @@
       "oneYear": "1Y",
       "thirtyDays": "30D",
       "threeMonths": "3M"
+    },
+    "stress": {
+      "chartTitle": "Nợ xấu khi căng thẳng theo mức giảm giá",
+      "columns": {
+        "resource": "Tài nguyên",
+        "stressedBadDebt": "Nợ xấu khi căng thẳng",
+        "stressedEligibleDebt": "Nợ đủ điều kiện thanh lý khi căng thẳng"
+      },
+      "description": "Phần tiền gửi của hub chịu rủi ro từ những người vay đủ điều kiện thanh lý khi giá giảm.",
+      "noData": "Chưa có dữ liệu rủi ro.",
+      "notCovered": "Không bao gồm",
+      "title": "Căng thẳng khi giá giảm",
+      "totalStressedBadDebt": "Tổng nợ xấu khi căng thẳng",
+      "totalStressedEligibleDebt": "Tổng nợ đủ điều kiện thanh lý khi căng thẳng",
+      "unavailable": "Không tải được dữ liệu căng thẳng."
     }
   },
   "liquidityHubForm": {
@@ -2434,10 +2460,497 @@
     "viewOnChain": "Xem danh sách trắng trên chain"
   },
   "statsPage": {
-    "illustrationAlt": "Hình minh họa thống kê",
-    "poweredBy": "Được cung cấp bởi <Link>{{provider}}</Link>",
-    "subtitle": "Thông số rủi ro thời gian thực cho thị trường Venus Protocol",
-    "title": "Thống kê Venus"
+    "collateral": {
+      "backedDebtOnly": "Chỉ khoản nợ được bảo đảm bằng tài sản thế chấp dùng được. Không hiển thị nợ của các ví không có tài sản thế chấp dùng được.",
+      "breakdown": {
+        "share": "Tỷ trọng"
+      },
+      "collateralDeepDive": {
+        "breakdownTitle": "Cơ cấu nợ",
+        "collateralAsset": "Tài sản thế chấp",
+        "collateralEnabled": "Đã bật thế chấp",
+        "debtAssets": "Tài sản nợ",
+        "debtSupported": "Nợ được bảo đảm",
+        "description": "Chọn một tài sản thế chấp để xem khoản nợ mà nó bảo đảm.",
+        "title": "Phân tích chi tiết tài sản thế chấp",
+        "totalDeposited": "Tổng đã gửi",
+        "usedAsCollateral": "Dùng làm tài sản thế chấp"
+      },
+      "debtSpotlight": {
+        "breakdownTitle": "Cơ cấu tài sản thế chấp",
+        "collateralSources": "Nguồn tài sản thế chấp",
+        "debtAsset": "Tài sản nợ",
+        "description": "Chọn một tài sản đã vay để xem tài sản thế chấp đứng sau khoản nợ của nó.",
+        "title": "Tiêu điểm nợ",
+        "totalAttributedDebt": "Tổng nợ được phân bổ"
+      },
+      "distinctUsers": "Người dùng riêng biệt",
+      "noData": "Chưa có dữ liệu tài sản thế chấp.",
+      "unavailable": "Không tải được dữ liệu tài sản thế chấp."
+    },
+    "collateralDebtPairs": {
+      "columns": {
+        "attributedDebt": "Nợ được phân bổ",
+        "borrowed": "Đã vay",
+        "collateral": "Tài sản thế chấp",
+        "users": "Người dùng",
+        "withinTenPercentOfLiquidation": "Cách thanh lý trong 10%"
+      },
+      "noData": "Chưa có dữ liệu tài sản thế chấp và nợ.",
+      "note": "Khoản nợ của mỗi người vay được chia cho các tài sản thế chấp, theo tỷ lệ giá trị tài sản thế chấp × hệ số thế chấp.",
+      "title": "Top {{limit}} cặp thế chấp–vay",
+      "unavailable": "Không tải được các cặp thế chấp và nợ."
+    },
+    "debtByBorrowedAsset": {
+      "asset": "Tài sản",
+      "noData": "Chưa có dữ liệu nợ.",
+      "title": "Nợ theo tài sản vay",
+      "unavailable": "Không tải được nợ theo tài sản vay."
+    },
+    "debtByCollateralAsset": {
+      "noData": "Chưa có dữ liệu nợ.",
+      "title": "Nợ theo tài sản thế chấp",
+      "unavailable": "Không tải được nợ theo tài sản thế chấp."
+    },
+    "eModeTable": {
+      "columns": {
+        "asset": "Tài sản",
+        "borrowable": "Có thể vay",
+        "collateral": "Tài sản thế chấp",
+        "collateralFactor": "Hệ số thế chấp",
+        "group": "Nhóm E-mode",
+        "liquidationIncentive": "Khuyến khích thanh lý",
+        "liquidationThreshold": "Ngưỡng thanh lý"
+      },
+      "no": "Không",
+      "noData": "Chưa cấu hình nhóm E-mode nào.",
+      "title": "Các nhóm E-mode",
+      "unavailable": "Không tải được dữ liệu E-mode.",
+      "yes": "Có"
+    },
+    "historicalDominance": {
+      "borrows": {
+        "noData": "Chưa có dữ liệu lịch sử.",
+        "ratioLabel": "Vay / Thanh khoản",
+        "title": "Tỷ trọng vay theo thời gian",
+        "unavailable": "Không tải được tỷ trọng vay."
+      },
+      "supply": {
+        "noData": "Chưa có dữ liệu lịch sử.",
+        "ratioLabel": "Cung cấp / Thanh khoản",
+        "title": "Tỷ trọng cung cấp theo thời gian",
+        "unavailable": "Không tải được tỷ trọng cung cấp."
+      }
+    },
+    "historicalLiquidity": {
+      "noData": "Chưa có dữ liệu lịch sử.",
+      "title": "Thanh khoản theo thời gian",
+      "tooltipLabel": "Thanh khoản",
+      "unavailable": "Không tải được lịch sử thanh khoản."
+    },
+    "historicalMarketChart": {
+      "borrows": {
+        "noData": "Chưa có dữ liệu lịch sử.",
+        "title": "Vay",
+        "unavailable": "Không tải được lịch sử vay."
+      },
+      "others": "Khác",
+      "supply": {
+        "noData": "Chưa có dữ liệu lịch sử.",
+        "title": "Cung cấp",
+        "unavailable": "Không tải được lịch sử cung cấp."
+      }
+    },
+    "historyPeriod": {
+      "1y": "1 năm",
+      "30d": "30 ngày",
+      "90d": "90 ngày"
+    },
+    "liquidations": {
+      "dailyChart": {
+        "noData": "Không có thanh lý trong khoảng thời gian đã chọn.",
+        "title": "Hoạt động thanh lý",
+        "tooltip": {
+          "activeLiquidators": "Người thanh lý hoạt động",
+          "collateralSeized": "Tài sản thế chấp bị tịch thu",
+          "count": "Thanh lý",
+          "debtRepaid": "Nợ đã hoàn trả"
+        },
+        "unavailable": "Không tải được dữ liệu thanh lý hằng ngày."
+      },
+      "distributionChart": {
+        "byCollateralTitle": "Thanh lý theo tài sản thế chấp",
+        "byDebtTitle": "Thanh lý theo tài sản nợ",
+        "noData": "Không có thanh lý trong khoảng thời gian đã chọn.",
+        "tooltip": {
+          "count": "Số lượng",
+          "value": "Giá trị"
+        },
+        "unavailable": "Không tải được phân bổ."
+      },
+      "events": {
+        "columns": {
+          "borrower": "Người vay",
+          "collateralAsset": "Tài sản thế chấp",
+          "collateralSeized": "Tài sản thế chấp bị tịch thu",
+          "debtAsset": "Tài sản nợ",
+          "debtRepaid": "Nợ đã hoàn trả",
+          "liquidator": "Người thanh lý",
+          "time": "Thời gian",
+          "transaction": "Giao dịch"
+        },
+        "noData": "Không có thanh lý trong khoảng thời gian đã chọn.",
+        "title": "Thanh lý gần đây",
+        "unavailable": "Không tải được các sự kiện thanh lý."
+      },
+      "eventTime": "{{date, textualWithTime}}",
+      "kpis": {
+        "activeLiquidators": "Người thanh lý hoạt động",
+        "bonus": "Thưởng thanh lý",
+        "collateralSeized": "Tài sản thế chấp bị tịch thu",
+        "count": "Thanh lý",
+        "debtRepaid": "Nợ đã hoàn trả",
+        "unavailable": "Không tải được dữ liệu thanh lý.",
+        "uniqueBorrowers": "Người vay riêng biệt",
+        "walletsWithBadDebt": "Ví có nợ xấu"
+      },
+      "leaderboard": {
+        "columns": {
+          "bonus": "Thưởng thanh lý",
+          "collateralSeized": "Tài sản thế chấp bị tịch thu",
+          "debtRepaid": "Nợ đã hoàn trả",
+          "firstLiquidation": "Lần thanh lý đầu tiên",
+          "lastLiquidation": "Lần thanh lý gần nhất",
+          "liquidations": "Thanh lý",
+          "liquidator": "Người thanh lý",
+          "rank": "#",
+          "uniqueBorrowers": "Người vay riêng biệt"
+        },
+        "noData": "Không có người thanh lý trong khoảng thời gian đã chọn.",
+        "rankedBy": "Xếp hạng theo tài sản thế chấp bị tịch thu",
+        "title": "Bảng xếp hạng người thanh lý",
+        "unavailable": "Không tải được bảng xếp hạng người thanh lý."
+      },
+      "period": {
+        "24h": "24h",
+        "30d": "30 ngày",
+        "7d": "7 ngày",
+        "all": "Tất cả"
+      }
+    },
+    "marketKpis": {
+      "liquidity": "Thanh khoản",
+      "totalBorrows": "Tổng vay",
+      "totalSupply": "Tổng cung cấp",
+      "unavailable": "Không tải được dữ liệu thị trường.",
+      "utilization": "Tỷ lệ sử dụng",
+      "vsLastMonth": "so với tháng trước"
+    },
+    "marketsTable": {
+      "activeMarkets": "Thị trường hoạt động",
+      "columns": {
+        "asset": "Tài sản",
+        "bnbDebt": "Nợ BNB",
+        "borrowApy": "APY vay",
+        "borrowCap": "Hạn mức vay",
+        "borrowCapFilled": "Hạn mức vay %",
+        "borrowers": "Người vay",
+        "borrowersTooltip": "Tất cả các ví vay tài sản này, kể cả khoản nợ dưới $0,01.",
+        "liquidity": "Thanh khoản",
+        "otherDebt": "Nợ khác",
+        "stablecoinDebt": "Nợ stablecoin",
+        "suppliers": "Người cung cấp",
+        "suppliersTooltip": "Tất cả các ví cung cấp tài sản này, kể cả số dư dưới $0,01.",
+        "supplyApy": "APY cung cấp",
+        "supplyCap": "Hạn mức cung cấp",
+        "supplyCapFilled": "Hạn mức cung cấp %",
+        "topBorrowerShare": "Người vay lớn nhất %",
+        "topSupplierShare": "Người cung cấp lớn nhất %",
+        "totalBorrows": "Tổng vay",
+        "totalDebtAgainst": "Tổng nợ dựa trên tài sản này",
+        "totalSupply": "Tổng cung cấp",
+        "utilization": "Tỷ lệ sử dụng"
+      },
+      "noData": "Chưa có dữ liệu thị trường.",
+      "noMatch": "Không có thị trường nào khớp với tìm kiếm của bạn.",
+      "searchPlaceholder": "Tìm theo ký hiệu",
+      "title": "Thị trường",
+      "unavailable": "Không tải được dữ liệu thị trường."
+    },
+    "rates": {
+      "apyChart": {
+        "borrows": {
+          "noData": "Chưa có dữ liệu lịch sử.",
+          "title": "APY vay theo tài sản theo thời gian",
+          "unavailable": "Không tải được APY vay."
+        },
+        "supply": {
+          "noData": "Chưa có dữ liệu lịch sử.",
+          "title": "APY cung cấp theo tài sản theo thời gian",
+          "unavailable": "Không tải được APY cung cấp."
+        }
+      },
+      "assetRates": {
+        "asset": "Tài sản",
+        "noData": "Chưa có lịch sử lãi suất.",
+        "title": "Lãi suất theo tài sản",
+        "unavailable": "Không tải được lãi suất."
+      },
+      "corePoolStablecoinsOnly": "Chỉ các stablecoin của nhóm Venus Core.",
+      "dominance": {
+        "borrows": {
+          "noData": "Chưa có dữ liệu lịch sử.",
+          "title": "Tỷ trọng vay stablecoin theo thời gian",
+          "unavailable": "Không tải được tỷ trọng vay."
+        },
+        "supply": {
+          "noData": "Chưa có dữ liệu lịch sử.",
+          "title": "Tỷ trọng cung cấp stablecoin theo thời gian",
+          "unavailable": "Không tải được tỷ trọng cung cấp."
+        }
+      },
+      "stablecoinRates": {
+        "noData": "Chưa có dữ liệu lịch sử.",
+        "title": "Lãi suất stablecoin bình quân gia quyền theo thời gian",
+        "unavailable": "Không tải được lãi suất stablecoin."
+      },
+      "totals": {
+        "borrowLabel": "Tổng vay",
+        "noData": "Chưa có dữ liệu lịch sử.",
+        "supplyLabel": "Tổng cung cấp",
+        "title": "Tổng cung cấp và tổng vay stablecoin theo thời gian",
+        "unavailable": "Không tải được tổng số stablecoin."
+      }
+    },
+    "risk": {
+      "affectedWallets": {
+        "buckets": {
+          "eligible": "Đủ điều kiện thanh lý",
+          "nearMiss": "Suýt đủ điều kiện"
+        },
+        "columns": {
+          "badDebt": "Nợ xấu",
+          "bucket": "Phân loại",
+          "collateral": "Tài sản thế chấp",
+          "criticalDrawdown": "Mức giảm tới hạn",
+          "debt": "Nợ",
+          "eligibleAboveOneDollar": "Đủ điều kiện thanh lý (trên 1 $)",
+          "healthFactor": "Chỉ số sức khỏe",
+          "healthFactorAtDrawdown": "Chỉ số sức khỏe khi giảm giá",
+          "pool": "Nhóm",
+          "positionKind": "Loại vị thế",
+          "wallet": "Ví"
+        },
+        "description": "Các ví hiện chưa đủ điều kiện thanh lý nhưng sẽ đủ điều kiện khi giá giảm {{drawdownPercentage}}%. Tài sản thế chấp, nợ và nợ xấu là giá trị tại mức giảm đó.",
+        "descriptionWithNearMiss": "Các ví hiện chưa đủ điều kiện thanh lý nhưng sẽ đủ điều kiện khi giá giảm {{drawdownPercentage}}%, và các ví hiện có chỉ số sức khỏe từ 1,2 trở lên nhưng giảm xuống dưới 1,2 tại mức giảm đó. Tài sản thế chấp, nợ và nợ xấu là giá trị tại mức giảm đó.",
+        "includeNearMiss": "Bao gồm ví suýt đủ điều kiện",
+        "includeNearMissTooltip": "Hiển thị thêm các ví có chỉ số sức khỏe giảm xuống trong khoảng 1 đến 1,2 ở mức giảm này.",
+        "no": "Không",
+        "noData": "Không có ví nào đủ điều kiện thanh lý ở mức giảm này.",
+        "noDataWithNearMiss": "Không có ví nào đủ điều kiện hoặc gần đủ điều kiện thanh lý ở mức giảm này.",
+        "positionKinds": {
+          "correlated": "Tương quan",
+          "sameAsset": "Cùng tài sản",
+          "uncorrelated": "Không tương quan"
+        },
+        "title": "Ví bị ảnh hưởng",
+        "unavailable": "Không tải được ví bị ảnh hưởng.",
+        "yes": "Có"
+      },
+      "calculator": {
+        "atRiskWallets": "Ví có rủi ro",
+        "badDebt": "Nợ xấu",
+        "calibratedCollateralAtRiskTooltip": "Tài sản thế chấp của các ví có chỉ số sức khỏe dưới ngưỡng rủi ro của loại vị thế (tương quan 1,02, không tương quan 1,1, loại trừ cùng tài sản), sau khi giá giảm. Bao gồm cả các ví đủ điều kiện thanh lý.",
+        "collateralAtRiskTooltip": "Tài sản thế chấp của các ví đủ điều kiện thanh lý hoặc gần đủ điều kiện (chỉ số sức khỏe dưới 1,2), sau khi giá giảm.",
+        "deprecatedBadDebtTooltip": "Không bao gồm {{amount}} nợ xấu ở các thị trường đã ngừng hoạt động.",
+        "description": "Giảm giá của một loại tài sản và xem ảnh hưởng đến tất cả các vị thế.",
+        "eligibleWallets": "Ví đủ điều kiện thanh lý",
+        "estimatedBadDebt": "Nợ xấu ước tính",
+        "title": "Công cụ tính mức giảm giá"
+      },
+      "collateralAtRisk": "Tài sản thế chấp có rủi ro",
+      "collateralAtRiskSection": {
+        "description": "Tài sản thế chấp của các ví đủ điều kiện thanh lý hoặc gần đủ điều kiện (chỉ số sức khỏe dưới 1,2), sau khi giá của tất cả tài sản trừ stablecoin giảm cùng một tỷ lệ.",
+        "title": "Tài sản thế chấp có rủi ro theo mức giảm giá"
+      },
+      "definitions": {
+        "calibrated": "Hiệu chỉnh",
+        "label": "Định nghĩa",
+        "tooltip": "Định nghĩa hiệu chỉnh đặt ngưỡng rủi ro theo loại vị thế (tương quan 1,02, không tương quan 1,1, loại trừ cùng tài sản), chỉ tính ví đủ điều kiện thanh lý khi tài sản thế chấp trên 1 $ và nợ ngoài các thị trường đã ngừng hoạt động trên 1 $, và tính nợ xấu của mỗi ví là phần nợ vượt quá toàn bộ tài sản ví đã gửi.",
+        "venus": "Venus"
+      },
+      "noData": "Chưa có dữ liệu rủi ro.",
+      "poolDrawdown": {
+        "columns": {
+          "eligibleDebt": "Nợ đủ điều kiện thanh lý"
+        },
+        "description": "Số liệu của từng nhóm khi giá của loại tài sản đã chọn giảm {{drawdownPercentage}}%.",
+        "title": "Theo nhóm",
+        "unavailable": "Không tải được số liệu theo nhóm."
+      },
+      "pools": {
+        "coreEModeGroup": "Venus Core · {{eModeGroupName}}",
+        "corePool": "Venus Core"
+      },
+      "priceShock": {
+        "collateralAtRiskTooltip": "Tài sản thế chấp của các ví đủ điều kiện thanh lý hoặc gần đủ điều kiện (chỉ số sức khỏe dưới 1,2), sau các thay đổi giá này.",
+        "columns": {
+          "healthFactorAfterShocks": "Chỉ số sức khỏe sau cú sốc"
+        },
+        "description": "Thay đổi giá của nhiều loại tài sản cùng lúc, giảm hoặc tăng, và xem ảnh hưởng đến tất cả các vị thế.",
+        "includeNearMissTooltip": "Hiển thị thêm các ví có chỉ số sức khỏe giảm xuống trong khoảng 1 đến 1,2 sau các thay đổi giá này.",
+        "invalidPriceChange": "Nhập mức thay đổi giá lớn hơn -100% và tối đa 100%. Kết quả hiển thị khi mọi ô đều nằm trong khoảng này.",
+        "noData": "Không có ví nào đủ điều kiện thanh lý sau các thay đổi giá này.",
+        "noDataWithNearMiss": "Không có ví nào đủ điều kiện hoặc gần đủ điều kiện thanh lý sau các thay đổi giá này.",
+        "noShock": "Nhập mức thay đổi giá cho ít nhất một loại tài sản.",
+        "otherAssets": "Tài sản khác",
+        "title": "Mô phỏng cú sốc giá",
+        "unavailable": "Không tải được kết quả cú sốc giá.",
+        "walletsDescription": "Các ví hiện chưa đủ điều kiện thanh lý nhưng sẽ đủ điều kiện sau các thay đổi giá này. Tài sản thế chấp, nợ và nợ xấu là giá trị sau các thay đổi.",
+        "walletsDescriptionWithNearMiss": "Các ví hiện chưa đủ điều kiện thanh lý nhưng sẽ đủ điều kiện sau các thay đổi giá này, và các ví hiện có chỉ số sức khỏe từ 1,2 trở lên nhưng giảm xuống dưới 1,2 sau các thay đổi. Tài sản thế chấp, nợ và nợ xấu là giá trị sau các thay đổi."
+      },
+      "stablecoinDebtRisk": {
+        "collateral": "Tài sản thế chấp",
+        "description": "Nợ stablecoin và VAI, được chia theo tài sản thế chấp của từng người vay. Gần thanh lý nghĩa là chỉ số sức khỏe từ 1.0 đến 1.2.",
+        "donutTitle": "Nợ stablecoin theo tài sản thế chấp",
+        "nearLiquidationDebt": "Nợ có HF 1.0–1.2",
+        "nearLiquidationShare": "Tỷ trọng có HF 1.0–1.2",
+        "nearLiquidationShareTitle": "Tỷ trọng nợ stablecoin có HF 1.0–1.2, theo tài sản thế chấp",
+        "noData": "Chưa có dữ liệu nợ stablecoin.",
+        "shareOfTotal": "Tỷ trọng trên tổng",
+        "stablecoinDebt": "Nợ stablecoin",
+        "title": "Rủi ro nợ stablecoin",
+        "topOfCount": "Top {{topCount}} trên {{totalCount}} tài sản thế chấp",
+        "withinTenPercentOfLiquidationDebt": "Nợ cách thanh lý trong 10%"
+      },
+      "unavailable": "Không tải được dữ liệu rủi ro."
+    },
+    "riskParametersTable": {
+      "columns": {
+        "asset": "Tài sản",
+        "borrowCap": "Hạn mức vay",
+        "collateralFactor": "Hệ số thế chấp",
+        "liquidationIncentive": "Khuyến khích thanh lý",
+        "liquidationThreshold": "Ngưỡng thanh lý",
+        "price": "Giá",
+        "reserveFactor": "Hệ số dự trữ",
+        "supplyCap": "Hạn mức cung cấp",
+        "utilization": "Tỷ lệ sử dụng"
+      },
+      "noData": "Chưa có dữ liệu thị trường.",
+      "title": "Tham số rủi ro theo thị trường",
+      "unavailable": "Không tải được tham số rủi ro."
+    },
+    "subtitle": "Thông số rủi ro cập nhật cho thị trường Venus Protocol",
+    "supplyBorrows": {
+      "currentBreakdown": "Cơ cấu lúc {{date, textualWithTime}}",
+      "title": "Cung cấp và Vay",
+      "views": {
+        "byAsset": "Theo tài sản",
+        "total": "Tổng"
+      }
+    },
+    "tabs": {
+      "collateral": "Tài sản thế chấp",
+      "liquidations": "Thanh lý",
+      "markets": "Thị trường",
+      "overview": "Tổng quan",
+      "rates": "Lãi suất",
+      "risk": "Rủi ro",
+      "wallets": "Ví"
+    },
+    "title": "Thống kê Venus",
+    "topAccounts": {
+      "columns": {
+        "debt": "Nợ",
+        "healthFactor": "Chỉ số sức khỏe",
+        "largestPosition": "Vị thế lớn nhất",
+        "markets": "Thị trường",
+        "netEquity": "Vốn ròng",
+        "supply": "Cung cấp",
+        "wallet": "Ví"
+      }
+    },
+    "topCount": "Top {{topCount}}",
+    "topWallets": {
+      "noData": "Chưa có dữ liệu.",
+      "tooltip": {
+        "borrow": "Vay",
+        "supply": "Cung cấp"
+      },
+      "topBorrowers": "Người vay hàng đầu",
+      "topSuppliers": "Người cung cấp hàng đầu",
+      "unavailableBorrowers": "Không tải được người vay hàng đầu.",
+      "unavailableSuppliers": "Không tải được người cung cấp hàng đầu."
+    },
+    "transactionsVolume": {
+      "legend": {
+        "borrow": "Vay",
+        "liquidate": "Thanh lý",
+        "mint": "Mint",
+        "redeem": "Rút",
+        "repay": "Hoàn trả"
+      },
+      "subtitle": "{{days}} ngày qua · {{total}}",
+      "title": "Khối lượng giao dịch",
+      "tooltipTotal": "Tổng",
+      "unavailable": "Không tải được khối lượng giao dịch."
+    },
+    "updatedAt": "Cập nhật lúc {{date, textualWithTime}}",
+    "walletKpis": {
+      "borrowersWithPositionAboveMinUsdValue": "Người vay > $10",
+      "eligibleForLiquidation": "Ví đủ điều kiện thanh lý",
+      "suppliersWithPositionAboveMinUsdValue": "Người cung cấp > $10",
+      "totalBadDebt": "Tổng nợ xấu",
+      "totalBorrowers": "Tổng số người vay",
+      "totalCollateralAtRisk": "Tổng tài sản thế chấp có rủi ro",
+      "totalCollateralAtRiskTooltip": "Tài sản thế chấp của các vị thế có chỉ số sức khỏe từ 1,0 đến 1,2. Một vị thế là một ví trong một nhóm. Không bao gồm các vị thế đủ điều kiện thanh lý.",
+      "totalSuppliers": "Tổng số người cung cấp",
+      "unavailable": "Không tải được dữ liệu ví.",
+      "valueEligibleForLiquidation": "Giá trị đủ điều kiện thanh lý",
+      "walletsAtRisk": "Ví có rủi ro"
+    },
+    "walletsTable": {
+      "columns": {
+        "badDebt": "Nợ xấu",
+        "badDebtDuration": "Thời gian nợ xấu",
+        "borrow": "Vay",
+        "borrowedAssets": "Tài sản đã vay",
+        "borrowTooltip": "Bao gồm nợ VAI.",
+        "collateral": "Tài sản thế chấp",
+        "eModeGroup": "Nhóm E-mode",
+        "healthFactor": "Chỉ số sức khỏe",
+        "liquidity": "Thanh khoản",
+        "pool": "Nhóm",
+        "shortfall": "Thiếu hụt",
+        "suppliedAssets": "Tài sản đã cung cấp",
+        "supply": "Cung cấp",
+        "vaiDebt": "Nợ VAI",
+        "wallet": "Ví"
+      },
+      "filters": {
+        "borrowedAssets": "Tài sản đã vay",
+        "fullAddressRequired": "Nhập đầy đủ địa chỉ ví (0x và 40 ký tự).",
+        "market": "Thị trường",
+        "nBorrowedAssets_other": "{{count}} tài sản đã vay",
+        "nMarkets_other": "{{count}} thị trường",
+        "nSuppliedAssets_other": "{{count}} tài sản đã cung cấp",
+        "reset": "Đặt lại",
+        "searchAsset": "Tìm tài sản",
+        "searchPlaceholder": "Tìm theo địa chỉ ví",
+        "suppliedAssets": "Tài sản đã cung cấp"
+      },
+      "noData": "Không có ví nào khớp với bộ lọc đã chọn.",
+      "oneRowPerWalletAndPool": "Mỗi ví và nhóm một dòng",
+      "riskStatus": {
+        "all": "Tất cả trạng thái rủi ro",
+        "atRisk": "Có rủi ro",
+        "badDebt": "Nợ xấu",
+        "eligibleForLiquidation": "Đủ điều kiện thanh lý",
+        "noRisk": "Không rủi ro"
+      },
+      "unavailable": "Không tải được ví."
+    }
   },
   "swap": {
     "errors": {

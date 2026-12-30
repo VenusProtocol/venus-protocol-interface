@@ -637,6 +637,17 @@
       "totalStakedValue": "總供應價值"
     }
   },
+  "drawdownControls": {
+    "assetClass": "資產類別",
+    "drawdown": "價格跌幅",
+    "scenarios": {
+      "all": "所有資產",
+      "bnb": "BNB",
+      "btc": "BTC",
+      "eth": "ETH",
+      "stablecoin": "穩定幣"
+    }
+  },
   "eModeBanner": {
     "exploreButtonLabel": "探索",
     "illustrationAltText": "E-mode插圖",
@@ -907,7 +918,7 @@
           "label": "端口"
         },
         "stats": {
-          "description": "即時風險參數",
+          "description": "最新風險參數",
           "label": "統計"
         },
         "trade": {
@@ -1079,6 +1090,21 @@
       "oneYear": "1Y",
       "thirtyDays": "30D",
       "threeMonths": "3M"
+    },
+    "stress": {
+      "chartTitle": "按價格跌幅劃分的壓力壞帳",
+      "columns": {
+        "resource": "資源",
+        "stressedBadDebt": "壓力壞帳",
+        "stressedEligibleDebt": "壓力可清算債務"
+      },
+      "description": "價格下跌時，中心存款中暴露於變為可被清算借款人的部分。",
+      "noData": "暫無風險資料。",
+      "notCovered": "未涵蓋",
+      "title": "價格下跌壓力",
+      "totalStressedBadDebt": "壓力壞帳總額",
+      "totalStressedEligibleDebt": "壓力可清算債務總額",
+      "unavailable": "壓力資料暫時無法取得。"
     }
   },
   "liquidityHubForm": {
@@ -2434,10 +2460,497 @@
     "viewOnChain": "在鏈上查看白名單"
   },
   "statsPage": {
-    "illustrationAlt": "統計插圖",
-    "poweredBy": "由 <Link>{{provider}}</Link> 提供支持",
-    "subtitle": "Venus Protocol 市場的即時風險參數",
-    "title": "Venus 統計"
+    "collateral": {
+      "backedDebtOnly": "僅顯示有可用抵押品支持的債務。沒有可用抵押品的錢包的債務不顯示。",
+      "breakdown": {
+        "share": "佔比"
+      },
+      "collateralDeepDive": {
+        "breakdownTitle": "債務明細",
+        "collateralAsset": "抵押資產",
+        "collateralEnabled": "已啟用抵押",
+        "debtAssets": "債務資產",
+        "debtSupported": "支撐的債務",
+        "description": "選擇一種抵押資產，查看它支撐的債務。",
+        "title": "抵押品深度分析",
+        "totalDeposited": "存入總額",
+        "usedAsCollateral": "用作抵押"
+      },
+      "debtSpotlight": {
+        "breakdownTitle": "抵押品明細",
+        "collateralSources": "抵押品來源",
+        "debtAsset": "債務資產",
+        "description": "選擇一種借入資產，查看其債務背後的抵押品。",
+        "title": "債務聚焦",
+        "totalAttributedDebt": "歸屬債務總額"
+      },
+      "distinctUsers": "獨立用戶",
+      "noData": "暫無抵押品資料。",
+      "unavailable": "抵押品資料暫時無法取得。"
+    },
+    "collateralDebtPairs": {
+      "columns": {
+        "attributedDebt": "歸屬債務",
+        "borrowed": "已借入",
+        "collateral": "抵押品",
+        "users": "用戶",
+        "withinTenPercentOfLiquidation": "距清算 10% 以內"
+      },
+      "noData": "暫無抵押品和債務資料。",
+      "note": "每個借款人的債務按抵押品價值 × 抵押係數的比例分攤到其抵押品上。",
+      "title": "前 {{limit}} 個抵押–借款組合",
+      "unavailable": "抵押品與債務組合暫時無法取得。"
+    },
+    "debtByBorrowedAsset": {
+      "asset": "資產",
+      "noData": "暫無債務資料。",
+      "title": "按借入資產劃分的債務",
+      "unavailable": "按借入資產劃分的債務暫時無法取得。"
+    },
+    "debtByCollateralAsset": {
+      "noData": "暫無債務資料。",
+      "title": "按抵押資產劃分的債務",
+      "unavailable": "按抵押資產劃分的債務暫時無法取得。"
+    },
+    "eModeTable": {
+      "columns": {
+        "asset": "資產",
+        "borrowable": "可借",
+        "collateral": "抵押品",
+        "collateralFactor": "抵押係數",
+        "group": "E-mode 組",
+        "liquidationIncentive": "清算激勵",
+        "liquidationThreshold": "清算閾值"
+      },
+      "no": "否",
+      "noData": "未設定 E-mode 組。",
+      "title": "E-mode 組",
+      "unavailable": "E-mode 資料暫時無法取得。",
+      "yes": "是"
+    },
+    "historicalDominance": {
+      "borrows": {
+        "noData": "暫無歷史快照。",
+        "ratioLabel": "借款 / 流動性",
+        "title": "借款佔比走勢",
+        "unavailable": "借款佔比暫時無法取得。"
+      },
+      "supply": {
+        "noData": "暫無歷史快照。",
+        "ratioLabel": "供應 / 流動性",
+        "title": "供應佔比走勢",
+        "unavailable": "供應佔比暫時無法取得。"
+      }
+    },
+    "historicalLiquidity": {
+      "noData": "暫無歷史快照。",
+      "title": "流動性走勢",
+      "tooltipLabel": "流動性",
+      "unavailable": "歷史流動性暫時無法取得。"
+    },
+    "historicalMarketChart": {
+      "borrows": {
+        "noData": "暫無歷史快照。",
+        "title": "借款",
+        "unavailable": "歷史借款暫時無法取得。"
+      },
+      "others": "其他",
+      "supply": {
+        "noData": "暫無歷史快照。",
+        "title": "供應",
+        "unavailable": "歷史供應暫時無法取得。"
+      }
+    },
+    "historyPeriod": {
+      "1y": "1年",
+      "30d": "30天",
+      "90d": "90天"
+    },
+    "liquidations": {
+      "dailyChart": {
+        "noData": "所選時段內沒有清算。",
+        "title": "清算活動",
+        "tooltip": {
+          "activeLiquidators": "活躍清算人",
+          "collateralSeized": "被扣押抵押品",
+          "count": "清算",
+          "debtRepaid": "已償還債務"
+        },
+        "unavailable": "每日清算資料暫時無法取得。"
+      },
+      "distributionChart": {
+        "byCollateralTitle": "按抵押資產劃分的清算",
+        "byDebtTitle": "按債務資產劃分的清算",
+        "noData": "所選時段內沒有清算。",
+        "tooltip": {
+          "count": "次數",
+          "value": "價值"
+        },
+        "unavailable": "分佈資料暫時無法取得。"
+      },
+      "events": {
+        "columns": {
+          "borrower": "借款人",
+          "collateralAsset": "抵押資產",
+          "collateralSeized": "被扣押抵押品",
+          "debtAsset": "債務資產",
+          "debtRepaid": "已償還債務",
+          "liquidator": "清算人",
+          "time": "時間",
+          "transaction": "交易"
+        },
+        "noData": "所選時段內沒有清算。",
+        "title": "最近清算",
+        "unavailable": "清算事件暫時無法取得。"
+      },
+      "eventTime": "{{date, textualWithTime}}",
+      "kpis": {
+        "activeLiquidators": "活躍清算人",
+        "bonus": "清算獎勵",
+        "collateralSeized": "被扣押抵押品",
+        "count": "清算",
+        "debtRepaid": "已償還債務",
+        "unavailable": "清算資料暫時無法取得。",
+        "uniqueBorrowers": "獨立借款人",
+        "walletsWithBadDebt": "有壞帳的錢包"
+      },
+      "leaderboard": {
+        "columns": {
+          "bonus": "清算獎勵",
+          "collateralSeized": "被扣押抵押品",
+          "debtRepaid": "已償還債務",
+          "firstLiquidation": "首次清算",
+          "lastLiquidation": "最近清算",
+          "liquidations": "清算",
+          "liquidator": "清算人",
+          "rank": "#",
+          "uniqueBorrowers": "獨立借款人"
+        },
+        "noData": "所選時段內沒有清算人。",
+        "rankedBy": "依扣押的抵押品排名",
+        "title": "清算人排行榜",
+        "unavailable": "清算人排行榜暫時無法取得。"
+      },
+      "period": {
+        "24h": "24 小時",
+        "30d": "30 天",
+        "7d": "7 天",
+        "all": "全部"
+      }
+    },
+    "marketKpis": {
+      "liquidity": "流動性",
+      "totalBorrows": "總借款",
+      "totalSupply": "總供應",
+      "unavailable": "市場資料暫時無法取得。",
+      "utilization": "利用率",
+      "vsLastMonth": "較上月"
+    },
+    "marketsTable": {
+      "activeMarkets": "活躍市場",
+      "columns": {
+        "asset": "資產",
+        "bnbDebt": "BNB 債務",
+        "borrowApy": "借款 APY",
+        "borrowCap": "借款上限",
+        "borrowCapFilled": "借款上限 %",
+        "borrowers": "借款人數",
+        "borrowersTooltip": "借入該資產的所有錢包，包括債務低於 $0.01 的錢包。",
+        "liquidity": "流動性",
+        "otherDebt": "其他債務",
+        "stablecoinDebt": "穩定幣債務",
+        "suppliers": "供應人數",
+        "suppliersTooltip": "供應該資產的所有錢包，包括餘額低於 $0.01 的錢包。",
+        "supplyApy": "供應 APY",
+        "supplyCap": "供應上限",
+        "supplyCapFilled": "供應上限 %",
+        "topBorrowerShare": "最大借款人 %",
+        "topSupplierShare": "最大供應人 %",
+        "totalBorrows": "總借款",
+        "totalDebtAgainst": "以其抵押的債務總額",
+        "totalSupply": "總供應",
+        "utilization": "利用率"
+      },
+      "noData": "暫無市場快照。",
+      "noMatch": "沒有符合搜尋條件的市場。",
+      "searchPlaceholder": "按代幣符號搜尋",
+      "title": "市場",
+      "unavailable": "市場資料暫時無法取得。"
+    },
+    "rates": {
+      "apyChart": {
+        "borrows": {
+          "noData": "暫無歷史快照。",
+          "title": "按資產劃分的借款 APY 走勢",
+          "unavailable": "借款 APY 暫時無法取得。"
+        },
+        "supply": {
+          "noData": "暫無歷史快照。",
+          "title": "按資產劃分的供應 APY 走勢",
+          "unavailable": "供應 APY 暫時無法取得。"
+        }
+      },
+      "assetRates": {
+        "asset": "資產",
+        "noData": "暫無利率歷史。",
+        "title": "按資產劃分的利率",
+        "unavailable": "利率暫時無法取得。"
+      },
+      "corePoolStablecoinsOnly": "僅包括 Venus Core 資金池的穩定幣。",
+      "dominance": {
+        "borrows": {
+          "noData": "暫無歷史快照。",
+          "title": "穩定幣借款佔比走勢",
+          "unavailable": "借款佔比暫時無法取得。"
+        },
+        "supply": {
+          "noData": "暫無歷史快照。",
+          "title": "穩定幣供應佔比走勢",
+          "unavailable": "供應佔比暫時無法取得。"
+        }
+      },
+      "stablecoinRates": {
+        "noData": "暫無歷史快照。",
+        "title": "穩定幣加權平均利率走勢",
+        "unavailable": "穩定幣利率暫時無法取得。"
+      },
+      "totals": {
+        "borrowLabel": "總借款",
+        "noData": "暫無歷史快照。",
+        "supplyLabel": "總供應",
+        "title": "穩定幣總供應與總借款走勢",
+        "unavailable": "穩定幣總額暫時無法取得。"
+      }
+    },
+    "risk": {
+      "affectedWallets": {
+        "buckets": {
+          "eligible": "可清算",
+          "nearMiss": "接近清算"
+        },
+        "columns": {
+          "badDebt": "壞帳",
+          "bucket": "類別",
+          "collateral": "抵押品",
+          "criticalDrawdown": "臨界跌幅",
+          "debt": "債務",
+          "eligibleAboveOneDollar": "超過 1 美元可清算",
+          "healthFactor": "健康係數",
+          "healthFactorAtDrawdown": "下跌時的健康係數",
+          "pool": "資金池",
+          "positionKind": "倉位類型",
+          "wallet": "錢包"
+        },
+        "description": "目前不可被清算、但價格下跌 {{drawdownPercentage}}% 時將可被清算的錢包。抵押品、債務和壞帳為該跌幅下的數值。",
+        "descriptionWithNearMiss": "目前不可被清算、但價格下跌 {{drawdownPercentage}}% 時將可被清算的錢包，以及目前健康係數為 1.2 或以上、但在該跌幅下低於 1.2 的錢包。抵押品、債務和壞帳為該跌幅下的數值。",
+        "includeNearMiss": "包含接近清算的錢包",
+        "includeNearMissTooltip": "同時顯示在此跌幅下健康係數降至 1 到 1.2 之間的錢包。",
+        "no": "否",
+        "noData": "在此跌幅下沒有錢包變為可被清算。",
+        "noDataWithNearMiss": "在此跌幅下沒有錢包變為可被清算或接近清算。",
+        "positionKinds": {
+          "correlated": "相關",
+          "sameAsset": "同一資產",
+          "uncorrelated": "不相關"
+        },
+        "title": "受影響的錢包",
+        "unavailable": "受影響的錢包暫時無法取得。",
+        "yes": "是"
+      },
+      "calculator": {
+        "atRiskWallets": "風險錢包",
+        "badDebt": "壞帳",
+        "calibratedCollateralAtRiskTooltip": "價格下跌後，健康係數低於其倉位類型風險閾值（相關 1.02，不相關 1.1，同一資產不計入）的錢包的抵押品，包括可被清算的錢包。",
+        "collateralAtRiskTooltip": "價格下跌後，可被清算或接近清算（健康係數低於 1.2）的錢包的抵押品。",
+        "deprecatedBadDebtTooltip": "不包含已棄用市場中的 {{amount}} 壞帳。",
+        "description": "降低一種資產類別的價格，查看對所有倉位的影響。",
+        "eligibleWallets": "可被清算的錢包",
+        "estimatedBadDebt": "預估壞帳",
+        "title": "跌幅計算器"
+      },
+      "collateralAtRisk": "風險抵押品",
+      "collateralAtRiskSection": {
+        "description": "除穩定幣外所有資產的價格按相同比例下跌後，可被清算或接近清算（健康係數低於 1.2）的錢包的抵押品。",
+        "title": "按跌幅劃分的風險抵押品"
+      },
+      "definitions": {
+        "calibrated": "校準",
+        "label": "定義",
+        "tooltip": "校準定義依倉位類型設定風險閾值（相關 1.02，不相關 1.1，同一資產不計入），只將抵押品超過 1 美元且已棄用市場以外的債務超過 1 美元的錢包計為可被清算，並將每個錢包的壞帳計為超出其全部供應資產的債務。",
+        "venus": "Venus"
+      },
+      "noData": "暫無風險資料。",
+      "poolDrawdown": {
+        "columns": {
+          "eligibleDebt": "可清算債務"
+        },
+        "description": "所選資產類別價格下跌 {{drawdownPercentage}}% 時各資金池的數值。",
+        "title": "依資金池",
+        "unavailable": "資金池數值暫時無法取得。"
+      },
+      "pools": {
+        "coreEModeGroup": "Venus Core · {{eModeGroupName}}",
+        "corePool": "Venus Core"
+      },
+      "priceShock": {
+        "collateralAtRiskTooltip": "這些價格變動後，可被清算或接近清算（健康係數低於 1.2）的錢包的抵押品。",
+        "columns": {
+          "healthFactorAfterShocks": "衝擊後的健康係數"
+        },
+        "description": "同時調高或調低多個資產類別的價格，查看對所有倉位的影響。",
+        "includeNearMissTooltip": "同時顯示在這些價格變動後健康係數降至 1 到 1.2 之間的錢包。",
+        "invalidPriceChange": "請輸入大於 -100% 且不超過 100% 的價格變動。所有欄位都在此範圍內時才會顯示結果。",
+        "noData": "這些價格變動後沒有錢包變為可被清算。",
+        "noDataWithNearMiss": "這些價格變動後沒有錢包變為可被清算或接近清算。",
+        "noShock": "請為至少一個資產類別輸入價格變動。",
+        "otherAssets": "其他資產",
+        "title": "價格衝擊模擬器",
+        "unavailable": "價格衝擊結果暫時無法取得。",
+        "walletsDescription": "目前不可被清算、但在這些價格變動後將可被清算的錢包。抵押品、債務和壞帳為變動後的數值。",
+        "walletsDescriptionWithNearMiss": "目前不可被清算、但在這些價格變動後將可被清算的錢包，以及目前健康係數為 1.2 或以上、但在變動後低於 1.2 的錢包。抵押品、債務和壞帳為變動後的數值。"
+      },
+      "stablecoinDebtRisk": {
+        "collateral": "抵押品",
+        "description": "穩定幣和 VAI 債務，按每個借款人的抵押品分攤。接近清算指健康係數在 1.0 到 1.2 之間。",
+        "donutTitle": "按抵押品劃分的穩定幣債務",
+        "nearLiquidationDebt": "HF 1.0–1.2 的債務",
+        "nearLiquidationShare": "HF 1.0–1.2 的佔比",
+        "nearLiquidationShareTitle": "按抵押品劃分的 HF 1.0–1.2 穩定幣債務佔比",
+        "noData": "暫無穩定幣債務資料。",
+        "shareOfTotal": "佔總額比例",
+        "stablecoinDebt": "穩定幣債務",
+        "title": "穩定幣債務風險",
+        "topOfCount": "{{totalCount}} 種抵押品中的前 {{topCount}}",
+        "withinTenPercentOfLiquidationDebt": "距清算 10% 以內的債務"
+      },
+      "unavailable": "風險資料暫時無法取得。"
+    },
+    "riskParametersTable": {
+      "columns": {
+        "asset": "資產",
+        "borrowCap": "借款上限",
+        "collateralFactor": "抵押係數",
+        "liquidationIncentive": "清算激勵",
+        "liquidationThreshold": "清算閾值",
+        "price": "價格",
+        "reserveFactor": "準備金係數",
+        "supplyCap": "供應上限",
+        "utilization": "利用率"
+      },
+      "noData": "暫無市場快照。",
+      "title": "按市場劃分的風險參數",
+      "unavailable": "風險參數暫時無法取得。"
+    },
+    "subtitle": "Venus Protocol 市場的最新風險參數",
+    "supplyBorrows": {
+      "currentBreakdown": "{{date, textualWithTime}} 的構成",
+      "title": "供應與借款",
+      "views": {
+        "byAsset": "按資產",
+        "total": "總計"
+      }
+    },
+    "tabs": {
+      "collateral": "抵押品",
+      "liquidations": "清算",
+      "markets": "市場",
+      "overview": "概覽",
+      "rates": "利率",
+      "risk": "風險",
+      "wallets": "錢包"
+    },
+    "title": "Venus 統計",
+    "topAccounts": {
+      "columns": {
+        "debt": "債務",
+        "healthFactor": "健康係數",
+        "largestPosition": "最大倉位",
+        "markets": "市場",
+        "netEquity": "淨資產",
+        "supply": "供應",
+        "wallet": "錢包"
+      }
+    },
+    "topCount": "前 {{topCount}}",
+    "topWallets": {
+      "noData": "暫無資料。",
+      "tooltip": {
+        "borrow": "借款",
+        "supply": "供應"
+      },
+      "topBorrowers": "主要借款人",
+      "topSuppliers": "主要供應人",
+      "unavailableBorrowers": "主要借款人資料暫時無法取得。",
+      "unavailableSuppliers": "主要供應人資料暫時無法取得。"
+    },
+    "transactionsVolume": {
+      "legend": {
+        "borrow": "借款",
+        "liquidate": "清算",
+        "mint": "鑄造",
+        "redeem": "贖回",
+        "repay": "還款"
+      },
+      "subtitle": "最近 {{days}} 天 · {{total}}",
+      "title": "交易量",
+      "tooltipTotal": "總計",
+      "unavailable": "交易量暫時無法取得。"
+    },
+    "updatedAt": "更新於 {{date, textualWithTime}}",
+    "walletKpis": {
+      "borrowersWithPositionAboveMinUsdValue": "借款人 > $10",
+      "eligibleForLiquidation": "可被清算的錢包",
+      "suppliersWithPositionAboveMinUsdValue": "供應人 > $10",
+      "totalBadDebt": "壞帳總額",
+      "totalBorrowers": "借款人總數",
+      "totalCollateralAtRisk": "風險抵押品總額",
+      "totalCollateralAtRiskTooltip": "健康係數在 1.0 到 1.2 之間的倉位的抵押品。一個倉位是一個錢包在一個資金池中的部分。不包括可被清算的倉位。",
+      "totalSuppliers": "供應人總數",
+      "unavailable": "錢包資料暫時無法取得。",
+      "valueEligibleForLiquidation": "可被清算的價值",
+      "walletsAtRisk": "風險錢包"
+    },
+    "walletsTable": {
+      "columns": {
+        "badDebt": "壞帳",
+        "badDebtDuration": "壞帳持續時間",
+        "borrow": "借款",
+        "borrowedAssets": "借入資產",
+        "borrowTooltip": "包含 VAI 債務。",
+        "collateral": "抵押品",
+        "eModeGroup": "E-mode 組",
+        "healthFactor": "健康係數",
+        "liquidity": "流動性",
+        "pool": "資金池",
+        "shortfall": "缺口",
+        "suppliedAssets": "供應資產",
+        "supply": "供應",
+        "vaiDebt": "VAI 債務",
+        "wallet": "錢包"
+      },
+      "filters": {
+        "borrowedAssets": "借入資產",
+        "fullAddressRequired": "請輸入完整的錢包地址（0x 加 40 個字元）。",
+        "market": "市場",
+        "nBorrowedAssets_other": "{{count}} 個借入資產",
+        "nMarkets_other": "{{count}} 個市場",
+        "nSuppliedAssets_other": "{{count}} 個存款資產",
+        "reset": "重設",
+        "searchAsset": "搜尋資產",
+        "searchPlaceholder": "依錢包地址搜尋",
+        "suppliedAssets": "供應資產"
+      },
+      "noData": "沒有符合所選篩選條件的錢包。",
+      "oneRowPerWalletAndPool": "每個錢包和資金池一行",
+      "riskStatus": {
+        "all": "全部風險狀態",
+        "atRisk": "有風險",
+        "badDebt": "壞帳",
+        "eligibleForLiquidation": "可被清算",
+        "noRisk": "無風險"
+      },
+      "unavailable": "錢包暫時無法取得。"
+    }
   },
   "swap": {
     "errors": {

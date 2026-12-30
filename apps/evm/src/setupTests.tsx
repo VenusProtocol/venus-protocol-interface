@@ -47,6 +47,13 @@ Object.defineProperty(globalThis, 'localStorage', {
   value: window.localStorage,
 });
 
+// jsdom does not implement ResizeObserver
+globalThis.ResizeObserver ??= class {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+};
+
 Object.defineProperty(window, 'matchMedia', {
   configurable: true,
   writable: true,

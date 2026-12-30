@@ -639,6 +639,17 @@
       "totalStakedValue": "Total supplied value"
     }
   },
+  "drawdownControls": {
+    "assetClass": "Asset class",
+    "drawdown": "Price drawdown",
+    "scenarios": {
+      "all": "All assets",
+      "bnb": "BNB",
+      "btc": "BTC",
+      "eth": "ETH",
+      "stablecoin": "Stablecoins"
+    }
+  },
   "eModeBanner": {
     "exploreButtonLabel": "Explore",
     "illustrationAltText": "E-mode illustration",
@@ -909,7 +920,7 @@
           "label": "Port"
         },
         "stats": {
-          "description": "Real-time Risk Parameters",
+          "description": "Up-to-date Risk Parameters",
           "label": "Stats"
         },
         "trade": {
@@ -1081,6 +1092,21 @@
       "oneYear": "1Y",
       "thirtyDays": "30D",
       "threeMonths": "3M"
+    },
+    "stress": {
+      "chartTitle": "Stressed Bad Debt by Drawdown",
+      "columns": {
+        "resource": "Resource",
+        "stressedBadDebt": "Stressed Bad Debt",
+        "stressedEligibleDebt": "Stressed Eligible Debt"
+      },
+      "description": "The part of the hub deposit exposed to borrowers who become eligible for liquidation when prices drop.",
+      "noData": "No risk data yet.",
+      "notCovered": "Not covered",
+      "title": "Price Drop Stress",
+      "totalStressedBadDebt": "Total Stressed Bad Debt",
+      "totalStressedEligibleDebt": "Total Stressed Eligible Debt",
+      "unavailable": "Stress data unavailable."
     }
   },
   "liquidityHubForm": {
@@ -2440,10 +2466,500 @@
     "viewOnChain": "View whitelist on-chain"
   },
   "statsPage": {
-    "illustrationAlt": "Stats illustration",
-    "poweredBy": "Powered by <Link>{{provider}}</Link>",
-    "subtitle": "Real-time risk parameters for Venus Protocol markets",
-    "title": "Venus Stats"
+    "collateral": {
+      "backedDebtOnly": "Only debt backed by usable collateral. Debt of wallets with no usable collateral is not shown.",
+      "breakdown": {
+        "share": "Share"
+      },
+      "collateralDeepDive": {
+        "breakdownTitle": "Debt Breakdown",
+        "collateralAsset": "Collateral asset",
+        "collateralEnabled": "Collateral Enabled",
+        "debtAssets": "Debt Assets",
+        "debtSupported": "Debt Supported",
+        "description": "Pick one collateral asset to see the debt it supports.",
+        "title": "Collateral Deep Dive",
+        "totalDeposited": "Total Deposited",
+        "usedAsCollateral": "Used as Collateral"
+      },
+      "debtSpotlight": {
+        "breakdownTitle": "Collateral Breakdown",
+        "collateralSources": "Collateral Sources",
+        "debtAsset": "Debt asset",
+        "description": "Pick one borrowed asset to see the collateral behind its debt.",
+        "title": "Debt Spotlight",
+        "totalAttributedDebt": "Total Attributed Debt"
+      },
+      "distinctUsers": "Distinct Users",
+      "noData": "No collateral data yet.",
+      "unavailable": "Collateral data unavailable."
+    },
+    "collateralDebtPairs": {
+      "columns": {
+        "attributedDebt": "Attributed Debt",
+        "borrowed": "Borrowed",
+        "collateral": "Collateral",
+        "users": "Users",
+        "withinTenPercentOfLiquidation": "Within 10% of Liquidation"
+      },
+      "noData": "No collateral and debt data yet.",
+      "note": "Each borrower's debt is split across their collateral, in proportion to collateral value × collateral factor.",
+      "title": "Top {{limit}} Collateral–Borrow Pairs",
+      "unavailable": "Collateral and debt pairs unavailable."
+    },
+    "debtByBorrowedAsset": {
+      "asset": "Asset",
+      "noData": "No debt data yet.",
+      "title": "Debt by Borrowed Asset",
+      "unavailable": "Debt by borrowed asset unavailable."
+    },
+    "debtByCollateralAsset": {
+      "noData": "No debt data yet.",
+      "title": "Debt by Collateral Asset",
+      "unavailable": "Debt by collateral asset unavailable."
+    },
+    "eModeTable": {
+      "columns": {
+        "asset": "Asset",
+        "borrowable": "Borrowable",
+        "collateral": "Collateral",
+        "collateralFactor": "Collateral Factor",
+        "group": "E-Mode Group",
+        "liquidationIncentive": "Liquidation Incentive",
+        "liquidationThreshold": "Liquidation Threshold"
+      },
+      "no": "No",
+      "noData": "No E-Mode groups configured.",
+      "title": "E-Mode Groups",
+      "unavailable": "E-Mode data unavailable.",
+      "yes": "Yes"
+    },
+    "historicalDominance": {
+      "borrows": {
+        "noData": "No historical snapshots yet.",
+        "ratioLabel": "Borrows / Liquidity",
+        "title": "Borrow Dominance over Time",
+        "unavailable": "Borrow dominance unavailable."
+      },
+      "supply": {
+        "noData": "No historical snapshots yet.",
+        "ratioLabel": "Supply / Liquidity",
+        "title": "Supply Dominance over Time",
+        "unavailable": "Supply dominance unavailable."
+      }
+    },
+    "historicalLiquidity": {
+      "noData": "No historical snapshots yet.",
+      "title": "Liquidity over Time",
+      "tooltipLabel": "Liquidity",
+      "unavailable": "Historical liquidity unavailable."
+    },
+    "historicalMarketChart": {
+      "borrows": {
+        "noData": "No historical snapshots yet.",
+        "title": "Borrows",
+        "unavailable": "Historical borrows unavailable."
+      },
+      "others": "Others",
+      "supply": {
+        "noData": "No historical snapshots yet.",
+        "title": "Supply",
+        "unavailable": "Historical supply unavailable."
+      }
+    },
+    "historyPeriod": {
+      "1y": "1Y",
+      "30d": "30D",
+      "90d": "90D"
+    },
+    "liquidations": {
+      "dailyChart": {
+        "noData": "No liquidations in the selected period.",
+        "title": "Liquidations Activity",
+        "tooltip": {
+          "activeLiquidators": "Active Liquidators",
+          "collateralSeized": "Collateral Seized",
+          "count": "Liquidations",
+          "debtRepaid": "Debt Repaid"
+        },
+        "unavailable": "Daily liquidations unavailable."
+      },
+      "distributionChart": {
+        "byCollateralTitle": "Liquidations by Collateral Asset",
+        "byDebtTitle": "Liquidations by Debt Asset",
+        "noData": "No liquidations in the selected period.",
+        "tooltip": {
+          "count": "Count",
+          "value": "Value"
+        },
+        "unavailable": "Distribution unavailable."
+      },
+      "events": {
+        "columns": {
+          "borrower": "Borrower",
+          "collateralAsset": "Collateral Asset",
+          "collateralSeized": "Collateral Seized",
+          "debtAsset": "Debt Asset",
+          "debtRepaid": "Debt Repaid",
+          "liquidator": "Liquidator",
+          "time": "Time",
+          "transaction": "Transaction"
+        },
+        "noData": "No liquidations in the selected period.",
+        "title": "Recent Liquidations",
+        "unavailable": "Liquidation events unavailable."
+      },
+      "eventTime": "{{date, textualWithTime}}",
+      "kpis": {
+        "activeLiquidators": "Active Liquidators",
+        "bonus": "Liquidation Bonus",
+        "collateralSeized": "Collateral Seized",
+        "count": "Liquidations",
+        "debtRepaid": "Debt Repaid",
+        "unavailable": "Liquidations data unavailable.",
+        "uniqueBorrowers": "Unique Borrowers",
+        "walletsWithBadDebt": "Wallets with Bad Debt"
+      },
+      "leaderboard": {
+        "columns": {
+          "bonus": "Liquidation Bonus",
+          "collateralSeized": "Collateral Seized",
+          "debtRepaid": "Debt Repaid",
+          "firstLiquidation": "First Liquidation",
+          "lastLiquidation": "Last Liquidation",
+          "liquidations": "Liquidations",
+          "liquidator": "Liquidator",
+          "rank": "#",
+          "uniqueBorrowers": "Unique Borrowers"
+        },
+        "noData": "No liquidators in the selected period.",
+        "rankedBy": "Ranked by collateral seized",
+        "title": "Liquidator Leaderboard",
+        "unavailable": "Liquidator leaderboard unavailable."
+      },
+      "period": {
+        "24h": "24H",
+        "30d": "30D",
+        "7d": "7D",
+        "all": "All"
+      }
+    },
+    "marketKpis": {
+      "liquidity": "Liquidity",
+      "totalBorrows": "Total Borrows",
+      "totalSupply": "Total Supply",
+      "unavailable": "Market data unavailable.",
+      "utilization": "Utilization",
+      "vsLastMonth": "vs last month"
+    },
+    "marketsTable": {
+      "activeMarkets": "Active Markets",
+      "columns": {
+        "asset": "Asset",
+        "bnbDebt": "BNB Debt",
+        "borrowApy": "Borrow APY",
+        "borrowCap": "Borrow Cap",
+        "borrowCapFilled": "Borrow Cap %",
+        "borrowers": "Borrowers",
+        "borrowersTooltip": "All wallets that borrow this asset, including debts below $0.01.",
+        "liquidity": "Liquidity",
+        "otherDebt": "Other Debt",
+        "stablecoinDebt": "Stablecoin Debt",
+        "suppliers": "Suppliers",
+        "suppliersTooltip": "All wallets that supply this asset, including balances below $0.01.",
+        "supplyApy": "Supply APY",
+        "supplyCap": "Supply Cap",
+        "supplyCapFilled": "Supply Cap %",
+        "topBorrowerShare": "Top Borrower %",
+        "topSupplierShare": "Top Supplier %",
+        "totalBorrows": "Total Borrows",
+        "totalDebtAgainst": "Total Debt Against",
+        "totalSupply": "Total Supply",
+        "utilization": "Utilization"
+      },
+      "noData": "No market snapshot yet.",
+      "noMatch": "No market matches your search.",
+      "searchPlaceholder": "Search by symbol",
+      "title": "Markets",
+      "unavailable": "Markets data unavailable."
+    },
+    "rates": {
+      "apyChart": {
+        "borrows": {
+          "noData": "No historical snapshots yet.",
+          "title": "Borrow APY by Asset over Time",
+          "unavailable": "Borrow APY unavailable."
+        },
+        "supply": {
+          "noData": "No historical snapshots yet.",
+          "title": "Supply APY by Asset over Time",
+          "unavailable": "Supply APY unavailable."
+        }
+      },
+      "assetRates": {
+        "asset": "Asset",
+        "noData": "No rate history yet.",
+        "title": "Interest Rates by Asset",
+        "unavailable": "Interest rates unavailable."
+      },
+      "corePoolStablecoinsOnly": "Only the stablecoins of the Venus Core pool.",
+      "dominance": {
+        "borrows": {
+          "noData": "No historical snapshots yet.",
+          "title": "Stablecoin Borrow Dominance over Time",
+          "unavailable": "Borrow dominance unavailable."
+        },
+        "supply": {
+          "noData": "No historical snapshots yet.",
+          "title": "Stablecoin Supply Dominance over Time",
+          "unavailable": "Supply dominance unavailable."
+        }
+      },
+      "stablecoinRates": {
+        "noData": "No historical snapshots yet.",
+        "title": "Weighted Average Stablecoin Rates over Time",
+        "unavailable": "Stablecoin rates unavailable."
+      },
+      "totals": {
+        "borrowLabel": "Total Borrows",
+        "noData": "No historical snapshots yet.",
+        "supplyLabel": "Total Supply",
+        "title": "Total Stablecoin Supply vs Borrows over Time",
+        "unavailable": "Stablecoin totals unavailable."
+      }
+    },
+    "risk": {
+      "affectedWallets": {
+        "buckets": {
+          "eligible": "Eligible",
+          "nearMiss": "Near miss"
+        },
+        "columns": {
+          "badDebt": "Bad Debt",
+          "bucket": "Bucket",
+          "collateral": "Collateral",
+          "criticalDrawdown": "Critical Drawdown",
+          "debt": "Debt",
+          "eligibleAboveOneDollar": "Eligible Above $1",
+          "healthFactor": "Health Factor",
+          "healthFactorAtDrawdown": "Health Factor at Drawdown",
+          "pool": "Pool",
+          "positionKind": "Position Kind",
+          "wallet": "Wallet"
+        },
+        "description": "Wallets that are not eligible for liquidation now, but are at a {{drawdownPercentage}}% price drop. Collateral, debt and bad debt are values at that drop.",
+        "descriptionWithNearMiss": "Wallets that are not eligible for liquidation now but are at a {{drawdownPercentage}}% price drop, and wallets with a health factor of 1.2 or more now that falls below 1.2 at that drop. Collateral, debt and bad debt are values at that drop.",
+        "includeNearMiss": "Include near misses",
+        "includeNearMissTooltip": "Also show wallets whose health factor falls to between 1 and 1.2 at this drop.",
+        "no": "No",
+        "noData": "No wallets become eligible for liquidation at this drawdown.",
+        "noDataWithNearMiss": "No wallets become eligible for liquidation, or come close, at this drawdown.",
+        "positionKinds": {
+          "correlated": "Correlated",
+          "sameAsset": "Same asset",
+          "uncorrelated": "Uncorrelated"
+        },
+        "title": "Affected Wallets",
+        "unavailable": "Affected wallets unavailable.",
+        "yes": "Yes"
+      },
+      "calculator": {
+        "atRiskWallets": "Wallets at Risk",
+        "badDebt": "Bad Debt",
+        "calibratedCollateralAtRiskTooltip": "Collateral of wallets with a health factor below the at-risk limit of their position type (1.02 correlated, 1.1 uncorrelated, same-asset left out), after the price drop. Wallets that are eligible for liquidation are included.",
+        "collateralAtRiskTooltip": "Collateral of wallets that are eligible for liquidation or close to it (health factor below 1.2), after the price drop.",
+        "deprecatedBadDebtTooltip": "Leaves out {{amount}} of bad debt in deprecated markets.",
+        "description": "Lower the prices of one asset class and see the effect on all positions.",
+        "eligibleWallets": "Wallets Eligible for Liquidation",
+        "estimatedBadDebt": "Estimated Bad Debt",
+        "title": "Drawdown Calculator"
+      },
+      "collateralAtRisk": "Collateral at Risk",
+      "collateralAtRiskSection": {
+        "description": "Collateral of wallets that are eligible for liquidation or close to it (health factor below 1.2), after the prices of all assets except stablecoins drop by the same percentage.",
+        "title": "Collateral at Risk by Drawdown"
+      },
+      "definitions": {
+        "calibrated": "Calibrated",
+        "label": "Definition",
+        "tooltip": "Calibrated sets the at-risk limit by position type (1.02 correlated, 1.1 uncorrelated, same-asset left out), counts eligible wallets with more than $1 of collateral and more than $1 of debt outside deprecated markets, and measures each wallet's bad debt as the debt above all it supplied.",
+        "venus": "Venus"
+      },
+      "noData": "No risk data yet.",
+      "poolDrawdown": {
+        "columns": {
+          "eligibleDebt": "Eligible Debt"
+        },
+        "description": "Figures of each pool at a {{drawdownPercentage}}% price drop of the selected asset class.",
+        "title": "By Pool",
+        "unavailable": "Pool figures unavailable."
+      },
+      "pools": {
+        "coreEModeGroup": "Venus Core · {{eModeGroupName}}",
+        "corePool": "Venus Core"
+      },
+      "priceShock": {
+        "collateralAtRiskTooltip": "Collateral of wallets that are eligible for liquidation or close to it (health factor below 1.2), after these price changes.",
+        "columns": {
+          "healthFactorAfterShocks": "Health Factor After Shocks"
+        },
+        "description": "Change the prices of several asset classes at once, down or up, and see the effect on all positions.",
+        "includeNearMissTooltip": "Also show wallets whose health factor falls to between 1 and 1.2 after these price changes.",
+        "invalidPriceChange": "Enter a price change above -100% and up to 100%. Results show when every field is in this range.",
+        "noData": "No wallets become eligible for liquidation after these price changes.",
+        "noDataWithNearMiss": "No wallets become eligible for liquidation, or come close, after these price changes.",
+        "noShock": "Enter a price change for at least one asset class.",
+        "otherAssets": "Other assets",
+        "title": "Price Shock Simulator",
+        "unavailable": "Price shock results unavailable.",
+        "walletsDescription": "Wallets that are not eligible for liquidation now, but are after these price changes. Collateral, debt and bad debt are values after the changes.",
+        "walletsDescriptionWithNearMiss": "Wallets that are not eligible for liquidation now but are after these price changes, and wallets with a health factor of 1.2 or more now that falls below 1.2 after them. Collateral, debt and bad debt are values after the changes."
+      },
+      "stablecoinDebtRisk": {
+        "collateral": "Collateral",
+        "description": "Stablecoin and VAI debt, split across each borrower's collateral. Near liquidation means a health factor between 1.0 and 1.2.",
+        "donutTitle": "Stablecoin Debt by Collateral",
+        "nearLiquidationDebt": "Debt with HF 1.0–1.2",
+        "nearLiquidationShare": "Share with HF 1.0–1.2",
+        "nearLiquidationShareTitle": "Share of Stablecoin Debt with HF 1.0–1.2, by Collateral",
+        "noData": "No stablecoin debt data yet.",
+        "shareOfTotal": "Share of total",
+        "stablecoinDebt": "Stablecoin debt",
+        "title": "Stablecoin Debt Risk",
+        "topOfCount": "Top {{topCount}} of {{totalCount}} collaterals",
+        "withinTenPercentOfLiquidationDebt": "Debt within 10% of liquidation"
+      },
+      "unavailable": "Risk data unavailable."
+    },
+    "riskParametersTable": {
+      "columns": {
+        "asset": "Asset",
+        "borrowCap": "Borrow Cap",
+        "collateralFactor": "Collateral Factor",
+        "liquidationIncentive": "Liquidation Incentive",
+        "liquidationThreshold": "Liquidation Threshold",
+        "price": "Price",
+        "reserveFactor": "Reserve Factor",
+        "supplyCap": "Supply Cap",
+        "utilization": "Utilization"
+      },
+      "noData": "No market snapshot yet.",
+      "title": "Risk Parameters by Market",
+      "unavailable": "Risk parameters unavailable."
+    },
+    "subtitle": "Up-to-date risk parameters for Venus Protocol markets",
+    "supplyBorrows": {
+      "currentBreakdown": "Breakdown on {{date, textualWithTime}}",
+      "title": "Supply & Borrows",
+      "views": {
+        "byAsset": "By Asset",
+        "total": "Total"
+      }
+    },
+    "tabs": {
+      "collateral": "Collateral",
+      "liquidations": "Liquidations",
+      "markets": "Markets",
+      "overview": "Overview",
+      "rates": "Rates",
+      "risk": "Risk",
+      "wallets": "Wallets"
+    },
+    "title": "Venus Stats",
+    "topAccounts": {
+      "columns": {
+        "debt": "Debt",
+        "healthFactor": "Health Factor",
+        "largestPosition": "Largest Position",
+        "markets": "Markets",
+        "netEquity": "Net Equity",
+        "supply": "Supply",
+        "wallet": "Wallet"
+      }
+    },
+    "topCount": "Top {{topCount}}",
+    "topWallets": {
+      "noData": "No data yet.",
+      "tooltip": {
+        "borrow": "Borrow",
+        "supply": "Supply"
+      },
+      "topBorrowers": "Top Borrowers",
+      "topSuppliers": "Top Suppliers",
+      "unavailableBorrowers": "Top borrowers unavailable.",
+      "unavailableSuppliers": "Top suppliers unavailable."
+    },
+    "transactionsVolume": {
+      "legend": {
+        "borrow": "Borrow",
+        "liquidate": "Liquidate",
+        "mint": "Mint",
+        "redeem": "Redeem",
+        "repay": "Repay"
+      },
+      "subtitle": "Last {{days}} days · {{total}}",
+      "title": "Transactions Volume",
+      "tooltipTotal": "Total",
+      "unavailable": "Transactions volume unavailable."
+    },
+    "updatedAt": "Updated {{date, textualWithTime}}",
+    "walletKpis": {
+      "borrowersWithPositionAboveMinUsdValue": "Borrowers > $10",
+      "eligibleForLiquidation": "Wallets Eligible for Liquidation",
+      "suppliersWithPositionAboveMinUsdValue": "Suppliers > $10",
+      "totalBadDebt": "Total Bad Debt",
+      "totalBorrowers": "Total Borrowers",
+      "totalCollateralAtRisk": "Total Collateral at Risk",
+      "totalCollateralAtRiskTooltip": "Collateral of the positions with a health factor from 1.0 to 1.2. A position is one wallet in one pool. Positions that are eligible for liquidation are not included.",
+      "totalSuppliers": "Total Suppliers",
+      "unavailable": "Wallet data unavailable.",
+      "valueEligibleForLiquidation": "Value Eligible for Liquidation",
+      "walletsAtRisk": "Wallets at Risk"
+    },
+    "walletsTable": {
+      "columns": {
+        "badDebt": "Bad Debt",
+        "badDebtDuration": "Bad Debt Duration",
+        "borrow": "Borrow",
+        "borrowedAssets": "Borrowed Assets",
+        "borrowTooltip": "Includes VAI debt.",
+        "collateral": "Collateral",
+        "eModeGroup": "E-Mode Group",
+        "healthFactor": "Health Factor",
+        "liquidity": "Liquidity",
+        "pool": "Pool",
+        "shortfall": "Shortfall",
+        "suppliedAssets": "Supplied Assets",
+        "supply": "Supply",
+        "vaiDebt": "VAI Debt",
+        "wallet": "Wallet"
+      },
+      "filters": {
+        "borrowedAssets": "Borrowed assets",
+        "fullAddressRequired": "Enter a full wallet address (0x followed by 40 characters).",
+        "market": "Market",
+        "nBorrowedAssets_one": "{{count}} borrowed asset",
+        "nBorrowedAssets_other": "{{count}} borrowed assets",
+        "nMarkets_one": "{{count}} market",
+        "nMarkets_other": "{{count}} markets",
+        "nSuppliedAssets_one": "{{count}} supplied asset",
+        "nSuppliedAssets_other": "{{count}} supplied assets",
+        "reset": "Reset",
+        "searchAsset": "Search asset",
+        "searchPlaceholder": "Search by wallet address",
+        "suppliedAssets": "Supplied assets"
+      },
+      "noData": "No wallets match the selected filters.",
+      "oneRowPerWalletAndPool": "One row for each wallet and pool",
+      "riskStatus": {
+        "all": "All risk status",
+        "atRisk": "At risk",
+        "badDebt": "Bad debt",
+        "eligibleForLiquidation": "Eligible for liquidation",
+        "noRisk": "No risk"
+      },
+      "unavailable": "Wallets unavailable."
+    }
   },
   "swap": {
     "errors": {

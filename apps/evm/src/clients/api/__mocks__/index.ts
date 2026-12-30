@@ -48,6 +48,72 @@ export const useGetVaiTreasuryPercentage = vi.fn(() =>
   }),
 );
 
+export const getRiskDashboardCollateralAttribution = vi.fn();
+export const useGetRiskDashboardCollateralAttribution = vi.fn(() =>
+  useQuery({
+    queryKey: [FunctionKey.GET_RISK_DASHBOARD_COLLATERAL_ATTRIBUTION],
+    queryFn: getRiskDashboardCollateralAttribution,
+  }),
+);
+
+export const getLiquidityHubStress = vi.fn();
+export const useGetLiquidityHubStress = vi.fn((input: unknown) =>
+  useQuery({
+    queryKey: [FunctionKey.GET_LIQUIDITY_HUB_STRESS, input],
+    queryFn: () => getLiquidityHubStress(input),
+  }),
+);
+
+export const getRiskDashboardMarkets = vi.fn();
+export const useGetRiskDashboardMarkets = vi.fn(() =>
+  useQuery({
+    queryKey: [FunctionKey.GET_RISK_DASHBOARD_MARKETS],
+    queryFn: getRiskDashboardMarkets,
+  }),
+);
+
+export const getRiskDashboardEModePools = vi.fn(async () => ({ chainId: '56', settings: [] }));
+export const useGetRiskDashboardEModePools = vi.fn(() =>
+  useQuery({
+    queryKey: [FunctionKey.GET_RISK_DASHBOARD_EMODE_POOLS],
+    queryFn: getRiskDashboardEModePools,
+  }),
+);
+
+export const getRiskDashboardDrawdownCurve = vi.fn();
+export const useGetRiskDashboardDrawdownCurve = vi.fn((input: unknown) =>
+  useQuery({
+    queryKey: [FunctionKey.GET_RISK_DASHBOARD_DRAWDOWN_CURVE, input],
+    queryFn: () => getRiskDashboardDrawdownCurve(input),
+  }),
+);
+
+export const getRiskDashboardAffectedWallets = vi.fn();
+export const useGetRiskDashboardAffectedWallets = vi.fn((input: unknown) =>
+  useQuery({
+    queryKey: [FunctionKey.GET_RISK_DASHBOARD_AFFECTED_WALLETS, input],
+    queryFn: () => getRiskDashboardAffectedWallets(input),
+  }),
+);
+
+export const getRiskDashboardPoolDrawdownCurve = vi.fn();
+export const useGetRiskDashboardPoolDrawdownCurve = vi.fn((input: unknown) =>
+  useQuery({
+    queryKey: [FunctionKey.GET_RISK_DASHBOARD_POOL_DRAWDOWN_CURVE, input],
+    queryFn: () => getRiskDashboardPoolDrawdownCurve(input),
+  }),
+);
+
+export const getRiskDashboardPriceShockStress = vi.fn();
+export const useGetRiskDashboardPriceShockStress = vi.fn(
+  (input: unknown, options?: { enabled?: boolean }) =>
+    useQuery({
+      queryKey: [FunctionKey.GET_RISK_DASHBOARD_PRICE_SHOCK_STRESS, input],
+      queryFn: () => getRiskDashboardPriceShockStress(input),
+      ...options,
+    }),
+);
+
 export const getProportionalCloseTolerancePercentage = vi.fn(() => ({
   proportionalCloseTolerancePercentage: 2,
 }));
@@ -1085,6 +1151,70 @@ export const useGetRawTradePositions = vi.fn(() =>
 );
 
 export const useKLineWebSocket = vi.fn();
+
+export const getRiskDashboardMarketAggregates = vi.fn();
+export const useGetRiskDashboardMarketAggregates = vi.fn(() =>
+  useQuery({
+    queryKey: [FunctionKey.GET_RISK_DASHBOARD_MARKET_AGGREGATES],
+    queryFn: getRiskDashboardMarketAggregates,
+  }),
+);
+
+export const getRiskDashboardMarketSnapshots = vi.fn();
+export const useGetRiskDashboardMarketSnapshots = vi.fn((input: unknown) =>
+  useQuery({
+    queryKey: [FunctionKey.GET_RISK_DASHBOARD_MARKET_SNAPSHOTS, input],
+    queryFn: () => getRiskDashboardMarketSnapshots(input),
+  }),
+);
+
+export const getRiskDashboardTopWallets = vi.fn();
+export const useGetRiskDashboardTopWallets = vi.fn((input: unknown) =>
+  useQuery({
+    queryKey: [FunctionKey.GET_RISK_DASHBOARD_TOP_WALLETS, input],
+    queryFn: () => getRiskDashboardTopWallets(input),
+  }),
+);
+
+export const getRiskDashboardWallets = vi.fn();
+export const useGetRiskDashboardWallets = vi.fn((input: unknown) =>
+  useQuery({
+    queryKey: [FunctionKey.GET_RISK_DASHBOARD_WALLETS, input],
+    queryFn: () => getRiskDashboardWallets(input),
+  }),
+);
+
+export const getLiquidationsSummary = vi.fn();
+export const useGetLiquidationsSummary = vi.fn((input: unknown) =>
+  useQuery({
+    queryKey: [FunctionKey.GET_LIQUIDATIONS_SUMMARY, input],
+    queryFn: () => getLiquidationsSummary(input),
+  }),
+);
+
+export const getRiskDashboardWalletAggregates = vi.fn();
+export const useGetRiskDashboardWalletAggregates = vi.fn(() =>
+  useQuery({
+    queryKey: [FunctionKey.GET_RISK_DASHBOARD_WALLET_AGGREGATES],
+    queryFn: getRiskDashboardWalletAggregates,
+  }),
+);
+
+export const getLiquidationEvents = vi.fn();
+export const useGetLiquidationEvents = vi.fn((input: unknown) =>
+  useQuery({
+    queryKey: [FunctionKey.GET_LIQUIDATION_EVENTS, input],
+    queryFn: () => getLiquidationEvents(input),
+  }),
+);
+
+export const getLiquidatorsLeaderboard = vi.fn();
+export const useGetLiquidatorsLeaderboard = vi.fn((input: unknown) =>
+  useQuery({
+    queryKey: [FunctionKey.GET_LIQUIDATORS_LEADERBOARD, input],
+    queryFn: () => getLiquidatorsLeaderboard(input),
+  }),
+);
 
 // Mutations
 export const useApproveToken = vi.fn((_variables: never, options?: MutationObserverOptions) =>

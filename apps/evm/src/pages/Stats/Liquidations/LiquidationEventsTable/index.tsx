@@ -1,0 +1,131 @@
+import { type LiquidationEvent, useGetLiquidationEvents } from 'clients/api';
+import { Pagination, type TableColumn } from 'components';
+import { ChainExplorerLink } from 'containers/ChainExplorerLink';
+import { useTranslation } from 'libs/translations';
+import { useChainId } from 'libs/wallet';
+import { useRef } from 'react';
+import { formatCentsToReadableValue } from 'utilities';
+import { useRenderMarketToken } from '../../MarketToken';
+import { SectionSpinner } from '../../SectionSpinner';
+import { StatsTable } from '../../StatsTable';
+import { WalletAddressLink } from '../../WalletAddressLink';
+import { ROWS_PER_PAGE } from '../../constants';
+import { formatEventTime } from '../formatEventTime';
+import { LIQUIDATION_EVENTS_PAGE_PARAM_KEY } from './constants';
+
+export interface LiquidationEventsTableProps {
+  currentPage: number;
+  onPageChange: (pageIndex: number) => void;
+  periodDays?: number;
+}
+
+export const LiquidationEventsTable: React.FC<LiquidationEventsTableProps> = ({
+  currentPage,
+  onPageChange,
+  periodDays,
+}) => {
+  const { t } = useTranslation();
+  const { chainId } = useChainId();
+  const containerRef = useRef<HTMLDivElement>(null);
+  const { data, isLoading, isError } = useGetLiquidationEvents({
+    page: currentPage + 1,
+    limit: ROWS_PER_PAGE,
+    periodDays,
+  });
+
+  const renderMarketCell = useRenderMarketToken();
+
+  const columns: TableColumn<LiquidationEvent>[] = [
+    {
+      key: 'time',
+      label: t('statsPage.liquidations.events.columns.time'),
+      selectOptionLabel: t('statsPage.liquidations.events.columns.time'),
+      renderCell: event => formatEventTime({ blockTimestamp: event.blockTimestamp, t }),
+    },
+    {
+      key: 'borrower',
+      label: t('statsPage.liquidations.events.columns.borrower'),
+      selectOptionLabel: t('statsPage.liquidations.events.columns.borrower'),
+      renderCell: event => (
+        <WalletAddressLink address={event.borrowerAddress} className="text-b1s" />
+      ),
+    },
+    {
+      key: 'liquidator',
+      label: t('statsPage.liquidations.events.columns.liquidator'),
+      selectOptionLabel: t('statsPage.liquidations.events.columns.liquidator'),
+      renderCell: event => (
+        <WalletAddressLink address={event.liquidatorAddress} className="text-b1s" />
+      ),
+    },
+    {
+      key: 'debtAsset',
+      label: t('statsPage.liquidations.events.columns.debtAsset'),
+      selectOptionLabel: t('statsPage.liquidations.events.columns.debtAsset'),
+      renderCell: event => renderMarketCell(event.debtMarketAddress),
+    },
+    {
+      key: 'collateralAsset',
+      label: t('statsPage.liquidations.events.columns.collateralAsset'),
+      selectOptionLabel: t('statsPage.liquidations.events.columns.collateralAsset'),
+      renderCell: event => renderMarketCell(event.collateralMarketAddress),
+    },
+    {
+      key: 'debtRepaid',
+      label: t('statsPage.liquidations.events.columns.debtRepaid'),
+      selectOptionLabel: t('statsPage.liquidations.events.columns.debtRepaid'),
+      align: 'right',
+      renderCell: event =>
+        formatCentsToReadableValue({ value: event.repayAmountUsdCents ?? undefined }),
+    },
+    {
+      key: 'collateralSeized',
+      label: t('statsPage.liquidations.events.columns.collateralSeized'),
+      selectOptionLabel: t('statsPage.liquidations.events.columns.collateralSeized'),
+      align: 'right',
+      renderCell: event =>
+        formatCentsToReadableValue({ value: event.collateralSeizedUsdCents ?? undefined }),
+    },
+    {
+      key: 'transaction',
+      label: t('statsPage.liquidations.events.columns.transaction'),
+      selectOptionLabel: t('statsPage.liquidations.events.columns.transaction'),
+      align: 'right',
+      renderCell: event => (
+        <ChainExplorerLink hash={event.txHash} text={event.txHash} urlType="tx" chainId={chainId} />
+      ),
+    },
+  ];
+
+  if (isLoading) {
+    return <SectionSpinner className="min-h-230 sm:min-h-224.5" />;
+  }
+
+  if (isError || !data) {
+    return <p className="text-secondary">{t('statsPage.liquidations.events.unavailable')}</p>;
+  }
+
+  return (
+    <div ref={containerRef} className="flex flex-col">
+      <StatsTable
+        stickyFirstColumn={false}
+        title={t('statsPage.liquidations.events.title')}
+        columns={columns}
+        data={data.events}
+        rowKeyExtractor={event => `${event.txHash}-${event.logIndex}`}
+        placeholder={
+          <p className="px-4 pb-4 text-secondary">{t('statsPage.liquidations.events.noData')}</p>
+        }
+      />
+
+      <Pagination
+        itemsCount={data.count}
+        itemsPerPageCount={ROWS_PER_PAGE}
+        paramKey={LIQUIDATION_EVENTS_PAGE_PARAM_KEY}
+        onChange={onPageChange}
+        scrollToRef={containerRef}
+        className="[&>*:last-child]:mr-0"
+      />
+    </div>
+  );
+};

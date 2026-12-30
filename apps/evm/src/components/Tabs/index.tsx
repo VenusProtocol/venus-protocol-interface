@@ -1,7 +1,7 @@
 import { cn } from '@venusprotocol/ui';
 import { Delimiter } from 'components';
 import { type Tab, type TabNavType, useTabs } from 'hooks/useTabs';
-import { createContext, useContext, useEffect } from 'react';
+import { createContext, useContext, useEffect, useRef } from 'react';
 import { ButtonGroup } from '../ButtonGroup';
 import { TabsDepthContext, useReportActiveTab } from './ActiveTabPath';
 
@@ -19,6 +19,7 @@ export interface TabsProps {
   className?: string;
   headerClassName?: string;
   buttonClassName?: string;
+  scrollActiveTabIntoView?: boolean;
 }
 
 export const Tabs = ({
@@ -31,6 +32,7 @@ export const Tabs = ({
   headerClassName,
   buttonClassName,
   navType = 'state',
+  scrollActiveTabIntoView = false,
 }: TabsProps) => {
   const spacing = useContext(TabsSpacingContext);
   const depth = useContext(TabsDepthContext);
@@ -47,6 +49,14 @@ export const Tabs = ({
   }, [reportActiveTab, depth, activeTab.id]);
 
   useEffect(() => () => reportActiveTab?.({ depth }), [reportActiveTab, depth]);
+
+  const activeTabButtonRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (scrollActiveTabIntoView && activeTab.id) {
+      activeTabButtonRef.current?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    }
+  }, [scrollActiveTabIntoView, activeTab.id]);
 
   const handleChange = (index: number, e?: React.MouseEvent) => {
     e?.preventDefault();
@@ -86,6 +96,7 @@ export const Tabs = ({
                 onClick={e => handleChange(index, e)}
                 type="button"
                 key={tab.id}
+                ref={activeTab.id === tab.id ? activeTabButtonRef : undefined}
                 className={cn(
                   'hover:text-primary cursor-pointer',
                   variant === 'secondary' && 'grow',
