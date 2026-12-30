@@ -1,16 +1,20 @@
+import { cn } from '@venusprotocol/ui';
 import { useGetRiskDashboardWalletAggregates } from 'clients/api';
-import { Card, Cell, Spinner } from 'components';
+import { Card, Cell } from 'components';
 import { useTranslation } from 'libs/translations';
 import { formatCentsToReadableValue } from 'utilities';
+import { SectionSpinner } from '../SectionSpinner';
 import { UpdatedAtLabel } from '../UpdatedAtLabel';
 import { formatInteger } from '../formatInteger';
+
+const MIN_HEIGHT_CLASS_NAME = 'min-h-112 sm:min-h-79.5 xl:min-h-54.5';
 
 export const WalletKpis: React.FC = () => {
   const { t } = useTranslation();
   const { data, isLoading, isError } = useGetRiskDashboardWalletAggregates();
 
   if (isLoading) {
-    return <Spinner />;
+    return <SectionSpinner className={MIN_HEIGHT_CLASS_NAME} />;
   }
 
   if (isError || !data) {
@@ -67,7 +71,7 @@ export const WalletKpis: React.FC = () => {
   ];
 
   return (
-    <Card className="p-4 sm:p-6">
+    <Card className={cn('p-4 sm:p-6', MIN_HEIGHT_CLASS_NAME)}>
       <UpdatedAtLabel asOf={data.asOf} className="mb-4" />
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-4 sm:gap-6 xl:grid-cols-5">
         {cells.map(({ id, ...cell }) => (

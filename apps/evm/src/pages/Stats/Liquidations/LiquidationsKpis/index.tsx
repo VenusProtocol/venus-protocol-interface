@@ -1,7 +1,8 @@
 import { useGetLiquidationsSummary, useGetRiskDashboardWalletAggregates } from 'clients/api';
-import { Card, Cell, Spinner } from 'components';
+import { Card, Cell } from 'components';
 import { useTranslation } from 'libs/translations';
 import { formatCentsToReadableValue } from 'utilities';
+import { SectionSpinner } from '../../SectionSpinner';
 import { formatInteger } from '../../formatInteger';
 
 export interface LiquidationsKpisProps {
@@ -14,11 +15,7 @@ export const LiquidationsKpis: React.FC<LiquidationsKpisProps> = ({ periodDays }
   const walletAggregates = useGetRiskDashboardWalletAggregates();
 
   if (summary.isLoading || walletAggregates.isLoading) {
-    return (
-      <div className="w-full min-h-32 flex items-center justify-center">
-        <Spinner />
-      </div>
-    );
+    return <SectionSpinner className="min-h-75.5 sm:min-h-51 lg:min-h-26" />;
   }
 
   if (summary.isError || !summary.data) {

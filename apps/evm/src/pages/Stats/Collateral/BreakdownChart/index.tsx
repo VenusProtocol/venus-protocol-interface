@@ -36,7 +36,7 @@ export const BreakdownChart: React.FC<BreakdownChartProps> = ({ rows }) => {
   const chartRows = useMemo(() => groupBreakdownRows({ rows, othersLabel }), [rows, othersLabel]);
   const labels = useMemo(() => chartRows.map(row => row.label), [chartRows]);
   const marketLabelAxisWidthPx = useMarketLabelAxisWidth(labels);
-  const chartHeightPx = useBarChartHeightPx(labels);
+  const chartHeightPx = useBarChartHeightPx({ labels });
   const tooltipPosition = useBarTooltipPosition();
 
   return (

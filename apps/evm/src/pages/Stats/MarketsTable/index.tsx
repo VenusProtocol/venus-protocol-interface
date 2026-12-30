@@ -5,7 +5,7 @@ import {
   useGetRiskDashboardMarkets,
   useGetSpokePools,
 } from 'clients/api';
-import { Cell, InfoIcon, NoResults, Spinner, type TableColumn, TextField } from 'components';
+import { Cell, InfoIcon, NoResults, type TableColumn, TextField } from 'components';
 import { PLACEHOLDER_KEY } from 'constants/placeholders';
 import { useChain } from 'hooks/useChain';
 import { useUrlPagination } from 'hooks/useUrlPagination';
@@ -17,6 +17,7 @@ import { formatPercentageToReadableValue } from 'utilities';
 import { getAddress } from 'viem';
 import { MarketToken } from '../MarketToken';
 import { PaginatedStatsTable } from '../PaginatedStatsTable';
+import { SectionSpinner } from '../SectionSpinner';
 import { UpdatedAtLabel } from '../UpdatedAtLabel';
 import { calculateRatio } from '../calculateRatio';
 import { compareNullable } from '../compareNullable';
@@ -383,11 +384,7 @@ export const MarketsTable: React.FC = () => {
   );
 
   if (isLoading) {
-    return (
-      <div className="w-full min-h-32 flex items-center justify-center">
-        <Spinner />
-      </div>
-    );
+    return <SectionSpinner className="min-h-270 sm:min-h-251" />;
   }
 
   if (isError || !data) {

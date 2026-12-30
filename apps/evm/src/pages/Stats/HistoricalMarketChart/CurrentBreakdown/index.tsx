@@ -29,7 +29,7 @@ export interface CurrentBreakdownProps {
 export const CurrentBreakdown: React.FC<CurrentBreakdownProps> = ({ data, blockTimestamp }) => {
   const labels = useMemo(() => data.map(datum => datum.label), [data]);
   const marketLabelAxisWidthPx = useMarketLabelAxisWidth(labels);
-  const chartHeightPx = useBarChartHeightPx(labels);
+  const chartHeightPx = useBarChartHeightPx({ labels });
   const tooltipPosition = useBarTooltipPosition();
   const { t } = useTranslation();
 

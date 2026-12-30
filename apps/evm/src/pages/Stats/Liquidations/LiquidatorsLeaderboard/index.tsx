@@ -1,8 +1,9 @@
 import { type LiquidatorLeaderboardRow, useGetLiquidatorsLeaderboard } from 'clients/api';
-import { Card, Spinner, type TableColumn } from 'components';
+import type { TableColumn } from 'components';
 import { PLACEHOLDER_KEY } from 'constants/placeholders';
 import { useTranslation } from 'libs/translations';
 import { formatCentsToReadableValue } from 'utilities';
+import { SectionSpinner } from '../../SectionSpinner';
 import { StatsTable } from '../../StatsTable';
 import { WalletAddressLink } from '../../WalletAddressLink';
 import { formatInteger } from '../../formatInteger';
@@ -90,11 +91,7 @@ export const LiquidatorsLeaderboard: React.FC<LiquidatorsLeaderboardProps> = ({ 
   ];
 
   if (isLoading) {
-    return (
-      <Card className="p-4 sm:p-6 flex justify-center">
-        <Spinner />
-      </Card>
-    );
+    return <SectionSpinner className="min-h-218 sm:min-h-220" />;
   }
 
   if (isError || !data) {

@@ -34,6 +34,9 @@ export const useGetLiquidatorsLeaderboard = (
         limit,
         fromMs: getPeriodStartMs({ days: periodDays, nowMs: Date.now() }),
       }),
+    // Do not keep rows of a different chain, because their links go to the wrong explorer
+    placeholderData: (previousData, previousQuery) =>
+      previousQuery?.queryKey[1].chainId === chainId ? previousData : undefined,
     ...options,
   });
 };
