@@ -1,4 +1,4 @@
-import { type QueryObserverOptions, useQuery } from '@tanstack/react-query';
+import { type QueryObserverOptions, keepPreviousData, useQuery } from '@tanstack/react-query';
 
 import FunctionKey from 'constants/functionKey';
 import { useChainId } from 'libs/wallet';
@@ -27,6 +27,7 @@ export const useGetLiquidatorsLeaderboard = (
   return useQuery({
     queryKey: [FunctionKey.GET_LIQUIDATORS_LEADERBOARD, { chainId, limit, fromMs }],
     queryFn: () => getLiquidatorsLeaderboard({ chainId, limit, fromMs }),
+    placeholderData: keepPreviousData,
     ...options,
   });
 };
