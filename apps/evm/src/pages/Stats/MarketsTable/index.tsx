@@ -163,7 +163,11 @@ export const MarketsTable: React.FC = () => {
 
   const filteredRows = useMemo(() => {
     const searchText = searchValue.trim().toLowerCase();
-    return rows.filter(row => row.label.toLowerCase().includes(searchText));
+    return rows.filter(
+      row =>
+        row.label.toLowerCase().includes(searchText) ||
+        row.marketAddress.toLowerCase() === searchText,
+    );
   }, [rows, searchValue]);
 
   const columns = useMemo<TableColumn<MarketRow>[]>(

@@ -2,7 +2,7 @@ import type { LiquidationsInterval } from 'clients/api';
 import { ButtonGroup } from 'components';
 import { useUrlPagination } from 'hooks/useUrlPagination';
 import { useTranslation } from 'libs/translations';
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import { StatsSections } from '../StatsSections';
 import { LiquidationEventsTable } from './LiquidationEventsTable';
 import { LIQUIDATION_EVENTS_PAGE_PARAM_KEY } from './LiquidationEventsTable/constants';
@@ -10,7 +10,6 @@ import { LiquidationsDailyChart } from './LiquidationsDailyChart';
 import { LiquidationsDistributionChart } from './LiquidationsDistributionChart';
 import { LiquidationsKpis } from './LiquidationsKpis';
 import { LiquidatorsLeaderboard } from './LiquidatorsLeaderboard';
-import { getPeriodStartMs } from './getPeriodStartMs';
 
 // t('statsPage.liquidations.period.24h')
 // t('statsPage.liquidations.period.7d')
@@ -35,10 +34,7 @@ export const Liquidations: React.FC = () => {
     paramKey: LIQUIDATION_EVENTS_PAGE_PARAM_KEY,
   });
 
-  const fromMs = useMemo(
-    () => getPeriodStartMs({ days: PERIOD_OPTIONS[activeIndex].days, nowMs: Date.now() }),
-    [activeIndex],
-  );
+  const periodDays = PERIOD_OPTIONS[activeIndex].days;
 
   const handlePeriodChange = (newIndex: number) => {
     setActiveIndex(newIndex);
@@ -56,15 +52,18 @@ export const Liquidations: React.FC = () => {
         onButtonClick={handlePeriodChange}
         buttonSize="sm"
       />
-      <LiquidationsKpis fromMs={fromMs} />
-      <LiquidationsDailyChart fromMs={fromMs} interval={PERIOD_OPTIONS[activeIndex].interval} />
+      <LiquidationsKpis periodDays={periodDays} />
+      <LiquidationsDailyChart
+        periodDays={periodDays}
+        interval={PERIOD_OPTIONS[activeIndex].interval}
+      />
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        <LiquidationsDistributionChart fromMs={fromMs} by="collateral" />
-        <LiquidationsDistributionChart fromMs={fromMs} by="debt" />
+        <LiquidationsDistributionChart periodDays={periodDays} by="collateral" />
+        <LiquidationsDistributionChart periodDays={periodDays} by="debt" />
       </div>
-      <LiquidatorsLeaderboard fromMs={fromMs} />
+      <LiquidatorsLeaderboard periodDays={periodDays} />
       <LiquidationEventsTable
-        fromMs={fromMs}
+        periodDays={periodDays}
         currentPage={currentPage}
         onPageChange={setCurrentPage}
       />

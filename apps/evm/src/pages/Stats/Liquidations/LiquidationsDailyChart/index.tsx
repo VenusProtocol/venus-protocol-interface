@@ -13,6 +13,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
+import { getPeriodStartMs } from 'utilities';
 import { formatInteger } from '../../formatInteger';
 import { roundUpToScale } from '../../roundUpToScale';
 import { DailyTooltip } from './DailyTooltip';
@@ -20,21 +21,32 @@ import { buildChartData } from './buildChartData';
 import { selectDayTickFormatter } from './selectDayTickFormatter';
 
 export interface LiquidationsDailyChartProps {
-  fromMs?: number;
+  periodDays?: number;
   interval?: LiquidationsInterval;
 }
 
 export const LiquidationsDailyChart: React.FC<LiquidationsDailyChartProps> = ({
-  fromMs,
+  periodDays,
   interval,
 }) => {
   const { t, language } = useTranslation();
-  const { data, isLoading, isError } = useGetLiquidationsDaily({ fromMs, interval });
-  const chartData = useMemo(
-    () =>
-      data ? buildChartData({ series: data.series, fromMs, nowMs: Date.now(), interval }) : [],
-    [data, fromMs, interval],
-  );
+  const { data, dataUpdatedAt, isLoading, isError } = useGetLiquidationsDaily({
+    periodDays,
+    interval,
+  });
+  // Use the fetch time, so the chart covers the same period as the data
+  const chartData = useMemo(() => {
+    if (!data) {
+      return [];
+    }
+
+    return buildChartData({
+      series: data.series,
+      fromMs: getPeriodStartMs({ days: periodDays, nowMs: dataUpdatedAt }),
+      nowMs: dataUpdatedAt,
+      interval,
+    });
+  }, [data, dataUpdatedAt, periodDays, interval]);
 
   return (
     <Card className="p-4 sm:p-6">

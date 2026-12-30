@@ -16,13 +16,13 @@ import { LIQUIDATION_EVENTS_PAGE_PARAM_KEY } from './constants';
 export interface LiquidationEventsTableProps {
   currentPage: number;
   onPageChange: (pageIndex: number) => void;
-  fromMs?: number;
+  periodDays?: number;
 }
 
 export const LiquidationEventsTable: React.FC<LiquidationEventsTableProps> = ({
   currentPage,
   onPageChange,
-  fromMs,
+  periodDays,
 }) => {
   const { t } = useTranslation();
   const { chainId } = useChainId();
@@ -30,7 +30,7 @@ export const LiquidationEventsTable: React.FC<LiquidationEventsTableProps> = ({
   const { data, isLoading, isError } = useGetLiquidationEvents({
     page: currentPage + 1,
     limit: ROWS_PER_PAGE,
-    fromMs,
+    periodDays,
   });
 
   const renderMarketCell = useRenderMarketToken();

@@ -6,12 +6,12 @@ import { SectionSpinner } from '../../SectionSpinner';
 import { formatInteger } from '../../formatInteger';
 
 export interface LiquidationsKpisProps {
-  fromMs?: number;
+  periodDays?: number;
 }
 
-export const LiquidationsKpis: React.FC<LiquidationsKpisProps> = ({ fromMs }) => {
+export const LiquidationsKpis: React.FC<LiquidationsKpisProps> = ({ periodDays }) => {
   const { t } = useTranslation();
-  const summary = useGetLiquidationsSummary({ fromMs });
+  const summary = useGetLiquidationsSummary({ periodDays });
   const walletAggregates = useGetRiskDashboardWalletAggregates();
 
   if (summary.isLoading || walletAggregates.isLoading) {

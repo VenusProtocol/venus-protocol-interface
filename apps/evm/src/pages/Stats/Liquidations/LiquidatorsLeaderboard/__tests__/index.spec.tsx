@@ -1,7 +1,7 @@
 import { screen, waitFor, within } from '@testing-library/react';
 import type { Mock } from 'vitest';
 
-import { getLiquidatorsLeaderboard } from 'clients/api';
+import { getLiquidatorsLeaderboard, useGetLiquidatorsLeaderboard } from 'clients/api';
 import { PLACEHOLDER_KEY } from 'constants/placeholders';
 import { t } from 'libs/translations';
 import en from 'libs/translations/translations/en.json';
@@ -32,7 +32,7 @@ describe('LiquidatorsLeaderboard', () => {
       },
     ]);
 
-    renderComponent(<LiquidatorsLeaderboard fromMs={1_000} />);
+    renderComponent(<LiquidatorsLeaderboard periodDays={7} />);
 
     await waitFor(() =>
       expect(screen.getByText(en.statsPage.liquidations.leaderboard.title)).toBeInTheDocument(),
@@ -57,7 +57,7 @@ describe('LiquidatorsLeaderboard', () => {
       PLACEHOLDER_KEY,
       PLACEHOLDER_KEY,
     ]);
-    expect(getLiquidatorsLeaderboard).toHaveBeenCalledWith({ limit: 10, fromMs: 1_000 });
+    expect(useGetLiquidatorsLeaderboard).toHaveBeenCalledWith({ limit: 10, periodDays: 7 });
   });
 
   it('shows the unavailable state when the request fails', async () => {

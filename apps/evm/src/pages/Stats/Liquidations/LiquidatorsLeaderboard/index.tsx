@@ -12,14 +12,14 @@ import { formatEventTime } from '../formatEventTime';
 const LEADERBOARD_SIZE = 10;
 
 export interface LiquidatorsLeaderboardProps {
-  fromMs?: number;
+  periodDays?: number;
 }
 
-export const LiquidatorsLeaderboard: React.FC<LiquidatorsLeaderboardProps> = ({ fromMs }) => {
+export const LiquidatorsLeaderboard: React.FC<LiquidatorsLeaderboardProps> = ({ periodDays }) => {
   const { t } = useTranslation();
   const { data, isLoading, isError } = useGetLiquidatorsLeaderboard({
     limit: LEADERBOARD_SIZE,
-    fromMs,
+    periodDays,
   });
 
   const formatLiquidationTime = (liquidationAt?: string | null) =>

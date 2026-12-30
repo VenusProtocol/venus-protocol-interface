@@ -29,16 +29,16 @@ import { buildChartData } from './buildChartData';
 
 export interface LiquidationsDistributionChartProps {
   by: LiquidationsDistributionAxis;
-  fromMs?: number;
+  periodDays?: number;
 }
 
 export const LiquidationsDistributionChart: React.FC<LiquidationsDistributionChartProps> = ({
   by,
-  fromMs,
+  periodDays,
 }) => {
   const tooltipPosition = useBarTooltipPosition();
   const { t } = useTranslation();
-  const { data, isLoading, isError } = useGetLiquidationsDistribution({ by, fromMs });
+  const { data, isLoading, isError } = useGetLiquidationsDistribution({ by, periodDays });
   const getMarketLabel = useGetMarketLabel();
   const othersLabel = t('statsPage.historicalMarketChart.others');
 
