@@ -73,8 +73,8 @@ const VoteSummary = ({
         </div>
 
         {votingEnabled && (
-          <SwitchChain chainId={governanceChainId}>
-            <Button css={styles.button} onClick={openVoteModal}>
+          <SwitchChain css={styles.button} chainId={governanceChainId}>
+            <Button className="w-full" onClick={openVoteModal}>
               {label}
             </Button>
           </SwitchChain>
