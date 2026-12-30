@@ -25,4 +25,17 @@ export const TRADE_TX_TYPES = [
   'principalWithdrawn',
 ] as const;
 
-export const TX_TYPES = [...MARKET_TX_TYPES, ...LIQUIDITY_HUB_TX_TYPES, ...TRADE_TX_TYPES];
+export const SMART_DCA_TX_TYPES = [
+  'smartDcaCreate',
+  'smartDcaTopUp',
+  'smartDcaWithdraw',
+  'smartDcaClaim',
+  'smartDcaCancel',
+] as const;
+
+export const TX_TYPES = [
+  ...MARKET_TX_TYPES,
+  ...LIQUIDITY_HUB_TX_TYPES,
+  ...TRADE_TX_TYPES,
+  ...SMART_DCA_TX_TYPES,
+];

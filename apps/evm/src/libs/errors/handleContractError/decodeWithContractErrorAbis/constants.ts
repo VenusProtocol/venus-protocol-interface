@@ -28,6 +28,7 @@ import {
   relativePositionManagerAbi,
   resilientOracleAbi,
   rewardsDistributorAbi,
+  smartDcaAbi,
   spokeComptrollerAbi,
   spokeVTokenAbi,
   swapRouterAbi,
@@ -80,6 +81,7 @@ export const CONTRACT_ERROR_ABIS: Abi[] = [
   relativePositionManagerAbi,
   pendlePtVaultAbi,
   resilientOracleAbi,
+  smartDcaAbi,
   maximillionAbi,
   // Venus — tokens
   vaiAbi,

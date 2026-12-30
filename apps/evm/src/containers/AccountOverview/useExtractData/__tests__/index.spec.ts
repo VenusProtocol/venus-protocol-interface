@@ -4,6 +4,7 @@ import { liquidityHubs } from '__mocks__/models/liquidityHubs';
 import { poolData } from '__mocks__/models/pools';
 import { tradePositions } from '__mocks__/models/trade';
 import { institutionalVault, pendleVault, vaults } from '__mocks__/models/vaults';
+import { getSmartDcaMockData } from 'testUtils/getSmartDcaMockData';
 import type { Pool } from 'types';
 import { calculateDailyInterests } from 'utilities';
 
@@ -101,5 +102,29 @@ describe('useExtractData', () => {
     });
 
     expect(result.userNetApyPercentage).toBe(0);
+  });
+
+  it('includes Smart DCA holdings and waiting funds at their own APYs', async () => {
+    const { plansData } = await getSmartDcaMockData();
+    const plan = plansData.plans[0];
+
+    const result = useExtractData({
+      pool,
+      smartDcaPlans: [
+        {
+          ...plan,
+          holdingCents: new BigNumber(50000),
+          waitingCents: new BigNumber(50000),
+          pair: {
+            ...plan.pair,
+            assetApyPercentage: new BigNumber(2),
+            stableApyPercentage: new BigNumber(10),
+          },
+        },
+      ],
+    });
+
+    expect(result.userNetApyPercentage).toBe(5.5);
+    expect(result.userDailyEarningsCents).toEqual(calculateDailyInterests(new BigNumber(11000)));
   });
 });

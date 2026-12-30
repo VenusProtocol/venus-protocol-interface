@@ -8,6 +8,8 @@ import {
   useGetAccountPerformanceHistory,
   useGetLiquidityHubs,
   useGetPool,
+  useGetSmartDcaPairs,
+  useGetSmartDcaPlans,
   useGetSpokePools,
   useGetVaults,
 } from 'clients/api';
@@ -160,7 +162,28 @@ export const AccountOverview: React.FC<AccountOverviewProps> = ({
     new BigNumber(0),
   );
 
-  const areBalancesLoading = isGetPoolLoading || isGetVaultsLoading || isGetLiquidityHubsLoading;
+  const isSmartDcaFeatureEnabled = useIsFeatureEnabled({ name: 'smartDca' });
+  const {
+    data: getSmartDcaPlansData,
+    isLoading: isGetSmartDcaPlansLoading,
+    isLoadingError: isGetSmartDcaPlansLoadingError,
+  } = useGetSmartDcaPlans({ accountAddress }, { enabled: isSmartDcaFeatureEnabled });
+  const { isLoading: isGetSmartDcaPairsLoading, isLoadingError: isGetSmartDcaPairsLoadingError } =
+    useGetSmartDcaPairs();
+  const isSmartDcaLoading =
+    isSmartDcaFeatureEnabled && (isGetSmartDcaPairsLoading || isGetSmartDcaPlansLoading);
+  const isSmartDcaLoadingError =
+    isSmartDcaFeatureEnabled && (isGetSmartDcaPairsLoadingError || isGetSmartDcaPlansLoadingError);
+  const userSmartDcaBalanceCents = new BigNumber(
+    getSmartDcaPlansData?.summary.holdingsCents ?? 0,
+  ).plus(getSmartDcaPlansData?.summary.waitingCents ?? 0);
+  const isSmartDcaBalanceUnknown =
+    isSmartDcaFeatureEnabled &&
+    !!getSmartDcaPlansData &&
+    (!getSmartDcaPlansData.summary.holdingsCents || !getSmartDcaPlansData.summary.waitingCents);
+
+  const areBalancesLoading =
+    isGetPoolLoading || isGetVaultsLoading || isGetLiquidityHubsLoading || isSmartDcaLoading;
 
   const isTradeFeatureEnabled = useIsFeatureEnabled({ name: 'trade' });
   const { data: getTradePositionsData, isLoading: isGetTradePositionsLoading } =
@@ -173,7 +196,10 @@ export const AccountOverview: React.FC<AccountOverviewProps> = ({
     isAccountDataAvailable &&
     !isGetLiquidityHubsLoading &&
     !isGetLiquidityHubsLoadingError &&
-    (!isTradeFeatureEnabled || !isGetTradePositionsLoading);
+    (!isTradeFeatureEnabled || !isGetTradePositionsLoading) &&
+    !isSmartDcaLoading &&
+    !isSmartDcaLoadingError &&
+    !isSmartDcaBalanceUnknown;
 
   const {
     data: getAccountPerformanceHistoryData,
@@ -198,6 +224,7 @@ export const AccountOverview: React.FC<AccountOverviewProps> = ({
       spokePools,
       liquidityHubs: getLiquidityHubsData.liquidityHubs,
       tradePositions,
+      smartDcaPlans: isSmartDcaFeatureEnabled ? getSmartDcaPlansData?.plans : undefined,
     },
   );
 
@@ -208,11 +235,16 @@ export const AccountOverview: React.FC<AccountOverviewProps> = ({
 
   // Partial balances would understate the total
   const netWorthCents =
-    isAccountDataAvailable && !areBalancesLoading && !isGetLiquidityHubsLoadingError
+    isAccountDataAvailable &&
+    !areBalancesLoading &&
+    !isGetLiquidityHubsLoadingError &&
+    !isSmartDcaLoadingError &&
+    !isSmartDcaBalanceUnknown
       ? totalSupplyCents
           .plus(userTotalVaultStakeCents || 0)
           .minus(userPendleVaultStakeCents)
           .plus(userLiquidityHubSupplyBalanceCents)
+          .plus(userSmartDcaBalanceCents)
           .minus(totalBorrowCents)
           .toNumber()
       : undefined;
@@ -251,7 +283,7 @@ export const AccountOverview: React.FC<AccountOverviewProps> = ({
     {
       label: t('dashboard.overview.todaysChange'),
       value: (
-        <div className="space-x-2 flex items-center">
+        <div className="flex flex-wrap items-center gap-x-2">
           <HidableUserBalance>
             <DollarValueChange value={dailyChangeCents} />
 

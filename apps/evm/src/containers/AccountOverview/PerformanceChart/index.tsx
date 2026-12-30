@@ -31,7 +31,7 @@ export const PerformanceChart: React.FC<PerformanceChartProps> = ({
   let chartInterval = isSmOrUp ? 5 : 3;
 
   if (areaChartProps.variant === 'line') {
-    chartInterval = 7;
+    chartInterval = isSmOrUp ? 7 : 4;
   }
 
   return (
