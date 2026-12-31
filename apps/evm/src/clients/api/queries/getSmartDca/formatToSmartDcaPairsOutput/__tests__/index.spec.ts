@@ -29,6 +29,6 @@ describe('formatToSmartDcaPairsOutput', () => {
       pairs: allPairs,
     });
 
-    expect(plans.some(plan => plan.pair.pairId === disabledPairId)).toBe(true);
+    expect(plans?.some(plan => plan.pair.pairId === disabledPairId)).toBe(true);
   });
 });

@@ -78,7 +78,7 @@ const SmartDca: React.FC = () => {
     }, GROUP_EXPAND_DURATION_MS);
   }, []);
 
-  const hasPlansData = !!plansQuery.data;
+  const hasPlansData = !!plansQuery.data?.plans;
   const isPlansLoading = !!accountAddress && plansQuery.isLoading;
   const isPlansError = !!plansQuery.error && !hasPlansData;
 

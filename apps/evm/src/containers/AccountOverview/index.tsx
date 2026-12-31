@@ -8,7 +8,6 @@ import {
   useGetAccountPerformanceHistory,
   useGetLiquidityHubs,
   useGetPool,
-  useGetSmartDcaPairs,
   useGetSmartDcaPlans,
   useGetSpokePools,
   useGetVaults,
@@ -168,12 +167,8 @@ export const AccountOverview: React.FC<AccountOverviewProps> = ({
     isLoading: isGetSmartDcaPlansLoading,
     isLoadingError: isGetSmartDcaPlansLoadingError,
   } = useGetSmartDcaPlans({ accountAddress }, { enabled: isSmartDcaFeatureEnabled });
-  const { isLoading: isGetSmartDcaPairsLoading, isLoadingError: isGetSmartDcaPairsLoadingError } =
-    useGetSmartDcaPairs();
-  const isSmartDcaLoading =
-    isSmartDcaFeatureEnabled && (isGetSmartDcaPairsLoading || isGetSmartDcaPlansLoading);
-  const isSmartDcaLoadingError =
-    isSmartDcaFeatureEnabled && (isGetSmartDcaPairsLoadingError || isGetSmartDcaPlansLoadingError);
+  const isSmartDcaLoading = isSmartDcaFeatureEnabled && isGetSmartDcaPlansLoading;
+  const isSmartDcaLoadingError = isSmartDcaFeatureEnabled && isGetSmartDcaPlansLoadingError;
   const userSmartDcaBalanceCents = new BigNumber(
     getSmartDcaPlansData?.summary.holdingsCents ?? 0,
   ).plus(getSmartDcaPlansData?.summary.waitingCents ?? 0);
@@ -181,6 +176,10 @@ export const AccountOverview: React.FC<AccountOverviewProps> = ({
     isSmartDcaFeatureEnabled &&
     !!getSmartDcaPlansData &&
     (!getSmartDcaPlansData.summary.holdingsCents || !getSmartDcaPlansData.summary.waitingCents);
+  const isSmartDcaYieldUnknown =
+    isSmartDcaFeatureEnabled &&
+    userSmartDcaBalanceCents.isGreaterThan(0) &&
+    !getSmartDcaPlansData?.plans;
 
   const areBalancesLoading =
     isGetPoolLoading || isGetVaultsLoading || isGetLiquidityHubsLoading || isSmartDcaLoading;
@@ -199,7 +198,8 @@ export const AccountOverview: React.FC<AccountOverviewProps> = ({
     (!isTradeFeatureEnabled || !isGetTradePositionsLoading) &&
     !isSmartDcaLoading &&
     !isSmartDcaLoadingError &&
-    !isSmartDcaBalanceUnknown;
+    !isSmartDcaBalanceUnknown &&
+    !isSmartDcaYieldUnknown;
 
   const {
     data: getAccountPerformanceHistoryData,

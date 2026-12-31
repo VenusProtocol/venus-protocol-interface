@@ -10,10 +10,10 @@ export const getSmartDcaMockData = async () => {
     response: smartDcaPairsResponse,
     tokens: tokens[ChainId.BSC_TESTNET],
   });
-  const plansData = formatToSmartDcaPlansOutput({
+  const { summary, plans = [] } = formatToSmartDcaPlansOutput({
     response: smartDcaPlansResponse,
     pairs: pairsData.pairs,
   });
 
-  return { pairsData, plansData };
+  return { pairsData, plansData: { summary, plans } };
 };
