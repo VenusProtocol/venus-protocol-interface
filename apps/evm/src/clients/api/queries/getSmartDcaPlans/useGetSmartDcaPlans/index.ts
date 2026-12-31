@@ -8,19 +8,23 @@ import { callOrThrow } from 'utilities';
 
 import { generatePseudoRandomRefetchInterval } from 'utilities/generatePseudoRandomRefetchInterval';
 import { type GetSmartDcaPlansOutput, getSmartDcaPlans } from '..';
+import {
+  type SmartDcaPlansOutput,
+  formatToSmartDcaPlansOutput,
+} from '../../getSmartDca/formatToSmartDcaPlansOutput';
 import { useGetSmartDcaPairs } from '../../getSmartDcaPairs/useGetSmartDcaPairs';
 
 const refetchInterval = generatePseudoRandomRefetchInterval();
 
 export type UseGetSmartDcaPlansQueryKey = [
   FunctionKey.GET_SMART_DCA_PLANS,
-  { chainId: ChainId; accountAddress?: Address; pairsUpdatedAt: number },
+  { chainId: ChainId; accountAddress?: Address },
 ];
 
 type Options = QueryObserverOptions<
   GetSmartDcaPlansOutput,
   Error,
-  GetSmartDcaPlansOutput,
+  SmartDcaPlansOutput,
   GetSmartDcaPlansOutput,
   UseGetSmartDcaPlansQueryKey
 >;
@@ -34,20 +38,16 @@ export const useGetSmartDcaPlans = (
   options?: Partial<Options>,
 ) => {
   const { chainId } = useChainId();
-  const { data: getSmartDcaPairsData, dataUpdatedAt: pairsUpdatedAt } = useGetSmartDcaPairs();
+  const { data: getSmartDcaPairsData } = useGetSmartDcaPairs();
   const pairs = getSmartDcaPairsData?.allPairs;
 
   return useQuery({
-    queryKey: [FunctionKey.GET_SMART_DCA_PLANS, { chainId, accountAddress, pairsUpdatedAt }],
+    queryKey: [FunctionKey.GET_SMART_DCA_PLANS, { chainId, accountAddress }],
     queryFn: () =>
-      callOrThrow({ accountAddress, pairs }, params => getSmartDcaPlans({ chainId, ...params })),
-    placeholderData: (previousData, previousQuery) =>
-      previousQuery?.queryKey[1].accountAddress === accountAddress &&
-      previousQuery?.queryKey[1].chainId === chainId
-        ? previousData
-        : undefined,
+      callOrThrow({ accountAddress }, params => getSmartDcaPlans({ chainId, ...params })),
+    select: response => formatToSmartDcaPlansOutput({ response, pairs }),
     refetchInterval,
     ...options,
-    enabled: (options?.enabled === undefined || options?.enabled) && !!accountAddress && !!pairs,
+    enabled: (options?.enabled === undefined || options?.enabled) && !!accountAddress,
   });
 };

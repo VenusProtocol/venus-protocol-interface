@@ -6,12 +6,12 @@ import type { GetSmartDcaAccountPlansResponse } from '../types';
 
 export interface FormatToSmartDcaPlansOutputInput {
   response: GetSmartDcaAccountPlansResponse;
-  pairs: SmartDcaPair[];
+  pairs?: SmartDcaPair[];
 }
 
 export interface SmartDcaPlansOutput {
   summary: SmartDcaPlansSummary;
-  plans: SmartDcaPlan[];
+  plans?: SmartDcaPlan[];
 }
 
 export const formatToSmartDcaPlansOutput = ({
@@ -19,5 +19,5 @@ export const formatToSmartDcaPlansOutput = ({
   pairs,
 }: FormatToSmartDcaPlansOutputInput): SmartDcaPlansOutput => ({
   summary: formatToSmartDcaPlansSummary(totals),
-  plans: result.flatMap(apiPlan => formatToSmartDcaPlan({ apiPlan, pairs }) ?? []),
+  plans: pairs && result.flatMap(apiPlan => formatToSmartDcaPlan({ apiPlan, pairs }) ?? []),
 });
