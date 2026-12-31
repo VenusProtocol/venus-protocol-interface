@@ -479,6 +479,7 @@ export const knownFunctionSignatures = [
   'supplyPrincipal(address,address,uint256)',
   'supportMarket(address)',
   'swapStableForVAI(address,uint256)',
+  'swapVAIForStable(address,uint256)',
   'sweep(address,address)',
   'sweepNative()',
   'sweepToken(address)',
